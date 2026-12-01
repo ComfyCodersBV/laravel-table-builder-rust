@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "name": "Office chair",
+    "sku": "CH-100",
+    "category": "office",
+    "price": 249.0,
+    "stock": 4,
+    "active": 1
+  },
+  {
+    "id": 2,
+    "name": "Standing desk",
+    "sku": "DK-200",
+    "category": "office",
+    "price": 699.0,
+    "stock": 2,
+    "active": 1
+  },
+  {
+    "id": 3,
+    "name": "Desk lamp",
+    "sku": "LP-300",
+    "category": "office",
+    "price": 59.95,
+    "stock": 6,
+    "active": 1
+  },
+  {
+    "id": 4,
+    "name": "Filing cabinet",
+    "sku": "CB-400",
+    "category": "office",
+    "price": 189.0,
+    "stock": 1,
+    "active": 0
+  },
+  {
+    "id": 5,
+    "name": "Chef's knife",
+    "sku": "KN-110",
+    "category": "kitchen",
+    "price": 89.5,
+    "stock": 12,
+    "active": 1
+  },
+  {
+    "id": 6,
+    "name": "Cast iron pan",
+    "sku": "PN-120",
+    "category": "kitchen",
+    "price": 45.0,
+    "stock": 0,
+    "active": 1
+  },
+  {
+    "id": 7,
+    "name": "Tom & Jerry \"mug\" <set>",
+    "sku": "MG-130",
+    "category": "kitchen",
+    "price": 12.99,
+    "stock": 30,
+    "active": 1
+  },
+  {
+    "id": 8,
+    "name": "Kettle",
+    "sku": "KT-140",
+    "category": "kitchen",
+    "price": 34.25,
+    "stock": 7,
+    "active": 0
+  },
+  {
+    "id": 9,
+    "name": "Garden hose",
+    "sku": "GH-210",
+    "category": "garden",
+    "price": 27.5,
+    "stock": 9,
+    "active": 1
+  },
+  {
+    "id": 10,
+    "name": "Lawn mower",
+    "sku": "LM-220",
+    "category": "garden",
+    "price": 1249.0,
+    "stock": 3,
+    "active": 1
+  },
+  {
+    "id": 11,
+    "name": "Desk organiser",
+    "sku": "DO-310",
+    "category": "office",
+    "price": 19.95,
+    "stock": 25,
+    "active": 1
+  },
+  {
+    "id": 12,
+    "name": "Garden lamp",
+    "sku": "LP-320",
+    "category": "garden",
+    "price": 39.0,
+    "stock": 14,
+    "active": 1
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "default": "",
+  "sorted_filtered_page_two": "products_sort=-price&products_filter[category]=office&products_page=2",
+  "search_text_filter_columns": "products_filter[global]=desk%20lamp&products_filter[sku]=lp&products_columns[]=name&products_columns[]=price&products_perPage=10",
+  "quoted_search_invalid_per_page": "products_filter[global]=%22desk%20lamp%22&products_perPage=7&products_sort=stock",
+  "escaped_name_search": "products_filter[global]=jerry",
+  "sorted_page_two": "products_sort=-price&products_page=2"
+}
