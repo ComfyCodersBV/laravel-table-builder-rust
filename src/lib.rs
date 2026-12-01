@@ -1,4 +1,5 @@
 mod error;
+mod html;
 
 pub use error::Error;
 
