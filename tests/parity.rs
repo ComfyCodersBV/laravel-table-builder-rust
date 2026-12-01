@@ -7,11 +7,15 @@ const PHP_PROPS: &str = include_str!("fixtures/php-props.json");
 const SCENARIOS: &str = include_str!("fixtures/scenarios.json");
 
 fn scenarios() -> Map<String, Value> {
-    serde_json::from_str::<Value>(SCENARIOS)
+    let scenarios = serde_json::from_str::<Value>(SCENARIOS)
         .unwrap()
         .as_object()
         .unwrap()
-        .clone()
+        .clone();
+
+    assert!(!scenarios.is_empty(), "the scenario fixture is empty");
+
+    scenarios
 }
 
 fn php_props(scenario: &str) -> Value {
@@ -105,7 +109,7 @@ async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Applica
 }
 
 #[laravel::test(app = common::app)]
-async fn raw_differences_are_limited_to_url_encoding(app: Application) {
+async fn raw_props_match_php_including_urls(app: Application) {
     let mut report = Vec::new();
 
     for (scenario, query) in scenarios() {
@@ -117,16 +121,9 @@ async fn raw_differences_are_limited_to_url_encoding(app: Application) {
         report.extend(found);
     }
 
-    let non_url: Vec<&String> = report
-        .iter()
-        .filter(|line| !line.contains("php \"http://localhost/"))
-        .collect();
-
-    assert!(non_url.is_empty(), "non-url differences:\n{non_url:#?}");
-
-    println!(
-        "raw url differences ({}):\n{}",
-        report.len(),
+    assert!(
+        report.is_empty(),
+        "raw props differ:\n{}",
         report.join("\n")
     );
 }
