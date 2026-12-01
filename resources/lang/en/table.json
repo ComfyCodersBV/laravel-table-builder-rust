@@ -1,0 +1,68 @@
+{
+    "columns": "Columns",
+    "no_results": "No results found.",
+    "row": "row",
+    "rows": "rows",
+    "search": "Search",
+    "bulk_actions": {
+        "title": "Bulk actions",
+        "selected_simple": ":count :type selected",
+        "clear_selection": "Clear selection",
+        "select_this_page": "Select this page (:count)",
+        "select_all_results": "Select all :total results",
+        "confirm": "Are you sure you want to perform this action on the selected rows?",
+        "error": "Something went wrong while performing the action.",
+        "choose": "Choose an option",
+        "apply": "Apply",
+        "cancel": "Cancel"
+    },
+    "export": {
+        "button": "Export",
+        "yes": "Yes",
+        "no": "No"
+    },
+    "filters": {
+        "any": "Any time",
+        "custom": "Custom range",
+        "from": "From",
+        "to": "To",
+        "toggle": "Filters"
+    },
+    "date_presets": {
+        "today": "Today",
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "this_week": "This week",
+        "last_week": "Last week",
+        "next_week": "Next week",
+        "this_month": "This month",
+        "last_month": "Last month",
+        "next_month": "Next month",
+        "this_year": "This year"
+    },
+    "layout": {
+        "toggle": "Layout",
+        "table": "List",
+        "grid": "Grid"
+    },
+    "sort": {
+        "label": "Sort by",
+        "default": "Default order",
+        "asc": ":column, ascending",
+        "desc": ":column, descending"
+    },
+    "select_row": "Select :label",
+    "row_actions": {
+        "error": "Something went wrong while performing the action."
+    },
+    "reorder": {
+        "error": "Something went wrong while saving the new order."
+    },
+    "pagination": {
+        "next": "Next",
+        "page_of": "Page :current of :last",
+        "per_page": "Per page",
+        "previous": "Previous",
+        "showing": "Showing :from to :to of :total results"
+    }
+}
