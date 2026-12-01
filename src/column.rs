@@ -1,0 +1,193 @@
+use std::sync::Arc;
+
+use laravel::str::Str;
+use serde::Serialize;
+use serde_json::{Value, json};
+
+type Formatter<T> = Arc<dyn Fn(&Value, &T) -> Value + Send + Sync>;
+type HtmlFormatter<T> = Arc<dyn Fn(&Value, &T) -> String + Send + Sync>;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Breakpoint {
+    Sm,
+    Md,
+    Lg,
+    Xl,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Alignment {
+    #[default]
+    Left,
+    Center,
+    Right,
+}
+
+pub(crate) enum Format<T> {
+    Escaped(Formatter<T>),
+    Html(HtmlFormatter<T>),
+}
+
+impl<T> Clone for Format<T> {
+    fn clone(&self) -> Self {
+        match self {
+            Self::Escaped(format) => Self::Escaped(Arc::clone(format)),
+            Self::Html(format) => Self::Html(Arc::clone(format)),
+        }
+    }
+}
+
+#[must_use]
+pub struct Column<T> {
+    pub(crate) key: String,
+    pub(crate) label: String,
+    pub(crate) can_be_hidden: Option<bool>,
+    pub(crate) hidden: bool,
+    pub(crate) sortable: bool,
+    pub(crate) searchable: bool,
+    pub(crate) highlight: Option<bool>,
+    pub(crate) class: String,
+    pub(crate) head_class: String,
+    pub(crate) hide_below: Option<Breakpoint>,
+    pub(crate) alignment: Alignment,
+    pub(crate) clickable: bool,
+    pub(crate) boolean: bool,
+    pub(crate) format: Option<Format<T>>,
+}
+
+impl<T> Clone for Column<T> {
+    fn clone(&self) -> Self {
+        Self {
+            key: self.key.clone(),
+            label: self.label.clone(),
+            can_be_hidden: self.can_be_hidden,
+            hidden: self.hidden,
+            sortable: self.sortable,
+            searchable: self.searchable,
+            highlight: self.highlight,
+            class: self.class.clone(),
+            head_class: self.head_class.clone(),
+            hide_below: self.hide_below,
+            alignment: self.alignment,
+            clickable: self.clickable,
+            boolean: self.boolean,
+            format: self.format.clone(),
+        }
+    }
+}
+
+impl<T> Column<T> {
+    pub fn new(key: impl Into<String>) -> Self {
+        let key = key.into();
+
+        Self {
+            label: key.replace('.', " ").headline(),
+            key,
+            can_be_hidden: None,
+            hidden: false,
+            sortable: false,
+            searchable: false,
+            highlight: None,
+            class: String::new(),
+            head_class: String::new(),
+            hide_below: None,
+            alignment: Alignment::Left,
+            clickable: true,
+            boolean: false,
+            format: None,
+        }
+    }
+
+    pub fn label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+
+    pub fn sortable(mut self) -> Self {
+        self.sortable = true;
+        self
+    }
+
+    pub fn searchable(mut self) -> Self {
+        self.searchable = true;
+        self
+    }
+
+    pub fn hidden(mut self) -> Self {
+        self.hidden = true;
+        self
+    }
+
+    pub fn can_be_hidden(mut self, can_be_hidden: bool) -> Self {
+        self.can_be_hidden = Some(can_be_hidden);
+        self
+    }
+
+    pub fn highlight(mut self, highlight: bool) -> Self {
+        self.highlight = Some(highlight);
+        self
+    }
+
+    pub fn class(mut self, class: impl Into<String>) -> Self {
+        self.class = class.into();
+        self
+    }
+
+    pub fn head_class(mut self, class: impl Into<String>) -> Self {
+        self.head_class = class.into();
+        self
+    }
+
+    pub fn hide_below(mut self, breakpoint: Breakpoint) -> Self {
+        self.hide_below = Some(breakpoint);
+        self
+    }
+
+    pub fn align(mut self, alignment: Alignment) -> Self {
+        self.alignment = alignment;
+        self
+    }
+
+    pub fn not_clickable(mut self) -> Self {
+        self.clickable = false;
+        self
+    }
+
+    pub fn boolean(mut self) -> Self {
+        self.boolean = true;
+        self
+    }
+
+    pub fn format(mut self, format: impl Fn(&Value, &T) -> Value + Send + Sync + 'static) -> Self {
+        self.format = Some(Format::Escaped(Arc::new(format)));
+        self
+    }
+
+    pub fn format_html(
+        mut self,
+        format: impl Fn(&Value, &T) -> String + Send + Sync + 'static,
+    ) -> Self {
+        self.format = Some(Format::Html(Arc::new(format)));
+        self
+    }
+
+    pub(crate) fn props(&self, sorted: Option<&'static str>, hidden: bool) -> Value {
+        json!({
+            "key": self.key,
+            "label": self.label,
+            "can_be_hidden": self.can_be_hidden.unwrap_or(true),
+            "hidden": hidden,
+            "sortable": self.sortable,
+            "sorted": sorted.map_or(Value::Bool(false), Value::from),
+            "highlight": self.highlight.unwrap_or(false),
+            "class": self.class,
+            "head_class": self.head_class,
+            "hide_below": self.hide_below,
+            "alignment": self.alignment,
+            "clickable": self.clickable,
+            "boolean": self.boolean,
+        })
+    }
+}
