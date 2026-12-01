@@ -8,7 +8,10 @@ import { defineConfig } from 'vite';
 export default defineConfig({
     resolve: {
         alias: {
-            '@table-builder': path.resolve(import.meta.dirname, '../../laravel-vue-table-builder/resources/js'),
+            '@table-builder': path.resolve(
+                process.env.VUE_TABLE_BUILDER_PATH ?? path.resolve(import.meta.dirname, '../../laravel-vue-table-builder'),
+                'resources/js',
+            ),
         },
         dedupe: ['@inertiajs/vue3', 'reka-ui', 'vue'],
     },
