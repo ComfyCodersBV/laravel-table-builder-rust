@@ -3,6 +3,7 @@ use std::sync::Arc;
 
 use laravel::db::{self, Builder, Condition, col};
 use laravel::str::Str;
+use laravel::time::Weekday;
 use laravel::time::tz::TimeZone;
 use serde_json::{Map, Value, json};
 
@@ -88,7 +89,7 @@ macro_rules! integer_option_values {
 
 integer_option_values!(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize);
 
-#[derive(Clone, Default)]
+#[derive(Clone)]
 struct DateOptions {
     is_range: bool,
     column: Option<String>,
@@ -98,6 +99,23 @@ struct DateOptions {
     default_from: Option<String>,
     default_to: Option<String>,
     default_preset: Option<String>,
+    week_start: Weekday,
+}
+
+impl Default for DateOptions {
+    fn default() -> Self {
+        Self {
+            is_range: false,
+            column: None,
+            end_column: None,
+            timezone: None,
+            presets: Vec::new(),
+            default_from: None,
+            default_to: None,
+            default_preset: None,
+            week_start: Weekday::Monday,
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -235,6 +253,10 @@ impl Filter {
 
     pub fn default_preset(self, key: impl Into<String>) -> Self {
         self.with_date_range_options(|options| options.default_preset = Some(key.into()))
+    }
+
+    pub fn week_start(self, weekday: Weekday) -> Self {
+        self.with_date_range_options(|options| options.week_start = weekday)
     }
 
     fn with_date_options(mut self, change: impl FnOnce(&mut DateOptions)) -> Self {
@@ -448,7 +470,10 @@ impl Filter {
         let time_zone = display_timezone.cloned().unwrap_or(TimeZone::UTC);
 
         let (from, until) = match preset {
-            Some(preset) => preset.range(&laravel::now().with_time_zone(time_zone)),
+            Some(preset) => preset.range(
+                &laravel::now().with_time_zone(time_zone),
+                options.week_start,
+            ),
             None => (
                 from.and_then(|from| start_of_day(from, &time_zone)),
                 to.and_then(|to| day_after(to, &time_zone)),

@@ -3,7 +3,7 @@ use std::sync::{Arc, LazyLock};
 use laravel::str::Str;
 use laravel::time::civil::{Date, DateTime, Time};
 use laravel::time::tz::TimeZone;
-use laravel::time::{ToSpan, ZonedDateTime};
+use laravel::time::{ToSpan, Weekday, ZonedDateTime};
 
 use crate::translations::translations;
 
@@ -122,22 +122,22 @@ impl DateRangePreset {
         }
     }
 
-    pub(crate) fn range(&self, now: &ZonedDateTime) -> Bounds {
+    pub(crate) fn range(&self, now: &ZonedDateTime, week_start: Weekday) -> Bounds {
         match &self.range {
-            Range::BuiltIn(built_in) => built_in_range(*built_in, now),
+            Range::BuiltIn(built_in) => built_in_range(*built_in, now, week_start),
             Range::Custom(range) => range(now),
         }
     }
 }
 
-fn built_in_range(built_in: BuiltIn, now: &ZonedDateTime) -> Bounds {
+fn built_in_range(built_in: BuiltIn, now: &ZonedDateTime, week_start: Weekday) -> Bounds {
     let time_zone = now.time_zone();
     let today = start_of_day(now.date(), time_zone);
     let week = now
         .date()
-        .checked_sub(i64::from(now.weekday().to_monday_zero_offset()).days())
+        .checked_sub(i64::from(now.weekday().since(week_start)).days())
         .ok()
-        .and_then(|monday| start_of_day(monday, time_zone));
+        .and_then(|first_day| start_of_day(first_day, time_zone));
     let month = start_of_day(now.date().first_of_month(), time_zone);
     let year = start_of_day(now.date().first_of_year(), time_zone);
 
@@ -207,6 +207,7 @@ pub(crate) fn valid_date(value: &str) -> Option<Date> {
 
 #[cfg(test)]
 mod tests {
+    use laravel::time::Weekday;
     use laravel::time::civil::date;
     use laravel::time::tz::TimeZone;
 
@@ -220,7 +221,15 @@ mod tests {
     }
 
     fn bounds(preset: &DateRangePreset, now: &laravel::time::ZonedDateTime) -> (String, String) {
-        let (from, until) = preset.range(now);
+        bounds_from(preset, now, Weekday::Monday)
+    }
+
+    fn bounds_from(
+        preset: &DateRangePreset,
+        now: &laravel::time::ZonedDateTime,
+        week_start: Weekday,
+    ) -> (String, String) {
+        let (from, until) = preset.range(now, week_start);
         let text = |value: Option<laravel::time::ZonedDateTime>| {
             value.map_or_else(|| "-".to_owned(), |value| stored_moment(&value).to_string())
         };
@@ -267,6 +276,19 @@ mod tests {
             (
                 "2026-10-11T22:00:00".to_owned(),
                 "2026-10-18T22:00:00".to_owned()
+            )
+        );
+    }
+
+    #[test]
+    fn it_starts_the_week_on_the_chosen_weekday() {
+        let now = moment("2026-10-14T12:00:00", "UTC");
+
+        assert_eq!(
+            bounds_from(&DateRangePreset::this_week(), &now, Weekday::Sunday),
+            (
+                "2026-10-11T00:00:00".to_owned(),
+                "2026-10-18T00:00:00".to_owned()
             )
         );
     }
