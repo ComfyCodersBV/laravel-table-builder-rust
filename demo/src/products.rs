@@ -5,8 +5,8 @@ use laravel::time::{ToSpan, Weekday};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use tranquil_tools_table_builder::{
-    Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Filter, Method,
-    RowAction, Table, TableDefinition, Total, Variant,
+    Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Export, Filter,
+    Method, RowAction, Table, TableDefinition, Total, Variant,
 };
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
@@ -304,7 +304,8 @@ pub fn products_table() -> Table<Product> {
                 .label("Price")
                 .sortable()
                 .align(Alignment::Right)
-                .format(|_, product: &Product| Value::from(euro(product.price))),
+                .format(|_, product: &Product| Value::from(euro(product.price)))
+                .export_as(|_, product: &Product| Value::from(product.price)),
         )
         .column(
             Column::new("stock")
@@ -322,7 +323,8 @@ pub fn products_table() -> Table<Product> {
         .column(
             Column::new("ends_at")
                 .label("Ends")
-                .format(|_, product: &Product| stored(product.ends_at)),
+                .format(|_, product: &Product| stored(product.ends_at))
+                .export(false),
         )
         .total(
             Total::sum("price")
@@ -359,6 +361,7 @@ pub fn products_table() -> Table<Product> {
         .default_sort("name")
         .per_page_options([5, 10, 25])
         .paginate(5)
+        .exportable(Export::new())
 }
 
 fn stored(moment: Option<DateTime>) -> Value {
