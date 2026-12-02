@@ -106,5 +106,14 @@
     "price": 39.0,
     "stock": 14,
     "active": 1
+  },
+  {
+    "id": 13,
+    "name": "50% off sticker",
+    "sku": "ST_500",
+    "category": "garden",
+    "price": 4.5,
+    "stock": 50,
+    "active": 1
   }
 ]
