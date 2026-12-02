@@ -245,8 +245,13 @@ fn boolean(value: &str) -> Option<bool> {
 }
 
 pub(crate) fn php_object(map: Map<String, Value>) -> Value {
-    if map.is_empty() {
-        return Value::Array(Vec::new());
+    let is_list = map
+        .keys()
+        .enumerate()
+        .all(|(index, key)| key == &index.to_string());
+
+    if is_list {
+        return Value::Array(map.into_values().collect());
     }
 
     Value::Object(map)
@@ -281,7 +286,8 @@ fn collect<K: Into<OptionValue>, L: Into<String>>(
 
 #[cfg(test)]
 mod tests {
-    use super::{Filter, ValueType, boolean};
+    use super::{Filter, ValueType, boolean, php_object};
+    use serde_json::{Map, Value, json};
 
     fn value_type(filter: &Filter) -> ValueType {
         let super::Kind::Select(_, value_type, _) = &filter.kind else {
@@ -312,5 +318,15 @@ mod tests {
         assert_eq!(boolean("1"), Some(true));
         assert_eq!(boolean("FALSE"), Some(false));
         assert_eq!(boolean("yes"), None);
+    }
+
+    #[test]
+    fn it_encodes_sequential_integer_keys_as_a_list_like_php() {
+        let mut map = Map::new();
+        map.insert("0".to_owned(), json!("No"));
+        map.insert("1".to_owned(), json!("Yes"));
+
+        assert_eq!(php_object(map), json!(["No", "Yes"]));
+        assert_eq!(php_object(Map::new()), Value::Array(Vec::new()));
     }
 }
