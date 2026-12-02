@@ -34,6 +34,16 @@
                 "__key": 5
             },
             {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "__key": 14
+            },
+            {
                 "id": 3,
                 "name": "Desk lamp",
                 "sku": "LP-300",
@@ -42,16 +52,6 @@
                 "stock": 6,
                 "active": 1,
                 "__key": 3
-            },
-            {
-                "id": 11,
-                "name": "Desk organiser",
-                "sku": "DO-310",
-                "category": "office",
-                "price": "€ 19,95",
-                "stock": 25,
-                "active": 1,
-                "__key": 11
             }
         ],
         "columns": [
@@ -150,7 +150,7 @@
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 13,
+            "total": 14,
             "per_page": 5,
             "last_page": 3,
             "links": [
@@ -286,7 +286,18 @@
     "sorted_filtered_page_two": {
         "schemaVersion": "1.9",
         "name": "products",
-        "data": [],
+        "data": [
+            {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "__key": 14
+            }
+        ],
         "columns": [
             {
                 "key": "name",
@@ -381,11 +392,11 @@
         ],
         "pagination": {
             "current_page": 2,
-            "from": null,
-            "to": null,
-            "total": 5,
+            "from": 6,
+            "to": 6,
+            "total": 6,
             "per_page": 5,
-            "last_page": 1,
+            "last_page": 2,
             "links": [
                 {
                     "url": "http://localhost/products?products_sort=-price&products_filter%5Bcategory%5D=office&products_page=1",
@@ -400,6 +411,12 @@
                     "active": false
                 },
                 {
+                    "url": "http://localhost/products?products_sort=-price&products_filter%5Bcategory%5D=office&products_page=2",
+                    "label": "2",
+                    "page": 2,
+                    "active": true
+                },
+                {
                     "url": null,
                     "label": "Next &raquo;",
                     "page": null,
@@ -407,7 +424,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=-price&products_filter%5Bcategory%5D=office&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=-price&products_filter%5Bcategory%5D=office&products_page=1",
+            "last_page_url": "http://localhost/products?products_sort=-price&products_filter%5Bcategory%5D=office&products_page=2",
             "next_page_url": null,
             "prev_page_url": "http://localhost/products?products_sort=-price&products_filter%5Bcategory%5D=office&products_page=1"
         },
@@ -1361,7 +1378,7 @@
             "current_page": 2,
             "from": 6,
             "to": 10,
-            "total": 13,
+            "total": 14,
             "per_page": 5,
             "last_page": 3,
             "links": [
@@ -1529,6 +1546,16 @@
                 "__key": 5
             },
             {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "__key": 14
+            },
+            {
                 "id": 3,
                 "name": "Desk lamp",
                 "sku": "LP-300",
@@ -1537,16 +1564,6 @@
                 "stock": 6,
                 "active": 1,
                 "__key": 3
-            },
-            {
-                "id": 11,
-                "name": "Desk organiser",
-                "sku": "DO-310",
-                "category": "office",
-                "price": "€ 19,95",
-                "stock": 25,
-                "active": 1,
-                "__key": 11
             }
         ],
         "columns": [
@@ -1645,7 +1662,7 @@
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 13,
+            "total": 14,
             "per_page": 5,
             "last_page": 3,
             "links": [
@@ -1813,6 +1830,16 @@
                 "__key": 5
             },
             {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "__key": 14
+            },
+            {
                 "id": 3,
                 "name": "Desk lamp",
                 "sku": "LP-300",
@@ -1821,16 +1848,6 @@
                 "stock": 6,
                 "active": 1,
                 "__key": 3
-            },
-            {
-                "id": 11,
-                "name": "Desk organiser",
-                "sku": "DO-310",
-                "category": "office",
-                "price": "€ 19,95",
-                "stock": 25,
-                "active": 1,
-                "__key": 11
             }
         ],
         "columns": [
@@ -1929,7 +1946,7 @@
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 13,
+            "total": 14,
             "per_page": 5,
             "last_page": 3,
             "links": [
@@ -2529,7 +2546,18 @@
     "backslash_search_matches_literally": {
         "schemaVersion": "1.9",
         "name": "products",
-        "data": [],
+        "data": [
+            {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "__key": 14
+            }
+        ],
         "columns": [
             {
                 "key": "name",
@@ -2624,9 +2652,9 @@
         ],
         "pagination": {
             "current_page": 1,
-            "from": null,
-            "to": null,
-            "total": 0,
+            "from": 1,
+            "to": 1,
+            "total": 1,
             "per_page": 5,
             "last_page": 1,
             "links": [
