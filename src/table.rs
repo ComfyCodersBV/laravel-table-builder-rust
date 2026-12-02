@@ -434,6 +434,8 @@ where
             .into());
         };
 
+        let row_key = item.get(&self.row_key).cloned();
+
         for column in &self.columns {
             let raw = item.get(&column.key).cloned().unwrap_or(Value::Null);
 
@@ -454,7 +456,7 @@ where
             }
         }
 
-        if let Some(key) = item.get(&self.row_key).cloned() {
+        if let Some(key) = row_key {
             item.insert("__key".to_owned(), key);
         }
 
