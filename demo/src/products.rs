@@ -79,6 +79,18 @@ impl TableDefinition for ProductsTable {
                     })
                     .require_password(),
             )
+            .bulk_action(
+                BulkAction::new("Purge")
+                    .each(|product: Product, _| async move {
+                        db::table("products")
+                            .filter(col("id").eq(product.id))
+                            .delete()
+                            .await?;
+
+                        Ok(())
+                    })
+                    .authorize(false),
+            )
             .bulk_actions_always_visible(true))
     }
 
