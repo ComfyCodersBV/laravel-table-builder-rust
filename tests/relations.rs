@@ -37,6 +37,12 @@ async fn it_sorts_on_a_relation_column(app: Application) {
     let mut sorted = suppliers(&ascending);
     sorted.sort_unstable();
 
+    let ties_by_key = ascending.windows(2).all(|pair| {
+        pair[0]["supplier"] != pair[1]["supplier"]
+            || pair[0]["id"].as_i64() < pair[1]["id"].as_i64()
+    });
+
+    assert!(ties_by_key, "rows of one supplier are not in key order");
     assert_eq!(ascending.len(), 16);
     assert_eq!(suppliers(&ascending), sorted);
     assert_eq!(
@@ -103,4 +109,31 @@ async fn a_relation_column_needs_its_relation(app: Application) {
         .assert_exact_json(json!({
             "error": "invalid table definition: the column [supplier.name] needs the relation [supplier], add it with Table::relation",
         }));
+}
+
+#[laravel::test(app = common::app)]
+async fn the_export_writes_the_related_values_in_key_order(app: Application) {
+    let props: Value = app.get("/supplier-products").await.assert_ok().json();
+    let url = props["export"]["url"].as_str().unwrap();
+
+    let csv = app
+        .get(format!(
+            "{}&supplier_products_sort=-supplier.name",
+            url.strip_prefix("http://localhost").unwrap()
+        ))
+        .await
+        .assert_ok()
+        .text();
+
+    let lines: Vec<&str> = csv.lines().skip(1).collect();
+
+    assert_eq!(
+        &lines[..3],
+        [
+            "\"Lawn mower\",Umbrella",
+            "\"Desk organiser\",Umbrella",
+            "\"Office chair\",Northwind"
+        ]
+    );
+    assert_eq!(lines.len(), 16);
 }

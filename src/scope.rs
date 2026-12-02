@@ -59,6 +59,10 @@ impl ColumnScope {
         build(col(self.qualified(column)))
     }
 
+    pub(crate) fn is_related(&self, column: &str) -> bool {
+        self.related(column).is_some()
+    }
+
     pub(crate) fn order(&self, column: &str, descending: bool) -> Order {
         if let Some((relation, related_column)) = self.related(column) {
             return relation.order(related_column, descending);

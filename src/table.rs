@@ -974,11 +974,20 @@ where
             }
         }
 
-        match sort.strip_prefix('-') {
-            Some("") => query,
-            Some(key) => query.order_by(self.scope.order(key, true)),
-            None if sort.is_empty() => query,
-            None => query.order_by(self.scope.order(sort, false)),
+        let (key, descending) = match sort.strip_prefix('-') {
+            Some(key) => (key, true),
+            None => (sort, false),
+        };
+
+        if key.is_empty() {
+            return query;
+        }
+
+        let query = query.order_by(self.scope.order(key, descending));
+
+        match self.scope.qualified_model_key() {
+            Some(model_key) if self.scope.is_related(key) => query.order_by(col(model_key).asc()),
+            _ => query,
         }
     }
 

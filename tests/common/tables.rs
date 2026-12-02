@@ -296,7 +296,8 @@ impl TableDefinition for SupplierProductsTable {
             .relation("supplier", Product::supplier)
             .name("supplier_products")
             .column(Column::new("name"))
-            .column(Column::new("supplier.name"))
+            .column(Column::new("supplier.name").sortable())
+            .exportable(Export::new())
             .bulk_action(BulkAction::new("Record suppliers").each(
                 |product: Product, _| async move {
                     record(json!(product.supplier.try_loaded().map(|supplier| {
