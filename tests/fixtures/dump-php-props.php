@@ -58,6 +58,7 @@ Schema::create('products', function ($table) {
     $table->dateTime('starts_at')->nullable();
     $table->dateTime('ends_at')->nullable();
     $table->date('ends_on')->nullable();
+    $table->integer('sort_order')->default(0);
 });
 
 DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));
@@ -196,7 +197,8 @@ final class ProductsTable extends AbstractTable
                 requirePassword: true,
             )
             ->bulkActionsAlwaysVisible()
-            ->exportable();
+            ->exportable()
+            ->reorderable();
     }
 }
 

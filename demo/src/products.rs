@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use tranquil_tools_table_builder::{
     Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Export, Filter,
-    Method, RowAction, Table, TableDefinition, Total, Variant,
+    Method, Reorder, RowAction, Table, TableDefinition, Total, Variant,
 };
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
@@ -22,6 +22,7 @@ pub struct Product {
     pub starts_at: Option<DateTime>,
     pub ends_at: Option<DateTime>,
     pub ends_on: Option<Date>,
+    pub sort_order: i64,
 }
 
 pub struct ProductsTable;
@@ -91,7 +92,8 @@ impl TableDefinition for ProductsTable {
                     })
                     .authorize(false),
             )
-            .bulk_actions_always_visible(true))
+            .bulk_actions_always_visible(true)
+            .reorderable(Reorder::new()))
     }
 
     async fn from_signed_parameters(
