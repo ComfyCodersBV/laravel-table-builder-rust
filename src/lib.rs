@@ -6,6 +6,7 @@ mod html;
 mod request;
 mod search;
 mod table;
+mod total;
 mod translations;
 
 pub use column::{Alignment, Breakpoint, Column};
@@ -15,6 +16,7 @@ pub use filter::{Filter, OptionValue};
 pub use request::TableRequest;
 pub use search::SearchInput;
 pub use table::{SCHEMA_VERSION, Table};
+pub use total::Total;
 pub use translations::{TRANSLATIONS_PROP, translations};
 
 pub type Result<T> = std::result::Result<T, Error>;

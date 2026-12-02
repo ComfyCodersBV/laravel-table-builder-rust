@@ -538,7 +538,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 104,
+                "page_price": 131.65,
+                "page_average_stock": 20.8,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -1027,7 +1045,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.224,15",
+                "stock": 78,
+                "name": "<em>6 products</em>",
+                "average_stock": 13,
+                "cheapest": 7.25,
+                "most_stock": 40,
+                "sku": "&lt;b&gt;LP-300&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 5,
+                "page_stock": 40,
+                "page_price": 7.25,
+                "page_average_stock": 40,
+                "page_cheapest": 7.25,
+                "skus": "HK-150"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -1523,7 +1559,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 98,95",
+                "stock": 20,
+                "name": "<em>2 products</em>",
+                "average_stock": 10,
+                "cheapest": 39,
+                "most_stock": 14,
+                "sku": "&lt;b&gt;LP-320&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 2,
+                "page_stock": 20,
+                "page_price": 98.95,
+                "page_average_stock": 10,
+                "page_cheapest": 39,
+                "skus": "LP-300, LP-320"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -2006,7 +2060,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 59,95",
+                "stock": 6,
+                "name": "<em>1 products</em>",
+                "average_stock": 6,
+                "cheapest": 59.95,
+                "most_stock": 6,
+                "sku": "&lt;b&gt;LP-300&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 1,
+                "page_stock": 6,
+                "page_price": 59.95,
+                "page_average_stock": 6,
+                "page_cheapest": 59.95,
+                "skus": "LP-300"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -2489,7 +2561,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 12,99",
+                "stock": 30,
+                "name": "<em>1 products</em>",
+                "average_stock": 30,
+                "cheapest": 12.99,
+                "most_stock": 30,
+                "sku": "&lt;b&gt;MG-130&lt;/b&gt;",
+                "released_on": "2025-12-31",
+                "active": 1,
+                "page_stock": 30,
+                "page_price": 12.99,
+                "page_average_stock": 30,
+                "page_cheapest": 12.99,
+                "skus": "MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -3036,7 +3126,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 36,
+                "page_price": 205.7,
+                "page_average_stock": 7.2,
+                "page_cheapest": 27.5,
+                "skus": "LP-300, PN-120, LP-320, KT-140, GH-210"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -3583,7 +3691,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 104,
+                "page_price": 131.65,
+                "page_average_stock": 20.8,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -4130,7 +4256,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 104,
+                "page_price": 131.65,
+                "page_average_stock": 20.8,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -4613,7 +4757,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 4,50",
+                "stock": 50,
+                "name": "<em>1 products</em>",
+                "average_stock": 50,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-05",
+                "active": 1,
+                "page_stock": 50,
+                "page_price": 4.5,
+                "page_average_stock": 50,
+                "page_cheapest": 4.5,
+                "skus": "ST_500"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -5096,7 +5258,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 4,50",
+                "stock": 50,
+                "name": "<em>1 products</em>",
+                "average_stock": 50,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-05",
+                "active": 1,
+                "page_stock": 50,
+                "page_price": 4.5,
+                "page_average_stock": 50,
+                "page_cheapest": 4.5,
+                "skus": "ST_500"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -5579,7 +5759,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 7,25",
+                "stock": 40,
+                "name": "<em>1 products</em>",
+                "average_stock": 40,
+                "cheapest": 7.25,
+                "most_stock": 40,
+                "sku": "&lt;b&gt;HK-150&lt;/b&gt;",
+                "released_on": "2026-02-28",
+                "active": 1,
+                "page_stock": 40,
+                "page_price": 7.25,
+                "page_average_stock": 40,
+                "page_cheapest": 7.25,
+                "skus": "HK-150"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -6075,7 +6273,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 223,25",
+                "stock": 8,
+                "name": "<em>2 products</em>",
+                "average_stock": 4,
+                "cheapest": 34.25,
+                "most_stock": 7,
+                "sku": "&lt;b&gt;KT-140&lt;/b&gt;",
+                "released_on": "2026-10-31",
+                "active": 0,
+                "page_stock": 8,
+                "page_price": 223.25,
+                "page_average_stock": 4,
+                "page_cheapest": 34.25,
+                "skus": "CB-400, KT-140"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -6558,7 +6774,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 45,00",
+                "stock": 0,
+                "name": "<em>1 products</em>",
+                "average_stock": 0,
+                "cheapest": 45,
+                "most_stock": 0,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2026-01-01",
+                "active": 1,
+                "page_stock": 0,
+                "page_price": 45,
+                "page_average_stock": 0,
+                "page_cheapest": 45,
+                "skus": "PN-120"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -7027,7 +7261,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 0,00",
+                "stock": 0,
+                "name": "<em>0 products</em>",
+                "average_stock": null,
+                "cheapest": null,
+                "most_stock": null,
+                "sku": "&lt;b&gt;&lt;/b&gt;",
+                "released_on": null,
+                "active": 0,
+                "page_stock": 0,
+                "page_price": 0,
+                "page_average_stock": null,
+                "page_cheapest": null,
+                "skus": ""
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -7523,7 +7775,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 703,50",
+                "stock": 52,
+                "name": "<em>2 products</em>",
+                "average_stock": 26,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-05",
+                "active": 2,
+                "page_stock": 52,
+                "page_price": 703.5,
+                "page_average_stock": 26,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -8188,7 +8458,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 204,
+                "page_price": 2810.3399999999997,
+                "page_average_stock": 13.6,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -8762,7 +9050,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.028,15",
+                "stock": 116,
+                "name": "<em>8 products</em>",
+                "average_stock": 14.5,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-31",
+                "active": 6,
+                "page_stock": 116,
+                "page_price": 1028.15,
+                "page_average_stock": 14.5,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, DO-310, CB-400, GH-210, LP-320, KT-140, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -9297,7 +9603,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.529,70",
+                "stock": 30,
+                "name": "<em>5 products</em>",
+                "average_stock": 6,
+                "cheapest": 27.5,
+                "most_stock": 9,
+                "sku": "&lt;b&gt;PT-230&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 4,
+                "page_stock": 30,
+                "page_price": 1529.7,
+                "page_average_stock": 6,
+                "page_cheapest": 27.5,
+                "skus": "LP-300, GH-210, KT-140, LM-220, PT-230"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -9858,7 +10182,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 438,64",
+                "stock": 119,
+                "name": "<em>7 products</em>",
+                "average_stock": 17,
+                "cheapest": 7.25,
+                "most_stock": 40,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2026-10-04",
+                "active": 7,
+                "page_stock": 119,
+                "page_price": 438.64,
+                "page_average_stock": 17,
+                "page_cheapest": 7.25,
+                "skus": "BF-240, PN-120, KN-110, HK-150, DO-310, CH-100, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -10406,7 +10748,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.718,70",
+                "stock": 31,
+                "name": "<em>6 products</em>",
+                "average_stock": 5.166666666666667,
+                "cheapest": 27.5,
+                "most_stock": 9,
+                "sku": "&lt;b&gt;PT-230&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 4,
+                "page_stock": 31,
+                "page_price": 1718.7,
+                "page_average_stock": 5.166666666666667,
+                "page_cheapest": 27.5,
+                "skus": "LP-300, CB-400, GH-210, KT-140, LM-220, PT-230"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -11084,7 +11444,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.899,84",
+                "stock": 216,
+                "name": "<em>16 products</em>",
+                "average_stock": 13.5,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 14,
+                "page_stock": 216,
+                "page_price": 2899.8399999999997,
+                "page_average_stock": 13.5,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, KN-110, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -11762,7 +12140,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.899,84",
+                "stock": 216,
+                "name": "<em>16 products</em>",
+                "average_stock": 13.5,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 14,
+                "page_stock": 216,
+                "page_price": 2899.8399999999997,
+                "page_average_stock": 13.5,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, KN-110, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -12427,7 +12823,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 204,
+                "page_price": 2810.3399999999997,
+                "page_average_stock": 13.6,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -12923,7 +13337,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.276,50",
+                "stock": 12,
+                "name": "<em>2 products</em>",
+                "average_stock": 6,
+                "cheapest": 27.5,
+                "most_stock": 9,
+                "sku": "&lt;b&gt;LM-220&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 2,
+                "page_stock": 12,
+                "page_price": 1276.5,
+                "page_average_stock": 6,
+                "page_cheapest": 27.5,
+                "skus": "GH-210, LM-220"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -13406,7 +13838,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 59,95",
+                "stock": 6,
+                "name": "<em>1 products</em>",
+                "average_stock": 6,
+                "cheapest": 59.95,
+                "most_stock": 6,
+                "sku": "&lt;b&gt;LP-300&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 1,
+                "page_stock": 6,
+                "page_price": 59.95,
+                "page_average_stock": 6,
+                "page_cheapest": 59.95,
+                "skus": "LP-300"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -13915,7 +14365,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 862,50",
+                "stock": 57,
+                "name": "<em>3 products</em>",
+                "average_stock": 19,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-01",
+                "active": 3,
+                "page_stock": 57,
+                "page_price": 862.5,
+                "page_average_stock": 19,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -14411,7 +14879,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.268,95",
+                "stock": 28,
+                "name": "<em>2 products</em>",
+                "average_stock": 14,
+                "cheapest": 19.95,
+                "most_stock": 25,
+                "sku": "&lt;b&gt;LM-220&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 2,
+                "page_stock": 28,
+                "page_price": 1268.95,
+                "page_average_stock": 14,
+                "page_cheapest": 19.95,
+                "skus": "DO-310, LM-220"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -14894,7 +15380,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 12,99",
+                "stock": 30,
+                "name": "<em>1 products</em>",
+                "average_stock": 30,
+                "cheapest": 12.99,
+                "most_stock": 30,
+                "sku": "&lt;b&gt;MG-130&lt;/b&gt;",
+                "released_on": "2025-12-31",
+                "active": 1,
+                "page_stock": 30,
+                "page_price": 12.99,
+                "page_average_stock": 30,
+                "page_cheapest": 12.99,
+                "skus": "MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -15468,7 +15972,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.199,65",
+                "stock": 93,
+                "name": "<em>8 products</em>",
+                "average_stock": 11.625,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 6,
+                "page_stock": 93,
+                "page_price": 1199.65,
+                "page_average_stock": 11.625,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, LP-300, CB-400, LP-320, KT-140, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -16016,7 +16538,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.361,69",
+                "stock": 107,
+                "name": "<em>6 products</em>",
+                "average_stock": 17.833333333333332,
+                "cheapest": 7.25,
+                "most_stock": 40,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 6,
+                "page_stock": 107,
+                "page_price": 1361.69,
+                "page_average_stock": 17.833333333333332,
+                "page_cheapest": 7.25,
+                "skus": "PN-120, HK-150, DO-310, GH-210, LM-220, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -16681,7 +17221,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 204,
+                "page_price": 2810.3399999999997,
+                "page_average_stock": 13.6,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -17190,7 +17748,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 952,50",
+                "stock": 56,
+                "name": "<em>3 products</em>",
+                "average_stock": 18.666666666666668,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-05",
+                "active": 3,
+                "page_stock": 56,
+                "page_price": 952.5,
+                "page_average_stock": 18.666666666666668,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, CH-100, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -17764,7 +18340,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.199,65",
+                "stock": 93,
+                "name": "<em>8 products</em>",
+                "average_stock": 11.625,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 6,
+                "page_stock": 93,
+                "page_price": 1199.65,
+                "page_average_stock": 11.625,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, LP-300, CB-400, LP-320, KT-140, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -18338,7 +18932,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.309,69",
+                "stock": 113,
+                "name": "<em>8 products</em>",
+                "average_stock": 14.125,
+                "cheapest": 7.25,
+                "most_stock": 40,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 8,
+                "page_stock": 113,
+                "page_price": 2309.6899999999996,
+                "page_average_stock": 14.125,
+                "page_cheapest": 7.25,
+                "skus": "PN-120, HK-150, DO-310, GH-210, LM-220, CH-100, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -18860,7 +19472,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.201,50",
+                "stock": 59,
+                "name": "<em>4 products</em>",
+                "average_stock": 14.75,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 4,
+                "page_stock": 59,
+                "page_price": 2201.5,
+                "page_average_stock": 14.75,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LM-220, CH-100, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -19382,7 +20012,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.309,44",
+                "stock": 67,
+                "name": "<em>4 products</em>",
+                "average_stock": 16.75,
+                "cheapest": 12.99,
+                "most_stock": 30,
+                "sku": "&lt;b&gt;MG-130&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 4,
+                "page_stock": 67,
+                "page_price": 1309.44,
+                "page_average_stock": 16.75,
+                "page_cheapest": 12.99,
+                "skus": "DO-310, GH-210, LM-220, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -19917,7 +20565,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.111,45",
+                "stock": 64,
+                "name": "<em>5 products</em>",
+                "average_stock": 12.8,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 4,
+                "page_stock": 64,
+                "page_price": 1111.45,
+                "page_average_stock": 12.8,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, CB-400, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -20530,7 +21196,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.714,89",
+                "stock": 135,
+                "name": "<em>11 products</em>",
+                "average_stock": 12.272727272727273,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 10,
+                "page_stock": 135,
+                "page_price": 2714.89,
+                "page_average_stock": 12.272727272727273,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, PN-120, LP-300, DO-310, CB-400, GH-210, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -21026,7 +21710,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 57,99",
+                "stock": 30,
+                "name": "<em>2 products</em>",
+                "average_stock": 15,
+                "cheapest": 12.99,
+                "most_stock": 30,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2026-01-01",
+                "active": 2,
+                "page_stock": 30,
+                "page_price": 57.99,
+                "page_average_stock": 15,
+                "page_cheapest": 12.99,
+                "skus": "PN-120, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -21535,7 +22237,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 98,70",
+                "stock": 63,
+                "name": "<em>3 products</em>",
+                "average_stock": 21,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 2,
+                "page_stock": 63,
+                "page_price": 98.7,
+                "page_average_stock": 21,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, KT-140"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -22187,7 +22907,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.795,39",
+                "stock": 196,
+                "name": "<em>14 products</em>",
+                "average_stock": 14,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 12,
+                "page_stock": 196,
+                "page_price": 2795.39,
+                "page_average_stock": 14,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -22735,7 +23473,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.360,45",
+                "stock": 68,
+                "name": "<em>6 products</em>",
+                "average_stock": 11.333333333333334,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 5,
+                "page_stock": 68,
+                "page_price": 1360.45,
+                "page_average_stock": 11.333333333333334,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, CB-400, CH-100, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -23283,7 +24039,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.257,44",
+                "stock": 73,
+                "name": "<em>6 products</em>",
+                "average_stock": 12.166666666666666,
+                "cheapest": 12.99,
+                "most_stock": 30,
+                "sku": "&lt;b&gt;MG-130&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 6,
+                "page_stock": 73,
+                "page_price": 2257.4399999999996,
+                "page_average_stock": 12.166666666666666,
+                "page_cheapest": 12.99,
+                "skus": "DO-310, GH-210, LM-220, CH-100, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -23792,7 +24566,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 952,50",
+                "stock": 56,
+                "name": "<em>3 products</em>",
+                "average_stock": 18.666666666666668,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-05",
+                "active": 3,
+                "page_stock": 56,
+                "page_price": 952.5,
+                "page_average_stock": 18.666666666666668,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, CH-100, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -24340,7 +25132,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 485,70",
+                "stock": 83,
+                "name": "<em>6 products</em>",
+                "average_stock": 13.833333333333334,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 4,
+                "page_stock": 83,
+                "page_price": 485.7,
+                "page_average_stock": 13.833333333333334,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, CB-400, LP-320, KT-140, PT-230"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -24914,7 +25724,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.309,69",
+                "stock": 113,
+                "name": "<em>8 products</em>",
+                "average_stock": 14.125,
+                "cheapest": 7.25,
+                "most_stock": 40,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 8,
+                "page_stock": 113,
+                "page_price": 2309.6899999999996,
+                "page_average_stock": 14.125,
+                "page_cheapest": 7.25,
+                "skus": "PN-120, HK-150, DO-310, GH-210, LM-220, CH-100, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -25501,7 +26329,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.656,90",
+                "stock": 105,
+                "name": "<em>9 products</em>",
+                "average_stock": 11.666666666666666,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 8,
+                "page_stock": 105,
+                "page_price": 2656.9,
+                "page_average_stock": 11.666666666666666,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, DO-310, CB-400, GH-210, LM-220, CH-100, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -26010,7 +26856,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 862,50",
+                "stock": 57,
+                "name": "<em>3 products</em>",
+                "average_stock": 19,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-01",
+                "active": 3,
+                "page_stock": 57,
+                "page_price": 862.5,
+                "page_average_stock": 19,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -26532,7 +27396,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 922,45",
+                "stock": 63,
+                "name": "<em>4 products</em>",
+                "average_stock": 15.75,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 4,
+                "page_stock": 63,
+                "page_price": 922.45,
+                "page_average_stock": 15.75,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -27015,7 +27897,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 189,00",
+                "stock": 1,
+                "name": "<em>1 products</em>",
+                "average_stock": 1,
+                "cheapest": 189,
+                "most_stock": 1,
+                "sku": "&lt;b&gt;CB-400&lt;/b&gt;",
+                "released_on": "2026-10-18",
+                "active": 0,
+                "page_stock": 1,
+                "page_price": 189,
+                "page_average_stock": 1,
+                "page_cheapest": 189,
+                "skus": "CB-400"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -27680,7 +28580,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 204,
+                "page_price": 2810.3399999999997,
+                "page_average_stock": 13.6,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -28345,7 +29263,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 204,
+                "page_price": 2810.3399999999997,
+                "page_average_stock": 13.6,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -28919,7 +29855,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.028,15",
+                "stock": 116,
+                "name": "<em>8 products</em>",
+                "average_stock": 14.5,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-10-31",
+                "active": 6,
+                "page_stock": 116,
+                "page_price": 1028.15,
+                "page_average_stock": 14.5,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, DO-310, CB-400, GH-210, LP-320, KT-140, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -29441,7 +30395,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.111,50",
+                "stock": 61,
+                "name": "<em>4 products</em>",
+                "average_stock": 15.25,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-01",
+                "active": 4,
+                "page_stock": 61,
+                "page_price": 1111.5,
+                "page_average_stock": 15.25,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, CH-100, PT-230, DK-200"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -29950,7 +30922,25 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 1.296,45",
+                "stock": 37,
+                "name": "<em>3 products</em>",
+                "average_stock": 12.333333333333334,
+                "cheapest": 19.95,
+                "most_stock": 25,
+                "sku": "&lt;b&gt;LM-220&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 3,
+                "page_stock": 37,
+                "page_price": 1296.45,
+                "page_average_stock": 12.333333333333334,
+                "page_cheapest": 19.95,
+                "skus": "DO-310, GH-210, LM-220"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",
@@ -30459,7 +31449,3379 @@
             "columns": "products_columns",
             "layout": "products_layout"
         },
-        "totals": null,
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 253,45",
+                "stock": 57,
+                "name": "<em>3 products</em>",
+                "average_stock": 19,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 2,
+                "page_stock": 57,
+                "page_price": 253.45,
+                "page_average_stock": 19,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, LP-300, CB-400"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "totals_with_a_filter": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 6,
+                "name": "Cast iron pan",
+                "sku": "PN-120",
+                "category": "kitchen",
+                "price": "€ 45,00",
+                "stock": 0,
+                "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
+                "__key": 6
+            },
+            {
+                "id": 8,
+                "name": "Kettle",
+                "sku": "KT-140",
+                "category": "kitchen",
+                "price": "€ 34,25",
+                "stock": 7,
+                "active": 0,
+                "released_on": "2026-10-31",
+                "starts_at": "2026-11-03 09:00:00",
+                "ends_at": "2026-11-03 17:00:00",
+                "__key": 8
+            },
+            {
+                "id": 7,
+                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
+                "sku": "MG-130",
+                "category": "kitchen",
+                "price": "€ 12,99",
+                "stock": 30,
+                "active": 1,
+                "released_on": "2025-12-31",
+                "starts_at": "2026-09-30 10:00:00",
+                "ends_at": "2026-10-09 10:00:00",
+                "__key": 7
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": 1,
+            "to": 3,
+            "total": 3,
+            "per_page": 5,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bcategory%5D=kitchen&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bcategory%5D=kitchen&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bcategory%5D=kitchen&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": "kitchen",
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 92,24",
+                "stock": 37,
+                "name": "<em>3 products</em>",
+                "average_stock": 12.333333333333334,
+                "cheapest": 12.99,
+                "most_stock": 30,
+                "sku": "&lt;b&gt;PN-120&lt;/b&gt;",
+                "released_on": "2026-10-31",
+                "active": 2,
+                "page_stock": 37,
+                "page_price": 92.24,
+                "page_average_stock": 12.333333333333334,
+                "page_cheapest": 12.99,
+                "skus": "PN-120, KT-140, MG-130"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "totals_with_a_search": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 3,
+                "name": "Desk lamp",
+                "sku": "LP-300",
+                "category": "office",
+                "price": "€ 59,95",
+                "stock": 6,
+                "active": 1,
+                "released_on": "2026-11-12",
+                "starts_at": "2026-10-25 22:30:00",
+                "ends_at": null,
+                "__key": 3
+            },
+            {
+                "id": 11,
+                "name": "Desk organiser",
+                "sku": "DO-310",
+                "category": "office",
+                "price": "€ 19,95",
+                "stock": 25,
+                "active": 1,
+                "released_on": "2026-10-04",
+                "starts_at": "2026-10-11 22:00:00",
+                "ends_at": "2026-10-12 00:00:00",
+                "__key": 11
+            },
+            {
+                "id": 2,
+                "name": "Standing desk",
+                "sku": "DK-200",
+                "category": "office",
+                "price": "€ 699,00",
+                "stock": 2,
+                "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 22:30:00",
+                "ends_at": "2026-10-19 02:00:00",
+                "__key": 2
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": 1,
+            "to": 3,
+            "total": 3,
+            "per_page": 5,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bglobal%5D=desk&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bglobal%5D=desk&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bglobal%5D=desk&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": "desk"
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 778,90",
+                "stock": 33,
+                "name": "<em>3 products</em>",
+                "average_stock": 11,
+                "cheapest": 19.95,
+                "most_stock": 25,
+                "sku": "&lt;b&gt;LP-300&lt;/b&gt;",
+                "released_on": "2026-11-12",
+                "active": 3,
+                "page_stock": 33,
+                "page_price": 778.9,
+                "page_average_stock": 11,
+                "page_cheapest": 19.95,
+                "skus": "LP-300, DO-310, DK-200"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "totals_on_page_two": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 11,
+                "name": "Desk organiser",
+                "sku": "DO-310",
+                "category": "office",
+                "price": "€ 19,95",
+                "stock": 25,
+                "active": 1,
+                "released_on": "2026-10-04",
+                "starts_at": "2026-10-11 22:00:00",
+                "ends_at": "2026-10-12 00:00:00",
+                "__key": 11
+            },
+            {
+                "id": 4,
+                "name": "Filing cabinet",
+                "sku": "CB-400",
+                "category": "office",
+                "price": "€ 189,00",
+                "stock": 1,
+                "active": 0,
+                "released_on": "2026-10-18",
+                "starts_at": "2026-10-25 23:30:00",
+                "ends_at": "2026-10-26 01:00:00",
+                "__key": 4
+            },
+            {
+                "id": 9,
+                "name": "Garden hose",
+                "sku": "GH-210",
+                "category": "garden",
+                "price": "€ 27,50",
+                "stock": 9,
+                "active": 1,
+                "released_on": "2026-10-19",
+                "starts_at": "2026-10-10 22:30:00",
+                "ends_at": "2026-10-11 21:59:00",
+                "__key": 9
+            },
+            {
+                "id": 12,
+                "name": "Garden lamp",
+                "sku": "LP-320",
+                "category": "garden",
+                "price": "€ 39,00",
+                "stock": 14,
+                "active": 1,
+                "released_on": "2026-10-06",
+                "starts_at": "2026-12-31 23:30:00",
+                "ends_at": "2027-01-01 01:00:00",
+                "__key": 12
+            },
+            {
+                "id": 8,
+                "name": "Kettle",
+                "sku": "KT-140",
+                "category": "kitchen",
+                "price": "€ 34,25",
+                "stock": 7,
+                "active": 0,
+                "released_on": "2026-10-31",
+                "starts_at": "2026-11-03 09:00:00",
+                "ends_at": "2026-11-03 17:00:00",
+                "__key": 8
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 2,
+            "from": 6,
+            "to": 10,
+            "total": 15,
+            "per_page": 5,
+            "last_page": 3,
+            "links": [
+                {
+                    "url": "http://localhost/products?products_page=1",
+                    "label": "&laquo; Previous",
+                    "page": 1,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_page=2",
+                    "label": "2",
+                    "page": 2,
+                    "active": true
+                },
+                {
+                    "url": "http://localhost/products?products_page=3",
+                    "label": "3",
+                    "page": 3,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_page=3",
+                    "label": "Next &raquo;",
+                    "page": 3,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_page=1",
+            "last_page_url": "http://localhost/products?products_page=3",
+            "next_page_url": "http://localhost/products?products_page=3",
+            "prev_page_url": "http://localhost/products?products_page=1"
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 56,
+                "page_price": 309.7,
+                "page_average_stock": 11.2,
+                "page_cheapest": 19.95,
+                "skus": "DO-310, CB-400, GH-210, LP-320, KT-140"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "totals_with_a_filter_and_a_search_on_page_two": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 12,
+                "name": "Garden lamp",
+                "sku": "LP-320",
+                "category": "garden",
+                "price": "€ 39,00",
+                "stock": 14,
+                "active": 1,
+                "released_on": "2026-10-06",
+                "starts_at": "2026-12-31 23:30:00",
+                "ends_at": "2027-01-01 01:00:00",
+                "__key": 12
+            },
+            {
+                "id": 10,
+                "name": "Lawn mower",
+                "sku": "LM-220",
+                "category": "garden",
+                "price": "€ 1.249,00",
+                "stock": 3,
+                "active": 1,
+                "released_on": "2027-02-01",
+                "starts_at": "2026-10-11 21:59:00",
+                "ends_at": "2026-10-12 08:00:00",
+                "__key": 10
+            },
+            {
+                "id": 1,
+                "name": "Office chair",
+                "sku": "CH-100",
+                "category": "office",
+                "price": "€ 249,00",
+                "stock": 4,
+                "active": 1,
+                "released_on": "2026-09-20",
+                "starts_at": "2026-10-18 21:30:00",
+                "ends_at": "2026-10-18 23:00:00",
+                "__key": 1
+            },
+            {
+                "id": 15,
+                "name": "Picnic table",
+                "sku": "PT-230",
+                "category": "garden",
+                "price": "€ 159,00",
+                "stock": 5,
+                "active": 1,
+                "released_on": "2026-11-01",
+                "starts_at": "2026-10-19 08:00:00",
+                "ends_at": "2026-10-19 09:00:00",
+                "__key": 15
+            },
+            {
+                "id": 2,
+                "name": "Standing desk",
+                "sku": "DK-200",
+                "category": "office",
+                "price": "€ 699,00",
+                "stock": 2,
+                "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 22:30:00",
+                "ends_at": "2026-10-19 02:00:00",
+                "__key": 2
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 2,
+            "from": 6,
+            "to": 10,
+            "total": 11,
+            "per_page": 5,
+            "last_page": 3,
+            "links": [
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=1",
+                    "label": "&laquo; Previous",
+                    "page": 1,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=2",
+                    "label": "2",
+                    "page": 2,
+                    "active": true
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=3",
+                    "label": "3",
+                    "page": 3,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=3",
+                    "label": "Next &raquo;",
+                    "page": 3,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=3",
+            "next_page_url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=3",
+            "prev_page_url": "http://localhost/products?products_filter%5Bactive%5D=1&products_filter%5Bglobal%5D=e&products_page=1"
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": "1",
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": "e"
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.534,84",
+                "stock": 156,
+                "name": "<em>11 products</em>",
+                "average_stock": 14.181818181818182,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 11,
+                "page_stock": 28,
+                "page_price": 2395,
+                "page_average_stock": 5.6,
+                "page_cheapest": 39,
+                "skus": "LP-320, LM-220, CH-100, PT-230, DK-200"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "totals_of_an_empty_result": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": null,
+            "to": null,
+            "total": 0,
+            "per_page": 5,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bglobal%5D=nothing-matches&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bglobal%5D=nothing-matches&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bglobal%5D=nothing-matches&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": "nothing-matches"
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 0,00",
+                "stock": 0,
+                "name": "<em>0 products</em>",
+                "average_stock": null,
+                "cheapest": null,
+                "most_stock": null,
+                "sku": "&lt;b&gt;&lt;/b&gt;",
+                "released_on": null,
+                "active": 0,
+                "page_stock": 0,
+                "page_price": 0,
+                "page_average_stock": null,
+                "page_cheapest": null,
+                "skus": ""
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "totals_with_every_row_on_one_page": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 13,
+                "name": "50% off sticker",
+                "sku": "ST_500",
+                "category": "garden",
+                "price": "€ 4,50",
+                "stock": 50,
+                "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
+                "__key": 13
+            },
+            {
+                "id": 16,
+                "name": "Bird feeder",
+                "sku": "BF-240",
+                "category": "garden",
+                "price": "€ 14,95",
+                "stock": 8,
+                "active": 1,
+                "released_on": "2026-10-01",
+                "starts_at": null,
+                "ends_at": "2026-10-20 12:00:00",
+                "__key": 16
+            },
+            {
+                "id": 6,
+                "name": "Cast iron pan",
+                "sku": "PN-120",
+                "category": "kitchen",
+                "price": "€ 45,00",
+                "stock": 0,
+                "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
+                "__key": 6
+            },
+            {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
+                "__key": 14
+            },
+            {
+                "id": 3,
+                "name": "Desk lamp",
+                "sku": "LP-300",
+                "category": "office",
+                "price": "€ 59,95",
+                "stock": 6,
+                "active": 1,
+                "released_on": "2026-11-12",
+                "starts_at": "2026-10-25 22:30:00",
+                "ends_at": null,
+                "__key": 3
+            },
+            {
+                "id": 11,
+                "name": "Desk organiser",
+                "sku": "DO-310",
+                "category": "office",
+                "price": "€ 19,95",
+                "stock": 25,
+                "active": 1,
+                "released_on": "2026-10-04",
+                "starts_at": "2026-10-11 22:00:00",
+                "ends_at": "2026-10-12 00:00:00",
+                "__key": 11
+            },
+            {
+                "id": 4,
+                "name": "Filing cabinet",
+                "sku": "CB-400",
+                "category": "office",
+                "price": "€ 189,00",
+                "stock": 1,
+                "active": 0,
+                "released_on": "2026-10-18",
+                "starts_at": "2026-10-25 23:30:00",
+                "ends_at": "2026-10-26 01:00:00",
+                "__key": 4
+            },
+            {
+                "id": 9,
+                "name": "Garden hose",
+                "sku": "GH-210",
+                "category": "garden",
+                "price": "€ 27,50",
+                "stock": 9,
+                "active": 1,
+                "released_on": "2026-10-19",
+                "starts_at": "2026-10-10 22:30:00",
+                "ends_at": "2026-10-11 21:59:00",
+                "__key": 9
+            },
+            {
+                "id": 12,
+                "name": "Garden lamp",
+                "sku": "LP-320",
+                "category": "garden",
+                "price": "€ 39,00",
+                "stock": 14,
+                "active": 1,
+                "released_on": "2026-10-06",
+                "starts_at": "2026-12-31 23:30:00",
+                "ends_at": "2027-01-01 01:00:00",
+                "__key": 12
+            },
+            {
+                "id": 8,
+                "name": "Kettle",
+                "sku": "KT-140",
+                "category": "kitchen",
+                "price": "€ 34,25",
+                "stock": 7,
+                "active": 0,
+                "released_on": "2026-10-31",
+                "starts_at": "2026-11-03 09:00:00",
+                "ends_at": "2026-11-03 17:00:00",
+                "__key": 8
+            },
+            {
+                "id": 10,
+                "name": "Lawn mower",
+                "sku": "LM-220",
+                "category": "garden",
+                "price": "€ 1.249,00",
+                "stock": 3,
+                "active": 1,
+                "released_on": "2027-02-01",
+                "starts_at": "2026-10-11 21:59:00",
+                "ends_at": "2026-10-12 08:00:00",
+                "__key": 10
+            },
+            {
+                "id": 1,
+                "name": "Office chair",
+                "sku": "CH-100",
+                "category": "office",
+                "price": "€ 249,00",
+                "stock": 4,
+                "active": 1,
+                "released_on": "2026-09-20",
+                "starts_at": "2026-10-18 21:30:00",
+                "ends_at": "2026-10-18 23:00:00",
+                "__key": 1
+            },
+            {
+                "id": 15,
+                "name": "Picnic table",
+                "sku": "PT-230",
+                "category": "garden",
+                "price": "€ 159,00",
+                "stock": 5,
+                "active": 1,
+                "released_on": "2026-11-01",
+                "starts_at": "2026-10-19 08:00:00",
+                "ends_at": "2026-10-19 09:00:00",
+                "__key": 15
+            },
+            {
+                "id": 2,
+                "name": "Standing desk",
+                "sku": "DK-200",
+                "category": "office",
+                "price": "€ 699,00",
+                "stock": 2,
+                "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 22:30:00",
+                "ends_at": "2026-10-19 02:00:00",
+                "__key": 2
+            },
+            {
+                "id": 7,
+                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
+                "sku": "MG-130",
+                "category": "kitchen",
+                "price": "€ 12,99",
+                "stock": 30,
+                "active": 1,
+                "released_on": "2025-12-31",
+                "starts_at": "2026-09-30 10:00:00",
+                "ends_at": "2026-10-09 10:00:00",
+                "__key": 7
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": 1,
+            "to": 15,
+            "total": 15,
+            "per_page": 25,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_perPage=25&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_perPage=25&products_page=1",
+            "last_page_url": "http://localhost/products?products_perPage=25&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 204,
+                "page_price": 2810.3399999999997,
+                "page_average_stock": 13.6,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300, DO-310, CB-400, GH-210, LP-320, KT-140, LM-220, CH-100, PT-230, DK-200, MG-130"
+            }
+        },
         "export": null,
         "columnToggle": true,
         "layout": "table",

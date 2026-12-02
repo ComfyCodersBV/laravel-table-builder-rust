@@ -1,9 +1,9 @@
-use laravel::db;
+use laravel::db::{self, Builder, col};
 use laravel::time::civil::{Date, DateTime};
 use laravel::time::{ToSpan, Weekday};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use tranquil_tools_table_builder::{Alignment, Column, DateRangePreset, Filter, Table};
+use tranquil_tools_table_builder::{Alignment, Column, DateRangePreset, Filter, Table, Total};
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
 pub struct Product {
@@ -138,6 +138,38 @@ pub fn products_table() -> Table<Product> {
                 .label("Ends")
                 .format(|_, product: &Product| stored(product.ends_at)),
         )
+        .total(
+            Total::sum("price")
+                .format(|price| Value::from(euro(price.as_f64().unwrap_or_default()))),
+        )
+        .total(Total::sum("stock"))
+        .total(Total::count("name").format_html(|count| format!("<em>{count} products</em>")))
+        .total(Total::average("average_stock").column("stock"))
+        .total(Total::min("cheapest").column("price"))
+        .total(Total::max("most_stock").column("stock"))
+        .total(
+            Total::max("sku")
+                .format(|sku| Value::from(format!("<b>{}</b>", sku.as_str().unwrap_or_default()))),
+        )
+        .total(Total::max("released_on"))
+        .total(Total::using("active", |query: Builder| async move {
+            query.filter(col("active").eq(1)).count().await
+        }))
+        .total(Total::sum("page_stock").column("stock").page_only())
+        .total(Total::sum("page_price").column("price").page_only())
+        .total(
+            Total::average("page_average_stock")
+                .column("stock")
+                .page_only(),
+        )
+        .total(Total::min("page_cheapest").column("price").page_only())
+        .total(Total::using_rows("skus", |rows: &[Product]| {
+            rows.iter()
+                .map(|product| product.sku.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        }))
+        .totals_label("Total")
         .default_sort("name")
         .per_page_options([5, 10, 25])
         .paginate(5)

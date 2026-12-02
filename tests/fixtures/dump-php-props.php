@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\HtmlString;
 use Orchestra\Testbench\Foundation\Application;
 use TranquilTools\TableBuilder\Components\DateRangePreset;
 use TranquilTools\TableBuilder\TableBuilder;
@@ -106,6 +109,21 @@ foreach ($scenarios as $name => $query) {
         ->column('released_on', 'Released')
         ->column('starts_at', 'Starts')
         ->column('ends_at', 'Ends')
+        ->total('price', format: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
+        ->total('stock')
+        ->total('name', 'count', format: fn (int $count) => new HtmlString("<em>{$count} products</em>"))
+        ->total('average_stock', 'avg', column: 'stock')
+        ->total('cheapest', 'min', column: 'price')
+        ->total('most_stock', 'max', column: 'stock')
+        ->total('sku', 'max', format: fn (?string $sku) => "<b>{$sku}</b>")
+        ->total('released_on', 'max')
+        ->total('active', fn (Builder $query) => $query->where('active', 1)->count())
+        ->total('page_stock', column: 'stock', pageOnly: true)
+        ->total('page_price', column: 'price', pageOnly: true)
+        ->total('page_average_stock', 'avg', column: 'stock', pageOnly: true)
+        ->total('page_cheapest', 'min', column: 'price', pageOnly: true)
+        ->total('skus', fn (Collection $rows) => $rows->pluck('sku')->implode(', '), pageOnly: true)
+        ->totalsLabel('Total')
         ->defaultSort('name')
         ->perPageOptions([5, 10, 25])
         ->paginate(5);

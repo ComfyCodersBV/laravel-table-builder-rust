@@ -14,5 +14,10 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * `DateRangePreset` offers the ten built-in presets of the PHP package and custom presets. Presets read the time from `laravel::now()`.
 * Weeks start on Monday. `week_start` sets another first day per date range filter, such as Sunday as PHP has it under an `en_US` locale.
 * `render` returns `Error::Definition` for an unknown timezone, a default preset that is not offered, or an invalid custom preset key.
+* Totals: `Total::sum`, `count`, `average`, `min`, `max`, `Total::using` with the filtered query and `Total::using_rows` with the rows of the page, added with `Table::total` and labelled with `totals_label`.
+  They run on every page of the filtered and searched query, or on the current page with `page_only`, and render the same `totals` props as the PHP package 1.11.2.
+* `format` and `format_html` format a total. Text is escaped unless `format_html` returns it.
+* Totals send the same JSON types on every database, matching PHP on SQLite: integers for sums of integers and floats for averages, where PHP on MySQL, MariaDB and PostgreSQL sends decimal strings.
+  A decimal column with a fraction is the exception: its sum, min or max is a decimal string on MySQL, MariaDB and PostgreSQL, as in PHP.
 * Supports `laravel-rust` 0.1.4 and later 0.1 releases on SQLite, MySQL, MariaDB and PostgreSQL.
   The `sqlite`, `mysql` and `postgres` features enable a database driver when the crate is built on its own.

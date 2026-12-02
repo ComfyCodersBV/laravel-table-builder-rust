@@ -7,6 +7,7 @@ use crate::column::{Column, Format};
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
 use crate::search::SearchInput;
+use crate::total::{self, Total};
 use crate::{Result, TableRequest};
 
 pub const SCHEMA_VERSION: &str = "1.9";
@@ -29,6 +30,8 @@ pub struct Table<T> {
     per_page_options: Vec<u64>,
     pagination: Paging,
     row_key: String,
+    totals: Vec<Total<T>>,
+    totals_label: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -60,6 +63,8 @@ where
             per_page_options: DEFAULT_PER_PAGE_OPTIONS.to_vec(),
             pagination: Paging::Disabled,
             row_key: "id".to_owned(),
+            totals: Vec::new(),
+            totals_label: None,
         }
     }
 
@@ -110,6 +115,24 @@ where
 
     pub fn with_global_search(self, columns: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.search_input(SearchInput::new(GLOBAL_SEARCH_KEY, columns).label("Search..."))
+    }
+
+    pub fn total(mut self, total: Total<T>) -> Self {
+        match self
+            .totals
+            .iter_mut()
+            .find(|existing| existing.key == total.key)
+        {
+            Some(existing) => *existing = total,
+            None => self.totals.push(total),
+        }
+
+        self
+    }
+
+    pub fn totals_label(mut self, label: impl Into<String>) -> Self {
+        self.totals_label = Some(label.into());
+        self
     }
 
     pub fn default_sort(mut self, sort: impl Into<String>) -> Self {
@@ -165,6 +188,8 @@ where
             .map(Filter::validated_timezone)
             .collect::<Result<Vec<_>>>()?;
 
+        self.totals.iter().try_for_each(Total::validate)?;
+
         let requested_filters = request.object(&self.query_key("filter"));
         let requested_sort = request.text(&self.query_key("sort"));
 
@@ -202,6 +227,9 @@ where
                 (page.items, page.props, options)
             }
         };
+
+        let totals =
+            total::resolve(&self.totals, self.totals_label.as_deref(), &query, &rows).await?;
 
         let data = rows
             .iter()
@@ -264,7 +292,7 @@ where
                 "columns": self.query_key("columns"),
                 "layout": self.query_key("layout"),
             },
-            "totals": null,
+            "totals": totals,
             "export": null,
             "columnToggle": self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
             "layout": "table",

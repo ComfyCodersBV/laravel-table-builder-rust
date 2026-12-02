@@ -54,5 +54,11 @@
   "date_column_preset_compares_dates": "products_filter[released]=this_month&products_perPage=25",
   "sunday_week_this_week": "products_filter[sunday_period]=this_week&products_perPage=25",
   "sunday_week_last_week": "products_filter[sunday_period]=last_week&products_perPage=25",
-  "sunday_week_next_week": "products_filter[sunday_period]=next_week&products_perPage=25"
+  "sunday_week_next_week": "products_filter[sunday_period]=next_week&products_perPage=25",
+  "totals_with_a_filter": "products_filter[category]=kitchen",
+  "totals_with_a_search": "products_filter[global]=desk",
+  "totals_on_page_two": "products_page=2",
+  "totals_with_a_filter_and_a_search_on_page_two": "products_filter[active]=1&products_filter[global]=e&products_page=2",
+  "totals_of_an_empty_result": "products_filter[global]=nothing-matches",
+  "totals_with_every_row_on_one_page": "products_perPage=25"
 }
