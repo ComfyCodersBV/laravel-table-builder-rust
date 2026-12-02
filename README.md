@@ -65,10 +65,11 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Date and date range filters with presets, a display timezone and an end column for overlapping periods
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv`
 - Default sort, per-page options, length-aware pagination and prefixed query keys
+- Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
 - Column visibility from the query string
 - English translations
 
-Not yet ported: totals, row and bulk actions, export, reorder, model queries and relation columns, layout, polling, density and the empty state.
+Not yet ported: row and bulk actions, export, reorder, model queries and relation columns, layout, polling, density and the empty state.
 
 ### Date filters
 
@@ -114,12 +115,45 @@ let table = table
 - Presets read the time from `laravel::now()`, so a test can move it with `app.travel_to(...)`.
 - An unknown timezone, a default preset that is not offered, or a custom preset key that is empty or contains `..` makes `render` return `Error::Definition`.
 
+### Totals
+
+```rust
+use laravel::db::{Builder, col};
+use serde_json::Value;
+use tranquil_tools_table_builder::Total;
+
+let table = table
+    .total(Total::sum("price").format(|price| Value::from(format!("€ {:.2}", price.as_f64().unwrap_or_default()))))
+    .total(Total::count("name").format_html(|count| format!("<em>{count} products</em>")))
+    .total(Total::average("stock"))
+    .total(Total::max("released_on"))
+    .total(Total::sum("page_stock").column("stock").page_only())
+    .total(Total::using("active", |query: Builder| async move {
+        query.filter(col("active").eq(1)).count().await
+    }))
+    .total(Total::using_rows("skus", |rows: &[Product]| {
+        rows.iter().map(|product| product.sku.as_str()).collect::<Vec<_>>().join(", ")
+    }))
+    .totals_label("Total");
+```
+
+- The props get `totals`: `{ "label": ..., "values": { key: value } }`, or `null` without a total. The renderer shows each value under the column with the same key.
+- `sum`, `count`, `average`, `min` and `max` run on the filtered and searched query without its order and pagination, so they cover every page.
+- `column` totals another column than the key. `count` counts rows and ignores the column.
+- `page_only` totals the rows of the current page instead.
+- `Total::using` gets the filtered query without its order and returns a future. `Total::using_rows` gets the rows of the current page.
+- A total with the key of an earlier one replaces it in its place.
+- `format` changes the value and escapes text. `format_html` returns HTML that is sent as is. Text totals without a format are escaped too.
+- `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number.
+
 ### Behaviour matching `laravel-table-builder` 1.11.2
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
 - Select filters work on integer and boolean columns on every database, PostgreSQL included.
 - Date filters build the same conditions as PHP: `whereDate` for plain dates, and `Y-m-d H:i:s` moments for a timezone, an end column or a preset. A moment drops its fractions of a second.
+- Totals: a sum of no rows is `0`, an average, min or max of no rows is `null`. A page-only average of whole numbers that divides evenly is a whole number, as PHP's `/` gives.
+- A float that is a whole number is sent as an integer, such as `13` for `13.0`, as PHP's `json_encode` does.
 - Every query is built on the `laravel::db` query builder with bound parameters. Column names come from the table definition, never from the request.
 
 ## API differences from PHP
@@ -143,6 +177,12 @@ let table = table
 - **Moments bind as typed date-times:** a preset that does not start at midnight on a `date` column, such as `upcoming`, excludes today's rows on every database. PHP on PostgreSQL binds a string that PostgreSQL reads as a date, so there it includes them.
 - **No `display_timezone` config:** set `timezone(...)` on each date filter instead.
 - **Date and time fields serialize with a `T`:** a `civil::DateTime` field sends `2026-10-10T22:30:00`, where PHP sends `2026-10-10 22:30:00`. Format the column to match, as `demo/src/products.rs` does.
+- **Aggregates are constructors:** `Total::sum("price")`, `Total::average("stock")` and `Total::min("price")` instead of `total('price', 'avg')`. An unknown aggregate cannot be written.
+- **Callbacks are split:** `Total::using` gets the query and is async. `Total::using_rows` gets `&[T]` and always totals the page. PHP passes either one to the same closure, depending on `pageOnly`.
+- **Totals have the same JSON types on every database:** a sum, min or max of integers is an integer, of floats a float, and an average is a float. That is what PHP sends on SQLite. PHP on MySQL and MariaDB sends a sum of integers as a string such as `"204"`, and PHP on MySQL, MariaDB and PostgreSQL sends an average as a decimal string such as `"2.3333"`. This crate computes an average as the sum divided by the count of non-null values, so it gives the SQLite result on every database instead of MySQL's four decimals.
+- **Decimal columns:** a sum, min or max with a fraction is sent as a decimal string such as `"3.75"`, as PHP does on MySQL, MariaDB and PostgreSQL. A whole result, such as `100.00`, is sent as the integer `100`. On SQLite a decimal column holds floats, so both send a float there.
+- **Min and max of dates** send `2026-10-05` and `2026-10-05 22:30:00` on every database, as PHP on SQLite and MySQL. Page-only totals read the serialized row, so a `civil::DateTime` field there gives `2026-10-05T22:30:00`.
+- **Float sums differ per database:** SQLite adds floats with error compensation, MySQL, MariaDB and PostgreSQL do not, so a sum of a `double` column can differ in the last digit. PHP has the same difference. Format money totals to two decimals, or use a decimal column.
 - **`LIKE` escaping uses `\`:** PHP escapes wildcards with `ESCAPE '!'`. This crate uses the `contains` condition of `laravel::db`, which escapes with `\`. Both match the same rows.
 
 ## Tests and parity
@@ -159,6 +199,8 @@ The tests run on an in-memory SQLite database seeded from `tests/fixtures/produc
 TEST_DATABASE_URL=mysql://root:secret@127.0.0.1:3306/table_builder cargo test
 TEST_DATABASE_URL=postgres://postgres:secret@127.0.0.1:5432/table_builder cargo test
 ```
+
+`tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 Set `PHP_PROPS_FILE` to compare with a second PHP fixture as well, such as one the pipeline just generated.
 
