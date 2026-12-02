@@ -30,6 +30,18 @@ enum Aggregate {
     Max,
 }
 
+impl Aggregate {
+    const fn name(self) -> &'static str {
+        match self {
+            Self::Sum => "sum",
+            Self::Count => "count",
+            Self::Average => "average",
+            Self::Min => "min",
+            Self::Max => "max",
+        }
+    }
+}
+
 enum Using<T> {
     Aggregate(Aggregate),
     Query(QueryCallback),
@@ -167,12 +179,12 @@ impl<T> Total<T> {
 
         Ok(match aggregate {
             Aggregate::Count => Value::from(query.count().await?),
-            Aggregate::Sum => match query.sum::<Aggregated>(column).await? {
+            Aggregate::Sum => match self.readable(aggregate, query.sum(column).await?)? {
                 Some(sum) if !sum.is_zero() => sum.into_value(),
                 _ => Value::from(0),
             },
             Aggregate::Average => {
-                let sum = query.sum::<Aggregated>(column).await?;
+                let sum = self.readable(aggregate, query.sum(column).await?)?;
                 let count = query
                     .clone()
                     .filter(col(column).is_not_null())
@@ -184,15 +196,29 @@ impl<T> Total<T> {
                     _ => Value::Null,
                 }
             }
-            Aggregate::Min => query
-                .min::<Aggregated>(column)
-                .await?
+            Aggregate::Min => self
+                .readable(aggregate, query.min(column).await?)?
                 .map_or(Value::Null, Aggregated::into_value),
-            Aggregate::Max => query
-                .max::<Aggregated>(column)
-                .await?
+            Aggregate::Max => self
+                .readable(aggregate, query.max(column).await?)?
                 .map_or(Value::Null, Aggregated::into_value),
         })
+    }
+
+    fn readable(
+        &self,
+        aggregate: Aggregate,
+        value: Option<Aggregated>,
+    ) -> Result<Option<Aggregated>> {
+        match value {
+            Some(Aggregated::Unreadable(reason)) => Err(Error::Definition(format!(
+                "total `{}` cannot read the {} of column `{}`: {reason}",
+                self.key,
+                aggregate.name(),
+                self.column_name()
+            ))),
+            other => Ok(other),
+        }
     }
 
     fn compute_on_rows(&self, aggregate: Aggregate, rows: &[Value]) -> Result<Value> {
@@ -275,6 +301,7 @@ enum Aggregated {
     Float(f64),
     Decimal(Decimal),
     Text(String),
+    Unreadable(String),
 }
 
 impl Aggregated {
@@ -284,6 +311,7 @@ impl Aggregated {
             Self::Float(value) => *value == 0.0,
             Self::Decimal(_) => false,
             Self::Text(text) => text.is_empty() || text == "0",
+            Self::Unreadable(_) => false,
         }
     }
 
@@ -293,6 +321,7 @@ impl Aggregated {
             Self::Float(value) => *value,
             Self::Decimal(value) => value.to_string().parse().unwrap_or(0.0),
             Self::Text(text) => text.trim().parse().unwrap_or(0.0),
+            Self::Unreadable(_) => 0.0,
         }
     }
 
@@ -302,6 +331,7 @@ impl Aggregated {
             Self::Float(value) => php_number(value),
             Self::Decimal(value) => Value::String(value.to_string()),
             Self::Text(text) => Value::String(text),
+            Self::Unreadable(_) => Value::Null,
         }
     }
 }
@@ -338,8 +368,10 @@ impl Decode for Aggregated {
             return Ok(Self::Text(value.strftime("%H:%M:%S%.f").to_string()));
         }
 
-        Timestamp::decode(row, index)
-            .map(|value| Self::Text(value.strftime("%Y-%m-%d %H:%M:%S%.f").to_string()))
+        Ok(Timestamp::decode(row, index).map_or_else(
+            |error| Self::Unreadable(error.to_string()),
+            |value| Self::Text(value.strftime("%Y-%m-%d %H:%M:%S%.f").to_string()),
+        ))
     }
 }
 

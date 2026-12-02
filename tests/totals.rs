@@ -3,8 +3,14 @@ mod common;
 use common::{Product, products_table};
 use laravel::db::{self, Builder, col};
 use laravel::testing::prelude::*;
+use serde::Serialize;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{Column, Error, Table, TableRequest, Total};
+
+#[derive(db::FromRow, Serialize)]
+struct ProductId {
+    id: i64,
+}
 
 fn request(query: &str) -> TableRequest {
     TableRequest::new("http://localhost/products", query)
@@ -90,4 +96,31 @@ async fn a_min_of_text_keeps_numeric_looking_text(_app: Application) {
         .unwrap();
 
     assert_eq!(props["totals"]["values"]["sku"], json!("007"));
+}
+
+#[laravel::test(app = common::app)]
+async fn a_min_or_max_of_an_unreadable_column_names_the_total_on_sqlite(_app: Application) {
+    if std::env::var("TEST_DATABASE_URL").is_ok_and(|url| !url.is_empty()) {
+        return;
+    }
+
+    db::table("products")
+        .filter(col("id").eq(1))
+        .update(db::values! { sku: vec![0_u8, 159] })
+        .await
+        .unwrap();
+
+    let result = Table::<ProductId>::for_query(db::table("products").select(["id"]))
+        .total(Total::max("highest_sku").column("sku"))
+        .render(&request(""))
+        .await;
+
+    let Err(Error::Definition(problem)) = result else {
+        panic!("expected a definition error, got {result:?}");
+    };
+
+    assert!(
+        problem.starts_with("total `highest_sku` cannot read the max of column `sku`: "),
+        "{problem}"
+    );
 }
