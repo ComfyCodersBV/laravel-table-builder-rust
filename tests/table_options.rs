@@ -294,3 +294,54 @@ async fn a_row_class_cannot_overwrite_a_class_column_of_the_row(_app: Applicatio
         "{error:?}"
     );
 }
+
+#[laravel::test(app = common::app)]
+async fn column_links_hold_per_row_only_the_columns_that_link_on_that_row(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["columnLinks"], json!([]));
+
+    let props = products()
+        .column(Column::new("name").url(|product: &Product| {
+            (product.active == 1).then(|| format!("/products/{}", product.id))
+        }))
+        .column(
+            Column::new("category").url(|product: &Product| match product.category.as_str() {
+                "garden" => None,
+                "kitchen" => Some(String::new()),
+                _ => Some(format!("/categories/{}", product.category)),
+            }),
+        )
+        .column(Column::new("sku").url(|_: &Product| "0".to_owned()))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    let data = props["data"].as_array().unwrap();
+    let links = props["columnLinks"].as_array().unwrap();
+
+    assert_eq!(links.len(), data.len());
+
+    for (item, links) in data.iter().zip(links) {
+        let mut expected = serde_json::Map::new();
+
+        if item["active"] == 1 {
+            expected.insert(
+                "name".to_owned(),
+                json!(format!("/products/{}", item["id"])),
+            );
+        }
+
+        if item["category"] == "office" {
+            expected.insert("category".to_owned(), json!("/categories/office"));
+        }
+
+        let expected = if expected.is_empty() {
+            json!([])
+        } else {
+            Value::Object(expected)
+        };
+
+        assert_eq!(links, &expected, "{}", item["name"]);
+    }
+}

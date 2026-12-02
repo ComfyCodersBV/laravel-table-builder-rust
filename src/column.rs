@@ -7,6 +7,7 @@ use serde_json::{Value, json};
 use crate::html::plain_text;
 
 type Formatter<T> = Arc<dyn Fn(&Value, &T) -> Value + Send + Sync>;
+type Link<T> = Arc<dyn Fn(&T) -> Option<String> + Send + Sync>;
 type HtmlFormatter<T> = Arc<dyn Fn(&Value, &T) -> String + Send + Sync>;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -59,6 +60,7 @@ pub struct Column<T> {
     pub(crate) format: Option<Format<T>>,
     pub(crate) export_as: Option<Formatter<T>>,
     pub(crate) export: bool,
+    url: Option<Link<T>>,
 }
 
 impl<T> Clone for Column<T> {
@@ -80,6 +82,7 @@ impl<T> Clone for Column<T> {
             format: self.format.clone(),
             export_as: self.export_as.clone(),
             export: self.export,
+            url: self.url.clone(),
         }
     }
 }
@@ -105,6 +108,7 @@ impl<T> Column<T> {
             format: None,
             export_as: None,
             export: true,
+            url: None,
         }
     }
 
@@ -192,6 +196,24 @@ impl<T> Column<T> {
     pub fn export(mut self, export: bool) -> Self {
         self.export = export;
         self
+    }
+
+    pub fn url<U: Into<Option<String>>>(
+        mut self,
+        url: impl Fn(&T) -> U + Send + Sync + 'static,
+    ) -> Self {
+        self.url = Some(Arc::new(move |row| url(row).into()));
+        self
+    }
+
+    pub(crate) fn has_url(&self) -> bool {
+        self.url.is_some()
+    }
+
+    pub(crate) fn url_for(&self, row: &T) -> Option<String> {
+        let url = self.url.as_ref()?;
+
+        url(row).filter(|url| !url.is_empty() && url != "0")
     }
 
     pub(crate) fn export_value(&self, raw: &Value, row: &T) -> Value {

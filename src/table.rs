@@ -452,6 +452,7 @@ where
             .collect::<Result<Vec<Value>>>()?;
 
         let row_actions = self.resolve_row_actions(&rows, &data);
+        let column_links = self.resolve_column_links(&rows);
 
         let visible_columns = request.texts(&self.query_key("columns"));
 
@@ -488,7 +489,7 @@ where
             "rowLinkType": "",
             "rowLinkTarget": "_self",
             "rowLinkMethod": "get",
-            "columnLinks": [],
+            "columnLinks": column_links,
             "cellClass": "",
             "headClass": "",
             "density": density,
@@ -1200,6 +1201,33 @@ where
                         Some(Value::Object(resolved))
                     })
                     .collect()
+            })
+            .collect()
+    }
+
+    fn resolve_column_links(&self, rows: &[T]) -> Vec<Value> {
+        let linked: Vec<&Column<T>> = self
+            .columns
+            .iter()
+            .filter(|column| column.has_url())
+            .collect();
+
+        if linked.is_empty() {
+            return Vec::new();
+        }
+
+        rows.iter()
+            .map(|row| {
+                php_object(
+                    linked
+                        .iter()
+                        .filter_map(|column| {
+                            column
+                                .url_for(row)
+                                .map(|url| (column.key.clone(), Value::String(url)))
+                        })
+                        .collect(),
+                )
             })
             .collect()
     }
