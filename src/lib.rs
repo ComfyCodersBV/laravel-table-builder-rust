@@ -1,5 +1,8 @@
+mod bulk_action;
 mod column;
 mod date;
+mod definition;
+mod endpoint;
 mod error;
 mod filter;
 mod html;
@@ -10,8 +13,11 @@ mod table;
 mod total;
 mod translations;
 
+pub use bulk_action::{BulkAction, BulkSelection};
 pub use column::{Alignment, Breakpoint, Column};
 pub use date::DateRangePreset;
+pub use definition::{TableBuilderServiceProvider, TableDefinition, TableRegistry};
+pub use endpoint::bulk_action;
 pub use error::Error;
 pub use filter::{Filter, OptionValue};
 pub use request::TableRequest;

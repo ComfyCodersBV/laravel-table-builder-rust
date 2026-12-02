@@ -1,0 +1,187 @@
+use std::collections::HashMap;
+use std::future::Future;
+use std::marker::PhantomData;
+use std::pin::Pin;
+use std::sync::Arc;
+use std::time::Duration;
+
+use laravel::container::{Container, Registrar};
+use laravel::db::FromRow;
+use laravel::foundation::ServiceProvider;
+use laravel::http::Request;
+use laravel::http::middleware::ValidateSignature;
+use serde::Serialize;
+use serde_json::{Map, Value};
+
+use crate::endpoint::{BulkSubmission, bulk_action};
+use crate::{Error, Result, Table, TableRequest};
+
+const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
+
+type PerformFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<()>> + Send + 'a>>;
+
+pub trait TableDefinition: Sized + Send + Sync + 'static {
+    type Row: FromRow + Serialize + Send + Sync + 'static;
+
+    const NAME: &'static str;
+
+    fn table(
+        &self,
+        request: &Request,
+    ) -> impl Future<Output = laravel::Result<Table<Self::Row>>> + Send;
+
+    fn from_signed_parameters(
+        parameters: Map<String, Value>,
+        request: &Request,
+    ) -> impl Future<Output = laravel::Result<Self>> + Send;
+
+    fn signed_parameters(&self) -> Map<String, Value> {
+        Map::new()
+    }
+
+    fn render(&self, request: &Request) -> impl Future<Output = Result<Value>> + Send {
+        async move {
+            let table = self.table(request).await?;
+
+            table
+                .signed_as(Self::NAME, self.signed_parameters())
+                .render(&TableRequest::from_request(request))
+                .await
+        }
+    }
+}
+
+pub(crate) trait RegisteredTable: Send + Sync {
+    fn perform<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        submission: BulkSubmission,
+    ) -> PerformFuture<'a>;
+}
+
+struct Registered<D>(PhantomData<fn() -> D>);
+
+impl<D: TableDefinition> RegisteredTable for Registered<D> {
+    fn perform<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        submission: BulkSubmission,
+    ) -> PerformFuture<'a> {
+        Box::pin(async move {
+            let definition = D::from_signed_parameters(parameters, request).await?;
+            let table = definition.table(request).await?;
+
+            table.perform_bulk_action(submission).await
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct TableRegistry {
+    tables: Arc<HashMap<&'static str, Arc<dyn RegisteredTable>>>,
+    signature_ttl: Option<Duration>,
+}
+
+impl TableRegistry {
+    pub fn contains(&self, name: &str) -> bool {
+        self.tables.contains_key(name)
+    }
+
+    pub fn signature_ttl(&self) -> Option<Duration> {
+        self.signature_ttl
+    }
+
+    pub(crate) fn table(&self, name: &str) -> Option<&Arc<dyn RegisteredTable>> {
+        self.tables.get(name)
+    }
+}
+
+#[must_use]
+pub struct TableBuilderServiceProvider {
+    tables: Vec<(&'static str, Arc<dyn RegisteredTable>)>,
+    signature_ttl: Option<Duration>,
+    routes: bool,
+}
+
+impl Default for TableBuilderServiceProvider {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl TableBuilderServiceProvider {
+    pub fn new() -> Self {
+        Self {
+            tables: Vec::new(),
+            signature_ttl: Some(DEFAULT_SIGNATURE_TTL),
+            routes: true,
+        }
+    }
+
+    pub fn table<D: TableDefinition>(mut self) -> Self {
+        self.tables
+            .push((D::NAME, Arc::new(Registered::<D>(PhantomData))));
+        self
+    }
+
+    pub fn signature_ttl(mut self, ttl: Duration) -> Self {
+        self.signature_ttl = (!ttl.is_zero()).then_some(ttl);
+        self
+    }
+
+    pub fn signatures_never_expire(mut self) -> Self {
+        self.signature_ttl = None;
+        self
+    }
+
+    pub fn without_routes(mut self) -> Self {
+        self.routes = false;
+        self
+    }
+
+    fn duplicate_name(&self) -> Option<&'static str> {
+        self.tables
+            .iter()
+            .enumerate()
+            .find_map(|(index, (name, _))| {
+                self.tables[..index]
+                    .iter()
+                    .any(|(earlier, _)| earlier == name)
+                    .then_some(*name)
+            })
+    }
+}
+
+impl ServiceProvider for TableBuilderServiceProvider {
+    fn register(&self, app: &mut Registrar) {
+        app.instance(TableRegistry {
+            tables: Arc::new(
+                self.tables
+                    .iter()
+                    .map(|(name, table)| (*name, Arc::clone(table)))
+                    .collect(),
+            ),
+            signature_ttl: self.signature_ttl,
+        });
+
+        if self.routes {
+            app.routing().web(|route| {
+                route
+                    .post("/table/bulk-action", bulk_action)
+                    .middleware(ValidateSignature);
+            });
+        }
+    }
+
+    async fn boot(&self, _app: &Container) -> laravel::Result<()> {
+        match self.duplicate_name() {
+            Some(name) => Err(Error::Definition(format!(
+                "two tables are registered as [{name}]: give each table definition its own NAME"
+            ))
+            .into()),
+            None => Ok(()),
+        }
+    }
+}

@@ -30,6 +30,7 @@ sqlite = ["laravel-rust/database-sqlite"]
 features = ["sqlite"]
 
 [dependencies]
+base64 = "0.22"
 form_urlencoded = "1"
 laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
 serde = { version = "1.0.229", features = ["derive"] }

@@ -1,3 +1,5 @@
+use std::cmp::Ordering;
+
 use serde_json::{Map, Value};
 
 const MAXIMUM_NESTING: usize = 32;
@@ -60,6 +62,56 @@ impl TableRequest {
         }
     }
 
+    pub(crate) fn with_posted_state(&self, state: &str, keys: &[String]) -> Self {
+        let posted = parse_query(state);
+
+        let mut query: Map<String, Value> = self
+            .query
+            .iter()
+            .filter(|(key, _)| !keys.contains(key))
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect();
+
+        for key in keys {
+            if let Some(value) = posted.get(key) {
+                query.insert(key.clone(), value.clone());
+            }
+        }
+
+        Self {
+            url: self.url.clone(),
+            query,
+        }
+    }
+
+    pub(crate) fn signed_query_pairs(
+        &self,
+        excluded_keys: &[&str],
+        extra: Vec<(String, String)>,
+    ) -> Vec<(String, String)> {
+        let mut entries: Vec<(String, Value)> = self
+            .query
+            .iter()
+            .filter(|(key, _)| !excluded_keys.contains(&key.as_str()))
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect();
+
+        for (key, value) in extra {
+            entries.retain(|(existing, _)| *existing != key);
+            entries.push((key, Value::String(value)));
+        }
+
+        entries.sort_by(|(first, _), (second, _)| php_key_order(first, second));
+
+        let mut pairs = Vec::new();
+
+        for (key, value) in &entries {
+            flatten(key, value, &mut pairs);
+        }
+
+        pairs
+    }
+
     pub(crate) fn query_pairs_without(&self, excluded_key: &str) -> Vec<(String, String)> {
         let mut pairs = Vec::new();
 
@@ -71,6 +123,19 @@ impl TableRequest {
 
         pairs
     }
+}
+
+fn php_key_order(first: &str, second: &str) -> Ordering {
+    match (php_integer_key(first), php_integer_key(second)) {
+        (Some(first), Some(second)) => first.cmp(&second),
+        _ => first.cmp(second),
+    }
+}
+
+fn php_integer_key(key: &str) -> Option<i64> {
+    let integer = key.parse::<i64>().ok()?;
+
+    (integer.to_string() == key).then_some(integer)
 }
 
 fn parse_query(query_string: &str) -> Map<String, Value> {
@@ -247,6 +312,43 @@ mod tests {
         assert_eq!(request.text("page_2"), Some("3"));
         assert!(request.value("a").is_none());
         assert_eq!(request.object("f").unwrap()["q"]["x"].as_str(), Some("2"));
+    }
+
+    #[test]
+    fn it_signs_the_query_sorted_like_php_ksort_without_unsigned_keys() {
+        let request = TableRequest::from_url(
+            "http://localhost/?zeta=1&signature=x&f[b]=2&f[a]=1&10=a&9=b&action=old",
+        );
+
+        assert_eq!(
+            request.signed_query_pairs(
+                &["signature", "action"],
+                vec![("action".to_owned(), "MA==".to_owned())],
+            ),
+            [
+                ("9".to_owned(), "b".to_owned()),
+                ("10".to_owned(), "a".to_owned()),
+                ("action".to_owned(), "MA==".to_owned()),
+                ("f[b]".to_owned(), "2".to_owned()),
+                ("f[a]".to_owned(), "1".to_owned()),
+                ("zeta".to_owned(), "1".to_owned()),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_posted_state_replaces_only_the_given_keys() {
+        let request = TableRequest::from_url("http://localhost/?f[a]=1&sort=name&page=2");
+        let state = request.with_posted_state(
+            "?f[b]=2&page=9&table=x",
+            &["f".to_owned(), "sort".to_owned()],
+        );
+
+        assert!(state.value("sort").is_none());
+        assert_eq!(state.text("page"), Some("2"));
+        assert_eq!(state.object("f").unwrap()["b"], "2");
+        assert!(state.object("f").unwrap().get("a").is_none());
+        assert!(state.value("table").is_none());
     }
 
     #[test]
