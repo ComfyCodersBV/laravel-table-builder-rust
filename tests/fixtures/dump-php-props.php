@@ -1,12 +1,41 @@
 <?php
 
-use Illuminate\Database\Eloquent\Model;
+declare(strict_types=1);
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Orchestra\Testbench\Foundation\Application;
 use TranquilTools\TableBuilder\TableBuilder;
+use TranquilTools\TableBuilder\TableBuilderServiceProvider;
 
-Schema::dropIfExists('products');
+require getcwd() . '/vendor/autoload.php';
+
+$fixtures = __DIR__;
+$outputFile = $argv[1] ?? "{$fixtures}/php-props.json";
+
+$app = Application::create(
+    options: [
+        'extra' => [
+            'providers' => [
+                TableBuilderServiceProvider::class,
+            ],
+            'dont-discover' => [
+                '*',
+            ],
+        ],
+    ],
+);
+
+$app['config']->set('app.url', 'http://localhost');
+$app['config']->set('database.default', 'fixture');
+$app['config']->set('database.connections.fixture', [
+    'driver' => 'sqlite',
+    'database' => ':memory:',
+    'prefix' => '',
+    'foreign_key_constraints' => true,
+]);
+
 Schema::create('products', function ($table) {
     $table->integer('id')->primary();
     $table->string('name');
@@ -17,23 +46,16 @@ Schema::create('products', function ($table) {
     $table->integer('active');
 });
 
-$rows = json_decode(file_get_contents(getenv('SEED_FILE')), true);
-DB::table('products')->insert($rows);
+DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));
 
-$product = new class extends Model {
-    protected $table = 'products';
-
-    public $timestamps = false;
-};
-
-$scenarios = json_decode(file_get_contents(getenv('SCENARIO_FILE')), true);
+$scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
 $output = [];
 
 foreach ($scenarios as $name => $query) {
     $request = Request::create('http://localhost/products' . ($query === '' ? '' : '?' . $query), 'GET');
-    app()->instance('request', $request);
+    $app->instance('request', $request);
 
-    $table = TableBuilder::for($product->newQuery())
+    $table = TableBuilder::for(DB::table('products'))
         ->name('products')
         ->withGlobalSearch(columns: ['name', 'sku'])
         ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'])
@@ -51,5 +73,6 @@ foreach ($scenarios as $name => $query) {
     $output[$name] = json_decode(json_encode($table), true);
 }
 
-file_put_contents(getenv('OUT_FILE'), json_encode($output, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
-echo 'written ' . count($output) . " scenarios\n";
+file_put_contents($outputFile, json_encode($output, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+
+fwrite(STDOUT, sprintf("Wrote %d scenarios to %s\n", count($output), $outputFile));
