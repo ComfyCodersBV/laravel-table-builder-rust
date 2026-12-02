@@ -24,3 +24,6 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
   A decimal column with a fraction is the exception: its sum, min or max is a decimal string on MySQL, MariaDB and PostgreSQL, as in PHP.
 * Supports `laravel-rust` 0.1.4 and later 0.1 releases on SQLite, MySQL, MariaDB and PostgreSQL.
   The `sqlite`, `mysql` and `postgres` features enable a database driver when the crate is built on its own.
+* Row actions: `RowAction` with a url per row, `Method`, `Variant`, confirmations, per row visibility, disabled states with a reason, icons, icon only actions and downloads, added with `Table::row_action`.
+  They render the same `rowActions` props as the PHP package 1.12.0, including the `rowKey` of each row and the default icons of `default_row_action_icons`.
+* `__key` holds the row key before the columns escape it, as in the PHP package, so a text row key with `&` or `<` matches its row.

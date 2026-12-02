@@ -3,7 +3,10 @@ use laravel::time::civil::{Date, DateTime};
 use laravel::time::{ToSpan, Weekday};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use tranquil_tools_table_builder::{Alignment, Column, DateRangePreset, Filter, Table, Total};
+use tranquil_tools_table_builder::{
+    Alignment, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Filter, Method, RowAction, Table,
+    Total, Variant,
+};
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
 pub struct Product {
@@ -144,6 +147,69 @@ pub fn products_table() -> Table<Product> {
                 .end_column("ends_on")
                 .date_only(true)
                 .presets([DateRangePreset::upcoming(), DateRangePreset::past()]),
+        )
+        .default_row_action_icons(DEFAULT_ROW_ACTION_ICONS)
+        .row_actions_icon_only(true)
+        .row_action(
+            RowAction::new("Edit")
+                .url_for(|product: &Product| format!("/products/{}/edit", product.id))
+                .icon_only(false),
+        )
+        .row_action(
+            RowAction::new("Delete")
+                .url_for(|product: &Product| format!("/products/{}", product.id))
+                .method(Method::Delete)
+                .confirm_for(|product: &Product| format!("Delete {}?", product.name))
+                .variant(Variant::Destructive)
+                .visible_when(|product: &Product| product.active == 1)
+                .disabled_because_of(|product: &Product| {
+                    (product.stock > 10).then(|| "Still in stock".to_owned())
+                }),
+        )
+        .row_action(
+            RowAction::new("Archive")
+                .url("/products/archive")
+                .method(Method::Post)
+                .confirm("Archive this product?")
+                .variant(Variant::Secondary)
+                .disabled_when(|product: &Product| product.category == "garden")
+                .icon_for(|product: &Product| {
+                    (product.category == "office").then(|| "archive".to_owned())
+                }),
+        )
+        .row_action(
+            RowAction::new("Export")
+                .url_for(|product: &Product| {
+                    (product.category != "garden")
+                        .then(|| format!("/products/{}/export", product.id))
+                })
+                .key("download")
+                .download_as("product.csv")
+                .icon("download"),
+        )
+        .row_action(
+            RowAction::new("Datasheet")
+                .url_for(|product: &Product| format!("/products/{}/datasheet", product.id))
+                .confirm_for(|product: &Product| {
+                    if product.stock == 0 {
+                        "Out of stock, open anyway?".to_owned()
+                    } else {
+                        String::new()
+                    }
+                })
+                .download(),
+        )
+        .row_action(
+            RowAction::new("Remove")
+                .url("/products/remove")
+                .method(Method::Delete)
+                .visible_when(|product: &Product| product.stock == 0),
+        )
+        .row_action(
+            RowAction::new("Pause")
+                .url("/products/pause")
+                .disabled_because("Paused for stocktaking")
+                .variant(Variant::Ghost),
         )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))

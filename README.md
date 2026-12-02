@@ -66,10 +66,11 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv`
 - Default sort, per-page options, length-aware pagination and prefixed query keys
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
+- Row actions with per row visibility, disabled states, confirmations, icons and downloads
 - Column visibility from the query string
 - English translations
 
-Not yet ported: row and bulk actions, export, reorder, model queries and relation columns, layout, polling, density and the empty state.
+Not yet ported: bulk actions, export, reorder, model queries and relation columns, layout, polling, density and the empty state.
 
 ### Date filters
 
@@ -163,6 +164,62 @@ let table = table
 - An average over the filtered query runs two queries: a sum and a count of the non-null values.
 - `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number. Text that only starts with a number, such as `12abc`, is not a number.
 
+### Row actions
+
+```rust
+use tranquil_tools_table_builder::{DEFAULT_ROW_ACTION_ICONS, Method, RowAction, Variant};
+
+let table = table
+    .default_row_action_icons(DEFAULT_ROW_ACTION_ICONS)
+    .row_actions_icon_only(true)
+    .row_action(
+        RowAction::new("Edit")
+            .url_for(|product: &Product| format!("/products/{}/edit", product.id))
+            .icon_only(false),
+    )
+    .row_action(
+        RowAction::new("Delete")
+            .url_for(|product: &Product| format!("/products/{}", product.id))
+            .method(Method::Delete)
+            .variant(Variant::Destructive)
+            .confirm_for(|product: &Product| format!("Delete {}?", product.name))
+            .visible_when(|product: &Product| product.active)
+            .disabled_because_of(|product: &Product| {
+                (product.stock > 0).then(|| "Still in stock".to_owned())
+            }),
+    )
+    .row_action(
+        RowAction::new("Datasheet")
+            .url_for(|product: &Product| format!("/products/{}/datasheet", product.id))
+            .download_as("datasheet.pdf")
+            .icon("file-text"),
+    );
+```
+
+- The props get `rowActions`: one list per row, in the order of `data`, with the actions that are visible for that row. Without row actions it is an empty list.
+- The key is the slug of the label, such as `edit`. `key(...)` sets another one. An action with the key of an earlier one replaces it in its place.
+- `url` sets one url, `url_for` one per row. A closure may return `String` or `Option<String>`. An action whose url is `None` or empty is left out for that row.
+- `visible` and `visible_when` hide an action. `disabled`, `disabled_because`, `disabled_when` and `disabled_because_of` send it disabled, with or without a reason the renderer shows.
+- `confirm` and `confirm_for` ask a confirmation. Without a confirm handler the Vue renderer falls back to the browser's `window.confirm`, so register your own dialog with `registerConfirmHandler`, as `demo/resources/js/components/ConfirmDialog.vue` does. A closure that returns `None` or an empty string asks none for that row.
+- `icon` and `icon_for` set an icon. `icon_only(true)`, or `row_actions_icon_only(true)` on the table, shows only the icon of an action that has one. `default_row_action_icons` gives actions without an icon a default by their key, and the `delete` icon to any action with `Method::Delete`. `DEFAULT_ROW_ACTION_ICONS` maps `edit` to `pencil` and `delete` to `trash-2`.
+- `download` or `download_as(filename)` makes the renderer download the url. Only `Method::Get` can download.
+- Every action carries `rowKey`: the row key of its row, the same value as the row's `__key`. A row without a key sends its actions without it.
+- `render` returns `Error::Definition` for an action without a url, and for a download with another method than `Method::Get`.
+
+A row action points at a route of your application. Hiding it is not access control: check the same permission or policy in the handler of that route. To hide an action from users without the permission, check the policy before you define the table and capture the result or the user in `visible_when`:
+
+```rust
+let user = request.user::<User>().await?;
+
+let table = table.row_action(
+    RowAction::new("Edit")
+        .url_for(|product: &Product| format!("/products/{}/edit", product.id))
+        .visible_when(move |product: &Product| {
+            user.as_ref().is_some_and(|user| ProductPolicy::update(user, product))
+        }),
+);
+```
+
 ### Behaviour matching `laravel-table-builder` 1.12.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
@@ -182,6 +239,10 @@ let table = table
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`.
+- **Row action options are builders and enums:** `Method::Delete` and `Variant::Destructive` instead of strings. A row action takes `url` or `url_for`. PHP's `route:` option becomes `url_for` with `laravel::url::route`, which returns an error you turn into `None` or handle yourself.
+- **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
+- **Row action defaults are per table:** PHP's static `TableBuilder::defaultRowActionsIconOnly()` and `defaultRowActionIcons()` become `row_actions_icon_only` and `default_row_action_icons` on each table. Build your tables from one function to share them.
+- **Row action closures are synchronous:** `visible_when` and the other closures get `&T` and return at once. Resolve an async policy check before you define the table.
 - **Option lists are ordered pairs** such as `[("office", "Office")]`, not PHP arrays.
 - **Option keys set the bound type:** a select filter binds the request value with the type of its option keys, because PostgreSQL does not compare an integer or boolean column with a text parameter. Use integer keys for an integer column, such as `[(1, "Active"), (0, "Inactive")]`, and `bool` keys for a boolean column. One text key makes the whole filter bind text, so do not mix key types.
 - **A value of the wrong type matches no rows:** `active=abc` on an integer filter finds nothing on every database. PHP on MySQL casts `'abc'` to `0` and finds the inactive rows, and PHP on PostgreSQL throws.

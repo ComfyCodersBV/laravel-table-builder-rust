@@ -6,6 +6,7 @@ use serde_json::{Map, Value, json};
 use crate::column::{Column, Format};
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
+use crate::row_action::{Method, RowAction};
 use crate::search::SearchInput;
 use crate::total::{self, Total};
 use crate::{Result, TableRequest};
@@ -32,6 +33,9 @@ pub struct Table<T> {
     row_key: String,
     totals: Vec<Total<T>>,
     totals_label: Option<String>,
+    row_actions: Vec<RowAction<T>>,
+    row_actions_icon_only: bool,
+    default_row_action_icons: Vec<(String, String)>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -65,6 +69,9 @@ where
             row_key: "id".to_owned(),
             totals: Vec::new(),
             totals_label: None,
+            row_actions: Vec::new(),
+            row_actions_icon_only: false,
+            default_row_action_icons: Vec::new(),
         }
     }
 
@@ -130,6 +137,35 @@ where
         self
     }
 
+    pub fn row_action(mut self, action: RowAction<T>) -> Self {
+        match self
+            .row_actions
+            .iter_mut()
+            .find(|existing| existing.key == action.key)
+        {
+            Some(existing) => *existing = action,
+            None => self.row_actions.push(action),
+        }
+
+        self
+    }
+
+    pub fn row_actions_icon_only(mut self, icon_only: bool) -> Self {
+        self.row_actions_icon_only = icon_only;
+        self
+    }
+
+    pub fn default_row_action_icons(
+        mut self,
+        icons: impl IntoIterator<Item = (impl Into<String>, impl Into<String>)>,
+    ) -> Self {
+        self.default_row_action_icons = icons
+            .into_iter()
+            .map(|(key, icon)| (key.into(), icon.into()))
+            .collect();
+        self
+    }
+
     pub fn totals_label(mut self, label: impl Into<String>) -> Self {
         self.totals_label = Some(label.into());
         self
@@ -189,6 +225,7 @@ where
             .collect::<Result<Vec<_>>>()?;
 
         self.totals.iter().try_for_each(Total::validate)?;
+        self.row_actions.iter().try_for_each(RowAction::validate)?;
 
         let requested_filters = request.object(&self.query_key("filter"));
         let requested_sort = request.text(&self.query_key("sort"));
@@ -236,6 +273,8 @@ where
             .map(|row| self.transform_row(row))
             .collect::<Result<Vec<Value>>>()?;
 
+        let row_actions = self.resolve_row_actions(&rows, &data);
+
         let visible_columns = request.texts(&self.query_key("columns"));
 
         Ok(json!({
@@ -275,7 +314,7 @@ where
             "cellClass": "",
             "headClass": "",
             "density": "normal",
-            "rowActions": [],
+            "rowActions": row_actions,
             "emptyState": {
                 "title": null,
                 "description": null,
@@ -426,6 +465,59 @@ where
         Ok(Pagination { items, props })
     }
 
+    fn resolve_row_actions(&self, rows: &[T], data: &[Value]) -> Vec<Vec<Value>> {
+        if self.row_actions.is_empty() {
+            return Vec::new();
+        }
+
+        let default_icons: Vec<Option<&str>> = self
+            .row_actions
+            .iter()
+            .map(|action| self.default_icon_for(action))
+            .collect();
+
+        rows.iter()
+            .zip(data)
+            .map(|(row, item)| {
+                let row_key = item
+                    .get("__key")
+                    .filter(|key| key.is_string() || key.is_i64() || key.is_u64());
+
+                self.row_actions
+                    .iter()
+                    .zip(&default_icons)
+                    .filter_map(|(action, default_icon)| {
+                        let mut resolved =
+                            action.resolve(row, self.row_actions_icon_only, *default_icon)?;
+
+                        if let Some(row_key) = row_key {
+                            resolved.insert("rowKey".to_owned(), row_key.clone());
+                        }
+
+                        Some(Value::Object(resolved))
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
+    fn default_icon_for(&self, action: &RowAction<T>) -> Option<&str> {
+        let icon_for = |key: &str| {
+            self.default_row_action_icons
+                .iter()
+                .find(|(icon_key, _)| icon_key == key)
+                .map(|(_, icon)| icon.as_str())
+        };
+
+        icon_for(&action.key).or_else(|| {
+            if action.method == Method::Delete {
+                icon_for("delete")
+            } else {
+                None
+            }
+        })
+    }
+
     fn transform_row(&self, row: &T) -> Result<Value> {
         let Value::Object(mut item) = serde_json::to_value(row)? else {
             return Err(serde_json::Error::io(std::io::Error::other(
@@ -433,6 +525,8 @@ where
             ))
             .into());
         };
+
+        let row_key = item.get(&self.row_key).cloned();
 
         for column in &self.columns {
             let raw = item.get(&column.key).cloned().unwrap_or(Value::Null);
@@ -454,7 +548,7 @@ where
             }
         }
 
-        if let Some(key) = item.get(&self.row_key).cloned() {
+        if let Some(key) = row_key {
             item.insert("__key".to_owned(), key);
         }
 

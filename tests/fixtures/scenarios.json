@@ -67,5 +67,6 @@
   "totals_on_page_two": "products_page=2",
   "totals_with_a_filter_and_a_search_on_page_two": "products_filter[active]=1&products_filter[global]=e&products_page=2",
   "totals_of_an_empty_result": "products_filter[global]=nothing-matches",
-  "totals_with_every_row_on_one_page": "products_perPage=25"
+  "totals_with_every_row_on_one_page": "products_perPage=25",
+  "row_actions_on_kitchen_rows": "products_filter[category]=kitchen&products_perPage=10"
 }
