@@ -482,9 +482,10 @@ pub fn products_table() -> Table<Product> {
 - **One query per relation:** each relation loads with one query for the rows of the page, as PHP's eager loading does. The export loads them per 1000 rows, and a bulk action per page of 1000 rows.
 - **Display:** the props send the related model under the relation's name, as PHP's `toArray` does, and the renderer reads `supplier.name` from it. A missing related model sends `null`. A formatted column writes its value into the related model, or into a new object when there is none, as PHP's `data_set` does.
 - **Search and filters:** a dotted search column, select filter or text filter matches the rows whose related model matches, as PHP's `whereHas` does. Other columns of a model table are qualified with the model's table, as PHP's `qualifyColumn` does.
-- **Sorting:** a sortable dotted column sorts on the related column. A row without a related model sorts where the database puts `null`.
+- **Sorting:** a sortable dotted column sorts on the related column, then on the model's key, so rows of one related model keep the same order on every page and database. A row without a related model sorts where the database puts `null`.
 - **Export:** the export writes the related value. For a many relation, such as `HasMany`, it writes the values of every related model on their own line, as PHP does. The export of a model table is sorted on the model's key after the requested sort, as PHP's `lazy` export is.
-- **Plain queries:** on a `Table::for_query` table, a dotted key is a column of a joined table, as on a PHP query builder table. Display and export still read nested values from the row.
+- **Plain queries:** on a `Table::for_query` table, a dotted key is a column of a joined table in search, filters and sorting, as on a PHP query builder table. Display and export read the key as a nested value, so the row struct needs a nested field, such as `supplier: Supplier` with a `name`, for `supplier.name` to show.
+- **Date filters:** a date filter on a dotted column compares that column as it is, as PHP does. A date filter on a relation column is not supported.
 
 ### Behaviour matching `laravel-table-builder` 1.13.0
 
@@ -500,8 +501,8 @@ pub fn products_table() -> Table<Product> {
 
 - **Named arguments become builders:** `Column::new("price").label("Price").sortable().align(Alignment::Right)`.
 - **Relations are named:** PHP finds the relation of `supplier.name` by its method name. Rust cannot look a relation up by name, so `Table::relation("supplier", Product::supplier)` names it. Use the name the relation field serializes under, because the props and the renderer read the related model from there. A model table with a dotted key whose relation is not named returns `Error::Definition` from `render`, where PHP throws a `RelationNotFoundException`.
-- **Relations load through the table:** the model query you pass to `Table::for_model` is read without its own `with`, so relations load only through `Table::relation`. Nested relations, such as `supplier.country.name`, are not supported.
-- **Sorting on a relation needs no package:** PHP needs `kirschbaum-development/eloquent-power-joins` and left joins the related table. Rust sorts on a subquery of the related column, so a row is never repeated. For a many relation it sorts on the smallest related value ascending and the largest descending, where PHP repeats the row for every related model.
+- **Relations load through the table:** the model query you pass to `Table::for_model` is read without its own `with`, so relations load only through `Table::relation`. Its filters and connection stay. Nested relations, such as `supplier.country.name`, and relations to the model's own table, such as `parent.name`, are not supported.
+- **Sorting on a relation needs no package:** PHP needs `kirschbaum-development/eloquent-power-joins` and left joins the related table. Rust sorts on a subquery of the related column, so a row is never repeated. For a many relation it sorts on the smallest related value ascending and the largest descending, where PHP repeats the row for every related model. Rows of one related model are sorted on the model's key, where PHP leaves their order to the database.
 - **Dotted keys always read nested values:** a column, row key or page-only total with a dotted key reads the value nested in the row, as PHP's `data_get` does. A serialized row field whose name has a dot cannot be read.
 - **Free-form strings become enums:** alignment and breakpoints are enums, so typos fail at compile time.
 - **Rows are typed:** a table is `Table<T: FromRow + Serialize>`.
@@ -591,7 +592,7 @@ The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-bui
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.13.0 kirschbaum-development/eloquent-power-joins
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.13.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 
