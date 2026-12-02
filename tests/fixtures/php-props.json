@@ -210,9 +210,9 @@
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 16,
+            "total": 15,
             "per_page": 5,
-            "last_page": 4,
+            "last_page": 3,
             "links": [
                 {
                     "url": null,
@@ -239,12 +239,6 @@
                     "active": false
                 },
                 {
-                    "url": "http://localhost/products?products_page=4",
-                    "label": "4",
-                    "page": 4,
-                    "active": false
-                },
-                {
                     "url": "http://localhost/products?products_page=2",
                     "label": "Next &raquo;",
                     "page": 2,
@@ -252,7 +246,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_page=1",
-            "last_page_url": "http://localhost/products?products_page=4",
+            "last_page_url": "http://localhost/products?products_page=3",
             "next_page_url": "http://localhost/products?products_page=2",
             "prev_page_url": null
         },
@@ -353,7 +347,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -820,7 +814,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -1294,7 +1288,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -1755,7 +1749,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -1935,21 +1929,7 @@
     "escaped_name_search": {
         "schemaVersion": "1.9",
         "name": "products",
-        "data": [
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
-            }
-        ],
+        "data": [],
         "columns": [
             {
                 "key": "name",
@@ -2089,9 +2069,9 @@
         ],
         "pagination": {
             "current_page": 1,
-            "from": 1,
-            "to": 1,
-            "total": 1,
+            "from": null,
+            "to": null,
+            "total": 0,
             "per_page": 5,
             "last_page": 1,
             "links": [
@@ -2216,7 +2196,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -2604,9 +2584,9 @@
             "current_page": 2,
             "from": 6,
             "to": 10,
-            "total": 16,
+            "total": 15,
             "per_page": 5,
-            "last_page": 4,
+            "last_page": 3,
             "links": [
                 {
                     "url": "http://localhost/products?products_sort=-price&products_page=1",
@@ -2633,12 +2613,6 @@
                     "active": false
                 },
                 {
-                    "url": "http://localhost/products?products_sort=-price&products_page=4",
-                    "label": "4",
-                    "page": 4,
-                    "active": false
-                },
-                {
                     "url": "http://localhost/products?products_sort=-price&products_page=3",
                     "label": "Next &raquo;",
                     "page": 3,
@@ -2646,7 +2620,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=-price&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=-price&products_page=4",
+            "last_page_url": "http://localhost/products?products_sort=-price&products_page=3",
             "next_page_url": "http://localhost/products?products_sort=-price&products_page=3",
             "prev_page_url": "http://localhost/products?products_sort=-price&products_page=1"
         },
@@ -2747,7 +2721,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -3135,9 +3109,9 @@
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 16,
+            "total": 15,
             "per_page": 5,
-            "last_page": 4,
+            "last_page": 3,
             "links": [
                 {
                     "url": null,
@@ -3164,12 +3138,6 @@
                     "active": false
                 },
                 {
-                    "url": "http://localhost/products?products_sort=-category&products_page=4",
-                    "label": "4",
-                    "page": 4,
-                    "active": false
-                },
-                {
                     "url": "http://localhost/products?products_sort=-category&products_page=2",
                     "label": "Next &raquo;",
                     "page": 2,
@@ -3177,7 +3145,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=-category&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=-category&products_page=4",
+            "last_page_url": "http://localhost/products?products_sort=-category&products_page=3",
             "next_page_url": "http://localhost/products?products_sort=-category&products_page=2",
             "prev_page_url": null
         },
@@ -3278,7 +3246,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -3666,9 +3634,9 @@
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 16,
+            "total": 15,
             "per_page": 5,
-            "last_page": 4,
+            "last_page": 3,
             "links": [
                 {
                     "url": null,
@@ -3695,12 +3663,6 @@
                     "active": false
                 },
                 {
-                    "url": "http://localhost/products?products_sort=password&products_page=4",
-                    "label": "4",
-                    "page": 4,
-                    "active": false
-                },
-                {
                     "url": "http://localhost/products?products_sort=password&products_page=2",
                     "label": "Next &raquo;",
                     "page": 2,
@@ -3708,7 +3670,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=password&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=password&products_page=4",
+            "last_page_url": "http://localhost/products?products_sort=password&products_page=3",
             "next_page_url": "http://localhost/products?products_sort=password&products_page=2",
             "prev_page_url": null
         },
@@ -3809,7 +3771,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -4270,7 +4232,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -4731,7 +4693,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -5192,7 +5154,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -5666,7 +5628,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -6127,7 +6089,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -6574,7 +6536,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -7048,7 +7010,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -7423,19 +7385,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -7578,8 +7527,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 16,
-            "total": 16,
+            "to": 15,
+            "total": 15,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -7704,7 +7653,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -11521,19 +11470,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -11676,8 +11612,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 16,
-            "total": 16,
+            "to": 15,
+            "total": 15,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -11802,7 +11738,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -12276,7 +12212,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -12737,7 +12673,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -13224,7 +13160,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -13698,7 +13634,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -13878,21 +13814,7 @@
     "overlap_with_an_end_column": {
         "schemaVersion": "1.9",
         "name": "products",
-        "data": [
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
-            }
-        ],
+        "data": [],
         "columns": [
             {
                 "key": "name",
@@ -14032,9 +13954,9 @@
         ],
         "pagination": {
             "current_page": 1,
-            "from": 1,
-            "to": 1,
-            "total": 1,
+            "from": null,
+            "to": null,
+            "total": 0,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -14159,7 +14081,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -14724,7 +14646,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -14969,19 +14891,6 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "__key": 10
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -15124,8 +15033,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 6,
-            "total": 6,
+            "to": 5,
+            "total": 5,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -15250,7 +15159,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -15625,19 +15534,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -15780,8 +15676,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 16,
-            "total": 16,
+            "to": 15,
+            "total": 15,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -15906,7 +15802,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -16393,7 +16289,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -16958,7 +16854,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -17229,19 +17125,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -17384,8 +17267,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 8,
-            "total": 8,
+            "to": 7,
+            "total": 7,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -17510,7 +17393,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -18010,7 +17893,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -18229,19 +18112,6 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "__key": 10
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -18384,8 +18254,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 4,
-            "total": 4,
+            "to": 3,
+            "total": 3,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -18510,7 +18380,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -19023,7 +18893,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -19333,19 +19203,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -19488,8 +19345,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 11,
-            "total": 11,
+            "to": 10,
+            "total": 10,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -19614,7 +19471,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -19807,19 +19664,6 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "__key": 6
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -19962,8 +19806,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 2,
-            "total": 2,
+            "to": 1,
+            "total": 1,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -20088,7 +19932,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -20575,7 +20419,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -20924,19 +20768,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -21079,8 +20910,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 14,
-            "total": 14,
+            "to": 13,
+            "total": 13,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -21205,7 +21036,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -21731,7 +21562,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -21976,19 +21807,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -22131,8 +21949,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 6,
-            "total": 6,
+            "to": 5,
+            "total": 5,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -22257,7 +22075,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -22744,7 +22562,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -23270,7 +23088,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -23541,19 +23359,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -23696,8 +23501,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 8,
-            "total": 8,
+            "to": 7,
+            "total": 7,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -23822,7 +23627,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -24387,7 +24192,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -24874,7 +24679,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -25374,7 +25179,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -25835,7 +25640,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -26210,19 +26015,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -26365,8 +26157,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 16,
-            "total": 16,
+            "to": 15,
+            "total": 15,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -26491,7 +26283,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {
@@ -26866,19 +26658,6 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "__key": 2
-            },
-            {
-                "id": 7,
-                "name": "Tom &amp; Jerry &quot;mug&quot; &lt;set&gt;",
-                "sku": "MG-130",
-                "category": "kitchen",
-                "price": "€ 12,99",
-                "stock": 30,
-                "active": 1,
-                "released_on": "2025-12-31",
-                "starts_at": "2026-09-30 10:00:00",
-                "ends_at": "2026-10-09 10:00:00",
-                "__key": 7
             }
         ],
         "columns": [
@@ -27021,8 +26800,8 @@
         "pagination": {
             "current_page": 1,
             "from": 1,
-            "to": 16,
-            "total": 16,
+            "to": 15,
+            "total": 15,
             "per_page": 25,
             "last_page": 1,
             "links": [
@@ -27147,7 +26926,7 @@
                 "label": "Released",
                 "options": [],
                 "optionList": [],
-                "value": "2000-01-01..",
+                "value": "2026-01-01..",
                 "type": "date_range",
                 "presets": [
                     {

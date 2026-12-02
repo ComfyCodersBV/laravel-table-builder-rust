@@ -73,7 +73,7 @@ foreach ($scenarios as $name => $query) {
         ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status')
         ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false)
         ->dateFilter('released_on')
-        ->dateRangeFilter('released', column: 'released_on', defaultFrom: '2000-01-01', presets: ['this_month'])
+        ->dateRangeFilter('released', column: 'released_on', defaultFrom: '2026-01-01', presets: ['this_month'])
         ->dateFilter('starts_on', column: 'starts_at', timezone: 'Europe/Amsterdam')
         ->dateRangeFilter('starts', column: 'starts_at', timezone: 'Europe/Amsterdam', presets: ['today', 'this_week', 'next_week'])
         ->dateRangeFilter('scheduled', column: 'starts_at', presets: ['today', 'upcoming', 'past', 'this_month'])
