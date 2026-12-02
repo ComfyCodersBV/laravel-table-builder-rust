@@ -1,14 +1,77 @@
 use std::sync::Arc;
 
-use laravel::db::{Builder, col};
+use laravel::db::{self, Builder, Condition, col};
 use laravel::str::Str;
 use serde_json::{Map, Value, json};
 
 type Callback = Arc<dyn Fn(Builder, &str) -> Builder + Send + Sync>;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ValueType {
+    Text,
+    Integer,
+    Boolean,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OptionValue {
+    text: String,
+    value_type: ValueType,
+}
+
+impl From<&str> for OptionValue {
+    fn from(text: &str) -> Self {
+        Self {
+            text: text.to_owned(),
+            value_type: ValueType::Text,
+        }
+    }
+}
+
+impl From<String> for OptionValue {
+    fn from(text: String) -> Self {
+        Self {
+            text,
+            value_type: ValueType::Text,
+        }
+    }
+}
+
+impl From<&String> for OptionValue {
+    fn from(text: &String) -> Self {
+        Self::from(text.as_str())
+    }
+}
+
+impl From<bool> for OptionValue {
+    fn from(value: bool) -> Self {
+        Self {
+            text: if value { "1" } else { "0" }.to_owned(),
+            value_type: ValueType::Boolean,
+        }
+    }
+}
+
+macro_rules! integer_option_values {
+    ($($integer:ty),*) => {
+        $(
+            impl From<$integer> for OptionValue {
+                fn from(value: $integer) -> Self {
+                    Self {
+                        text: value.to_string(),
+                        value_type: ValueType::Integer,
+                    }
+                }
+            }
+        )*
+    };
+}
+
+integer_option_values!(i8, i16, i32, i64, u8, u16, u32);
+
 #[derive(Clone)]
 enum Kind {
-    Select(Vec<(String, String)>, Option<Callback>),
+    Select(Vec<(String, String)>, ValueType, Option<Callback>),
     Text,
 }
 
@@ -39,10 +102,12 @@ impl Filter {
 
     pub fn select<K, L>(key: impl Into<String>, options: impl IntoIterator<Item = (K, L)>) -> Self
     where
-        K: Into<String>,
+        K: Into<OptionValue>,
         L: Into<String>,
     {
-        Self::new(key, Kind::Select(collect(options), None), true)
+        let (options, value_type) = collect(options);
+
+        Self::new(key, Kind::Select(options, value_type, None), true)
     }
 
     pub fn text(key: impl Into<String>) -> Self {
@@ -55,12 +120,14 @@ impl Filter {
         callback: impl Fn(Builder, &str) -> Builder + Send + Sync + 'static,
     ) -> Self
     where
-        K: Into<String>,
+        K: Into<OptionValue>,
         L: Into<String>,
     {
+        let (options, value_type) = collect(options);
+
         Self::new(
             key,
-            Kind::Select(collect(options), Some(Arc::new(callback))),
+            Kind::Select(options, value_type, Some(Arc::new(callback))),
             true,
         )
     }
@@ -96,7 +163,7 @@ impl Filter {
     }
 
     fn options(&self) -> Vec<(String, String)> {
-        let Kind::Select(options, _) = &self.kind else {
+        let Kind::Select(options, ..) = &self.kind else {
             return Vec::new();
         };
 
@@ -144,10 +211,36 @@ impl Filter {
 
     pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
         match &self.kind {
-            Kind::Select(_, None) => query.filter(col(&self.key).eq(value)),
-            Kind::Select(_, Some(callback)) => callback(query, value),
+            Kind::Select(_, value_type, None) => query.filter(self.equals(*value_type, value)),
+            Kind::Select(_, _, Some(callback)) => callback(query, value),
             Kind::Text => query.filter(col(&self.key).contains(value)),
         }
+    }
+}
+
+impl Filter {
+    fn equals(&self, value_type: ValueType, value: &str) -> Condition {
+        let column = col(&self.key);
+
+        let condition = match value_type {
+            ValueType::Text => Some(column.eq(value)),
+            ValueType::Integer => value
+                .trim()
+                .parse::<i64>()
+                .ok()
+                .map(|number| column.eq(number)),
+            ValueType::Boolean => boolean(value).map(|flag| column.eq(flag)),
+        };
+
+        condition.unwrap_or_else(|| db::any(Vec::<Condition>::new()))
+    }
+}
+
+fn boolean(value: &str) -> Option<bool> {
+    match value.trim().to_ascii_lowercase().as_str() {
+        "1" | "true" => Some(true),
+        "0" | "false" => Some(false),
+        _ => None,
     }
 }
 
@@ -159,11 +252,65 @@ pub(crate) fn php_object(map: Map<String, Value>) -> Value {
     Value::Object(map)
 }
 
-fn collect<K: Into<String>, L: Into<String>>(
+fn collect<K: Into<OptionValue>, L: Into<String>>(
     options: impl IntoIterator<Item = (K, L)>,
-) -> Vec<(String, String)> {
-    options
+) -> (Vec<(String, String)>, ValueType) {
+    let options: Vec<(OptionValue, String)> = options
         .into_iter()
         .map(|(value, label)| (value.into(), label.into()))
-        .collect()
+        .collect();
+
+    let value_types = || options.iter().map(|(value, _)| value.value_type);
+
+    let value_type =
+        if options.is_empty() || value_types().any(|value_type| value_type == ValueType::Text) {
+            ValueType::Text
+        } else if value_types().all(|value_type| value_type == ValueType::Boolean) {
+            ValueType::Boolean
+        } else {
+            ValueType::Integer
+        };
+
+    let options = options
+        .into_iter()
+        .map(|(value, label)| (value.text, label))
+        .collect();
+
+    (options, value_type)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Filter, ValueType, boolean};
+
+    fn value_type(filter: &Filter) -> ValueType {
+        let super::Kind::Select(_, value_type, _) = &filter.kind else {
+            panic!("not a select filter");
+        };
+
+        *value_type
+    }
+
+    #[test]
+    fn it_infers_the_bound_type_from_the_option_keys() {
+        assert_eq!(
+            value_type(&Filter::select("category", [("office", "Office")])),
+            ValueType::Text
+        );
+        assert_eq!(
+            value_type(&Filter::select("active", [(1, "Yes"), (0, "No")])),
+            ValueType::Integer
+        );
+        assert_eq!(
+            value_type(&Filter::select("active", [(true, "Yes"), (false, "No")])),
+            ValueType::Boolean
+        );
+    }
+
+    #[test]
+    fn it_reads_boolean_values_like_postgres_does() {
+        assert_eq!(boolean("1"), Some(true));
+        assert_eq!(boolean("FALSE"), Some(false));
+        assert_eq!(boolean("yes"), None);
+    }
 }
