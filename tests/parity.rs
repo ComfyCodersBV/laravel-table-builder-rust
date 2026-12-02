@@ -121,6 +121,29 @@ async fn normalize_export_url(
     props["export"]["url"] = without_signature(&url);
 }
 
+async fn normalize_reorder_url(
+    app: &Application,
+    side: &str,
+    location: &str,
+    props: &mut Value,
+    report: &mut Vec<String>,
+) {
+    let Some(url) = props["reorder"]["url"].as_str().map(str::to_owned) else {
+        report.push(format!("{location}.reorder.url: {side} sent no url"));
+        return;
+    };
+
+    let state = signature_state(app, &url).await;
+
+    if state != "valid" {
+        report.push(format!(
+            "{location}.reorder.url: {side} signature is {state}: {url}"
+        ));
+    }
+
+    props["reorder"]["url"] = without_signature(&url);
+}
+
 async fn normalize_signed_urls(
     app: &Application,
     side: &str,
@@ -129,6 +152,7 @@ async fn normalize_signed_urls(
     report: &mut Vec<String>,
 ) {
     normalize_export_url(app, side, location, props, report).await;
+    normalize_reorder_url(app, side, location, props, report).await;
 
     let Some(actions) = props["bulkActions"].as_array_mut() else {
         return;

@@ -45,19 +45,25 @@ pub fn app() -> Application {
                     .table::<tables::GuardedProductsTable>()
                     .table::<tables::SkuProductsTable>()
                     .table::<tables::ExportProductsTable>()
-                    .table::<tables::SelectedColumnsExportTable>(),
+                    .table::<tables::SelectedColumnsExportTable>()
+                    .table::<tables::OfficeReorderTable>()
+                    .table::<tables::GuardedReorderTable>(),
             );
         })
         .with_routing(|routing, _| {
             routing.routes(|route| {
                 route.get("/products", products);
                 route.get("/table/bulk-action", signature);
+                route.get("/table/reorder", signature);
                 route.get("/category-products/{category}", tables::category_products);
                 route.get("/guarded-products", tables::guarded_products);
                 route.get("/export-products", tables::export_products);
                 route.get("/sku-products", tables::sku_products);
                 route.get("/unregistered-products", tables::unregistered_products);
                 route.post("/unguarded/bulk-action", tables::unguarded_bulk_action);
+                route.get("/office-reorder", tables::office_reorder);
+                route.get("/guarded-reorder", tables::guarded_reorder);
+                route.post("/unguarded/reorder", tables::unguarded_reorder);
             });
         })
         .create()
@@ -70,7 +76,7 @@ async fn seed() -> Result<()> {
 
     for product in products {
         db::query!(
-            "INSERT INTO products (id, name, sku, category, price, stock, active, released_on, starts_at, ends_at, ends_on) VALUES ({product.id}, {product.name}, {product.sku}, {product.category}, {product.price}, {product.stock}, {product.active}, {product.released_on}, {product.starts_at}, {product.ends_at}, {product.ends_on})"
+            "INSERT INTO products (id, name, sku, category, price, stock, active, released_on, starts_at, ends_at, ends_on, sort_order) VALUES ({product.id}, {product.name}, {product.sku}, {product.category}, {product.price}, {product.stock}, {product.active}, {product.released_on}, {product.starts_at}, {product.ends_at}, {product.ends_on}, {product.sort_order})"
         )
         .insert()
         .await?;

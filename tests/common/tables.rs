@@ -6,7 +6,8 @@ use laravel::db::{self, col};
 use laravel::http::{Json, Request, Response};
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
-    BulkAction, BulkSelection, Column, Export, Filter, Table, TableDefinition, bulk_action,
+    BulkAction, BulkSelection, Column, Export, Filter, Reorder, Table, TableDefinition,
+    bulk_action, reorder,
 };
 
 use super::Product;
@@ -15,6 +16,7 @@ pub static RECORDED_CALLS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
 pub const PURGE_PERMISSION: &str = "products.purge";
 pub const EXPORT_PERMISSION: &str = "products.export";
+pub const REORDER_PERMISSION: &str = "products.reorder";
 
 pub struct CategoryProductsTable {
     pub category: String,
@@ -113,6 +115,7 @@ impl TableDefinition for SkuProductsTable {
             .name("sku_products")
             .row_key("sku")
             .column(Column::new("name"))
+            .reorderable(Reorder::new())
             .bulk_action(BulkAction::new("Delete").each(|product: Product, _| delete(product.id))))
     }
 
@@ -211,6 +214,56 @@ impl TableDefinition for SelectedColumnsExportTable {
     }
 }
 
+pub struct OfficeReorderTable;
+
+impl TableDefinition for OfficeReorderTable {
+    type Row = Product;
+
+    const NAME: &'static str = "OfficeReorderTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(
+            Table::for_query(db::table("products").filter(col("category").eq("office")))
+                .name("office_products")
+                .column(Column::new("name"))
+                .default_sort("sort_order")
+                .reorderable(Reorder::new()),
+        )
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub struct GuardedReorderTable;
+
+impl TableDefinition for GuardedReorderTable {
+    type Row = Product;
+
+    const NAME: &'static str = "GuardedReorderTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        let may_reorder = request.header("x-permission") == Some(REORDER_PERMISSION);
+
+        Ok(Table::for_query(db::table("products"))
+            .name("guarded_reorder")
+            .column(Column::new("name").sortable())
+            .default_sort_desc("name")
+            .reorderable(Reorder::new().authorize(may_reorder)))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
 pub struct UnregisteredProductsTable;
 
 impl TableDefinition for UnregisteredProductsTable {
@@ -241,6 +294,18 @@ pub async fn category_products(request: Request) -> laravel::Result<Json<Value>>
 
 pub async fn export_products(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(ExportProductsTable.render(&request).await?))
+}
+
+pub async fn office_reorder(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(OfficeReorderTable.render(&request).await?))
+}
+
+pub async fn guarded_reorder(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(GuardedReorderTable.render(&request).await?))
+}
+
+pub async fn unguarded_reorder(request: Request) -> laravel::Result<Response> {
+    reorder(request).await
 }
 
 pub async fn guarded_products(request: Request) -> laravel::Result<Json<Value>> {

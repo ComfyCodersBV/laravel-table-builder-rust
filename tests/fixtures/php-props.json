@@ -15,6 +15,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -29,6 +30,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -43,6 +45,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -57,6 +60,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -71,6 +75,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             }
         ],
@@ -1077,7 +1082,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -1131,6 +1140,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             }
         ],
@@ -1788,7 +1798,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -1842,6 +1856,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -1856,6 +1871,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             }
         ],
@@ -2582,7 +2598,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -2636,6 +2656,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             }
         ],
@@ -3287,7 +3308,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -3341,6 +3366,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -3990,7 +4016,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -4044,6 +4074,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -4058,6 +4089,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -4072,6 +4104,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -4086,6 +4119,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -4100,6 +4134,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             }
         ],
@@ -5091,7 +5126,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -5145,6 +5184,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -5159,6 +5199,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -5173,6 +5214,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -5187,6 +5229,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -5201,6 +5244,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             }
         ],
@@ -6207,7 +6251,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -6261,6 +6309,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -6275,6 +6324,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -6289,6 +6339,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -6303,6 +6354,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -6317,6 +6369,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             }
         ],
@@ -7323,7 +7376,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -7377,6 +7434,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             }
         ],
@@ -8012,7 +8070,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -8066,6 +8128,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             }
         ],
@@ -8701,7 +8764,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -8755,6 +8822,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             }
         ],
@@ -9406,7 +9474,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -9460,6 +9532,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -9474,6 +9547,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             }
         ],
@@ -10188,7 +10262,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -10242,6 +10320,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             }
         ],
@@ -10904,7 +10983,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -11502,7 +11585,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -11556,6 +11643,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -11570,6 +11658,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -12296,7 +12385,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -12350,6 +12443,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -12364,6 +12458,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -12378,6 +12473,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -12392,6 +12488,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -12406,6 +12503,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -12420,6 +12518,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -12434,6 +12533,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -12448,6 +12548,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -12462,6 +12563,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -12476,6 +12578,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -12490,6 +12593,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -12504,6 +12608,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -12518,6 +12623,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -12532,6 +12638,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -12546,6 +12653,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -14356,7 +14464,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -14410,6 +14522,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -14424,6 +14537,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -14438,6 +14552,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -14452,6 +14567,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -14466,6 +14582,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -14480,6 +14597,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -14494,6 +14612,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -14508,6 +14627,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -15704,7 +15824,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -15758,6 +15882,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -15772,6 +15897,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -15786,6 +15912,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -15800,6 +15927,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -15814,6 +15942,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             }
         ],
@@ -16766,7 +16895,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -16820,6 +16953,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -16834,6 +16968,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -16848,6 +16983,7 @@
                 "starts_at": null,
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 5,
                 "__key": 5
             },
             {
@@ -16862,6 +16998,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -16876,6 +17013,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -16890,6 +17028,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -16904,6 +17043,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -18092,7 +18232,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -18146,6 +18290,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -18160,6 +18305,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -18174,6 +18320,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -18188,6 +18335,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -18202,6 +18350,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -18216,6 +18365,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             }
         ],
@@ -19246,7 +19396,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -19300,6 +19454,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -19314,6 +19469,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -19328,6 +19484,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -19342,6 +19499,7 @@
                 "starts_at": null,
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 5,
                 "__key": 5
             },
             {
@@ -19356,6 +19514,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -19370,6 +19529,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -19384,6 +19544,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -19398,6 +19559,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -19412,6 +19574,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -19426,6 +19589,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -19440,6 +19604,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -19454,6 +19619,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -19468,6 +19634,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -19482,6 +19649,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -19496,6 +19664,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -19510,6 +19679,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -21409,7 +21579,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -21463,6 +21637,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -21477,6 +21652,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -21491,6 +21667,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -21505,6 +21682,7 @@
                 "starts_at": null,
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 5,
                 "__key": 5
             },
             {
@@ -21519,6 +21697,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -21533,6 +21712,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -21547,6 +21727,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -21561,6 +21742,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -21575,6 +21757,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -21589,6 +21772,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -21603,6 +21787,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -21617,6 +21802,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -21631,6 +21817,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -21645,6 +21832,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -21659,6 +21847,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -21673,6 +21862,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -23572,7 +23762,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -23626,6 +23820,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -23640,6 +23835,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -23654,6 +23850,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -23668,6 +23865,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -23682,6 +23880,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -23696,6 +23895,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -23710,6 +23910,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -23724,6 +23925,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -23738,6 +23940,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -23752,6 +23955,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -23766,6 +23970,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -23780,6 +23985,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -23794,6 +24000,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -23808,6 +24015,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -23822,6 +24030,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -25632,7 +25841,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -25686,6 +25899,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -25700,6 +25914,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             }
         ],
@@ -26410,7 +26625,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -26464,6 +26683,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             }
         ],
@@ -27115,7 +27335,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -27169,6 +27393,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -27183,6 +27408,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -27197,6 +27423,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -27998,7 +28225,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -28052,6 +28283,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -28066,6 +28298,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             }
         ],
@@ -28792,7 +29025,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -28846,6 +29083,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -29495,7 +29733,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -29549,6 +29791,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -29563,6 +29806,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -29577,6 +29821,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -29591,6 +29836,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -29605,6 +29851,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -29619,6 +29866,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -29633,6 +29881,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -29647,6 +29896,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -30843,7 +31093,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -30897,6 +31151,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -30911,6 +31166,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -30925,6 +31181,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -30939,6 +31196,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -30953,6 +31211,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -30967,6 +31226,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -32050,7 +32310,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -32104,6 +32368,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -32118,6 +32383,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -32132,6 +32398,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -32146,6 +32413,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -32160,6 +32428,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -32174,6 +32443,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -32188,6 +32458,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -32202,6 +32473,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -32216,6 +32488,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -32230,6 +32503,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -32244,6 +32518,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -32258,6 +32533,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -32272,6 +32548,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -32286,6 +32563,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -32300,6 +32578,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -34110,7 +34389,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -34164,6 +34447,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -34178,6 +34462,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -34192,6 +34477,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -35009,7 +35295,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -35063,6 +35353,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -35077,6 +35368,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -35091,6 +35383,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -35105,6 +35398,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -35119,6 +35413,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -35133,6 +35428,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -35147,6 +35443,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -35161,6 +35458,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -36357,7 +36655,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -36411,6 +36713,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -36425,6 +36728,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -36439,6 +36743,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -36453,6 +36758,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -36467,6 +36773,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -36481,6 +36788,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -36495,6 +36803,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -36509,6 +36818,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -37774,7 +38084,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -37828,6 +38142,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -37842,6 +38157,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -37856,6 +38172,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -37870,6 +38187,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -38762,7 +39080,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -38816,6 +39138,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -38830,6 +39153,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -38844,6 +39168,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -38858,6 +39183,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -39748,7 +40074,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -39802,6 +40132,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -39816,6 +40147,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -39830,6 +40162,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -39844,6 +40177,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -39858,6 +40192,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -40828,7 +41163,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -40882,6 +41221,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -40896,6 +41236,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -40910,6 +41251,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -40924,6 +41266,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -40938,6 +41281,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -40952,6 +41296,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -40966,6 +41311,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -40980,6 +41326,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -40994,6 +41341,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -41008,6 +41356,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -41022,6 +41371,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -42515,7 +42865,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -42569,6 +42923,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -42583,6 +42938,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -43334,7 +43690,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -43388,6 +43748,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -43402,6 +43763,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -43416,6 +43778,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             }
         ],
@@ -44218,7 +44581,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -44272,6 +44639,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -44286,6 +44654,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -44300,6 +44669,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -44314,6 +44684,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -44328,6 +44699,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -44342,6 +44714,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -44356,6 +44729,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -44370,6 +44744,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -44384,6 +44759,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -44398,6 +44774,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -44412,6 +44789,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -44426,6 +44804,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -44440,6 +44819,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -44454,6 +44834,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -46189,7 +46570,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -46243,6 +46628,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -46257,6 +46643,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -46271,6 +46658,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -46285,6 +46673,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -46299,6 +46688,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -46313,6 +46703,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -47374,7 +47765,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -47428,6 +47823,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -47442,6 +47838,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -47456,6 +47853,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -47470,6 +47868,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -47484,6 +47883,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -47498,6 +47898,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -48570,7 +48971,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -48624,6 +49029,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -48638,6 +49044,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -48652,6 +49059,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -49469,7 +49877,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -49523,6 +49935,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -49537,6 +49950,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -49551,6 +49965,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -49565,6 +49980,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -49579,6 +49995,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -49593,6 +50010,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             }
         ],
@@ -50623,7 +51041,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -50677,6 +51099,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -50691,6 +51114,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -50705,6 +51129,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -50719,6 +51144,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -50733,6 +51159,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -50747,6 +51174,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -50761,6 +51189,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -50775,6 +51204,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -52040,7 +52470,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -52094,6 +52528,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -52108,6 +52543,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -52122,6 +52558,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -52136,6 +52573,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -52150,6 +52588,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -52164,6 +52603,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -52178,6 +52618,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -52192,6 +52633,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -52206,6 +52648,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -53508,7 +53951,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -53562,6 +54009,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -53576,6 +54024,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -53590,6 +54039,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -54391,7 +54841,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -54445,6 +54899,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -54459,6 +54914,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -54473,6 +54929,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -54487,6 +54944,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -55379,7 +55837,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -55433,6 +55895,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             }
         ],
@@ -56071,7 +56534,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -56125,6 +56592,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -56139,6 +56607,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -56153,6 +56622,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -56167,6 +56637,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -56181,6 +56652,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -56195,6 +56667,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -56209,6 +56682,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -56223,6 +56697,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -56237,6 +56712,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -56251,6 +56727,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -56265,6 +56742,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -56279,6 +56757,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -56293,6 +56772,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -56307,6 +56787,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -56321,6 +56802,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -58131,7 +58613,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -58185,6 +58671,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -58199,6 +58686,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -58213,6 +58701,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -58227,6 +58716,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -58241,6 +58731,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -58255,6 +58746,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -58269,6 +58761,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -58283,6 +58776,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -58297,6 +58791,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -58311,6 +58806,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -58325,6 +58821,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -58339,6 +58836,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -58353,6 +58851,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -58367,6 +58866,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -58381,6 +58881,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -60191,7 +60692,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -60245,6 +60750,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -60259,6 +60765,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -60273,6 +60780,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -60287,6 +60795,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -60301,6 +60810,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -60315,6 +60825,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -60329,6 +60840,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -60343,6 +60855,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -61539,7 +62052,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -61593,6 +62110,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -61607,6 +62125,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -61621,6 +62140,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -61635,6 +62155,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -62527,7 +63048,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -62581,6 +63106,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -62595,6 +63121,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -62609,6 +63136,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             }
         ],
@@ -63410,7 +63938,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -63464,6 +63996,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -63478,6 +64011,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -63492,6 +64026,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             }
         ],
@@ -64296,7 +64831,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -64350,6 +64889,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -64364,6 +64904,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -64378,6 +64919,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -64392,6 +64934,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -64406,6 +64949,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -64420,6 +64964,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             }
         ],
@@ -65450,7 +65995,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -65504,6 +66053,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -65518,6 +66068,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -65532,6 +66083,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -65546,6 +66098,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -65560,6 +66113,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -65574,6 +66128,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -65588,6 +66143,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -65602,6 +66158,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -65616,6 +66173,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -66956,7 +67514,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -67010,6 +67572,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             }
         ],
@@ -67648,7 +68211,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -67702,6 +68269,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -67716,6 +68284,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -67730,6 +68299,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -67744,6 +68314,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -67758,6 +68329,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -67772,6 +68344,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -67786,6 +68359,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -67800,6 +68374,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -67814,6 +68389,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -67828,6 +68404,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -67842,6 +68419,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -67856,6 +68434,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -67870,6 +68449,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -69487,7 +70067,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -69541,6 +70125,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -69555,6 +70140,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -69569,6 +70155,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -69583,6 +70170,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -69597,6 +70185,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -69611,6 +70200,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -69625,6 +70215,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -69639,6 +70230,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -69653,6 +70245,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -70993,7 +71586,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -71047,6 +71644,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             }
         ],
@@ -71685,7 +72283,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -71739,6 +72341,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             }
         ],
@@ -72374,7 +72977,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -72428,6 +73035,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -72442,6 +73050,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -72456,6 +73065,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -73283,7 +73893,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -73337,6 +73951,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -73351,6 +73966,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -73365,6 +73981,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -74198,7 +74815,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -74252,6 +74873,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -74266,6 +74888,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -74280,6 +74903,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -74294,6 +74918,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -74308,6 +74933,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             }
         ],
@@ -75275,7 +75901,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -75329,6 +75959,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -75343,6 +75974,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -75357,6 +75989,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -75371,6 +76004,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -75385,6 +76019,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             }
         ],
@@ -76364,7 +76999,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -76962,7 +77601,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -77016,6 +77659,7 @@
                 "starts_at": "2026-10-18 23:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 13,
                 "__key": 13
             },
             {
@@ -77030,6 +77674,7 @@
                 "starts_at": null,
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
+                "sort_order": 16,
                 "__key": 16
             },
             {
@@ -77044,6 +77689,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -77058,6 +77704,7 @@
                 "starts_at": "2026-08-31 23:59:59",
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
+                "sort_order": 14,
                 "__key": 14
             },
             {
@@ -77072,6 +77719,7 @@
                 "starts_at": "2026-10-25 22:30:00",
                 "ends_at": null,
                 "ends_on": null,
+                "sort_order": 3,
                 "__key": 3
             },
             {
@@ -77086,6 +77734,7 @@
                 "starts_at": "2026-10-11 22:00:00",
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
+                "sort_order": 11,
                 "__key": 11
             },
             {
@@ -77100,6 +77749,7 @@
                 "starts_at": "2026-10-25 23:30:00",
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
+                "sort_order": 4,
                 "__key": 4
             },
             {
@@ -77114,6 +77764,7 @@
                 "starts_at": "2026-10-10 22:30:00",
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
+                "sort_order": 9,
                 "__key": 9
             },
             {
@@ -77128,6 +77779,7 @@
                 "starts_at": "2026-12-31 23:30:00",
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
+                "sort_order": 12,
                 "__key": 12
             },
             {
@@ -77142,6 +77794,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -77156,6 +77809,7 @@
                 "starts_at": "2026-10-11 21:59:00",
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
+                "sort_order": 10,
                 "__key": 10
             },
             {
@@ -77170,6 +77824,7 @@
                 "starts_at": "2026-10-18 21:30:00",
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
+                "sort_order": 1,
                 "__key": 1
             },
             {
@@ -77184,6 +77839,7 @@
                 "starts_at": "2026-10-19 08:00:00",
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
+                "sort_order": 15,
                 "__key": 15
             },
             {
@@ -77198,6 +77854,7 @@
                 "starts_at": "2026-10-18 22:30:00",
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
+                "sort_order": 2,
                 "__key": 2
             },
             {
@@ -77212,6 +77869,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -79022,7 +79680,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",
@@ -79076,6 +79738,7 @@
                 "starts_at": "2026-09-28 10:00:00",
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
+                "sort_order": 6,
                 "__key": 6
             },
             {
@@ -79090,6 +79753,7 @@
                 "starts_at": "2026-11-03 09:00:00",
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
+                "sort_order": 8,
                 "__key": 8
             },
             {
@@ -79104,6 +79768,7 @@
                 "starts_at": "2026-09-30 10:00:00",
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
+                "sort_order": 7,
                 "__key": 7
             }
         ],
@@ -79931,7 +80596,11 @@
             "filteredDescription": null
         },
         "rowKey": "id",
-        "reorder": null,
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
         "queryKeys": {
             "sort": "products_sort",
             "filter": "products_filter",

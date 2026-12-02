@@ -69,10 +69,11 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Row actions with per row visibility, disabled states, confirmations, icons, downloads and new tabs
 - Bulk actions over selected rows or every row matching the filters, on a signed endpoint with per action authorization, confirmations and choices
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
+- Reordering rows by dragging, on a signed endpoint that stores the new positions
 - Column visibility from the query string
 - English translations
 
-Not yet ported: reorder, model queries and relation columns, layout, polling, density and the empty state.
+Not yet ported: model queries and relation columns, layout, polling, density and the empty state.
 
 ### Date filters
 
@@ -310,7 +311,7 @@ Application::configure()
 - `bulk_actions_always_visible(true)` keeps the bulk actions bar visible without a selection.
 - A definition that needs data, such as the category a page shows, returns it from `signed_parameters` and reads it back in `from_signed_parameters`. The parameters are part of the signed url, so a user cannot swap them.
 - `TableBuilderServiceProvider::new().signature_ttl(Duration)` changes how long a url stays valid, 720 minutes by default. `signatures_never_expire()` signs urls without an expiry.
-- `without_routes()` leaves the routes to you, for example to add your own middleware. Register `tranquil_tools_table_builder::bulk_action` as a `POST` route in the `web` group with `ValidateSignature`, and `tranquil_tools_table_builder::export` as a `GET` route in the `web` group without it (see [CSV export](#csv-export)).
+- `without_routes()` leaves the routes to you, for example to add your own middleware. Register `tranquil_tools_table_builder::bulk_action` and `tranquil_tools_table_builder::reorder` as `POST` routes in the `web` group with `ValidateSignature`, and `tranquil_tools_table_builder::export` as a `GET` route in the `web` group without it (see [CSV export](#csv-export)).
 - `render` returns `Error::Definition` for a table with bulk actions that is not rendered through `TableDefinition::render`, or whose definition is not registered with the provider. The provider fails to boot when two definitions share a `NAME`.
 
 #### Security model
@@ -385,6 +386,53 @@ impl TableDefinition for ProductsTable {
 - **The server rebuilds the table:** as for bulk actions, the endpoint rebuilds the table from the signed name and parameters for the user who asks. The table state in the url can only narrow or sort the definition's query, never leave it.
 - **Authorization:** `Export::authorize` takes the outcome of your policy or permission check. An unauthorized export is left out of the props and refused with `403`, also for a url copied from another user's page. A table without an export gets `404`.
 
+### Reordering
+
+`Table::reorderable` lets the user drag rows into a new order. The renderer posts the key of the dragged row and the key of the row it was dropped on to a signed url, and the endpoint stores the new positions in a column of the table's query. The url is signed for the table definition, so the table needs a `TableDefinition` registered with the `TableBuilderServiceProvider`, as for bulk actions:
+
+```rust
+use laravel::db;
+use tranquil_tools_table_builder::{Column, Reorder, Table, TableDefinition};
+
+impl TableDefinition for ProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        let user = request.user::<User>().await?;
+        let may_reorder = user.as_ref().is_some_and(ProductPolicy::reorder);
+
+        Ok(Table::for_query(db::table("products"))
+            .name("products")
+            .column(Column::new("sort_order").label("Position").sortable())
+            .column(Column::new("name").label("Name"))
+            .default_sort("sort_order")
+            .reorderable(Reorder::new().authorize(may_reorder)))
+    }
+
+    // from_signed_parameters as above
+}
+```
+
+- The provider registers `POST /table/reorder` in the `web` group. The props send `reorder` as `{"column": "sort_order", "key": "id", "url": "…"}`, or `null` when the table is not reorderable or reordering is not authorized.
+- `Reorder::new()` stores the positions in `sort_order`. `column` picks another integer column. `key` in the props is the table's `row_key`.
+- The renderer only shows the drag handles while the table is sorted on the reorder column or not sorted at all, so sort the table on that column by default.
+- The endpoint takes `id`, the key of the moved row, and `to`, the key of the row it is dropped on. The moved row takes the place of that row, and every row of the table's query is numbered `1`, `2`, `3` and on in its new order. Only rows whose position changes are written. A decimal column, which this crate reads as neither an integer nor a float on MySQL, is written for every row on each move.
+- The current order is the reorder column ascending, then the table's default sort, then the row key. Rows that share a position, such as new rows that all have `0`, are numbered in that order on the first move.
+- The positions are read with `lock_for_update` and written in one transaction on the default connection.
+- `url` sends your own url instead of the signed one, for an endpoint you serve yourself. A table rendered with `Table::render` instead of its `TableDefinition` sends a `null` url, as PHP does for a table without a table class, so the renderer does not save the new order.
+
+#### Reorder security
+
+- **Signed urls:** the reorder url is signed with the `APP_KEY` and expires after the same `signature_ttl` as a bulk action url. The signature covers the table name and its signed parameters. A changed, unsigned or expired url gets `403`. `ValidateSignature` checks it, and the endpoint checks it again.
+- **The server rebuilds the table:** the endpoint rebuilds the table from the signed name and parameters for the user who posts. Nothing in the request body picks the table or the column.
+- **Authorization:** `Reorder::authorize` takes the outcome of your policy or permission check. An unauthorized table sends `reorder: null` and the endpoint answers `403`, also for a url copied from another user's page. A table without reordering gets `404`.
+- **CSRF:** the route is in the `web` group, so a cross-site post without a token gets `419`.
+- **Which rows:** both keys must belong to the rows of the definition's query, without the filters of the page, as in PHP. A key outside that query, such as a row of another category, gets `422` on `id` and nothing changes. Every update is limited to the definition's query and the row key, so a move can only renumber rows the table can show.
+- **Validation:** `id` and `to` are required and must be text or an integer. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form. The keys are compared as text with the stored keys, as PHP compares them, so they never reach the database.
+- **Responses:** a request that expects JSON gets `{"reordered": true}`. Other requests, Inertia visits included, are redirected back. A move of a row onto itself answers the same without reading the rows, as in PHP.
+
 ### Behaviour matching `laravel-table-builder` 1.13.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
@@ -418,6 +466,12 @@ impl TableDefinition for ProductsTable {
 - **Simpler HTML to text:** a `format_html` value decodes the common entities listed under [CSV export](#csv-export). PHP's `html_entity_decode` knows every HTML5 entity, such as `&euro;`. Tags are removed up to their closing `>`, quotes included, but HTML comments and `<?php ?>` blocks are not treated specially as PHP's `strip_tags` does.
 - **A table without an export gets `404` before authorization:** the export is authorized on `Export`, so a table without one has nothing to authorize. PHP asks `authorizeExport` first and answers `403` before it checks for an export.
 - **The download name is quoted:** Laravel Rust sends `attachment; filename="products-2026-10-18.csv"`, PHP sends it without quotes. Browsers save the same file.
+- **Reordering takes its options from a builder:** `Reorder::new().column(...).url(...)` replaces `reorderable($column, url: ...)`.
+- **Reorder authorization hides the drag handles:** PHP asks `authorizeReorder($request)` on the endpoint only and still sends the reorder config. Rust takes `Reorder::authorize(bool)`, sends `reorder: null` when it is `false` and refuses the move with `403`. A table without reordering gets `404` before any authorization, where PHP authorizes first.
+- **The query's own order is not a tie breaker:** PHP numbers rows that share a position by the reorder column, then by the orders of the table's query, then by the default sort and the key. Laravel Rust cannot read the orders of a query, so Rust drops them and numbers ties by the default sort and the key. Set `default_sort` to the tie breaker you want.
+- **Row keys are integers or text:** the endpoint reads the stored keys as integers, or as text when they are not. A key column of another type, such as a PostgreSQL `uuid`, cannot be reordered. Cast it in the query or use another row key.
+- **Updates keep the table's query:** PHP writes the positions with a fresh query on the table. Rust writes them through the table's query and the row key, so a query with joins, a limit or a union cannot be reordered and the endpoint answers `500`.
+- **The transaction is on the default connection:** a table on another connection is still reordered, but its reads and writes do not share the transaction.
 - **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
 - **At most 1000 ids:** a request with more ids gets `422`, as a form with more fields would hit PHP's `max_input_vars`. Use `["*"]` with filters for larger selections.
 - **Posted row keys are checked against the key type:** the endpoint reads one row of the table's query to learn whether the row key is a number or text. For a number key, an id must be an integer, as a JSON number or as text such as `"12"` from a form. Anything else, such as `"abc"`, gets `422` on every database, where PHP lets the database compare it. For a text key, a number is matched as text. An id that is a list, an object or a boolean gets `422`, where PHP flattens it into the query.
@@ -462,7 +516,9 @@ The bulk action and export urls are the only normalized fields. For `bulkActions
 
 The parity test also downloads the export of the active products sorted by price and compares it byte for byte with `tests/fixtures/php-export.csv`, which the PHP package exported from the same table.
 
-`tests/bulk_actions.rs` covers the endpoint: posted ids, every row with the filters, search or posted state, choices and callbacks, text row keys, paging through more than 1000 rows, and the security checks: tampered, unsigned, expired and moved signatures, swapped parameters and tables, unauthorized users, ids outside the table's query and cross-site requests without a CSRF token. `tests/row_actions.rs` covers the row action behaviour the fixture cannot show. `tests/export.rs` covers the export endpoint: the rows of the filters, search and sort, escaping, signed parameters, tampered, unsigned, swapped and expired urls, unauthorized users and tables without an export.
+For `reorder.url` it checks both signatures the same way, on a `GET /table/reorder` test route.
+
+`tests/bulk_actions.rs` covers the endpoint: posted ids, every row with the filters, search or posted state, choices and callbacks, text row keys, paging through more than 1000 rows, and the security checks: tampered, unsigned, expired and moved signatures, swapped parameters and tables, unauthorized users, ids outside the table's query and cross-site requests without a CSRF token. `tests/row_actions.rs` covers the row action behaviour the fixture cannot show. `tests/export.rs` covers the export endpoint: the rows of the filters, search and sort, escaping, signed parameters, tampered, unsigned, swapped and expired urls, unauthorized users and tables without an export. `tests/reorder.rs` covers the reorder endpoint: moves up and down, ties, text row keys, redirects, rows outside the table's query, unknown and invalid keys, and the security checks: tampered, unsigned, swapped, expired and moved signatures, cross-site requests without a CSRF token, unauthorized users and tables without reordering.
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
@@ -484,7 +540,7 @@ Without an argument it overwrites `tests/fixtures/php-props.json` and `tests/fix
 
 ## Demo
 
-`demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses, with its bulk actions and its Export button.
+`demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses, with its bulk actions and its Export button. `/products/order` shows the table from `demo/src/product_order.rs`, sorted by position, where you drag the products into a new order.
 
 The demo needs `laravel-vue-table-builder` as a sibling checkout of this repository:
 
@@ -501,7 +557,7 @@ npx vite build
 cargo run -- serve
 ```
 
-Then open `http://127.0.0.1:8000/products`.
+Then open `http://127.0.0.1:8000/products`, or `http://127.0.0.1:8000/products/order` to reorder the products.
 
 ## Laravel Rust gaps
 
@@ -510,6 +566,7 @@ Then open `http://127.0.0.1:8000/products`.
 - **No application timezone:** the clock of `laravel::now()` and the `is_today` style conditions use UTC, and there is no setting like PHP's `app.timezone`.
 - **No class names to rebuild a table from:** PHP puts the table class in the bulk action url and resolves it from the container. Rust has no reflection, so the provider keeps a registry of `TableDefinition` types by `NAME`.
 - **`chunk_by_id` only pages by integer keys:** the bulk action endpoint pages through the rows itself, ordered by the row key, so text keys such as a SKU or UUID work as in PHP.
+- **A query's orders cannot be read:** a package cannot see the `order_by` of a `laravel::db::Builder`, so reordering cannot keep a query's own order as a tie breaker after the reorder column, as PHP does.
 - **Policies need the user type:** a package cannot call `request.can(...)` for the application's `User`, so bulk actions take the outcome of your policy check as a `bool`.
 - **`props!` keys are literal identifiers,** so a `const` such as `TRANSLATIONS_PROP` cannot be used as a prop name.
 
