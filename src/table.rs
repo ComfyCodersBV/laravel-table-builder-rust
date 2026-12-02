@@ -88,6 +88,7 @@ pub struct Table<T> {
     row_link: Option<RowLink<T>>,
     cell_class: String,
     head_class: String,
+    column_toggle: bool,
 }
 
 struct SignedTable {
@@ -174,6 +175,7 @@ where
             row_link: None,
             cell_class: String::new(),
             head_class: String::new(),
+            column_toggle: true,
         }
     }
 
@@ -348,6 +350,15 @@ where
     pub fn head_class(mut self, class: impl Into<String>) -> Self {
         self.head_class = class.into();
         self
+    }
+
+    pub fn column_toggle(mut self, enabled: bool) -> Self {
+        self.column_toggle = enabled;
+        self
+    }
+
+    pub fn without_column_toggle(self) -> Self {
+        self.column_toggle(false)
     }
 
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
@@ -539,7 +550,7 @@ where
             },
             "totals": totals,
             "export": export,
-            "columnToggle": self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
+            "columnToggle": self.column_toggle && self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
             "layout": self.current_layout(request),
             "defaultLayout": self.layout,
             "layoutToggle": self.layout_toggle,

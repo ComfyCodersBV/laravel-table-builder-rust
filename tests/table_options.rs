@@ -434,3 +434,23 @@ async fn only_a_get_row_link_can_be_a_modal_an_href_or_open_in_a_new_tab(_app: A
             .is_ok()
     );
 }
+
+#[laravel::test(app = common::app)]
+async fn the_column_toggle_shows_only_when_enabled_and_a_column_can_be_hidden(_app: Application) {
+    let fixed = || {
+        Table::<Product>::for_query(db::table("products"))
+            .column(Column::new("name").can_be_hidden(false))
+    };
+
+    for (table, expected) in [
+        (products(), true),
+        (products().without_column_toggle(), false),
+        (products().column_toggle(false).column_toggle(true), true),
+        (fixed(), false),
+        (fixed().column_toggle(true), false),
+    ] {
+        let props = table.render(&request("")).await.unwrap();
+
+        assert_eq!(props["columnToggle"], expected);
+    }
+}
