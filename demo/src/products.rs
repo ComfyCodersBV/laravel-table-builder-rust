@@ -290,6 +290,12 @@ pub fn products_table() -> Table<Product> {
                 .disabled_because("Paused for stocktaking")
                 .variant(Variant::Ghost),
         )
+        .row_action(
+            RowAction::new("Preview")
+                .url_for(|product: &Product| format!("/products/{}/preview", product.id))
+                .icon("external-link")
+                .new_tab(),
+        )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
         .column(Column::new("category").label("Category"))

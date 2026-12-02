@@ -16,7 +16,7 @@ use crate::search::SearchInput;
 use crate::total::{self, Total};
 use crate::{Error, Result, TableRequest};
 
-pub const SCHEMA_VERSION: &str = "1.9";
+pub const SCHEMA_VERSION: &str = "1.10";
 
 const DEFAULT_NAME: &str = "default";
 const GLOBAL_SEARCH_KEY: &str = "global";

@@ -319,7 +319,7 @@ Application::configure()
 - **Validation:** `ids` must be a non-empty list of at most 1000 row keys, `state` text, and `choice` one of the offered values. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form.
 - **Responses:** a request that expects JSON gets `{"performed": true}`. Other requests, Inertia visits included, are redirected back. An unknown table, undecodable parameters or an unknown action get `404`.
 
-### Behaviour matching `laravel-table-builder` 1.12.0
+### Behaviour matching `laravel-table-builder` 1.13.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -393,7 +393,7 @@ The bulk action urls are the only normalized fields. For `bulkActions[*].url` th
 
 Set `PHP_PROPS_FILE` to compare with a second PHP fixture as well, such as one the pipeline just generated.
 
-The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.12.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.13.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -401,7 +401,7 @@ The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-bui
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.12.0
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.13.0
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 
