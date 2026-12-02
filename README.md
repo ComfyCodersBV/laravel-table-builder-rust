@@ -151,7 +151,7 @@ let table = table
 - `Total::using` gets the filtered query without its order and returns a future. `Total::using_rows` gets the rows of the current page.
 - A total with the key of an earlier one replaces it in its place.
 - `format` gets the value as JSON: a number, text, or `null` for an average, min or max of no rows. A decimal column can give text, see below. `format` changes the value and escapes text. `format_html` returns HTML that is sent as is. Text totals without a format are escaped too.
-- Min and max work on number, text, date, date-time, time and PostgreSQL `timestamptz` columns. A `timestamptz` is sent in UTC. Fractions of a second are kept, such as `22:30:00.5`. Any other column type makes `render` return `Error::Definition`, naming the total, the column and the type.
+- Min and max work on number, text, date, date-time, time and PostgreSQL `timestamptz` columns. A `timestamptz` is sent in UTC. Fractions of a second are kept, such as `22:30:00.5`. Any other column type makes `render` return `Error::Definition` with the total, the column and the decode error, which names the SQL type. PostgreSQL has no min or max of a boolean, so there the database returns the error.
 - An average over the filtered query runs two queries: a sum and a count of the non-null values.
 - `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number. Text that only starts with a number, such as `12abc`, is not a number.
 
