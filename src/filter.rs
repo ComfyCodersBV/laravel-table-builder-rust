@@ -202,7 +202,7 @@ impl Filter {
     }
 
     pub fn end_column(self, column: impl Into<String>) -> Self {
-        self.with_date_options(|options| options.end_column = Some(column.into()))
+        self.with_date_range_options(|options| options.end_column = Some(column.into()))
     }
 
     pub fn timezone(self, timezone: impl Into<String>) -> Self {
@@ -222,19 +222,19 @@ impl Filter {
             }
         }
 
-        self.with_date_options(|options| options.presets = unique)
+        self.with_date_range_options(|options| options.presets = unique)
     }
 
     pub fn default_from(self, date: impl Into<String>) -> Self {
-        self.with_date_options(|options| options.default_from = Some(date.into()))
+        self.with_date_range_options(|options| options.default_from = Some(date.into()))
     }
 
     pub fn default_to(self, date: impl Into<String>) -> Self {
-        self.with_date_options(|options| options.default_to = Some(date.into()))
+        self.with_date_range_options(|options| options.default_to = Some(date.into()))
     }
 
     pub fn default_preset(self, key: impl Into<String>) -> Self {
-        self.with_date_options(|options| options.default_preset = Some(key.into()))
+        self.with_date_range_options(|options| options.default_preset = Some(key.into()))
     }
 
     fn with_date_options(mut self, change: impl FnOnce(&mut DateOptions)) -> Self {
@@ -243,6 +243,14 @@ impl Filter {
         }
 
         self
+    }
+
+    fn with_date_range_options(self, change: impl FnOnce(&mut DateOptions)) -> Self {
+        self.with_date_options(|options| {
+            if options.is_range {
+                change(options);
+            }
+        })
     }
 
     fn default(&self) -> Option<String> {
@@ -265,7 +273,7 @@ impl Filter {
         self.default_value.clone()
     }
 
-    pub(crate) fn display_timezone(&self) -> Result<Option<TimeZone>> {
+    pub(crate) fn validated_timezone(&self) -> Result<Option<TimeZone>> {
         let Kind::Date(options) = &self.kind else {
             return Ok(None);
         };
@@ -622,6 +630,10 @@ mod tests {
                 .value(None),
             Some("..2026-10-31".to_owned())
         );
+        assert_eq!(
+            Filter::date("day").default_from("2026-10-01").value(None),
+            None
+        );
     }
 
     #[test]
@@ -638,7 +650,7 @@ mod tests {
 
         for filter in invalid {
             assert!(matches!(
-                filter.display_timezone(),
+                filter.validated_timezone(),
                 Err(Error::Definition(_))
             ));
         }
@@ -646,7 +658,7 @@ mod tests {
         assert!(
             Filter::date("day")
                 .timezone("Europe/Amsterdam")
-                .display_timezone()
+                .validated_timezone()
                 .unwrap()
                 .is_some()
         );

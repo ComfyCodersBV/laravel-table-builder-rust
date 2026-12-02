@@ -162,7 +162,7 @@ where
         let display_timezones = self
             .filters
             .iter()
-            .map(Filter::display_timezone)
+            .map(Filter::validated_timezone)
             .collect::<Result<Vec<_>>>()?;
 
         let requested_filters = request.object(&self.query_key("filter"));
