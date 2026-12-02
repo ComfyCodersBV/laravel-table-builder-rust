@@ -1,7 +1,6 @@
-use laravel::db::{Builder, FromRow};
+use laravel::db::{Builder, FromRow, col};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
-use spatie_query_builder::{AllowedSort, Config, QueryBuilder, QueryBuilderRequest};
 
 use crate::column::{Column, Format};
 use crate::filter::{Filter, php_object};
@@ -174,7 +173,11 @@ where
             .map(|search| search.value(requested_filters))
             .collect();
 
-        let query = self.filtered_query(requested_sort, &filter_values, &search_values)?;
+        let query = self.filtered_query(
+            self.applied_sort(requested_sort),
+            &filter_values,
+            &search_values,
+        );
 
         let configured = match self.pagination {
             Paging::Disabled => None,
@@ -268,71 +271,50 @@ where
         }))
     }
 
+    fn applied_sort<'sort>(&'sort self, requested_sort: Option<&'sort str>) -> &'sort str {
+        let Some(sort) = requested_sort else {
+            return &self.default_sort;
+        };
+
+        let key = sort.strip_prefix('-').unwrap_or(sort);
+
+        if self
+            .columns
+            .iter()
+            .any(|column| column.sortable && column.key == key)
+        {
+            return sort;
+        }
+
+        &self.default_sort
+    }
+
     fn filtered_query(
         &self,
-        requested_sort: Option<&str>,
+        sort: &str,
         filter_values: &[Option<String>],
         search_values: &[Option<String>],
-    ) -> Result<Builder> {
-        let mut filters = Map::new();
+    ) -> Builder {
+        let mut query = self.query.clone();
 
         for (filter, value) in self.filters.iter().zip(filter_values) {
             if let Some(value) = value {
-                filters.insert(filter.key.clone(), Value::from(value.as_str()));
+                query = filter.apply(query, value);
             }
         }
 
         for (search, value) in self.search_inputs.iter().zip(search_values) {
             if let Some(value) = value {
-                filters.insert(search.key.clone(), Value::from(value.as_str()));
+                query = search.apply(query, value);
             }
         }
 
-        let sortable: Vec<&str> = self
-            .columns
-            .iter()
-            .filter(|column| column.sortable)
-            .map(|column| column.key.as_str())
-            .collect();
-
-        let mut data = Map::new();
-        data.insert("filter".to_owned(), Value::Object(filters));
-
-        if let Some(sort) =
-            requested_sort.filter(|sort| sortable.contains(&sort.trim_start_matches('-')))
-        {
-            data.insert("sort".to_owned(), Value::from(sort));
+        match sort.strip_prefix('-') {
+            Some("") => query,
+            Some(key) => query.order_by(col(key).desc()),
+            None if sort.is_empty() => query,
+            None => query.order_by(col(sort).asc()),
         }
-
-        let config = Config {
-            filter_value_splitting_enabled: false,
-            ..Config::default()
-        };
-
-        let mut builder = QueryBuilder::new(
-            self.query.clone(),
-            QueryBuilderRequest::new(Value::Object(data))?,
-        )
-        .config(config)
-        .allowed_filters(
-            self.filters
-                .iter()
-                .map(Filter::allowed)
-                .chain(self.search_inputs.iter().map(SearchInput::allowed))
-                .collect::<Vec<_>>(),
-        )
-        .allowed_sorts(
-            sortable
-                .iter()
-                .map(|key| AllowedSort::field(*key))
-                .collect::<Vec<_>>(),
-        );
-
-        if !self.default_sort.is_empty() {
-            builder = builder.default_sort_with(AllowedSort::field(self.default_sort.clone()));
-        }
-
-        Ok(builder.build()?)
     }
 
     fn resolve_per_page(&self, configured: u64, request: &TableRequest) -> (Vec<u64>, u64) {

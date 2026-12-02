@@ -3,7 +3,6 @@ use std::sync::Arc;
 use laravel::db::{Builder, col};
 use laravel::str::Str;
 use serde_json::{Map, Value, json};
-use spatie_query_builder::AllowedFilter;
 
 type Callback = Arc<dyn Fn(Builder, &str) -> Builder + Send + Sync>;
 
@@ -143,23 +142,11 @@ impl Filter {
         })
     }
 
-    pub(crate) fn allowed(&self) -> AllowedFilter {
+    pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
         match &self.kind {
-            Kind::Select(_, None) => AllowedFilter::exact(&self.key),
-            Kind::Select(_, Some(callback)) => {
-                let callback = Arc::clone(callback);
-
-                AllowedFilter::callback(&self.key, move |query, value| {
-                    Ok(callback(query, &scalar(value)))
-                })
-            }
-            Kind::Text => {
-                let key = self.key.clone();
-
-                AllowedFilter::callback(&self.key, move |query, value| {
-                    Ok(query.filter(col(&key).like(format!("%{}%", scalar(value)))))
-                })
-            }
+            Kind::Select(_, None) => query.filter(col(&self.key).eq(value)),
+            Kind::Select(_, Some(callback)) => callback(query, value),
+            Kind::Text => query.filter(col(&self.key).like(format!("%{value}%"))),
         }
     }
 }
@@ -170,16 +157,6 @@ pub(crate) fn php_object(map: Map<String, Value>) -> Value {
     }
 
     Value::Object(map)
-}
-
-pub(crate) fn scalar(value: &Value) -> String {
-    match value {
-        Value::String(text) => text.clone(),
-        Value::Bool(true) => "true".to_owned(),
-        Value::Bool(false) => "false".to_owned(),
-        Value::Null => String::new(),
-        other => other.to_string(),
-    }
 }
 
 fn collect<K: Into<String>, L: Into<String>>(

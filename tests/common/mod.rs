@@ -47,7 +47,7 @@ async fn seed() -> Result<()> {
 }
 
 async fn products(request: Request) -> Result<Json<Value>> {
-    let table_request = TableRequest::from_request(&request)?;
+    let table_request = TableRequest::from_request(&request);
 
     Ok(Json(products_table().render(&table_request).await?))
 }

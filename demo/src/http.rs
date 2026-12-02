@@ -16,7 +16,7 @@ impl inertia::Middleware for HandleInertiaRequests {
 
 pub async fn products(request: Request) -> laravel::Result<Page> {
     let table = products_table()
-        .render(&TableRequest::from_request(&request)?)
+        .render(&TableRequest::from_request(&request))
         .await?;
 
     Ok(inertia::render("Products", props! { products => table }))

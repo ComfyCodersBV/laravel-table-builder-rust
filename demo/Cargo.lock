@@ -3137,29 +3137,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spatie-laravel-package-tools"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "52bb7fd122bd6bed0345aff461dd5041578be98173a15fee285c0804f6825cb8"
-dependencies = [
- "laravel-rust",
-]
-
-[[package]]
-name = "spatie-laravel-query-builder"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1ea1e26d2fc57506d9275523a75456d283dbb617463d54ca19f3b9deeee4168"
-dependencies = [
- "form_urlencoded",
- "laravel-rust",
- "serde",
- "serde_json",
- "spatie-laravel-package-tools",
- "thiserror",
-]
-
-[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3773,10 +3750,10 @@ dependencies = [
 name = "tranquil-tools-table-builder"
 version = "0.1.0"
 dependencies = [
+ "form_urlencoded",
  "laravel-rust",
  "serde",
  "serde_json",
- "spatie-laravel-query-builder",
 ]
 
 [[package]]
