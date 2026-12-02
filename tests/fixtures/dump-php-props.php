@@ -254,7 +254,7 @@ final class OptionsProductsTable extends ProductsTable
             )
             ->rowClass(fn (Product $row) => $row->category === 'kitchen'
                 ? ($row->active === 1 ? '' : 'muted')
-                : ['', 'row', 'opacity-60' => $row->active === 0, 'font-semibold' => $row->stock < 3])
+                : ['', 'row', '0', 'opacity-60' => $row->active === 0, 'font-semibold' => $row->stock < 3])
             ->column('name', 'Name', sortable: true, url: fn (Product $row) => $row->stock > 0 ? "/products/{$row->id}" : '')
             ->rowLink(fn (Product $row) => $row->active === 1 ? "/products/{$row->id}/switch" : null, method: 'post')
             ->class('py-1', 'uppercase')

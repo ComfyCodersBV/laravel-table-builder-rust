@@ -349,7 +349,7 @@ impl TableDefinition for OptionsProductsTable {
                     return RowClass::from(if product.active == 1 { "" } else { "muted" });
                 }
 
-                RowClass::list(["", "row"])
+                RowClass::list(["", "row", "0"])
                     .when("opacity-60", product.active == 0)
                     .when("font-semibold", product.stock < 3)
             })
