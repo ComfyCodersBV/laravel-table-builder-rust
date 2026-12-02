@@ -4,6 +4,8 @@ use laravel::str::Str;
 use serde::Serialize;
 use serde_json::{Value, json};
 
+use crate::html::plain_text;
+
 type Formatter<T> = Arc<dyn Fn(&Value, &T) -> Value + Send + Sync>;
 type HtmlFormatter<T> = Arc<dyn Fn(&Value, &T) -> String + Send + Sync>;
 
@@ -55,6 +57,8 @@ pub struct Column<T> {
     pub(crate) clickable: bool,
     pub(crate) boolean: bool,
     pub(crate) format: Option<Format<T>>,
+    pub(crate) export_as: Option<Formatter<T>>,
+    pub(crate) export: bool,
 }
 
 impl<T> Clone for Column<T> {
@@ -74,6 +78,8 @@ impl<T> Clone for Column<T> {
             clickable: self.clickable,
             boolean: self.boolean,
             format: self.format.clone(),
+            export_as: self.export_as.clone(),
+            export: self.export,
         }
     }
 }
@@ -97,6 +103,8 @@ impl<T> Column<T> {
             clickable: true,
             boolean: false,
             format: None,
+            export_as: None,
+            export: true,
         }
     }
 
@@ -171,6 +179,36 @@ impl<T> Column<T> {
     ) -> Self {
         self.format = Some(Format::Html(Arc::new(format)));
         self
+    }
+
+    pub fn export_as(
+        mut self,
+        export_as: impl Fn(&Value, &T) -> Value + Send + Sync + 'static,
+    ) -> Self {
+        self.export_as = Some(Arc::new(export_as));
+        self
+    }
+
+    pub fn export(mut self, export: bool) -> Self {
+        self.export = export;
+        self
+    }
+
+    pub(crate) fn export_value(&self, raw: &Value, row: &T) -> Value {
+        if let Some(export_as) = &self.export_as {
+            return export_as(raw, row);
+        }
+
+        match &self.format {
+            None => raw.clone(),
+            Some(Format::Escaped(format)) => match format(raw, row) {
+                Value::Object(mut object) if object.contains_key("label") => {
+                    object.remove("label").unwrap_or(Value::Null)
+                }
+                other => other,
+            },
+            Some(Format::Html(format)) => Value::String(plain_text(&format(raw, row))),
+        }
     }
 
     pub(crate) fn props(&self, sorted: Option<&'static str>, hidden: bool) -> Value {

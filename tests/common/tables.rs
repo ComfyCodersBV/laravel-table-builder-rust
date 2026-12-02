@@ -6,7 +6,7 @@ use laravel::db::{self, col};
 use laravel::http::{Json, Request, Response};
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
-    BulkAction, BulkSelection, Column, Table, TableDefinition, bulk_action,
+    BulkAction, BulkSelection, Column, Export, Filter, Table, TableDefinition, bulk_action,
 };
 
 use super::Product;
@@ -14,6 +14,7 @@ use super::Product;
 pub static RECORDED_CALLS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
 pub const PURGE_PERMISSION: &str = "products.purge";
+pub const EXPORT_PERMISSION: &str = "products.export";
 
 pub struct CategoryProductsTable {
     pub category: String,
@@ -31,6 +32,7 @@ impl TableDefinition for CategoryProductsTable {
         .name("category_products")
         .with_global_search(["name"])
         .column(Column::new("name"))
+        .exportable(Export::new())
         .bulk_action(BulkAction::new("Delete").each(|product: Product, _| delete(product.id))))
     }
 
@@ -122,6 +124,60 @@ impl TableDefinition for SkuProductsTable {
     }
 }
 
+pub struct ExportProductsTable;
+
+impl TableDefinition for ExportProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ExportProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        let may_export = request.header("x-permission") == Some(EXPORT_PERMISSION);
+
+        Ok(Table::for_query(db::table("products"))
+            .name("export_products")
+            .with_global_search(["name", "sku"])
+            .filter(Filter::select(
+                "category",
+                [
+                    ("office", "Office"),
+                    ("kitchen", "Kitchen"),
+                    ("garden", "Garden"),
+                ],
+            ))
+            .filter(Filter::text("sku"))
+            .column(Column::new("name").label("Name").sortable())
+            .column(Column::new("sku").label("SKU"))
+            .column(
+                Column::new("price")
+                    .label("Price")
+                    .sortable()
+                    .format(|price, _| Value::from(format!("EUR {price}"))),
+            )
+            .column(
+                Column::new("stock")
+                    .label("Stock")
+                    .format_html(|stock, _| format!("<b>{stock}</b> &amp; counting")),
+            )
+            .column(
+                Column::new("active")
+                    .label("Active")
+                    .export_as(|active, _| Value::Bool(active.as_i64() == Some(1))),
+            )
+            .column(Column::new("category").label("Category").export(false))
+            .default_sort("name")
+            .paginate(5)
+            .exportable(Export::new().authorize(may_export)))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
 pub struct UnregisteredProductsTable;
 
 impl TableDefinition for UnregisteredProductsTable {
@@ -148,6 +204,10 @@ pub async fn category_products(request: Request) -> laravel::Result<Json<Value>>
     Ok(Json(
         CategoryProductsTable { category }.render(&request).await?,
     ))
+}
+
+pub async fn export_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(ExportProductsTable.render(&request).await?))
 }
 
 pub async fn guarded_products(request: Request) -> laravel::Result<Json<Value>> {

@@ -1,24 +1,32 @@
 use std::time::Duration;
 
 use laravel::db::{self, Builder, Condition, FromRow, col};
+use laravel::http::{Download, IntoResponse, Response};
+use laravel::str::Str;
+use laravel::stream::{self as stream, StreamExt};
 use laravel::time::tz::TimeZone;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
 use crate::bulk_action::{BulkAction, BulkSelection};
 use crate::column::{Column, Format};
+use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
 use crate::endpoint::{self, BulkSubmission, decode_text, encode_parameters, encode_text};
+use crate::export::Export;
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
 use crate::row_action::{Method, RowAction};
 use crate::search::SearchInput;
 use crate::total::{self, Total};
+use crate::translations::translations;
 use crate::{Error, Result, TableRequest};
 
 pub const SCHEMA_VERSION: &str = "1.10";
 
 const DEFAULT_NAME: &str = "default";
+const DEFAULT_EXPORT_NAME: &str = "export";
+const CSV_CONTENT_TYPE: &str = "text/csv; charset=UTF-8";
 const GLOBAL_SEARCH_KEY: &str = "global";
 const DEFAULT_PER_PAGE: u64 = 25;
 const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
@@ -46,6 +54,7 @@ pub struct Table<T> {
     default_row_action_icons: Vec<(String, String)>,
     bulk_actions: Vec<BulkAction<T>>,
     bulk_actions_always_visible: bool,
+    export: Option<Export>,
     signed: Option<SignedTable>,
 }
 
@@ -90,6 +99,7 @@ where
             default_row_action_icons: Vec::new(),
             bulk_actions: Vec::new(),
             bulk_actions_always_visible: false,
+            export: None,
             signed: None,
         }
     }
@@ -195,6 +205,11 @@ where
         self
     }
 
+    pub fn exportable(mut self, export: Export) -> Self {
+        self.export = Some(export);
+        self
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -265,6 +280,7 @@ where
         self.row_actions.iter().try_for_each(RowAction::validate)?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
+        let export = self.export_props().await?;
 
         let (filter_values, search_values) = self.requested_values(request);
 
@@ -358,7 +374,7 @@ where
                 "layout": self.query_key("layout"),
             },
             "totals": totals,
-            "export": null,
+            "export": export,
             "columnToggle": self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
             "layout": "table",
             "defaultLayout": "table",
@@ -399,35 +415,134 @@ where
             ));
         };
 
-        let registry = laravel::resolve::<TableRegistry>().await.map_err(|error| {
-            Error::Definition(format!(
-                "bulk actions need the TableBuilderServiceProvider: {error}"
-            ))
-        })?;
-
-        if !registry.contains(&signed.name) {
-            return Err(Error::Definition(format!(
-                "the table [{}] is not registered with the TableBuilderServiceProvider",
-                signed.name
-            )));
-        }
+        let signature_ttl = registered_signature_ttl(signed, "bulk actions").await?;
 
         self.bulk_actions
             .iter()
             .enumerate()
             .filter(|(_, action)| action.authorized)
             .map(|(key, action)| {
-                let url = bulk_action_url(
-                    request,
-                    key,
-                    &action.slug(),
-                    signed,
-                    registry.signature_ttl(),
-                )?;
+                let url = bulk_action_url(request, key, &action.slug(), signed, signature_ttl)?;
 
                 Ok(action.props(key, url, &signed.name, &signed.parameters))
             })
             .collect()
+    }
+
+    async fn export_props(&self) -> Result<Value> {
+        let Some(export) = self.export.as_ref().filter(|export| export.authorized) else {
+            return Ok(Value::Null);
+        };
+
+        let label = export
+            .label
+            .clone()
+            .unwrap_or_else(|| translation("export", "button"));
+
+        let url = match (&export.url, &self.signed) {
+            (Some(url), _) => Some(url.clone()),
+            (None, None) => None,
+            (None, Some(signed)) => {
+                let signature_ttl = registered_signature_ttl(signed, "exports").await?;
+
+                Some(export_url(signed, signature_ttl)?)
+            }
+        };
+
+        Ok(json!({
+            "label": label,
+            "url": url,
+        }))
+    }
+
+    pub(crate) fn export_response(&self, request: &TableRequest) -> laravel::Result<Response> {
+        let Some(export) = &self.export else {
+            return Err(laravel::abort(404));
+        };
+
+        if !export.authorized {
+            return Err(laravel::abort_with(403, "This action is unauthorized."));
+        }
+
+        let display_timezones = self
+            .filters
+            .iter()
+            .map(Filter::validated_timezone)
+            .collect::<Result<Vec<_>>>()
+            .map_err(into_laravel_error)?;
+
+        let (filter_values, search_values) = self.requested_values(request);
+        let sort = self.applied_sort(request.text(&self.query_key("sort")));
+        let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
+
+        let writer = CsvWriter::new(export.delimiter, export.decimal_separator.as_deref());
+        let columns = self.export_columns(export);
+
+        let heading = format!(
+            "{BYTE_ORDER_MARK}{}",
+            writer.heading(
+                &columns
+                    .iter()
+                    .map(|column| column.label.clone())
+                    .collect::<Vec<_>>()
+            )
+        );
+
+        let rows = query.cursor::<T>().map(move |row| {
+            row.and_then(|row| export_line(&writer, &columns, &row).map_err(into_laravel_error))
+        });
+
+        let body = stream::once(async move { Ok::<String, laravel::Error>(heading) }).chain(rows);
+
+        Ok(Download::try_stream(self.export_filename(export), body)
+            .content_type(CSV_CONTENT_TYPE)
+            .into_response())
+    }
+
+    fn export_columns(&self, export: &Export) -> Vec<Column<T>> {
+        let Some(selection) = &export.columns else {
+            return self
+                .columns
+                .iter()
+                .filter(|column| column.export)
+                .cloned()
+                .collect();
+        };
+
+        selection
+            .iter()
+            .map(|(key, label)| {
+                let column = self
+                    .columns
+                    .iter()
+                    .find(|column| column.key == *key)
+                    .cloned()
+                    .unwrap_or_else(|| Column::new(key.clone()));
+
+                match label {
+                    Some(label) => column.label(label.clone()),
+                    None => column,
+                }
+            })
+            .collect()
+    }
+
+    fn export_filename(&self, export: &Export) -> String {
+        let filename = export
+            .filename
+            .clone()
+            .filter(|filename| !filename.is_empty())
+            .unwrap_or_else(|| {
+                let name = if self.name == DEFAULT_NAME {
+                    DEFAULT_EXPORT_NAME
+                } else {
+                    &self.name
+                };
+
+                format!("{}-{}", name.slug(), laravel::now().strftime("%Y-%m-%d"))
+            });
+
+        filename.finish(".csv")
     }
 
     pub(crate) async fn perform_bulk_action(
@@ -796,6 +911,58 @@ where
 
         Ok(Value::Object(item))
     }
+}
+
+fn export_line<T: Serialize>(writer: &CsvWriter, columns: &[Column<T>], row: &T) -> Result<String> {
+    let item = serde_json::to_value(row)?;
+
+    let cells: Vec<Value> = columns
+        .iter()
+        .map(|column| column.export_value(item.get(&column.key).unwrap_or(&Value::Null), row))
+        .collect();
+
+    Ok(writer.line(&cells))
+}
+
+fn translation(group: &str, key: &str) -> String {
+    translations()[group][key]
+        .as_str()
+        .unwrap_or_default()
+        .to_owned()
+}
+
+async fn registered_signature_ttl(signed: &SignedTable, feature: &str) -> Result<Option<Duration>> {
+    let registry = laravel::resolve::<TableRegistry>().await.map_err(|error| {
+        Error::Definition(format!(
+            "{feature} need the TableBuilderServiceProvider: {error}"
+        ))
+    })?;
+
+    if !registry.contains(&signed.name) {
+        return Err(Error::Definition(format!(
+            "the table [{}] is not registered with the TableBuilderServiceProvider",
+            signed.name
+        )));
+    }
+
+    Ok(registry.signature_ttl())
+}
+
+fn export_url(signed: &SignedTable, ttl: Option<Duration>) -> Result<String> {
+    let mut pairs = Vec::new();
+
+    if !signed.parameters.is_empty() {
+        pairs.push(("params".to_owned(), encode_parameters(&signed.parameters)));
+    }
+
+    pairs.push(("table".to_owned(), encode_text(&signed.name)));
+
+    let url = match ttl {
+        Some(ttl) => laravel::url::temporary_signed_route(endpoint::export, ttl, pairs),
+        None => laravel::url::signed_route(endpoint::export, pairs),
+    };
+
+    url.map_err(|error| Error::Definition(format!("the export url could not be signed: {error}")))
 }
 
 fn bulk_action_url(
