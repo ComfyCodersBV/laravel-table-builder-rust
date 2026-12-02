@@ -5,7 +5,8 @@ use std::sync::Arc;
 
 use laravel::db::{AnyRow, Builder, Decode, col};
 use laravel::numeric::Decimal;
-use laravel::time::civil::{Date, DateTime};
+use laravel::time::Timestamp;
+use laravel::time::civil::{Date, DateTime, Time};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
@@ -327,8 +328,18 @@ impl Decode for Aggregated {
             return Ok(Self::Text(value.strftime("%Y-%m-%d").to_string()));
         }
 
-        DateTime::decode(row, index)
-            .map(|value| Self::Text(value.strftime("%Y-%m-%d %H:%M:%S").to_string()))
+        if let Ok(value) = DateTime::decode(row, index) {
+            return Ok(Self::Text(
+                value.strftime("%Y-%m-%d %H:%M:%S%.f").to_string(),
+            ));
+        }
+
+        if let Ok(value) = Time::decode(row, index) {
+            return Ok(Self::Text(value.strftime("%H:%M:%S%.f").to_string()));
+        }
+
+        Timestamp::decode(row, index)
+            .map(|value| Self::Text(value.strftime("%Y-%m-%d %H:%M:%S%.f").to_string()))
     }
 }
 
