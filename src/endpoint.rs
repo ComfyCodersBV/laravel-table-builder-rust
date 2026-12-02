@@ -27,6 +27,11 @@ impl BulkSubmission {
     }
 }
 
+pub(crate) struct ReorderSubmission {
+    pub(crate) id: String,
+    pub(crate) to: String,
+}
+
 pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
     request
         .validate_signature(&[])
@@ -59,6 +64,31 @@ pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
 
     if request.expects_json() {
         return Ok(Json(json!({ "performed": true })).into_response());
+    }
+
+    Ok(Redirect::back().into_response())
+}
+
+pub async fn reorder(mut request: Request) -> laravel::Result<Response> {
+    request
+        .validate_signature(&[])
+        .map_err(|invalid| laravel::Error::new(403, invalid))?;
+
+    request.load_input().await?;
+
+    let input: Map<String, Value> = request.parse()?;
+    let submission = validated_reorder(&input)?;
+
+    let query = TableRequest::from_request(&request);
+    let (name, parameters) = signed_table(&query)?;
+
+    let registry = laravel::resolve::<TableRegistry>().await?;
+    let table = registry.table(&name).ok_or_else(|| laravel::abort(404))?;
+
+    table.reorder(&request, parameters, submission).await?;
+
+    if request.expects_json() {
+        return Ok(Json(json!({ "reordered": true })).into_response());
     }
 
     Ok(Redirect::back().into_response())
@@ -150,6 +180,48 @@ fn validated_input(input: &Map<String, Value>) -> laravel::Result<(Vec<Value>, O
     match ids {
         Some(ids) if errors.is_empty() => Ok((ids, state)),
         _ => Err(errors.into()),
+    }
+}
+
+fn validated_reorder(input: &Map<String, Value>) -> laravel::Result<ReorderSubmission> {
+    let mut errors = InvalidInput::new();
+
+    let id = row_key_input(input, "id", &mut errors);
+    let to = row_key_input(input, "to", &mut errors);
+
+    match (id, to) {
+        (Some(id), Some(to)) if errors.is_empty() => Ok(ReorderSubmission { id, to }),
+        _ => Err(errors.into()),
+    }
+}
+
+fn row_key_input(
+    input: &Map<String, Value>,
+    attribute: &str,
+    errors: &mut InvalidInput,
+) -> Option<String> {
+    let value = input.get(attribute).unwrap_or(&Value::Null);
+
+    let missing = match value {
+        Value::Null => true,
+        Value::String(text) => text.trim().is_empty(),
+        Value::Array(items) => items.is_empty(),
+        Value::Object(fields) => fields.is_empty(),
+        Value::Bool(_) | Value::Number(_) => false,
+    };
+
+    if missing {
+        errors.add(attribute, format!("The {attribute} field is required."));
+        return None;
+    }
+
+    match value {
+        Value::String(text) => Some(text.clone()),
+        Value::Number(number) if number.is_i64() => Some(number.to_string()),
+        _ => {
+            errors.add(attribute, format!("The {attribute} field must be a key."));
+            None
+        }
     }
 }
 

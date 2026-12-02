@@ -1,10 +1,12 @@
 use std::time::Duration;
 
-use laravel::db::{self, Builder, Condition, FromRow, col};
+use laravel::db::{self, Builder, Condition, FromRow, Values, col};
 use laravel::http::{Download, IntoResponse, Response};
+use laravel::routing::RouteHandler;
 use laravel::str::Str;
 use laravel::stream::{self as stream, StreamExt};
 use laravel::time::tz::TimeZone;
+use laravel::validation::InvalidInput;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
@@ -12,10 +14,13 @@ use crate::bulk_action::{BulkAction, BulkSelection};
 use crate::column::{Column, Format};
 use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
-use crate::endpoint::{self, BulkSubmission, decode_text, encode_parameters, encode_text};
+use crate::endpoint::{
+    self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
+};
 use crate::export::Export;
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
+use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
 use crate::search::SearchInput;
 use crate::total::{self, Total};
@@ -55,6 +60,7 @@ pub struct Table<T> {
     bulk_actions: Vec<BulkAction<T>>,
     bulk_actions_always_visible: bool,
     export: Option<Export>,
+    reorder: Option<Reorder>,
     signed: Option<SignedTable>,
 }
 
@@ -100,6 +106,7 @@ where
             bulk_actions: Vec::new(),
             bulk_actions_always_visible: false,
             export: None,
+            reorder: None,
             signed: None,
         }
     }
@@ -210,6 +217,11 @@ where
         self
     }
 
+    pub fn reorderable(mut self, reorder: Reorder) -> Self {
+        self.reorder = Some(reorder);
+        self
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -281,6 +293,7 @@ where
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
+        let reorder = self.reorder_props().await?;
 
         let (filter_values, search_values) = self.requested_values(request);
 
@@ -364,7 +377,7 @@ where
                 "filteredDescription": null,
             },
             "rowKey": self.row_key,
-            "reorder": null,
+            "reorder": reorder,
             "queryKeys": {
                 "sort": self.query_key("sort"),
                 "filter": self.query_key("filter"),
@@ -445,7 +458,12 @@ where
             (None, Some(signed)) => {
                 let signature_ttl = registered_signature_ttl(signed, "exports").await?;
 
-                Some(export_url(signed, signature_ttl)?)
+                Some(signed_table_url(
+                    endpoint::export,
+                    signed,
+                    signature_ttl,
+                    "export",
+                )?)
             }
         };
 
@@ -453,6 +471,107 @@ where
             "label": label,
             "url": url,
         }))
+    }
+
+    async fn reorder_props(&self) -> Result<Value> {
+        let Some(reorder) = self.reorder.as_ref().filter(|reorder| reorder.authorized) else {
+            return Ok(Value::Null);
+        };
+
+        let url = match (&reorder.url, &self.signed) {
+            (Some(url), _) => Some(url.clone()),
+            (None, None) => None,
+            (None, Some(signed)) => {
+                let signature_ttl = registered_signature_ttl(signed, "reorderable tables").await?;
+
+                Some(signed_table_url(
+                    endpoint::reorder,
+                    signed,
+                    signature_ttl,
+                    "reorder",
+                )?)
+            }
+        };
+
+        Ok(json!({
+            "column": reorder.column,
+            "key": self.row_key,
+            "url": url,
+        }))
+    }
+
+    pub(crate) async fn move_row(&self, submission: ReorderSubmission) -> laravel::Result<()> {
+        let Some(reorder) = &self.reorder else {
+            return Err(laravel::abort(404));
+        };
+
+        if !reorder.authorized {
+            return Err(laravel::abort_with(403, "This action is unauthorized."));
+        }
+
+        if submission.id == submission.to {
+            return Ok(());
+        }
+
+        let positions = self.position_query(&reorder.column);
+
+        db::transaction(async |_transaction| {
+            let mut rows = positions
+                .get::<(StoredKey, Option<StoredPosition>)>()
+                .await?;
+
+            let index_of = |id: &str| rows.iter().position(|(key, _)| key.text() == id);
+
+            let (Some(from), Some(to)) = (index_of(&submission.id), index_of(&submission.to))
+            else {
+                let mut errors = InvalidInput::new();
+                errors.add(
+                    "id",
+                    "Both rows must belong to the table that is reordered.",
+                );
+                return Err(errors.into());
+            };
+
+            let moved = rows.remove(from);
+            rows.insert(to, moved);
+
+            for (position, (key, stored)) in (1_i64..).zip(&rows) {
+                if stored.as_ref().is_some_and(|stored| stored.is(position)) {
+                    continue;
+                }
+
+                self.query
+                    .clone()
+                    .unordered()
+                    .filter(row_key_equals(&self.row_key, key))
+                    .update(Values::new().set(&reorder.column, position))
+                    .await?;
+            }
+
+            Ok(())
+        })
+        .await
+    }
+
+    fn position_query(&self, column: &str) -> Builder {
+        let mut query = self
+            .query
+            .clone()
+            .unordered()
+            .select([self.row_key.as_str(), column])
+            .order_by(col(column).asc());
+
+        let default_sort = self.default_sort.strip_prefix('-');
+        let default_column = default_sort.unwrap_or(&self.default_sort);
+
+        if !default_column.is_empty() && default_column != column {
+            query = match default_sort {
+                Some(_) => query.order_by(col(default_column).desc()),
+                None => query.order_by(col(default_column).asc()),
+            };
+        }
+
+        query.order_by(col(&self.row_key).asc()).lock_for_update()
     }
 
     pub(crate) fn export_response(&self, request: &TableRequest) -> laravel::Result<Response> {
@@ -948,7 +1067,15 @@ async fn registered_signature_ttl(signed: &SignedTable, feature: &str) -> Result
     Ok(registry.signature_ttl())
 }
 
-fn export_url(signed: &SignedTable, ttl: Option<Duration>) -> Result<String> {
+fn signed_table_url<H, A>(
+    handler: H,
+    signed: &SignedTable,
+    ttl: Option<Duration>,
+    feature: &str,
+) -> Result<String>
+where
+    H: RouteHandler<A>,
+{
     let mut pairs = Vec::new();
 
     if !signed.parameters.is_empty() {
@@ -958,11 +1085,13 @@ fn export_url(signed: &SignedTable, ttl: Option<Duration>) -> Result<String> {
     pairs.push(("table".to_owned(), encode_text(&signed.name)));
 
     let url = match ttl {
-        Some(ttl) => laravel::url::temporary_signed_route(endpoint::export, ttl, pairs),
-        None => laravel::url::signed_route(endpoint::export, pairs),
+        Some(ttl) => laravel::url::temporary_signed_route(handler, ttl, pairs),
+        None => laravel::url::signed_route(handler, pairs),
     };
 
-    url.map_err(|error| Error::Definition(format!("the export url could not be signed: {error}")))
+    url.map_err(|error| {
+        Error::Definition(format!("the {feature} url could not be signed: {error}"))
+    })
 }
 
 fn bulk_action_url(
@@ -1085,6 +1214,17 @@ fn typed_row_key(key: &Value, id: &Value) -> Option<Value> {
             .filter(|integer| integer.to_string() == *text)
             .map(Value::from),
         _ => None,
+    }
+}
+
+fn row_key_equals(row_key: &str, key: &StoredKey) -> Condition {
+    match &key.0 {
+        Value::Number(number) => match number.as_i64() {
+            Some(integer) => col(row_key).eq(integer),
+            None => col(row_key).eq(number.to_string()),
+        },
+        Value::String(text) => col(row_key).eq(text.clone()),
+        other => col(row_key).eq(other.to_string()),
     }
 }
 

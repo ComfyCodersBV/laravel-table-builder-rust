@@ -13,7 +13,7 @@ use laravel::http::{Request, Response};
 use serde::Serialize;
 use serde_json::{Map, Value};
 
-use crate::endpoint::{BulkSubmission, bulk_action, export};
+use crate::endpoint::{BulkSubmission, ReorderSubmission, bulk_action, export, reorder};
 use crate::{Error, Result, Table, TableRequest};
 
 const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
@@ -60,6 +60,13 @@ pub(crate) trait RegisteredTable: Send + Sync {
         submission: BulkSubmission,
     ) -> PerformFuture<'a>;
 
+    fn reorder<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        submission: ReorderSubmission,
+    ) -> PerformFuture<'a>;
+
     fn export<'a>(
         &'a self,
         request: &'a Request,
@@ -81,6 +88,20 @@ impl<D: TableDefinition> RegisteredTable for Registered<D> {
             let table = definition.table(request).await?;
 
             table.perform_bulk_action(submission).await
+        })
+    }
+
+    fn reorder<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        submission: ReorderSubmission,
+    ) -> PerformFuture<'a> {
+        Box::pin(async move {
+            let definition = D::from_signed_parameters(parameters, request).await?;
+            let table = definition.table(request).await?;
+
+            table.move_row(submission).await
         })
     }
 
@@ -190,6 +211,9 @@ impl ServiceProvider for TableBuilderServiceProvider {
             app.routing().web(|route| {
                 route
                     .post("/table/bulk-action", bulk_action)
+                    .middleware(ValidateSignature);
+                route
+                    .post("/table/reorder", reorder)
                     .middleware(ValidateSignature);
                 route.get("/table/export", export);
             });
