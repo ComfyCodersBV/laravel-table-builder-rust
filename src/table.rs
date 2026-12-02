@@ -520,19 +520,19 @@ where
                 None => None,
             };
 
+            if complete && last == after {
+                return Err(into_laravel_error(Error::Definition(format!(
+                    "the row key [{}] did not increase between pages, so bulk actions cannot page through the rows",
+                    self.row_key
+                ))));
+            }
+
             for row in rows {
                 each(row).await?;
             }
 
             if !complete {
                 return Ok(());
-            }
-
-            if last.is_none() || last == after {
-                return Err(into_laravel_error(Error::Definition(format!(
-                    "the row key [{}] did not increase between pages, so bulk actions cannot page through the rows",
-                    self.row_key
-                ))));
             }
 
             after = last;
