@@ -1,11 +1,12 @@
 use laravel::db::{self, Builder, col};
+use laravel::http::Request;
 use laravel::time::civil::{Date, DateTime};
 use laravel::time::{ToSpan, Weekday};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Map, Value};
 use tranquil_tools_table_builder::{
-    Alignment, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Filter, Method, RowAction, Table,
-    Total, Variant,
+    Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Filter, Method,
+    RowAction, Table, TableDefinition, Total, Variant,
 };
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
@@ -21,6 +22,72 @@ pub struct Product {
     pub starts_at: Option<DateTime>,
     pub ends_at: Option<DateTime>,
     pub ends_on: Option<Date>,
+}
+
+pub struct ProductsTable;
+
+impl TableDefinition for ProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ProductsTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(products_table()
+            .bulk_action(
+                BulkAction::new("Delete selected")
+                    .each(|product: Product, _| async move {
+                        db::table("products")
+                            .filter(col("id").eq(product.id))
+                            .delete()
+                            .await?;
+
+                        Ok(())
+                    })
+                    .confirm()
+                    .confirm_text("This cannot be undone.")
+                    .confirm_button("Delete")
+                    .cancel_button("Keep")
+                    .require_password_field("current_password"),
+            )
+            .bulk_action(
+                BulkAction::new("Move to category")
+                    .each(|product: Product, choice| async move {
+                        db::table("products")
+                            .filter(col("id").eq(product.id))
+                            .update(db::values! { category: choice.unwrap_or_default() })
+                            .await?;
+
+                        Ok(())
+                    })
+                    .confirm_with("Move the selected products?")
+                    .choices([
+                        ("office", "Office"),
+                        ("kitchen", "Kitchen"),
+                        ("garden", "Garden"),
+                    ])
+                    .choices_label("Category"),
+            )
+            .bulk_action(
+                BulkAction::new("Deactivate")
+                    .each(|product: Product, _| async move {
+                        db::table("products")
+                            .filter(col("id").eq(product.id))
+                            .update(db::values! { active: 0 })
+                            .await?;
+
+                        Ok(())
+                    })
+                    .require_password(),
+            )
+            .bulk_actions_always_visible(true))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
 }
 
 pub fn products_table() -> Table<Product> {
