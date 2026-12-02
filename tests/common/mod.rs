@@ -43,7 +43,9 @@ pub fn app() -> Application {
                     .table::<ProductsTable>()
                     .table::<tables::CategoryProductsTable>()
                     .table::<tables::GuardedProductsTable>()
-                    .table::<tables::SkuProductsTable>(),
+                    .table::<tables::SkuProductsTable>()
+                    .table::<tables::ExportProductsTable>()
+                    .table::<tables::SelectedColumnsExportTable>(),
             );
         })
         .with_routing(|routing, _| {
@@ -52,6 +54,7 @@ pub fn app() -> Application {
                 route.get("/table/bulk-action", signature);
                 route.get("/category-products/{category}", tables::category_products);
                 route.get("/guarded-products", tables::guarded_products);
+                route.get("/export-products", tables::export_products);
                 route.get("/sku-products", tables::sku_products);
                 route.get("/unregistered-products", tables::unregistered_products);
                 route.post("/unguarded/bulk-action", tables::unguarded_bulk_action);

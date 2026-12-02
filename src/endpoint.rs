@@ -1,6 +1,7 @@
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use laravel::http::{IntoResponse, Json, Redirect, Request, Response};
+use laravel::url::InvalidSignature;
 use laravel::validation::InvalidInput;
 use serde_json::{Map, Value, json};
 
@@ -9,6 +10,7 @@ use crate::definition::TableRegistry;
 
 const ALL_ROWS: &str = "*";
 const MAXIMUM_IDS: usize = 1000;
+const SIGNED_EXPORT_PARAMETERS: [&str; 4] = ["table", "params", "expires", "signature"];
 
 pub(crate) struct BulkSubmission {
     pub(crate) action: String,
@@ -36,19 +38,7 @@ pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
     let (ids, state) = validated_input(&input)?;
 
     let query = TableRequest::from_request(&request);
-
-    let name = query
-        .text("table")
-        .and_then(decode_text)
-        .ok_or_else(|| laravel::abort(404))?;
-
-    let parameters = match query.value("params") {
-        None => Map::new(),
-        Some(Value::String(encoded)) => {
-            decode_parameters(encoded).ok_or_else(|| laravel::abort(404))?
-        }
-        Some(_) => return Err(laravel::abort(404)),
-    };
+    let (name, parameters) = signed_table(&query)?;
 
     let registry = laravel::resolve::<TableRegistry>().await?;
     let table = registry.table(&name).ok_or_else(|| laravel::abort(404))?;
@@ -72,6 +62,45 @@ pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
     }
 
     Ok(Redirect::back().into_response())
+}
+
+pub async fn export(request: Request) -> laravel::Result<Response> {
+    validate_export_signature(&request).map_err(|invalid| laravel::Error::new(403, invalid))?;
+
+    let query = TableRequest::from_request(&request);
+    let (name, parameters) = signed_table(&query)?;
+
+    let registry = laravel::resolve::<TableRegistry>().await?;
+    let table = registry.table(&name).ok_or_else(|| laravel::abort(404))?;
+
+    table.export(&request, parameters).await
+}
+
+fn validate_export_signature(request: &Request) -> Result<(), InvalidSignature> {
+    let unsigned: Vec<String> =
+        form_urlencoded::parse(request.uri().query().unwrap_or_default().as_bytes())
+            .map(|(name, _)| name.into_owned())
+            .filter(|name| !SIGNED_EXPORT_PARAMETERS.contains(&name.as_str()))
+            .collect();
+
+    request.validate_signature(&unsigned)
+}
+
+fn signed_table(query: &TableRequest) -> laravel::Result<(String, Map<String, Value>)> {
+    let name = query
+        .text("table")
+        .and_then(decode_text)
+        .ok_or_else(|| laravel::abort(404))?;
+
+    let parameters = match query.value("params") {
+        None => Map::new(),
+        Some(Value::String(encoded)) => {
+            decode_parameters(encoded).ok_or_else(|| laravel::abort(404))?
+        }
+        Some(_) => return Err(laravel::abort(404)),
+    };
+
+    Ok((name, parameters))
 }
 
 fn validated_input(input: &Map<String, Value>) -> laravel::Result<(Vec<Value>, Option<String>)> {

@@ -8,17 +8,18 @@ use std::time::Duration;
 use laravel::container::{Container, Registrar};
 use laravel::db::FromRow;
 use laravel::foundation::ServiceProvider;
-use laravel::http::Request;
 use laravel::http::middleware::ValidateSignature;
+use laravel::http::{Request, Response};
 use serde::Serialize;
 use serde_json::{Map, Value};
 
-use crate::endpoint::{BulkSubmission, bulk_action};
+use crate::endpoint::{BulkSubmission, bulk_action, export};
 use crate::{Error, Result, Table, TableRequest};
 
 const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
 
 type PerformFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<()>> + Send + 'a>>;
+type ExportFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<Response>> + Send + 'a>>;
 
 pub trait TableDefinition: Sized + Send + Sync + 'static {
     type Row: FromRow + Serialize + Send + Sync + 'static;
@@ -58,6 +59,12 @@ pub(crate) trait RegisteredTable: Send + Sync {
         parameters: Map<String, Value>,
         submission: BulkSubmission,
     ) -> PerformFuture<'a>;
+
+    fn export<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+    ) -> ExportFuture<'a>;
 }
 
 struct Registered<D>(PhantomData<fn() -> D>);
@@ -74,6 +81,19 @@ impl<D: TableDefinition> RegisteredTable for Registered<D> {
             let table = definition.table(request).await?;
 
             table.perform_bulk_action(submission).await
+        })
+    }
+
+    fn export<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+    ) -> ExportFuture<'a> {
+        Box::pin(async move {
+            let definition = D::from_signed_parameters(parameters, request).await?;
+            let table = definition.table(request).await?;
+
+            table.export_response(&TableRequest::from_request(request))
         })
     }
 }
@@ -171,6 +191,7 @@ impl ServiceProvider for TableBuilderServiceProvider {
                 route
                     .post("/table/bulk-action", bulk_action)
                     .middleware(ValidateSignature);
+                route.get("/table/export", export);
             });
         }
     }

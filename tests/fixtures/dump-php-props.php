@@ -20,6 +20,8 @@ require getcwd() . '/vendor/autoload.php';
 
 $fixtures = __DIR__;
 $outputFile = $argv[1] ?? "{$fixtures}/php-props.json";
+$exportFile = $argv[2] ?? dirname($outputFile) . '/php-export.csv';
+$exportQuery = 'products_filter[active]=1&products_sort=-price';
 
 $app = Application::create(
     options: [
@@ -148,12 +150,12 @@ final class ProductsTable extends AbstractTable
             ->column('name', 'Name', sortable: true)
             ->column('sku', 'SKU', canBeHidden: false)
             ->column('category', 'Category')
-            ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
+            ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'), exportAs: fn ($price) => (float) $price)
             ->column('stock', 'Stock', sortable: true, alignment: 'right')
             ->column('active', 'Active', boolean: true)
             ->column('released_on', 'Released')
             ->column('starts_at', 'Starts')
-            ->column('ends_at', 'Ends')
+            ->column('ends_at', 'Ends', export: false)
             ->total('price', format: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
             ->total('stock')
             ->total('name', 'count', format: fn (int $count) => new HtmlString("<em>{$count} products</em>"))
@@ -193,7 +195,8 @@ final class ProductsTable extends AbstractTable
                 each: fn (object $row) => DB::table('products')->where('id', $row->id)->update(['active' => 0]),
                 requirePassword: true,
             )
-            ->bulkActionsAlwaysVisible();
+            ->bulkActionsAlwaysVisible()
+            ->exportable();
     }
 }
 
@@ -212,6 +215,18 @@ foreach ($scenarios as $name => $query) {
 
     $output[$name] = json_decode(json_encode(ProductsTable::build()), true);
 }
+
+Carbon::setLocale('en');
+CarbonImmutable::setLocale('en');
+
+$exportRequest = Request::create("http://localhost/table/export?{$exportQuery}", 'GET');
+$app->instance('request', $exportRequest);
+
+ob_start();
+(new ProductsTable())->export($exportRequest)->sendContent();
+file_put_contents($exportFile, ob_get_clean());
+
+fwrite(STDOUT, sprintf("Wrote the export of %s to %s\n", $exportQuery, $exportFile));
 
 file_put_contents($outputFile, json_encode($output, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
 

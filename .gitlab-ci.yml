@@ -35,6 +35,7 @@ php-fixture:
   artifacts:
     paths:
       - php-props.json
+      - php-export.csv
     expire_in: 1 week
 
 .rust:
@@ -69,6 +70,7 @@ rust-lint:
       artifacts: true
   variables:
     PHP_PROPS_FILE: "$CI_PROJECT_DIR/php-props.json"
+    PHP_EXPORT_FILE: "$CI_PROJECT_DIR/php-export.csv"
   script:
     - cargo test --locked
 

@@ -6,6 +6,9 @@ use serde_json::{Map, Value, json};
 const PHP_PROPS: &str = include_str!("fixtures/php-props.json");
 const SCENARIOS: &str = include_str!("fixtures/scenarios.json");
 const PHP_PROPS_FILE_VARIABLE: &str = "PHP_PROPS_FILE";
+const PHP_EXPORT: &str = include_str!("fixtures/php-export.csv");
+const PHP_EXPORT_FILE_VARIABLE: &str = "PHP_EXPORT_FILE";
+const EXPORT_QUERY: &str = "products_filter[active]=1&products_sort=-price";
 const FROZEN_NOW: &str = "2026-10-18T23:30:00Z";
 
 fn scenarios() -> Map<String, Value> {
@@ -21,23 +24,24 @@ fn scenarios() -> Map<String, Value> {
 }
 
 fn php_fixtures() -> Vec<(String, Value)> {
-    let mut fixtures = vec![(
-        "tests/fixtures/php-props.json".to_owned(),
-        serde_json::from_str::<Value>(PHP_PROPS).unwrap(),
-    )];
+    fixture_files(
+        "tests/fixtures/php-props.json",
+        PHP_PROPS,
+        PHP_PROPS_FILE_VARIABLE,
+    )
+    .into_iter()
+    .map(|(path, contents)| (path, serde_json::from_str::<Value>(&contents).unwrap()))
+    .collect()
+}
 
-    if let Some(path) = std::env::var_os(PHP_PROPS_FILE_VARIABLE).filter(|path| !path.is_empty()) {
-        let contents = std::fs::read_to_string(&path).unwrap_or_else(|error| {
-            panic!(
-                "{PHP_PROPS_FILE_VARIABLE} {} unreadable: {error}",
-                path.display()
-            )
-        });
+fn fixture_files(committed: &str, contents: &str, variable: &str) -> Vec<(String, String)> {
+    let mut fixtures = vec![(committed.to_owned(), contents.to_owned())];
 
-        fixtures.push((
-            path.to_string_lossy().into_owned(),
-            serde_json::from_str::<Value>(&contents).unwrap(),
-        ));
+    if let Some(path) = std::env::var_os(variable).filter(|path| !path.is_empty()) {
+        let contents = std::fs::read_to_string(&path)
+            .unwrap_or_else(|error| panic!("{variable} {} unreadable: {error}", path.display()));
+
+        fixtures.push((path.to_string_lossy().into_owned(), contents));
     }
 
     fixtures
@@ -74,6 +78,49 @@ async fn signature_state(app: &Application, url: &str) -> String {
         .to_owned()
 }
 
+fn without_signature(url: &str) -> Value {
+    let (base, query) = url.split_once('?').unwrap_or((url, ""));
+
+    let mut pairs: Vec<(String, String)> = form_urlencoded::parse(query.as_bytes())
+        .filter(|(key, _)| key != "signature")
+        .map(|(key, value)| (key.into_owned(), value.into_owned()))
+        .collect();
+
+    pairs.sort_by(|(first, _), (second, _)| top_level_key(first).cmp(top_level_key(second)));
+
+    json!({
+        "url": base,
+        "signature": "checked",
+        "query": pairs.iter().map(|(key, value)| json!([key, value])).collect::<Vec<_>>(),
+    })
+}
+
+async fn normalize_export_url(
+    app: &Application,
+    side: &str,
+    location: &str,
+    props: &mut Value,
+    report: &mut Vec<String>,
+) {
+    let Some(url) = props["export"]["url"].as_str().map(str::to_owned) else {
+        report.push(format!("{location}.export.url: {side} sent no url"));
+        return;
+    };
+
+    let status = app
+        .get(url.strip_prefix("http://localhost").unwrap_or(&url))
+        .await
+        .status();
+
+    if status != 200 {
+        report.push(format!(
+            "{location}.export.url: {side} url answers {status}: {url}"
+        ));
+    }
+
+    props["export"]["url"] = without_signature(&url);
+}
+
 async fn normalize_signed_urls(
     app: &Application,
     side: &str,
@@ -81,6 +128,8 @@ async fn normalize_signed_urls(
     props: &mut Value,
     report: &mut Vec<String>,
 ) {
+    normalize_export_url(app, side, location, props, report).await;
+
     let Some(actions) = props["bulkActions"].as_array_mut() else {
         return;
     };
@@ -101,20 +150,7 @@ async fn normalize_signed_urls(
             ));
         }
 
-        let (base, query) = url.split_once('?').unwrap_or((&url, ""));
-
-        let mut pairs: Vec<(String, String)> = form_urlencoded::parse(query.as_bytes())
-            .filter(|(key, _)| key != "signature")
-            .map(|(key, value)| (key.into_owned(), value.into_owned()))
-            .collect();
-
-        pairs.sort_by(|(first, _), (second, _)| top_level_key(first).cmp(top_level_key(second)));
-
-        action["url"] = json!({
-            "url": base,
-            "signature": "checked",
-            "query": pairs.iter().map(|(key, value)| json!([key, value])).collect::<Vec<_>>(),
-        });
+        action["url"] = without_signature(&url);
     }
 }
 
@@ -235,4 +271,26 @@ async fn raw_props_match_php_including_urls(app: Application) {
         "raw props differ:\n{}",
         report.join("\n")
     );
+}
+
+#[laravel::test(app = common::app)]
+async fn the_exported_csv_matches_the_php_export(app: Application) {
+    freeze_the_clock_like_the_php_fixture(&app);
+
+    let props = rust_props(&app, "").await;
+    let url = props["export"]["url"].as_str().unwrap();
+    let path = url.strip_prefix("http://localhost").unwrap();
+
+    let response = app.get(format!("{path}&{EXPORT_QUERY}")).await;
+    response.assert_ok();
+
+    let csv = response.text();
+
+    for (fixture, expected) in fixture_files(
+        "tests/fixtures/php-export.csv",
+        PHP_EXPORT,
+        PHP_EXPORT_FILE_VARIABLE,
+    ) {
+        assert_eq!(csv, expected, "the export differs from {fixture}");
+    }
 }

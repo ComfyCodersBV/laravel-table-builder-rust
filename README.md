@@ -68,10 +68,11 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
 - Row actions with per row visibility, disabled states, confirmations, icons, downloads and new tabs
 - Bulk actions over selected rows or every row matching the filters, on a signed endpoint with per action authorization, confirmations and choices
+- CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Column visibility from the query string
 - English translations
 
-Not yet ported: export, reorder, model queries and relation columns, layout, polling, density and the empty state.
+Not yet ported: reorder, model queries and relation columns, layout, polling, density and the empty state.
 
 ### Date filters
 
@@ -309,7 +310,7 @@ Application::configure()
 - `bulk_actions_always_visible(true)` keeps the bulk actions bar visible without a selection.
 - A definition that needs data, such as the category a page shows, returns it from `signed_parameters` and reads it back in `from_signed_parameters`. The parameters are part of the signed url, so a user cannot swap them.
 - `TableBuilderServiceProvider::new().signature_ttl(Duration)` changes how long a url stays valid, 720 minutes by default. `signatures_never_expire()` signs urls without an expiry.
-- `without_routes()` leaves the route to you, for example to add your own middleware. Register `tranquil_tools_table_builder::bulk_action` as a `POST` route in the `web` group with `ValidateSignature`.
+- `without_routes()` leaves the routes to you, for example to add your own middleware. Register `tranquil_tools_table_builder::bulk_action` as a `POST` route in the `web` group with `ValidateSignature`, and `tranquil_tools_table_builder::export` as a `GET` route in the `web` group without it (see [CSV export](#csv-export)).
 - `render` returns `Error::Definition` for a table with bulk actions that is not rendered through `TableDefinition::render`, or whose definition is not registered with the provider. The provider fails to boot when two definitions share a `NAME`.
 
 #### Security model
@@ -324,6 +325,65 @@ Application::configure()
 - **The posted state is not signed:** as in PHP, it replaces the sort and filter keys of the signed page query, and only those, so a user can choose other filters but never leave the definition's query. Put every restriction a user must not lift in the query of `table`, or in `authorize`.
 - **Validation:** `ids` must be a non-empty list of at most 1000 row keys, `state` text, and `choice` one of the offered values. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form.
 - **Responses:** a request that expects JSON gets `{"performed": true}`. Other requests, Inertia visits included, are redirected back. An unknown table, undecodable parameters or an unknown action get `404`.
+
+### CSV export
+
+`Table::exportable` adds an export button. The renderer appends the filters, search and sort the user sees to the export url, and the endpoint streams every matching row as a CSV download. The export url is signed for the table definition, so the table needs a `TableDefinition` registered with the `TableBuilderServiceProvider`, as for bulk actions:
+
+```rust
+use laravel::db;
+use serde_json::Value;
+use tranquil_tools_table_builder::{Column, Export, Table, TableDefinition};
+
+impl TableDefinition for ProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        let user = request.user::<User>().await?;
+        let may_export = user.as_ref().is_some_and(ProductPolicy::export);
+
+        Ok(Table::for_query(db::table("products"))
+            .name("products")
+            .column(Column::new("name").label("Name").sortable())
+            .column(
+                Column::new("price")
+                    .label("Price")
+                    .format(|_, product: &Product| Value::from(format!("€ {:.2}", product.price)))
+                    .export_as(|_, product: &Product| Value::from(product.price)),
+            )
+            .column(Column::new("internal_note").export(false))
+            .exportable(
+                Export::new()
+                    .label("Download CSV")
+                    .filename("products")
+                    .authorize(may_export),
+            ))
+    }
+
+    // from_signed_parameters as above
+}
+```
+
+- The provider registers `GET /table/export` in the `web` group. The props send `export` as `{"label": "Export", "url": "…"}`, or `null` when the table is not exportable or the export is not authorized.
+- The rows are the definition's query with the filters, search and sort of the request, without pagination, read with one database cursor and streamed as they come.
+- The CSV starts with a UTF-8 byte order mark and a header row with the column labels. It is sent as `text/csv; charset=UTF-8`.
+- **Columns:** every column, unless `export(false)` leaves it out. `Export::column(key)`, `labelled_column(key, label)` and `columns(keys)` pick the columns and their order instead. A key that is not a column exports that field of the row under a headline of its key.
+- **Values:** `export_as` gives a column its own export value. Without it, a `format` value is exported as is, a `format_html` value as plain text without tags and with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric entities decoded. A column without either exports the field of the row as it serializes.
+- **Cells:** `null` is empty, `true` and `false` are `Yes` and `No`, a float is written as PHP casts it to text, with 14 significant digits. A list or object is joined with `, `. Text that looks like a decimal, such as `12.50`, gets the decimal separator.
+- **Formula injection:** text that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading `'`, unless it is a number such as `-12`, so a spreadsheet does not run it as a formula.
+- **Separators:** the decimal separator is `.` and the delimiter `,`. `decimal_separator(",")` switches the delimiter to `;`, unless `delimiter` sets one. A field with the delimiter, a quote, a space, a tab or a line break is quoted, and quotes inside it are doubled.
+- **Filename:** `filename` sets it, and `.csv` is added when it is missing. By default it is the table name as a slug with the date, such as `products-2026-10-18.csv`, or `export-…` for a table without a name.
+- `url` sends your own url instead of the signed one, for an export you serve yourself.
+- A table rendered with `Table::render` instead of its `TableDefinition` sends the label with a `null` url, as PHP does for a table without a table class, so the renderer shows no button.
+
+#### Export security
+
+- **Signed urls:** the export url is signed with the `APP_KEY` like a bulk action url and expires after the same `signature_ttl`. The signature covers the table name and its signed parameters only, because the renderer adds the filters, search and sort the user picks. A changed, unsigned or expired url gets `403`.
+- **Not `ValidateSignature`:** that middleware would refuse the added table state, so the endpoint checks the signature itself and ignores every parameter except `table`, `params` and `expires`, as PHP's `ValidateExportSignature` does.
+- **The server rebuilds the table:** as for bulk actions, the endpoint rebuilds the table from the signed name and parameters for the user who asks. The table state in the url can only narrow or sort the definition's query, never leave it.
+- **Authorization:** `Export::authorize` takes the outcome of your policy or permission check. An unauthorized export is left out of the props and refused with `403`, also for a url copied from another user's page. A table without an export gets `404`.
 
 ### Behaviour matching `laravel-table-builder` 1.13.0
 
@@ -351,6 +411,13 @@ Application::configure()
 - **Table definitions replace table classes:** a `TableDefinition` with a `NAME` replaces PHP's `AbstractTable` subclass, and the provider's registry replaces the class name in the url. The props send the `NAME` as `tableClass`.
 - **Bulk action authorization is per action and hides the action:** PHP asks `authorizeBulkAction($request, $key)` on the endpoint only and still sends the action to the renderer. Rust takes `BulkAction::authorize(bool)`, leaves an unauthorized action out of the props and refuses it with `403`. A request for an action key the table does not have gets `404` before any authorization, where PHP authorizes first.
 - **Bulk callbacks always get the choice:** `each` gets the row and an `Option<String>`, `before` and `after` a `BulkSelection`, with or without choices. They are async and return `laravel::Result<()>`.
+- **The export takes its options from a builder:** `Export::new()` with `label`, `filename`, `columns`, `delimiter`, `decimal_separator` and `url` replaces `exportable(...)`. PHP's filename closure becomes a `filename` you build in `table(&request)`. The export columns take `export_as` and `export(false)`, as PHP's `exportAs:` and `export: false`.
+- **Export authorization hides the button:** PHP asks `authorizeExport($request)` on the endpoint only and still sends the button. Rust takes `Export::authorize(bool)`, sends `export: null` when it is `false` and refuses the download with `403`.
+- **No export config or locale:** PHP takes the delimiter and decimal separator from `table-builder.export` or from the app locale. Rust uses `.` and `,` unless the export sets them, as PHP does under the `en` locale.
+- **Export values come from the serialized row:** PHP exports what the database returns. A `civil::DateTime` field exports `2026-10-10T22:30:00`, so use `export_as` or `format` to match PHP's `2026-10-10 22:30:00`, as `demo/src/products.rs` does. PHP writes a `DateTimeInterface` as a date, or a date and time; Rust rows have no such type.
+- **Simpler HTML to text:** a `format_html` value decodes the common entities listed under [CSV export](#csv-export). PHP's `html_entity_decode` knows every HTML5 entity, such as `&euro;`. Tags are removed up to their closing `>`, quotes included, but HTML comments and `<?php ?>` blocks are not treated specially as PHP's `strip_tags` does.
+- **A table without an export gets `404` before authorization:** the export is authorized on `Export`, so a table without one has nothing to authorize. PHP asks `authorizeExport` first and answers `403` before it checks for an export.
+- **The download name is quoted:** Laravel Rust sends `attachment; filename="products-2026-10-18.csv"`, PHP sends it without quotes. Browsers save the same file.
 - **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
 - **At most 1000 ids:** a request with more ids gets `422`, as a form with more fields would hit PHP's `max_input_vars`. Use `["*"]` with filters for larger selections.
 - **Posted row keys are checked against the key type:** the endpoint reads one row of the table's query to learn whether the row key is a number or text. For a number key, an id must be an integer, as a JSON number or as text such as `"12"` from a form. Anything else, such as `"abc"`, gets `422` on every database, where PHP lets the database compare it. For a text key, a number is matched as text. An id that is a list, an object or a boolean gets `422`, where PHP flattens it into the query.
@@ -391,13 +458,15 @@ TEST_DATABASE_URL=mysql://root:secret@127.0.0.1:3306/table_builder cargo test
 TEST_DATABASE_URL=postgres://postgres:secret@127.0.0.1:5432/table_builder cargo test
 ```
 
-The bulk action urls are the only normalized fields. For `bulkActions[*].url` the test first checks the signature of the PHP url and of the Rust url on the Rust endpoint, with the same `APP_KEY` the PHP fixture signs with: both must be valid at the frozen clock. It then drops `signature`, decodes the query and sorts it by parameter name, because PHP sorts `expires` in and encodes spaces as `%20`. Every other field is compared as is, including the `expires` value.
+The bulk action and export urls are the only normalized fields. For `bulkActions[*].url` the test first checks the signature of the PHP url and of the Rust url on the Rust endpoint, with the same `APP_KEY` the PHP fixture signs with: both must be valid at the frozen clock. For `export.url` it downloads both urls from the Rust export endpoint, which must answer `200`. It then drops `signature`, decodes the query and sorts it by parameter name, because PHP sorts `expires` in and encodes spaces as `%20`. Every other field is compared as is, including the `expires` value.
 
-`tests/bulk_actions.rs` covers the endpoint: posted ids, every row with the filters, search or posted state, choices and callbacks, text row keys, paging through more than 1000 rows, and the security checks: tampered, unsigned, expired and moved signatures, swapped parameters and tables, unauthorized users, ids outside the table's query and cross-site requests without a CSRF token. `tests/row_actions.rs` covers the row action behaviour the fixture cannot show.
+The parity test also downloads the export of the active products sorted by price and compares it byte for byte with `tests/fixtures/php-export.csv`, which the PHP package exported from the same table.
+
+`tests/bulk_actions.rs` covers the endpoint: posted ids, every row with the filters, search or posted state, choices and callbacks, text row keys, paging through more than 1000 rows, and the security checks: tampered, unsigned, expired and moved signatures, swapped parameters and tables, unauthorized users, ids outside the table's query and cross-site requests without a CSRF token. `tests/row_actions.rs` covers the row action behaviour the fixture cannot show. `tests/export.rs` covers the export endpoint: the rows of the filters, search and sort, escaping, signed parameters, tampered, unsigned, swapped and expired urls, unauthorized users and tables without an export.
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
-Set `PHP_PROPS_FILE` to compare with a second PHP fixture as well, such as one the pipeline just generated.
+Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
 The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.13.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
@@ -411,11 +480,11 @@ composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.13.0
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 
-Without an argument it overwrites `tests/fixtures/php-props.json`. Pass a path to write somewhere else.
+Without an argument it overwrites `tests/fixtures/php-props.json` and `tests/fixtures/php-export.csv`. Pass a path to write the props somewhere else: the export is written next to it as `php-export.csv`, or to a second path you pass.
 
 ## Demo
 
-`demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses.
+`demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses, with its bulk actions and its Export button.
 
 The demo needs `laravel-vue-table-builder` as a sibling checkout of this repository:
 
