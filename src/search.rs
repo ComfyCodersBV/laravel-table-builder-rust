@@ -1,6 +1,8 @@
-use laravel::db::{self, Builder, Condition, col};
+use laravel::db::{self, Builder, Condition};
 use laravel::str::Str;
 use serde_json::{Map, Value, json};
+
+use crate::scope::ColumnScope;
 
 #[derive(Debug, Clone)]
 #[must_use]
@@ -67,7 +69,7 @@ impl SearchInput {
         })
     }
 
-    pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
+    pub(crate) fn apply(&self, query: Builder, value: &str, scope: &ColumnScope) -> Builder {
         let terms = if self.parse_terms {
             split_terms(value)
         } else {
@@ -79,7 +81,7 @@ impl SearchInput {
             .flat_map(|term| {
                 self.columns
                     .iter()
-                    .map(move |column| col(column).contains(term))
+                    .map(move |column| scope.condition(column, |column| column.contains(term)))
             })
             .collect();
 

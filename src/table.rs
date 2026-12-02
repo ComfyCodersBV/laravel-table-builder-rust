@@ -2,6 +2,7 @@ use std::time::Duration;
 
 use laravel::db::{self, Builder, Condition, FromRow, Values, col};
 use laravel::http::{Download, IntoResponse, Response};
+use laravel::model::Model;
 use laravel::routing::RouteHandler;
 use laravel::str::Str;
 use laravel::stream::{self as stream, StreamExt};
@@ -23,6 +24,7 @@ use crate::filter::{Filter, php_object};
 use crate::html::escape;
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
+use crate::scope::ColumnScope;
 use crate::search::SearchInput;
 use crate::total::{self, Total};
 use crate::translations::translations;
@@ -63,6 +65,7 @@ pub struct Table<T> {
     export: Option<Export>,
     reorder: Option<Reorder>,
     signed: Option<SignedTable>,
+    scope: ColumnScope,
 }
 
 struct SignedTable {
@@ -80,6 +83,20 @@ enum Paging {
 struct Pagination<T> {
     items: Vec<T>,
     props: Value,
+}
+
+impl<M> Table<M>
+where
+    M: Model + Serialize,
+{
+    pub fn for_model(query: db::Builder<M>) -> Self {
+        let table = M::META.table;
+        let mut model_table = Self::for_query(query.select_column(col(format!("{table}.*"))));
+
+        model_table.row_key = M::META.key.name().to_owned();
+        model_table.scope = ColumnScope::for_model(table, M::META.key.name());
+        model_table
+    }
 }
 
 impl<T> Table<T>
@@ -109,6 +126,7 @@ where
             export: None,
             reorder: None,
             signed: None,
+            scope: ColumnScope::default(),
         }
     }
 
@@ -595,6 +613,11 @@ where
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
         let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
 
+        let query = match self.scope.qualified_model_key() {
+            Some(key) => query.order_by(col(key).asc()),
+            None => query,
+        };
+
         let writer = CsvWriter::new(export.delimiter, export.decimal_separator.as_deref());
         let columns = self.export_columns(export);
 
@@ -738,10 +761,10 @@ where
         row_keys: Option<&[Value]>,
     ) -> Result<Builder> {
         if let Some(row_keys) = row_keys {
-            return Ok(self
-                .query
-                .clone()
-                .filter(row_keys_condition(&self.row_key, row_keys)));
+            return Ok(self.query.clone().filter(row_keys_condition(
+                &self.scope.qualified(&self.row_key),
+                row_keys,
+            )));
         }
 
         let request = match &submission.state {
@@ -769,14 +792,15 @@ where
         )
             -> std::pin::Pin<Box<dyn std::future::Future<Output = laravel::Result<()>> + Send>>,
     {
-        let query = query.unordered().order_by(col(&self.row_key).asc());
+        let row_key = self.scope.qualified(&self.row_key);
+        let query = query.unordered().order_by(col(&row_key).asc());
         let mut after: Option<Value> = None;
 
         loop {
             let mut page = query.clone().limit(BULK_ACTION_CHUNK_SIZE);
 
             if let Some(last) = &after {
-                page = page.filter(greater_than(&self.row_key, last));
+                page = page.filter(greater_than(&row_key, last));
             }
 
             let rows = page.get::<T>().await?;
@@ -852,13 +876,13 @@ where
             .zip(display_timezones)
         {
             if let Some(value) = value {
-                query = filter.apply(query, value, display_timezone.as_ref());
+                query = filter.apply(query, value, display_timezone.as_ref(), &self.scope);
             }
         }
 
         for (search, value) in self.search_inputs.iter().zip(search_values) {
             if let Some(value) = value {
-                query = search.apply(query, value);
+                query = search.apply(query, value, &self.scope);
             }
         }
 

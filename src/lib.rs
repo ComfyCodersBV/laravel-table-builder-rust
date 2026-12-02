@@ -12,6 +12,7 @@ mod html;
 mod reorder;
 mod request;
 mod row_action;
+mod scope;
 mod search;
 mod table;
 mod total;
