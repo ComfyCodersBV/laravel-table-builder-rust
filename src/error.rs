@@ -4,6 +4,7 @@ use std::fmt;
 pub enum Error {
     Database(laravel::Error),
     Serialization(serde_json::Error),
+    Definition(String),
 }
 
 impl fmt::Display for Error {
@@ -11,6 +12,7 @@ impl fmt::Display for Error {
         match self {
             Self::Database(error) => write!(formatter, "table query failed: {error}"),
             Self::Serialization(error) => write!(formatter, "table row did not serialize: {error}"),
+            Self::Definition(problem) => write!(formatter, "invalid table definition: {problem}"),
         }
     }
 }
@@ -18,7 +20,7 @@ impl fmt::Display for Error {
 impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
-            Self::Database(_) => None,
+            Self::Database(_) | Self::Definition(_) => None,
             Self::Serialization(error) => Some(error),
         }
     }

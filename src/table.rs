@@ -1,4 +1,5 @@
 use laravel::db::{Builder, FromRow, col};
+use laravel::time::tz::TimeZone;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
@@ -158,6 +159,12 @@ where
     }
 
     pub async fn render(&self, request: &TableRequest) -> Result<Value> {
+        let display_timezones = self
+            .filters
+            .iter()
+            .map(Filter::display_timezone)
+            .collect::<Result<Vec<_>>>()?;
+
         let requested_filters = request.object(&self.query_key("filter"));
         let requested_sort = request.text(&self.query_key("sort"));
 
@@ -174,7 +181,7 @@ where
             .collect();
 
         let sort = self.applied_sort(requested_sort);
-        let query = self.filtered_query(sort, &filter_values, &search_values);
+        let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
 
         let configured = match self.pagination {
             Paging::Disabled => None,
@@ -289,13 +296,19 @@ where
         &self,
         sort: &str,
         filter_values: &[Option<String>],
+        display_timezones: &[Option<TimeZone>],
         search_values: &[Option<String>],
     ) -> Builder {
         let mut query = self.query.clone();
 
-        for (filter, value) in self.filters.iter().zip(filter_values) {
+        for ((filter, value), display_timezone) in self
+            .filters
+            .iter()
+            .zip(filter_values)
+            .zip(display_timezones)
+        {
             if let Some(value) = value {
-                query = filter.apply(query, value);
+                query = filter.apply(query, value, display_timezone.as_ref());
             }
         }
 

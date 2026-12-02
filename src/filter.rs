@@ -3,7 +3,13 @@ use std::sync::Arc;
 
 use laravel::db::{self, Builder, Condition, col};
 use laravel::str::Str;
+use laravel::time::tz::TimeZone;
 use serde_json::{Map, Value, json};
+
+use crate::date::{
+    DateRangePreset, day_after, is_start_of_day, start_of_day, stored_moment, valid_date,
+};
+use crate::{Error, Result};
 
 type Callback = Arc<dyn Fn(Builder, &str) -> Builder + Send + Sync>;
 
@@ -82,10 +88,23 @@ macro_rules! integer_option_values {
 
 integer_option_values!(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize);
 
+#[derive(Clone, Default)]
+struct DateOptions {
+    is_range: bool,
+    column: Option<String>,
+    end_column: Option<String>,
+    timezone: Option<String>,
+    presets: Vec<DateRangePreset>,
+    default_from: Option<String>,
+    default_to: Option<String>,
+    default_preset: Option<String>,
+}
+
 #[derive(Clone)]
 enum Kind {
     Select(Vec<(String, String)>, ValueType, Option<Callback>),
     Text,
+    Date(DateOptions),
 }
 
 #[derive(Clone)]
@@ -127,6 +146,19 @@ impl Filter {
         Self::new(key, Kind::Text, false)
     }
 
+    pub fn date(key: impl Into<String>) -> Self {
+        Self::new(key, Kind::Date(DateOptions::default()), false)
+    }
+
+    pub fn date_range(key: impl Into<String>) -> Self {
+        let options = DateOptions {
+            is_range: true,
+            ..DateOptions::default()
+        };
+
+        Self::new(key, Kind::Date(options), false)
+    }
+
     pub fn callback<K, L>(
         key: impl Into<String>,
         options: impl IntoIterator<Item = (K, L)>,
@@ -165,11 +197,119 @@ impl Filter {
         self
     }
 
+    pub fn column(self, column: impl Into<String>) -> Self {
+        self.with_date_options(|options| options.column = Some(column.into()))
+    }
+
+    pub fn end_column(self, column: impl Into<String>) -> Self {
+        self.with_date_options(|options| options.end_column = Some(column.into()))
+    }
+
+    pub fn timezone(self, timezone: impl Into<String>) -> Self {
+        self.with_date_options(|options| options.timezone = Some(timezone.into()))
+    }
+
+    pub fn presets(self, presets: impl IntoIterator<Item = DateRangePreset>) -> Self {
+        let mut unique: Vec<DateRangePreset> = Vec::new();
+
+        for preset in presets {
+            match unique
+                .iter_mut()
+                .find(|existing| existing.key == preset.key)
+            {
+                Some(existing) => *existing = preset,
+                None => unique.push(preset),
+            }
+        }
+
+        self.with_date_options(|options| options.presets = unique)
+    }
+
+    pub fn default_from(self, date: impl Into<String>) -> Self {
+        self.with_date_options(|options| options.default_from = Some(date.into()))
+    }
+
+    pub fn default_to(self, date: impl Into<String>) -> Self {
+        self.with_date_options(|options| options.default_to = Some(date.into()))
+    }
+
+    pub fn default_preset(self, key: impl Into<String>) -> Self {
+        self.with_date_options(|options| options.default_preset = Some(key.into()))
+    }
+
+    fn with_date_options(mut self, change: impl FnOnce(&mut DateOptions)) -> Self {
+        if let Kind::Date(options) = &mut self.kind {
+            change(options);
+        }
+
+        self
+    }
+
+    fn default(&self) -> Option<String> {
+        let Kind::Date(options) = &self.kind else {
+            return self.default_value.clone();
+        };
+
+        if let Some(preset) = &options.default_preset {
+            return Some(preset.clone());
+        }
+
+        if options.default_from.is_some() || options.default_to.is_some() {
+            return Some(format!(
+                "{}..{}",
+                options.default_from.as_deref().unwrap_or_default(),
+                options.default_to.as_deref().unwrap_or_default(),
+            ));
+        }
+
+        self.default_value.clone()
+    }
+
+    pub(crate) fn display_timezone(&self) -> Result<Option<TimeZone>> {
+        let Kind::Date(options) = &self.kind else {
+            return Ok(None);
+        };
+
+        if let Some(preset) = options
+            .presets
+            .iter()
+            .find(|preset| !preset.has_valid_key())
+        {
+            return Err(Error::Definition(format!(
+                "date range preset key [{}] of the [{}] filter must be non-empty and cannot contain '..'",
+                preset.key, self.key,
+            )));
+        }
+
+        if let Some(default_preset) = &options.default_preset
+            && !options
+                .presets
+                .iter()
+                .any(|preset| &preset.key == default_preset)
+        {
+            return Err(Error::Definition(format!(
+                "the default preset [{default_preset}] is not one of the presets of the [{}] filter",
+                self.key,
+            )));
+        }
+
+        let Some(name) = options.timezone.as_deref() else {
+            return Ok(None);
+        };
+
+        TimeZone::get(name).map(Some).map_err(|error| {
+            Error::Definition(format!(
+                "the timezone [{name}] of the [{}] filter is unknown: {error}",
+                self.key,
+            ))
+        })
+    }
+
     pub(crate) fn value(&self, requested: Option<&Map<String, Value>>) -> Option<String> {
         match requested.and_then(|filters| filters.get(&self.key)) {
             Some(Value::String(value)) if value.is_empty() => None,
             Some(Value::String(value)) => Some(value.clone()),
-            Some(Value::Array(_) | Value::Object(_)) | None => self.default_value.clone(),
+            Some(Value::Array(_) | Value::Object(_)) | None => self.default(),
             Some(Value::Null) => None,
             Some(other) => Some(other.to_string()),
         }
@@ -197,6 +337,25 @@ impl Filter {
     }
 
     pub(crate) fn props(&self, value: Option<&str>) -> Value {
+        let mut props = self.base_props(value);
+
+        if let Kind::Date(options) = &self.kind
+            && !options.presets.is_empty()
+            && let Value::Object(props) = &mut props
+        {
+            let presets: Vec<Value> = options
+                .presets
+                .iter()
+                .map(|preset| json!({ "key": preset.key, "label": preset.display_label() }))
+                .collect();
+
+            props.insert("presets".to_owned(), Value::Array(presets));
+        }
+
+        props
+    }
+
+    fn base_props(&self, value: Option<&str>) -> Value {
         let options = self.options();
 
         let option_map: Map<String, Value> = options
@@ -215,9 +374,11 @@ impl Filter {
             "options": php_object(option_map),
             "optionList": option_list,
             "value": value,
-            "type": match self.kind {
+            "type": match &self.kind {
                 Kind::Select(..) => "select",
                 Kind::Text => "text",
+                Kind::Date(options) if options.is_range => "date_range",
+                Kind::Date(_) => "date",
             },
         })
     }
@@ -238,12 +399,101 @@ impl Filter {
         condition.unwrap_or_else(|| db::any(Vec::<Condition>::new()))
     }
 
-    pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
+    pub(crate) fn apply(
+        &self,
+        query: Builder,
+        value: &str,
+        display_timezone: Option<&TimeZone>,
+    ) -> Builder {
         match &self.kind {
             Kind::Select(_, value_type, None) => query.filter(self.equals(*value_type, value)),
             Kind::Select(_, _, Some(callback)) => callback(query, value),
             Kind::Text => query.filter(col(&self.key).contains(value)),
+            Kind::Date(options) => self.apply_date(options, query, value, display_timezone),
         }
+    }
+
+    fn apply_date(
+        &self,
+        options: &DateOptions,
+        mut query: Builder,
+        value: &str,
+        display_timezone: Option<&TimeZone>,
+    ) -> Builder {
+        let column = options.column.as_deref().unwrap_or(&self.key);
+        let preset = options.presets.iter().find(|preset| preset.key == value);
+        let (from, to) = date_range(options.is_range, value);
+
+        if display_timezone.is_none() && options.end_column.is_none() && preset.is_none() {
+            if let Some(from) = from {
+                query = query.filter(col(column).date().ge(from));
+            }
+
+            if let Some(to) = to {
+                query = query.filter(col(column).date().le(to));
+            }
+
+            return query;
+        }
+
+        let compares_dates = display_timezone.is_none();
+        let time_zone = display_timezone.cloned().unwrap_or(TimeZone::UTC);
+
+        let (from, until) = match preset {
+            Some(preset) => preset.range(&laravel::now().with_time_zone(time_zone)),
+            None => (
+                from.and_then(|from| start_of_day(from, &time_zone)),
+                to.and_then(|to| day_after(to, &time_zone)),
+            ),
+        };
+
+        if let Some(until) = until {
+            let condition = if compares_dates && is_start_of_day(&until) {
+                col(column).date().lt(until.date())
+            } else {
+                col(column).lt(stored_moment(&until))
+            };
+
+            query = query.filter(condition);
+        }
+
+        let Some(from) = from else {
+            return query;
+        };
+
+        if let Some(end_column) = &options.end_column {
+            return query.filter(db::any([
+                col(end_column).gt(stored_moment(&from)),
+                col(end_column).is_null(),
+            ]));
+        }
+
+        let condition = if compares_dates && is_start_of_day(&from) {
+            col(column).date().ge(from.date())
+        } else {
+            col(column).ge(stored_moment(&from))
+        };
+
+        query.filter(condition)
+    }
+}
+
+fn date_range(
+    is_range: bool,
+    value: &str,
+) -> (
+    Option<laravel::time::civil::Date>,
+    Option<laravel::time::civil::Date>,
+) {
+    if !is_range {
+        let date = valid_date(value);
+
+        return (date, date);
+    }
+
+    match value.split_once("..") {
+        Some((from, to)) => (valid_date(from), valid_date(to)),
+        None => (valid_date(value), None),
     }
 }
 
@@ -301,6 +551,7 @@ mod tests {
     use laravel::db::{DatabaseManager, Value as DatabaseValue};
 
     use super::{Filter, ValueType, parse_boolean, php_object};
+    use crate::{DateRangePreset, Error};
     use serde_json::{Map, Value, json};
 
     fn value_type(filter: &Filter) -> ValueType {
@@ -335,7 +586,7 @@ mod tests {
 
         let filter = Filter::select("active", [(1, "Active"), (0, "Inactive")]);
         let sql = filter
-            .apply(connection.table("products"), "0")
+            .apply(connection.table("products"), "0", None)
             .to_sql()
             .unwrap();
 
@@ -350,11 +601,55 @@ mod tests {
 
         let filter = Filter::select("active", [(true, "Active"), (false, "Inactive")]);
         let sql = filter
-            .apply(connection.table("products"), " 1")
+            .apply(connection.table("products"), " 1", None)
             .to_sql()
             .unwrap();
 
         assert!(sql.bindings().is_empty());
+    }
+
+    #[test]
+    fn it_prefers_the_default_preset_over_a_default_range() {
+        let filter = Filter::date_range("period")
+            .default_from("2026-10-01")
+            .presets([DateRangePreset::upcoming()])
+            .default_preset("upcoming");
+
+        assert_eq!(filter.value(None), Some("upcoming".to_owned()));
+        assert_eq!(
+            Filter::date_range("period")
+                .default_to("2026-10-31")
+                .value(None),
+            Some("..2026-10-31".to_owned())
+        );
+    }
+
+    #[test]
+    fn it_refuses_invalid_date_filter_definitions() {
+        let invalid = [
+            Filter::date_range("period")
+                .presets([DateRangePreset::upcoming()])
+                .default_preset("past"),
+            Filter::date_range("period")
+                .presets([DateRangePreset::custom("a..b", |_| (None, None))]),
+            Filter::date_range("period").presets([DateRangePreset::custom("", |_| (None, None))]),
+            Filter::date("day").timezone("Mars/Olympus_Mons"),
+        ];
+
+        for filter in invalid {
+            assert!(matches!(
+                filter.display_timezone(),
+                Err(Error::Definition(_))
+            ));
+        }
+
+        assert!(
+            Filter::date("day")
+                .timezone("Europe/Amsterdam")
+                .display_timezone()
+                .unwrap()
+                .is_some()
+        );
     }
 
     #[test]
