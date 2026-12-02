@@ -104,6 +104,7 @@ impl CsvWriter {
 }
 
 fn is_decimal_text(text: &str) -> bool {
+    let text = text.strip_suffix('\n').unwrap_or(text);
     let unsigned = text.strip_prefix('-').unwrap_or(text);
 
     let Some((whole, fraction)) = unsigned.split_once('.') else {
@@ -279,6 +280,7 @@ mod tests {
         assert_eq!(writer.cell(&json!("-3.75")), "-3,75");
         assert_eq!(writer.cell(&json!("3.")), "3.");
         assert_eq!(writer.cell(&json!("1.2.3")), "1.2.3");
+        assert_eq!(writer.cell(&json!("1.5\n")), "1,5\n");
         assert_eq!(writer.line(&[json!(12.5), json!("a")]), "12,5;a\n");
     }
 

@@ -16,7 +16,9 @@ pub(crate) fn escape(text: &str) -> String {
 }
 
 pub(crate) fn plain_text(html: &str) -> String {
-    decode_entities(&strip_tags(html)).trim().to_owned()
+    decode_entities(&strip_tags(html))
+        .trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}'])
+        .to_owned()
 }
 
 fn strip_tags(html: &str) -> String {
@@ -127,5 +129,6 @@ mod tests {
             "Tom & Jerry \"mug\" 'x' €"
         );
         assert_eq!(plain_text("&bogus; &amp"), "&bogus; &amp");
+        assert_eq!(plain_text("&nbsp;kept&nbsp;"), "\u{a0}kept\u{a0}");
     }
 }
