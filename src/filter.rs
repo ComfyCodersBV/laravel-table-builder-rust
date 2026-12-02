@@ -146,7 +146,7 @@ impl Filter {
         match &self.kind {
             Kind::Select(_, None) => query.filter(col(&self.key).eq(value)),
             Kind::Select(_, Some(callback)) => callback(query, value),
-            Kind::Text => query.filter(col(&self.key).like(format!("%{value}%"))),
+            Kind::Text => query.filter(col(&self.key).contains(value)),
         }
     }
 }

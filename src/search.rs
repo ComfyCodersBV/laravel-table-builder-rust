@@ -79,7 +79,7 @@ impl SearchInput {
             .flat_map(|term| {
                 self.columns
                     .iter()
-                    .map(move |column| col(column).like(format!("%{term}%")))
+                    .map(move |column| col(column).contains(term))
             })
             .collect();
 
