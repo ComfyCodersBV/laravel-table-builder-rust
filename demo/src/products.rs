@@ -1,9 +1,8 @@
 use laravel::db::{self, Builder, col};
 use laravel::http::Request;
-use laravel::model::model;
+use laravel::model::{BelongsTo, model};
 use laravel::time::civil::{Date, DateTime};
 use laravel::time::{ToSpan, Weekday};
-use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use tranquil_tools_table_builder::{
     Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Export, Filter,
@@ -25,9 +24,12 @@ pub struct Product {
     pub ends_on: Option<Date>,
     pub sort_order: i64,
     pub supplier_id: Option<i64>,
+
+    #[belongs_to]
+    pub supplier: BelongsTo<Option<Supplier>>,
 }
 
-#[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
+#[model]
 pub struct Supplier {
     pub id: i64,
     pub name: String,
@@ -114,8 +116,9 @@ impl TableDefinition for ProductsTable {
 
 pub fn products_table() -> Table<Product> {
     Table::for_model(Product::query())
+        .relation("supplier", Product::supplier)
         .name("products")
-        .with_global_search(["name", "sku"])
+        .with_global_search(["name", "sku", "supplier.name"])
         .filter(Filter::select(
             "category",
             [
@@ -125,6 +128,17 @@ pub fn products_table() -> Table<Product> {
             ],
         ))
         .filter(Filter::text("sku").label("SKU"))
+        .filter(
+            Filter::select(
+                "supplier.name",
+                [
+                    ("Northwind", "Northwind"),
+                    ("Contoso", "Contoso"),
+                    ("Globex", "Globex"),
+                ],
+            )
+            .label("Supplier"),
+        )
         .filter(Filter::select("active", [(1, "Active"), (0, "Inactive")]).label("Status"))
         .filter(
             Filter::select("stock", [(0, "Out of stock"), (1, "Last one")])
@@ -309,6 +323,15 @@ pub fn products_table() -> Table<Product> {
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
         .column(Column::new("category").label("Category"))
+        .column(
+            Column::new("supplier.name")
+                .label("Supplier")
+                .sortable()
+                .format(|name, _| match name {
+                    Value::Null => Value::from("No supplier"),
+                    name => name.clone(),
+                }),
+        )
         .column(
             Column::new("price")
                 .label("Price")

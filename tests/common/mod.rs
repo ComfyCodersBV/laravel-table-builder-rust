@@ -12,7 +12,7 @@ mod products;
 pub mod tables;
 
 #[allow(unused_imports)]
-pub use products::{Product, ProductsTable, Supplier, products_table};
+pub use products::{Product, ProductsTable, products_table};
 
 pub const APP_KEY: &str = "base64:2fl+Ktvkfl+Fuz4Qp/A75G2RTiWVA/ZoKZvp6fiiM10=";
 
@@ -72,7 +72,7 @@ pub fn app() -> Application {
 }
 
 async fn seed() -> Result<()> {
-    let suppliers: Vec<Supplier> =
+    let suppliers: Vec<SeededSupplier> =
         serde_json::from_str(include_str!("../fixtures/suppliers.seed.json"))
             .map_err(|error| laravel::Error::new(500, error))?;
 
@@ -126,4 +126,10 @@ struct SeededProduct {
     ends_on: Option<Date>,
     sort_order: i64,
     supplier_id: Option<i64>,
+}
+
+#[derive(Deserialize)]
+struct SeededSupplier {
+    id: i64,
+    name: String,
 }

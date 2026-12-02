@@ -1,14 +1,14 @@
-﻿Name,SKU,Category,Price,Stock,Active,Released,Starts
-"Lawn mower",LM-220,garden,1249,3,1,2027-02-01,"2026-10-11 21:59:00"
-"Standing desk",DK-200,office,699,2,1,2026-10-05,"2026-10-18 22:30:00"
-"Office chair",CH-100,office,249,4,1,2026-09-20,"2026-10-18 21:30:00"
-"Picnic table",PT-230,garden,159,5,1,2026-11-01,"2026-10-19 08:00:00"
-"Desk lamp",LP-300,office,59.95,6,1,2026-11-12,"2026-10-25 22:30:00"
-"Cast iron pan",PN-120,kitchen,45,0,1,2026-01-01,"2026-09-28 10:00:00"
-"Garden lamp",LP-320,garden,39,14,1,2026-10-06,"2026-12-31 23:30:00"
-"Garden hose",GH-210,garden,27.5,9,1,2026-10-19,"2026-10-10 22:30:00"
-"Desk organiser",DO-310,office,19.95,25,1,2026-10-04,"2026-10-11 22:00:00"
-"Bird feeder",BF-240,garden,14.95,8,1,2026-10-01,
-"Tom & Jerry ""mug"" <set>",MG-130,kitchen,12.99,30,1,2025-12-31,"2026-09-30 10:00:00"
-"Coat hook A\B",HK-150,office,7.25,40,1,2026-02-28,"2026-08-31 23:59:59"
-"50% off sticker",ST_500,garden,4.5,50,1,2026-10-05,"2026-10-18 23:30:00"
+﻿Name,SKU,Category,Supplier,Price,Stock,Active,Released,Starts
+"Lawn mower",LM-220,garden,Umbrella,1249,3,1,2027-02-01,"2026-10-11 21:59:00"
+"Standing desk",DK-200,office,Contoso,699,2,1,2026-10-05,"2026-10-18 22:30:00"
+"Office chair",CH-100,office,Northwind,249,4,1,2026-09-20,"2026-10-18 21:30:00"
+"Picnic table",PT-230,garden,Globex,159,5,1,2026-11-01,"2026-10-19 08:00:00"
+"Desk lamp",LP-300,office,Globex,59.95,6,1,2026-11-12,"2026-10-25 22:30:00"
+"Cast iron pan",PN-120,kitchen,Contoso,45,0,1,2026-01-01,"2026-09-28 10:00:00"
+"Garden lamp",LP-320,garden,Northwind,39,14,1,2026-10-06,"2026-12-31 23:30:00"
+"Garden hose",GH-210,garden,Initech,27.5,9,1,2026-10-19,"2026-10-10 22:30:00"
+"Desk organiser",DO-310,office,Umbrella,19.95,25,1,2026-10-04,"2026-10-11 22:00:00"
+"Bird feeder",BF-240,garden,"No supplier",14.95,8,1,2026-10-01,
+"Tom & Jerry ""mug"" <set>",MG-130,kitchen,Globex,12.99,30,1,2025-12-31,"2026-09-30 10:00:00"
+"Coat hook A\B",HK-150,office,"No supplier",7.25,40,1,2026-02-28,"2026-08-31 23:59:59"
+"50% off sticker",ST_500,garden,Contoso,4.5,50,1,2026-10-05,"2026-10-18 23:30:00"

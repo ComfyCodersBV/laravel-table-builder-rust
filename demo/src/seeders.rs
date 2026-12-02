@@ -2,11 +2,9 @@ use laravel::db::{self, seeder};
 use laravel::time::civil::{Date, DateTime};
 use serde::Deserialize;
 
-use crate::products::Supplier;
-
 #[seeder(default)]
 pub async fn database() -> laravel::Result<()> {
-    let suppliers: Vec<Supplier> =
+    let suppliers: Vec<SeededSupplier> =
         serde_json::from_str(include_str!("../../tests/fixtures/suppliers.seed.json"))
             .map_err(|error| laravel::Error::new(500, error))?;
 
@@ -46,4 +44,10 @@ struct SeededProduct {
     ends_on: Option<Date>,
     sort_order: i64,
     supplier_id: Option<i64>,
+}
+
+#[derive(Deserialize)]
+struct SeededSupplier {
+    id: i64,
+    name: String,
 }
