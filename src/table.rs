@@ -16,6 +16,7 @@ use crate::bulk_action::{BulkAction, BulkSelection};
 use crate::column::{Breakpoint, Column, Format};
 use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
+use crate::density::Density;
 use crate::dotted;
 use crate::endpoint::{
     self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
@@ -74,6 +75,7 @@ pub struct Table<T> {
     layout: Layout,
     layout_toggle: bool,
     grid_below: Option<Breakpoint>,
+    density: Option<Density>,
 }
 
 struct SignedTable {
@@ -152,6 +154,7 @@ where
             layout: Layout::Table,
             layout_toggle: false,
             grid_below: None,
+            density: None,
         }
     }
 
@@ -285,6 +288,11 @@ where
         self
     }
 
+    pub fn density(mut self, density: Density) -> Self {
+        self.density = Some(density);
+        self
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -358,6 +366,11 @@ where
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
         let reorder = self.reorder_props().await?;
+        let registry = laravel::resolve::<TableRegistry>().await.ok();
+        let density = self
+            .density
+            .or_else(|| registry.as_ref().map(|registry| registry.default_density()))
+            .unwrap_or_default();
 
         let (filter_values, search_values) = self.requested_values(request);
 
@@ -434,7 +447,7 @@ where
             "columnLinks": [],
             "cellClass": "",
             "headClass": "",
-            "density": "normal",
+            "density": density,
             "rowActions": row_actions,
             "emptyState": {
                 "title": null,

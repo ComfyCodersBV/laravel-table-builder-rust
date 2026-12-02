@@ -30,6 +30,12 @@ fn database_url() -> String {
 }
 
 pub fn app() -> Application {
+    app_with(|provider| provider)
+}
+
+pub fn app_with(
+    configure: impl Fn(TableBuilderServiceProvider) -> TableBuilderServiceProvider + 'static,
+) -> Application {
     Application::configure()
         .for_testing("./")
         .with_env("APP_URL", "http://localhost")
@@ -40,7 +46,7 @@ pub fn app() -> Application {
         .refresh_database()
         .seed(seed)
         .with_providers(|providers| {
-            providers.add(
+            providers.add(configure(
                 TableBuilderServiceProvider::new()
                     .table::<ProductsTable>()
                     .table::<tables::CategoryProductsTable>()
@@ -51,7 +57,7 @@ pub fn app() -> Application {
                     .table::<tables::OfficeReorderTable>()
                     .table::<tables::GuardedReorderTable>()
                     .table::<tables::SupplierProductsTable>(),
-            );
+            ));
         })
         .with_routing(|routing, _| {
             routing.routes(|route| {

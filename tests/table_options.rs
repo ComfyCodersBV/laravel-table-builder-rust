@@ -4,7 +4,7 @@ use common::Product;
 use laravel::db;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
-use tranquil_tools_table_builder::{Breakpoint, Column, Layout, Table, TableRequest};
+use tranquil_tools_table_builder::{Breakpoint, Column, Density, Layout, Table, TableRequest};
 
 fn request(query: &str) -> TableRequest {
     TableRequest::new("http://localhost/products", query)
@@ -102,4 +102,40 @@ async fn grid_below_sends_its_breakpoint_until_it_is_turned_off(_app: Applicatio
         .unwrap();
 
     assert_eq!(props["gridBelow"], Value::Null);
+}
+
+fn compact_app() -> Application {
+    common::app_with(|provider| provider.default_density(Density::Compact))
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_is_normal_unless_it_sets_a_density(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["density"], "normal");
+
+    let props = products()
+        .density(Density::Compact)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["density"], "compact");
+}
+
+#[laravel::test(app = compact_app)]
+async fn the_provider_sets_the_density_of_every_table_unless_a_table_sets_its_own(
+    _app: Application,
+) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["density"], "compact");
+
+    let props = products()
+        .density(Density::Normal)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["density"], "normal");
 }
