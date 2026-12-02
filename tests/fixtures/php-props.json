@@ -16,6 +16,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -31,6 +32,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -46,6 +48,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -61,6 +64,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -76,6 +80,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             }
         ],
@@ -1141,6 +1146,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             }
         ],
@@ -1857,6 +1863,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -1872,6 +1879,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             }
         ],
@@ -2657,6 +2665,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             }
         ],
@@ -3367,6 +3376,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -4075,6 +4085,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -4090,6 +4101,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -4105,6 +4117,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -4120,6 +4133,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -4135,6 +4149,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             }
         ],
@@ -5185,6 +5200,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -5200,6 +5216,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -5215,6 +5232,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -5230,6 +5248,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -5245,6 +5264,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             }
         ],
@@ -6310,6 +6330,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -6325,6 +6346,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -6340,6 +6362,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -6355,6 +6378,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -6370,6 +6394,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             }
         ],
@@ -7435,6 +7460,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             }
         ],
@@ -8129,6 +8155,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             }
         ],
@@ -8823,6 +8850,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             }
         ],
@@ -9533,6 +9561,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -9548,6 +9577,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             }
         ],
@@ -10321,6 +10351,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             }
         ],
@@ -11644,6 +11675,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -11659,6 +11691,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -12444,6 +12477,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -12459,6 +12493,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -12474,6 +12509,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -12489,6 +12525,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -12504,6 +12541,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -12519,6 +12557,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -12534,6 +12573,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -12549,6 +12589,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -12564,6 +12605,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -12579,6 +12621,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -12594,6 +12637,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -12609,6 +12653,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -12624,6 +12669,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -12639,6 +12685,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -12654,6 +12701,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -14523,6 +14571,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -14538,6 +14587,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -14553,6 +14603,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -14568,6 +14619,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -14583,6 +14635,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -14598,6 +14651,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -14613,6 +14667,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -14628,6 +14683,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -15883,6 +15939,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -15898,6 +15955,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -15913,6 +15971,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -15928,6 +15987,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -15943,6 +16003,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             }
         ],
@@ -16954,6 +17015,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -16969,6 +17031,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -16984,6 +17047,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 5,
+                "supplier_id": 1,
                 "__key": 5
             },
             {
@@ -16999,6 +17063,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -17014,6 +17079,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -17029,6 +17095,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -17044,6 +17111,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -18291,6 +18359,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -18306,6 +18375,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -18321,6 +18391,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -18336,6 +18407,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -18351,6 +18423,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -18366,6 +18439,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             }
         ],
@@ -19455,6 +19529,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -19470,6 +19545,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -19485,6 +19561,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -19500,6 +19577,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 5,
+                "supplier_id": 1,
                 "__key": 5
             },
             {
@@ -19515,6 +19593,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -19530,6 +19609,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -19545,6 +19625,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -19560,6 +19641,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -19575,6 +19657,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -19590,6 +19673,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -19605,6 +19689,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -19620,6 +19705,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -19635,6 +19721,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -19650,6 +19737,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -19665,6 +19753,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -19680,6 +19769,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -21638,6 +21728,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -21653,6 +21744,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -21668,6 +21760,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -21683,6 +21776,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 5,
+                "supplier_id": 1,
                 "__key": 5
             },
             {
@@ -21698,6 +21792,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -21713,6 +21808,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -21728,6 +21824,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -21743,6 +21840,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -21758,6 +21856,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -21773,6 +21872,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -21788,6 +21888,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -21803,6 +21904,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -21818,6 +21920,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -21833,6 +21936,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -21848,6 +21952,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -21863,6 +21968,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -23821,6 +23927,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -23836,6 +23943,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -23851,6 +23959,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -23866,6 +23975,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -23881,6 +23991,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -23896,6 +24007,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -23911,6 +24023,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -23926,6 +24039,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -23941,6 +24055,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -23956,6 +24071,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -23971,6 +24087,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -23986,6 +24103,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -24001,6 +24119,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -24016,6 +24135,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -24031,6 +24151,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -25900,6 +26021,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -25915,6 +26037,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             }
         ],
@@ -26684,6 +26807,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             }
         ],
@@ -27394,6 +27518,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -27409,6 +27534,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -27424,6 +27550,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -28284,6 +28411,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -28299,6 +28427,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             }
         ],
@@ -29084,6 +29213,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -29792,6 +29922,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -29807,6 +29938,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -29822,6 +29954,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -29837,6 +29970,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -29852,6 +29986,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -29867,6 +30002,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -29882,6 +30018,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -29897,6 +30034,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -31152,6 +31290,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -31167,6 +31306,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -31182,6 +31322,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -31197,6 +31338,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -31212,6 +31354,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -31227,6 +31370,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -32369,6 +32513,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -32384,6 +32529,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -32399,6 +32545,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -32414,6 +32561,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -32429,6 +32577,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -32444,6 +32593,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -32459,6 +32609,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -32474,6 +32625,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -32489,6 +32641,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -32504,6 +32657,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -32519,6 +32673,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -32534,6 +32689,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -32549,6 +32705,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -32564,6 +32721,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -32579,6 +32737,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -34448,6 +34607,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -34463,6 +34623,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -34478,6 +34639,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -35354,6 +35516,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -35369,6 +35532,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -35384,6 +35548,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -35399,6 +35564,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -35414,6 +35580,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -35429,6 +35596,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -35444,6 +35612,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -35459,6 +35628,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -36714,6 +36884,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -36729,6 +36900,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -36744,6 +36916,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -36759,6 +36932,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -36774,6 +36948,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -36789,6 +36964,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -36804,6 +36980,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -36819,6 +36996,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -38143,6 +38321,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -38158,6 +38337,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -38173,6 +38353,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -38188,6 +38369,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -39139,6 +39321,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -39154,6 +39337,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -39169,6 +39353,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -39184,6 +39369,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -40133,6 +40319,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -40148,6 +40335,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -40163,6 +40351,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -40178,6 +40367,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -40193,6 +40383,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -41222,6 +41413,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -41237,6 +41429,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -41252,6 +41445,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -41267,6 +41461,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -41282,6 +41477,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -41297,6 +41493,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -41312,6 +41509,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -41327,6 +41525,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -41342,6 +41541,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -41357,6 +41557,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -41372,6 +41573,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -42924,6 +43126,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -42939,6 +43142,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -43749,6 +43953,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -43764,6 +43969,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -43779,6 +43985,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             }
         ],
@@ -44640,6 +44847,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -44655,6 +44863,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -44670,6 +44879,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -44685,6 +44895,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -44700,6 +44911,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -44715,6 +44927,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -44730,6 +44943,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -44745,6 +44959,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -44760,6 +44975,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -44775,6 +44991,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -44790,6 +45007,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -44805,6 +45023,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -44820,6 +45039,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -44835,6 +45055,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -46629,6 +46850,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -46644,6 +46866,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -46659,6 +46882,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -46674,6 +46898,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -46689,6 +46914,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -46704,6 +46930,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -47824,6 +48051,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -47839,6 +48067,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -47854,6 +48083,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -47869,6 +48099,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -47884,6 +48115,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -47899,6 +48131,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -49030,6 +49263,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -49045,6 +49279,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -49060,6 +49295,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -49936,6 +50172,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -49951,6 +50188,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -49966,6 +50204,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -49981,6 +50220,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -49996,6 +50236,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -50011,6 +50252,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             }
         ],
@@ -51100,6 +51342,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -51115,6 +51358,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -51130,6 +51374,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -51145,6 +51390,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -51160,6 +51406,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -51175,6 +51422,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -51190,6 +51438,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -51205,6 +51454,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -52529,6 +52779,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -52544,6 +52795,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -52559,6 +52811,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -52574,6 +52827,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -52589,6 +52843,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -52604,6 +52859,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -52619,6 +52875,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -52634,6 +52891,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -52649,6 +52907,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -54010,6 +54269,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -54025,6 +54285,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -54040,6 +54301,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -54900,6 +55162,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -54915,6 +55178,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -54930,6 +55194,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -54945,6 +55210,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -55896,6 +56162,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             }
         ],
@@ -56593,6 +56860,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -56608,6 +56876,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -56623,6 +56892,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -56638,6 +56908,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -56653,6 +56924,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -56668,6 +56940,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -56683,6 +56956,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -56698,6 +56972,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -56713,6 +56988,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -56728,6 +57004,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -56743,6 +57020,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -56758,6 +57036,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -56773,6 +57052,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -56788,6 +57068,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -56803,6 +57084,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -58672,6 +58954,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -58687,6 +58970,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -58702,6 +58986,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -58717,6 +59002,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -58732,6 +59018,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -58747,6 +59034,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -58762,6 +59050,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -58777,6 +59066,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -58792,6 +59082,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -58807,6 +59098,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -58822,6 +59114,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -58837,6 +59130,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -58852,6 +59146,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -58867,6 +59162,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -58882,6 +59178,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -60751,6 +61048,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -60766,6 +61064,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -60781,6 +61080,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -60796,6 +61096,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -60811,6 +61112,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -60826,6 +61128,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -60841,6 +61144,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -60856,6 +61160,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -62111,6 +62416,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -62126,6 +62432,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -62141,6 +62448,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -62156,6 +62464,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -63107,6 +63416,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -63122,6 +63432,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -63137,6 +63448,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             }
         ],
@@ -63997,6 +64309,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -64012,6 +64325,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -64027,6 +64341,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             }
         ],
@@ -64890,6 +65205,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -64905,6 +65221,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -64920,6 +65237,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -64935,6 +65253,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -64950,6 +65269,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -64965,6 +65285,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             }
         ],
@@ -66054,6 +66375,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -66069,6 +66391,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -66084,6 +66407,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -66099,6 +66423,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -66114,6 +66439,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -66129,6 +66455,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -66144,6 +66471,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -66159,6 +66487,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -66174,6 +66503,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -67573,6 +67903,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             }
         ],
@@ -68270,6 +68601,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -68285,6 +68617,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -68300,6 +68633,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -68315,6 +68649,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -68330,6 +68665,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -68345,6 +68681,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -68360,6 +68697,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -68375,6 +68713,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -68390,6 +68729,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -68405,6 +68745,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -68420,6 +68761,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -68435,6 +68777,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -68450,6 +68793,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -70126,6 +70470,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -70141,6 +70486,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -70156,6 +70502,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -70171,6 +70518,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -70186,6 +70534,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -70201,6 +70550,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -70216,6 +70566,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -70231,6 +70582,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -70246,6 +70598,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -71645,6 +71998,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             }
         ],
@@ -72342,6 +72696,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             }
         ],
@@ -73036,6 +73391,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -73051,6 +73407,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -73066,6 +73423,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -73952,6 +74310,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -73967,6 +74326,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -73982,6 +74342,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -74874,6 +75235,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -74889,6 +75251,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -74904,6 +75267,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -74919,6 +75283,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -74934,6 +75299,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             }
         ],
@@ -75960,6 +76326,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -75975,6 +76342,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -75990,6 +76358,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -76005,6 +76374,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -76020,6 +76390,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             }
         ],
@@ -77660,6 +78031,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 13,
+                "supplier_id": 2,
                 "__key": 13
             },
             {
@@ -77675,6 +78047,7 @@
                 "ends_at": "2026-10-20 12:00:00",
                 "ends_on": null,
                 "sort_order": 16,
+                "supplier_id": null,
                 "__key": 16
             },
             {
@@ -77690,6 +78063,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -77705,6 +78079,7 @@
                 "ends_at": "2026-09-01 00:00:00",
                 "ends_on": null,
                 "sort_order": 14,
+                "supplier_id": null,
                 "__key": 14
             },
             {
@@ -77720,6 +78095,7 @@
                 "ends_at": null,
                 "ends_on": null,
                 "sort_order": 3,
+                "supplier_id": 3,
                 "__key": 3
             },
             {
@@ -77735,6 +78111,7 @@
                 "ends_at": "2026-10-12 00:00:00",
                 "ends_on": null,
                 "sort_order": 11,
+                "supplier_id": 5,
                 "__key": 11
             },
             {
@@ -77750,6 +78127,7 @@
                 "ends_at": "2026-10-26 01:00:00",
                 "ends_on": null,
                 "sort_order": 4,
+                "supplier_id": 4,
                 "__key": 4
             },
             {
@@ -77765,6 +78143,7 @@
                 "ends_at": "2026-10-11 21:59:00",
                 "ends_on": null,
                 "sort_order": 9,
+                "supplier_id": 4,
                 "__key": 9
             },
             {
@@ -77780,6 +78159,7 @@
                 "ends_at": "2027-01-01 01:00:00",
                 "ends_on": null,
                 "sort_order": 12,
+                "supplier_id": 1,
                 "__key": 12
             },
             {
@@ -77795,6 +78175,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -77810,6 +78191,7 @@
                 "ends_at": "2026-10-12 08:00:00",
                 "ends_on": null,
                 "sort_order": 10,
+                "supplier_id": 5,
                 "__key": 10
             },
             {
@@ -77825,6 +78207,7 @@
                 "ends_at": "2026-10-18 23:00:00",
                 "ends_on": "2026-10-17",
                 "sort_order": 1,
+                "supplier_id": 1,
                 "__key": 1
             },
             {
@@ -77840,6 +78223,7 @@
                 "ends_at": "2026-10-19 09:00:00",
                 "ends_on": null,
                 "sort_order": 15,
+                "supplier_id": 3,
                 "__key": 15
             },
             {
@@ -77855,6 +78239,7 @@
                 "ends_at": "2026-10-19 02:00:00",
                 "ends_on": "2026-10-18",
                 "sort_order": 2,
+                "supplier_id": 2,
                 "__key": 2
             },
             {
@@ -77870,6 +78255,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],
@@ -79739,6 +80125,7 @@
                 "ends_at": "2026-10-02 00:00:00",
                 "ends_on": "2026-10-01",
                 "sort_order": 6,
+                "supplier_id": 2,
                 "__key": 6
             },
             {
@@ -79754,6 +80141,7 @@
                 "ends_at": "2026-11-03 17:00:00",
                 "ends_on": "2026-11-30",
                 "sort_order": 8,
+                "supplier_id": 4,
                 "__key": 8
             },
             {
@@ -79769,6 +80157,7 @@
                 "ends_at": "2026-10-09 10:00:00",
                 "ends_on": null,
                 "sort_order": 7,
+                "supplier_id": 3,
                 "__key": 7
             }
         ],

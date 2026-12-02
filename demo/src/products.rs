@@ -23,6 +23,13 @@ pub struct Product {
     pub ends_at: Option<DateTime>,
     pub ends_on: Option<Date>,
     pub sort_order: i64,
+    pub supplier_id: Option<i64>,
+}
+
+#[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
+pub struct Supplier {
+    pub id: i64,
+    pub name: String,
 }
 
 pub struct ProductsTable;

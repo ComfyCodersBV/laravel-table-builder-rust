@@ -46,6 +46,11 @@ $app['config']->set('database.connections.fixture', [
     'foreign_key_constraints' => true,
 ]);
 
+Schema::create('suppliers', function ($table) {
+    $table->integer('id')->primary();
+    $table->string('name');
+});
+
 Schema::create('products', function ($table) {
     $table->integer('id')->primary();
     $table->string('name');
@@ -59,8 +64,10 @@ Schema::create('products', function ($table) {
     $table->dateTime('ends_at')->nullable();
     $table->date('ends_on')->nullable();
     $table->integer('sort_order')->default(0);
+    $table->integer('supplier_id')->nullable();
 });
 
+DB::table('suppliers')->insert(json_decode(file_get_contents("{$fixtures}/suppliers.seed.json"), true));
 DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));
 
 $now = CarbonImmutable::parse('2026-10-18 23:30:00', 'UTC');
