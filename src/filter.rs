@@ -3,8 +3,8 @@ use std::sync::Arc;
 
 use laravel::db::{self, Builder, Condition, col};
 use laravel::str::Str;
-use laravel::time::Weekday;
 use laravel::time::tz::TimeZone;
+use laravel::time::{Weekday, ZonedDateTime};
 use serde_json::{Map, Value, json};
 
 use crate::date::{
@@ -100,6 +100,7 @@ struct DateOptions {
     default_to: Option<String>,
     default_preset: Option<String>,
     week_start: Weekday,
+    date_only: bool,
 }
 
 impl Default for DateOptions {
@@ -114,6 +115,7 @@ impl Default for DateOptions {
             default_to: None,
             default_preset: None,
             week_start: Weekday::Monday,
+            date_only: false,
         }
     }
 }
@@ -217,6 +219,10 @@ impl Filter {
 
     pub fn column(self, column: impl Into<String>) -> Self {
         self.with_date_options(|options| options.column = Some(column.into()))
+    }
+
+    pub fn date_only(self, date_only: bool) -> Self {
+        self.with_date_options(|options| options.date_only = date_only)
     }
 
     pub fn end_column(self, column: impl Into<String>) -> Self {
@@ -454,7 +460,11 @@ impl Filter {
         let preset = options.presets.iter().find(|preset| preset.key == value);
         let (from, to) = date_range(options.is_range, value);
 
-        if display_timezone.is_none() && options.end_column.is_none() && preset.is_none() {
+        if !options.date_only
+            && display_timezone.is_none()
+            && options.end_column.is_none()
+            && preset.is_none()
+        {
             if let Some(from) = from {
                 query = query.filter(col(column).date().ge(from));
             }
@@ -479,6 +489,16 @@ impl Filter {
                 to.and_then(|to| day_after(to, &time_zone)),
             ),
         };
+
+        if options.date_only {
+            return apply_date_only_bounds(
+                query,
+                column,
+                options.end_column.as_deref(),
+                from,
+                until,
+            );
+        }
 
         if let Some(until) = until {
             let condition = if compares_dates && is_start_of_day(&until) {
@@ -508,6 +528,30 @@ impl Filter {
         };
 
         query.filter(condition)
+    }
+}
+
+fn apply_date_only_bounds(
+    mut query: Builder,
+    column: &str,
+    end_column: Option<&str>,
+    from: Option<ZonedDateTime>,
+    until: Option<ZonedDateTime>,
+) -> Builder {
+    if let Some(until) = until {
+        query = query.filter(col(column).lt(until.date()));
+    }
+
+    let Some(from) = from else {
+        return query;
+    };
+
+    match end_column {
+        Some(end_column) => query.filter(db::any([
+            col(end_column).ge(from.date()),
+            col(end_column).is_null(),
+        ])),
+        None => query.filter(col(column).ge(from.date())),
     }
 }
 

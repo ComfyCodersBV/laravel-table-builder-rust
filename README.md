@@ -103,6 +103,13 @@ let table = table
                 .label("Next two weeks"),
             ])
             .default_preset("upcoming"),
+    )
+    .filter(
+        Filter::date_range("availability")
+            .column("available_from")
+            .end_column("available_until")
+            .date_only(true)
+            .presets([DateRangePreset::upcoming(), DateRangePreset::past()]),
     );
 ```
 
@@ -111,6 +118,7 @@ let table = table
 - `end_column`, `presets`, `week_start`, `default_from`, `default_to` and `default_preset` only change `Filter::date_range`. On other filters they, like `column` and `timezone` on a select or text filter, do nothing.
 - `column` filters another column than the key. `end_column` matches records whose period overlaps the range: they start before the range ends and end after it starts, or have no end.
 - `timezone` reads the dates in that timezone and compares the matching moments in UTC. Without a timezone, end column or preset, the filter compares dates.
+- `date_only(true)` marks `date` columns, on `Filter::date` and `Filter::date_range`. The filter then compares days in the display timezone, never moments in UTC, for both `column` and `end_column`. Both ends of the range, of a preset too, are cut to the start of their day: `upcoming` counts today's rows and `past` leaves them out on every database, and a period ending today still overlaps `upcoming`.
 - Presets are offered in the date range dropdown. The built-in presets are `today`, `upcoming`, `past`, `this_week`, `last_week`, `next_week`, `this_month`, `last_month`, `next_month` and `this_year`. Weeks start on Monday. `.week_start(Weekday::Sunday)`, with `laravel::time::Weekday`, starts them on another day. A custom preset gets the current time in the filter's timezone and returns the start and the end of its range, each optional.
 - Presets read the time from `laravel::now()`, so a test can move it with `app.travel_to(...)`.
 - An unknown timezone, a default preset that is not offered, or a custom preset key that is empty or contains `..` makes `render` return `Error::Definition`.
@@ -155,7 +163,7 @@ let table = table
 - An average over the filtered query runs two queries: a sum and a count of the non-null values.
 - `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number. Text that only starts with a number, such as `12abc`, is not a number.
 
-### Behaviour matching `laravel-table-builder` 1.11.2
+### Behaviour matching `laravel-table-builder` 1.12.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -172,6 +180,7 @@ let table = table
 - **Rows are typed:** a table is `Table<T: FromRow + Serialize>`.
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
+- **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`.
 - **Option lists are ordered pairs** such as `[("office", "Office")]`, not PHP arrays.
 - **Option keys set the bound type:** a select filter binds the request value with the type of its option keys, because PostgreSQL does not compare an integer or boolean column with a text parameter. Use integer keys for an integer column, such as `[(1, "Active"), (0, "Inactive")]`, and `bool` keys for a boolean column. One text key makes the whole filter bind text, so do not mix key types.
@@ -213,7 +222,7 @@ TEST_DATABASE_URL=postgres://postgres:secret@127.0.0.1:5432/table_builder cargo 
 
 Set `PHP_PROPS_FILE` to compare with a second PHP fixture as well, such as one the pipeline just generated.
 
-The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.11.2 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.12.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -221,7 +230,7 @@ The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-bui
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.11.2
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.12.0
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

@@ -17,6 +17,7 @@ pub struct Product {
     pub released_on: Option<Date>,
     pub starts_at: Option<DateTime>,
     pub ends_at: Option<DateTime>,
+    pub ends_on: Option<Date>,
 }
 
 pub fn products_table() -> Table<Product> {
@@ -109,6 +110,40 @@ pub fn products_table() -> Table<Product> {
                     DateRangePreset::last_week(),
                     DateRangePreset::next_week(),
                 ]),
+        )
+        .filter(
+            Filter::date("released_in_new_york_on")
+                .column("released_on")
+                .timezone("America/New_York")
+                .date_only(true),
+        )
+        .filter(
+            Filter::date_range("release_window")
+                .column("released_on")
+                .date_only(true)
+                .presets([
+                    DateRangePreset::upcoming(),
+                    DateRangePreset::past(),
+                    DateRangePreset::custom("next_36_hours", |now| {
+                        (
+                            now.checked_add(3.hours()).ok(),
+                            now.checked_add(36.hours()).ok(),
+                        )
+                    }),
+                ]),
+        )
+        .filter(
+            Filter::date_range("released_in_new_york")
+                .column("released_on")
+                .timezone("America/New_York")
+                .date_only(true),
+        )
+        .filter(
+            Filter::date_range("release_run")
+                .column("released_on")
+                .end_column("ends_on")
+                .date_only(true)
+                .presets([DateRangePreset::upcoming(), DateRangePreset::past()]),
         )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
