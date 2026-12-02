@@ -8,5 +8,6 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * Sorting and filtering run on the `laravel::db` query builder with bound parameters. Column names come from the table definition only.
 * A sort request only sorts on columns marked `sortable()`. Any other request falls back to the default sort, and the props mark that column as `sorted`.
 * `%`, `_` and `\` in a search term or text filter value match literally.
+* A select filter binds its value with the type of its option keys: text, integer or `bool`. Filters on integer and boolean columns work on PostgreSQL too, and a value of the wrong type matches no rows.
 * Supports `laravel-rust` 0.1.4 and later 0.1 releases on SQLite, MySQL, MariaDB and PostgreSQL.
   The `sqlite`, `mysql` and `postgres` features enable a database driver when the crate is built on its own.

@@ -73,6 +73,7 @@ Not yet ported: date filters, totals, row and bulk actions, export, reorder, mod
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
+- Select filters work on integer and boolean columns on every database, PostgreSQL included.
 - Every query is built on the `laravel::db` query builder with bound parameters. Column names come from the table definition, never from the request.
 
 ## API differences from PHP
@@ -84,6 +85,7 @@ Not yet ported: date filters, totals, row and bulk actions, export, reorder, mod
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`.
 - **Option lists are ordered pairs** such as `[("office", "Office")]`, not PHP arrays.
+- **Option keys set the bound type:** a select filter binds the request value with the type of its option keys, because PostgreSQL does not compare an integer or boolean column with a text parameter. Use integer keys for an integer column, such as `[(1, "Active"), (0, "Inactive")]`, and `bool` keys for a boolean column. A value that does not parse as that type matches no rows.
 - **The request is explicit:** `render` takes a `TableRequest`, built with `TableRequest::from_request(&request)`, instead of reading the global request.
 - **`LIKE` escaping uses `\`:** PHP escapes wildcards with `ESCAPE '!'`. This crate uses the `contains` condition of `laravel::db`, which escapes with `\`. Both match the same rows.
 
