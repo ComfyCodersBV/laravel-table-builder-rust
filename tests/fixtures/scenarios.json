@@ -51,5 +51,8 @@
   "timezone_preset_next_week": "products_filter[starts]=next_week&products_perPage=25",
   "timezone_preset_not_offered_is_ignored": "products_filter[starts]=upcoming&products_perPage=25",
   "date_filter_with_trailing_text": "products_filter[released_on]=2026-10-05x&products_perPage=25",
-  "date_column_preset_compares_dates": "products_filter[released]=this_month&products_perPage=25"
+  "date_column_preset_compares_dates": "products_filter[released]=this_month&products_perPage=25",
+  "sunday_week_this_week": "products_filter[sunday_period]=this_week&products_perPage=25",
+  "sunday_week_last_week": "products_filter[sunday_period]=last_week&products_perPage=25",
+  "sunday_week_next_week": "products_filter[sunday_period]=next_week&products_perPage=25"
 }

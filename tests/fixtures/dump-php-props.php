@@ -92,6 +92,7 @@ foreach ($scenarios as $name => $query) {
             'fortnight' => DateRangePreset::make('fortnight', 'Next two weeks', fn (CarbonImmutable $now) => [$now->startOfDay(), $now->startOfDay()->addWeeks(2)]),
             'last_ten_days' => fn (CarbonImmutable $now) => [$now->subDays(10), $now],
         ])
+        ->dateRangeFilter('sunday_period', column: 'starts_at', endColumn: 'ends_at', presets: ['this_week', 'last_week', 'next_week'])
         ->column('name', 'Name', sortable: true)
         ->column('sku', 'SKU', canBeHidden: false)
         ->column('category', 'Category')
@@ -104,6 +105,10 @@ foreach ($scenarios as $name => $query) {
         ->defaultSort('name')
         ->perPageOptions([5, 10, 25])
         ->paginate(5);
+
+    $locale = str_starts_with($name, 'sunday_week_') ? 'en_US' : 'en';
+    Carbon::setLocale($locale);
+    CarbonImmutable::setLocale($locale);
 
     $output[$name] = json_decode(json_encode($table), true);
 }

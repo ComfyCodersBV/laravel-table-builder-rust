@@ -1,6 +1,6 @@
 use laravel::db;
-use laravel::time::ToSpan;
 use laravel::time::civil::{Date, DateTime};
+use laravel::time::{ToSpan, Weekday};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tranquil_tools_table_builder::{Alignment, Column, DateRangePreset, Filter, Table};
@@ -97,6 +97,17 @@ pub fn products_table() -> Table<Product> {
                     DateRangePreset::custom("last_ten_days", |now| {
                         (now.checked_sub(10.days()).ok(), Some(now.clone()))
                     }),
+                ]),
+        )
+        .filter(
+            Filter::date_range("sunday_period")
+                .column("starts_at")
+                .end_column("ends_at")
+                .week_start(Weekday::Sunday)
+                .presets([
+                    DateRangePreset::this_week(),
+                    DateRangePreset::last_week(),
+                    DateRangePreset::next_week(),
                 ]),
         )
         .column(Column::new("name").label("Name").sortable())
