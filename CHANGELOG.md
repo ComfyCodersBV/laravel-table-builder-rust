@@ -39,3 +39,6 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * A query string is read up to its first 1000 variables, as PHP does with `max_input_vars`, so a long query or posted state cannot slow a request down.
 * The bulk action endpoint accepts at most 1000 posted ids and answers more with `422`.
 * Posted ids are checked against the type of the row key, so text for an integer key gets `422` instead of a database error on PostgreSQL.
+* CSV export: `Table::exportable` with `Export` for the label, filename, columns, delimiter, decimal separator, url and authorization, and `export_as` and `export(false)` on columns.
+  The provider adds the signed `GET /table/export` endpoint, which streams every row matching the filters, search and sort with the same header, values, escaping, formula guard and filename as the PHP package 1.13.0.
+  The props send the same `export` label and url as PHP. An unauthorized export is left out of the props and refused with `403`.
