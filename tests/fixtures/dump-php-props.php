@@ -62,6 +62,10 @@ $scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
 $output = [];
 
 foreach ($scenarios as $name => $query) {
+    $locale = str_starts_with($name, 'sunday_week_') ? 'en_US' : 'en';
+    Carbon::setLocale($locale);
+    CarbonImmutable::setLocale($locale);
+
     $request = Request::create('http://localhost/products' . ($query === '' ? '' : '?' . $query), 'GET');
     $app->instance('request', $request);
 
@@ -105,10 +109,6 @@ foreach ($scenarios as $name => $query) {
         ->defaultSort('name')
         ->perPageOptions([5, 10, 25])
         ->paginate(5);
-
-    $locale = str_starts_with($name, 'sunday_week_') ? 'en_US' : 'en';
-    Carbon::setLocale($locale);
-    CarbonImmutable::setLocale($locale);
 
     $output[$name] = json_decode(json_encode($table), true);
 }
