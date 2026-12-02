@@ -173,11 +173,8 @@ where
             .map(|search| search.value(requested_filters))
             .collect();
 
-        let query = self.filtered_query(
-            self.applied_sort(requested_sort),
-            &filter_values,
-            &search_values,
-        );
+        let sort = self.applied_sort(requested_sort);
+        let query = self.filtered_query(sort, &filter_values, &search_values);
 
         let configured = match self.pagination {
             Paging::Disabled => None,
@@ -204,7 +201,6 @@ where
             .map(|row| self.transform_row(row))
             .collect::<Result<Vec<Value>>>()?;
 
-        let sort = requested_sort.unwrap_or(&self.default_sort);
         let visible_columns = request.texts(&self.query_key("columns"));
 
         Ok(json!({
