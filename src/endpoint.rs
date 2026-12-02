@@ -12,14 +12,15 @@ const ALL_ROWS: &str = "*";
 pub(crate) struct BulkSubmission {
     pub(crate) action: String,
     pub(crate) ids: Vec<Value>,
+    pub(crate) all_rows: bool,
     pub(crate) state: Option<String>,
     pub(crate) choice: Option<Value>,
     pub(crate) query: TableRequest,
 }
 
 impl BulkSubmission {
-    pub(crate) fn selects_all_rows(&self) -> bool {
-        matches!(self.ids.as_slice(), [Value::String(id)] if id == ALL_ROWS)
+    pub(crate) const fn selects_all_rows(&self) -> bool {
+        self.all_rows
     }
 }
 
@@ -53,6 +54,10 @@ pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
 
     let submission = BulkSubmission {
         action: query.text("action").unwrap_or_default().to_owned(),
+        all_rows: matches!(
+            input.get("ids"),
+            Some(Value::Array(ids)) if matches!(ids.as_slice(), [Value::String(id)] if id == ALL_ROWS)
+        ),
         ids,
         state,
         choice: input.get("choice").cloned(),

@@ -299,7 +299,7 @@ Application::configure()
 - The renderer posts `ids`: the selected row keys, or `["*"]` for every row matching the filters. With `["*"]` it may also post `state`, the query string of the table as the user sees it now.
 - `confirm()` asks the renderer's default question, `confirm_with(question)` your own. `confirm_text`, `confirm_button` and `cancel_button` fill the dialog.
 - `choices` lets the user pick a value in a dialog first. The value reaches the callbacks as `choice`. The endpoint only accepts a choice the action offers.
-- `require_password()` and `require_password_field(name)` only send `requirePassword` to the renderer, as in PHP. Neither package checks a password on the endpoint.
+- `require_password()` and `require_password_field(name)` only send `requirePassword` to the renderer, as in PHP. It is not a security check: neither package checks a password on the endpoint, and the Vue renderer does not ask for one yet.
 - `bulk_actions_always_visible(true)` keeps the bulk actions bar visible without a selection.
 - A definition that needs data, such as the category a page shows, returns it from `signed_parameters` and reads it back in `from_signed_parameters`. The parameters are part of the signed url, so a user cannot swap them.
 - `TableBuilderServiceProvider::new().signature_ttl(Duration)` changes how long a url stays valid, 720 minutes by default. `signatures_never_expire()` signs urls without an expiry.
@@ -313,6 +313,8 @@ Application::configure()
 - **Authorization:** decide in `table(&request)` whether the user may run an action, with your policy or permission, and pass the result to `BulkAction::authorize`. An action that is not authorized is left out of the props and the endpoint answers `403`. Hiding it is not the check: the endpoint rebuilds the table for the user who posts, so a url copied from another user's page is refused too. Gate on a permission or policy, never on a role name.
 - **CSRF:** the route is in the `web` group, so `PreventRequestForgery` refuses a cross-site post without a token with `419`. The Vue renderer sends the `X-XSRF-TOKEN` header.
 - **Which rows:** posted ids only select rows of the definition's own query: `row key IN (ids)` is added to that query, so ids outside it are left alone. Posted ids are not narrowed by the filters of the page, as in PHP. With `["*"]` the action runs on every row of that query that matches the filters and search of the signed page, or of the posted `state` when there is one.
+- **`before` and `after` get the ids as posted:** only `each` is limited to the definition's query. Check the ids yourself before you use them in `before` or `after`, as in PHP.
+- **Only a list holds `*`:** `["*"]` selects every row. A map such as `{"a": "*"}` or `ids[a]=*` is a list of ids, as PHP's strict `=== ['*']` treats it.
 - **The posted state is not signed:** as in PHP, it replaces the sort and filter keys of the signed page query, and only those, so a user can choose other filters but never leave the definition's query. Put every restriction a user must not lift in the query of `table`, or in `authorize`.
 - **Validation:** `ids` must be a non-empty list of row keys, `state` text, and `choice` one of the offered values. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form.
 - **Responses:** a request that expects JSON gets `{"performed": true}`. Other requests, Inertia visits included, are redirected back. An unknown table, undecodable parameters or an unknown action get `404`.

@@ -189,6 +189,42 @@ async fn only_the_sort_and_filters_are_taken_from_the_posted_state(app: Applicat
 }
 
 #[laravel::test(app = common::app)]
+async fn a_star_in_a_map_of_ids_is_not_every_row(app: Application) {
+    let url = bulk_url(&app, "/sku-products", 0).await;
+
+    app.post(&url)
+        .json(json!({ "ids": { "a": ALL_ROWS } }))
+        .await
+        .assert_ok();
+
+    app.post(&url)
+        .from("/sku-products")
+        .form([("ids[a]", ALL_ROWS)])
+        .await
+        .assert_redirect();
+
+    assert_eq!(count().await, 16);
+}
+
+#[laravel::test(app = common::app)]
+async fn the_body_cannot_replace_the_signed_table_action_or_filters(app: Application) {
+    let url = bulk_url(&app, "/products?products_filter[category]=office", 0).await;
+
+    app.post(&url)
+        .json(json!({
+            "ids": [ALL_ROWS],
+            "table": base64("SkuProductsTable"),
+            "action": base64("1"),
+            "products_filter": { "category": "kitchen" },
+        }))
+        .await
+        .assert_ok();
+
+    assert!(names_in("office").await.is_empty());
+    assert_eq!(names_in("kitchen").await.len(), 4);
+}
+
+#[laravel::test(app = common::app)]
 async fn the_posted_state_is_ignored_for_explicit_ids(app: Application) {
     let url = bulk_url(&app, "/products", 0).await;
 
