@@ -46,10 +46,10 @@ fn set_segments(target: &mut Value, segments: &[&str], value: Value) {
         {
             if rest.is_empty() {
                 *element = value;
-            } else {
-                set_segments(element, rest, value);
+                return;
             }
 
+            set_segments(element, rest, value);
             return;
         }
 
