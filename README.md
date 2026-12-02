@@ -85,7 +85,8 @@ Not yet ported: date filters, totals, row and bulk actions, export, reorder, mod
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`.
 - **Option lists are ordered pairs** such as `[("office", "Office")]`, not PHP arrays.
-- **Option keys set the bound type:** a select filter binds the request value with the type of its option keys, because PostgreSQL does not compare an integer or boolean column with a text parameter. Use integer keys for an integer column, such as `[(1, "Active"), (0, "Inactive")]`, and `bool` keys for a boolean column. A value that does not parse as that type matches no rows.
+- **Option keys set the bound type:** a select filter binds the request value with the type of its option keys, because PostgreSQL does not compare an integer or boolean column with a text parameter. Use integer keys for an integer column, such as `[(1, "Active"), (0, "Inactive")]`, and `bool` keys for a boolean column. One text key makes the whole filter bind text, so do not mix key types.
+- **A value of the wrong type matches no rows:** `active=abc` on an integer filter finds nothing on every database. PHP on MySQL casts `'abc'` to `0` and finds the inactive rows, and PHP on PostgreSQL throws.
 - **The request is explicit:** `render` takes a `TableRequest`, built with `TableRequest::from_request(&request)`, instead of reading the global request.
 - **`LIKE` escaping uses `\`:** PHP escapes wildcards with `ESCAPE '!'`. This crate uses the `contains` condition of `laravel::db`, which escapes with `\`. Both match the same rows.
 
