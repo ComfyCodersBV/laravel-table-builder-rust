@@ -446,6 +446,12 @@ where
         }
 
         let choice = validated_choice(action, submission.choice.as_ref())?;
+
+        let row_keys = if submission.selects_all_rows() {
+            None
+        } else {
+            Some(self.typed_row_keys(&submission.ids).await?)
+        };
         let selection = BulkSelection {
             ids: submission.ids.clone(),
             choice: choice.clone(),
@@ -455,8 +461,12 @@ where
             before(selection.clone()).await?;
         }
 
-        if let Some(each) = &action.each {
-            let query = self.bulk_query(&submission).map_err(into_laravel_error)?;
+        if let Some(each) = &action.each
+            && !matches!(row_keys, Some(None))
+        {
+            let query = self
+                .bulk_query(&submission, row_keys.flatten().as_deref())
+                .map_err(into_laravel_error)?;
 
             self.each_row(query, |row| each(row, choice.clone()))
                 .await?;
@@ -469,12 +479,34 @@ where
         Ok(())
     }
 
-    fn bulk_query(&self, submission: &BulkSubmission) -> Result<Builder> {
-        if !submission.selects_all_rows() {
+    async fn typed_row_keys(&self, ids: &[Value]) -> laravel::Result<Option<Vec<Value>>> {
+        let sample = self.query.clone().unordered().limit(1).get::<T>().await?;
+
+        let Some(row) = sample.first() else {
+            return Ok(None);
+        };
+
+        let key = self.row_key_of(row).map_err(into_laravel_error)?;
+
+        let typed: Option<Vec<Value>> = ids.iter().map(|id| typed_row_key(&key, id)).collect();
+
+        typed.map(Some).ok_or_else(|| {
+            let mut errors = laravel::validation::InvalidInput::new();
+            errors.add("ids", "The ids field must hold keys of the rows.");
+            errors.into()
+        })
+    }
+
+    fn bulk_query(
+        &self,
+        submission: &BulkSubmission,
+        row_keys: Option<&[Value]>,
+    ) -> Result<Builder> {
+        if let Some(row_keys) = row_keys {
             return Ok(self
                 .query
                 .clone()
-                .filter(row_keys_condition(&self.row_key, &submission.ids)));
+                .filter(row_keys_condition(&self.row_key, row_keys)));
         }
 
         let request = match &submission.state {
@@ -864,6 +896,29 @@ fn row_keys_condition(row_key: &str, ids: &[Value]) -> Condition {
     }
 
     db::any(conditions)
+}
+
+fn typed_row_key(key: &Value, id: &Value) -> Option<Value> {
+    match (key, id) {
+        (Value::String(_), Value::String(_)) => Some(id.clone()),
+        (Value::String(_), Value::Number(number)) => Some(Value::String(number.to_string())),
+        (Value::Number(key), Value::Number(number)) if key.is_f64() => {
+            number.as_f64().map(Value::from)
+        }
+        (Value::Number(key), Value::String(text)) if key.is_f64() => {
+            text.trim().parse::<f64>().ok().map(Value::from)
+        }
+        (Value::Number(_), Value::Number(number)) => number
+            .as_i64()
+            .map(Value::from)
+            .or_else(|| number.as_u64().map(Value::from)),
+        (Value::Number(_), Value::String(text)) => text
+            .parse::<i64>()
+            .ok()
+            .filter(|integer| integer.to_string() == *text)
+            .map(Value::from),
+        _ => None,
+    }
 }
 
 fn greater_than(row_key: &str, last: &Value) -> Condition {

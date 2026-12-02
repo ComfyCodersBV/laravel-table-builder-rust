@@ -564,6 +564,41 @@ async fn more_than_1000_ids_are_a_validation_error(app: Application) {
 }
 
 #[laravel::test(app = common::app)]
+async fn ids_that_do_not_fit_an_integer_row_key_are_a_validation_error(app: Application) {
+    let url = bulk_url(&app, "/products", 0).await;
+
+    for ids in [json!(["abc"]), json!([1, "2x"]), json!([1.5])] {
+        app.post(&url)
+            .json(json!({ "ids": ids }))
+            .await
+            .assert_unprocessable()
+            .assert_invalid(&["ids"]);
+    }
+
+    assert_eq!(count().await, 16);
+
+    app.post(&url)
+        .from("/products")
+        .form([("ids[]", "1"), ("ids[]", "2")])
+        .await
+        .assert_redirect_to("/products");
+
+    assert_eq!(count().await, 14);
+}
+
+#[laravel::test(app = common::app)]
+async fn numeric_ids_match_a_text_row_key_as_text(app: Application) {
+    let url = bulk_url(&app, "/sku-products", 0).await;
+
+    app.post(&url)
+        .json(json!({ "ids": [123, "DK-200"] }))
+        .await
+        .assert_ok();
+
+    assert_eq!(count().await, 15);
+}
+
+#[laravel::test(app = common::app)]
 async fn a_choice_moves_the_rows(app: Application) {
     let url = bulk_url(&app, "/products", 1).await;
 
