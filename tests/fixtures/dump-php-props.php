@@ -53,6 +53,7 @@ Schema::create('products', function ($table) {
     $table->date('released_on')->nullable();
     $table->dateTime('starts_at')->nullable();
     $table->dateTime('ends_at')->nullable();
+    $table->date('ends_on')->nullable();
 });
 
 DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));

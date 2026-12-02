@@ -17,6 +17,7 @@ pub struct Product {
     pub released_on: Option<Date>,
     pub starts_at: Option<DateTime>,
     pub ends_at: Option<DateTime>,
+    pub ends_on: Option<Date>,
 }
 
 pub fn products_table() -> Table<Product> {
