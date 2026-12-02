@@ -13,6 +13,9 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
   They filter and render the same props as the PHP package 1.12.0, and invalid dates add no condition.
 * `DateRangePreset` offers the ten built-in presets of the PHP package and custom presets. Presets read the time from `laravel::now()`.
 * Weeks start on Monday. `week_start` sets another first day per date range filter, such as Sunday as PHP has it under an `en_US` locale.
+* `date_only(true)` on date and date range filters compares a `date` column by day in the display timezone, never as a moment in UTC, like `dateOnly` in the PHP package 1.12.0.
+  The `upcoming` preset then counts today's rows and `past` leaves them out on every database. With an end column, a period ending today overlaps `upcoming`.
+  Rust tables have no model casts, so only the flag marks a column date only.
 * `render` returns `Error::Definition` for an unknown timezone, a default preset that is not offered, or an invalid custom preset key.
 * Totals: `Total::sum`, `count`, `average`, `min`, `max`, `Total::using` with the filtered query and `Total::using_rows` with the rows of the page, added with `Table::total` and labelled with `totals_label`.
   They run on every page of the filtered and searched query, or on the current page with `page_only`, and render the same `totals` props as the PHP package 1.12.0.
