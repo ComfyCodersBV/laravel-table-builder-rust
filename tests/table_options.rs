@@ -1,0 +1,105 @@
+mod common;
+
+use common::Product;
+use laravel::db;
+use laravel::testing::prelude::*;
+use serde_json::{Value, json};
+use tranquil_tools_table_builder::{Breakpoint, Column, Layout, Table, TableRequest};
+
+fn request(query: &str) -> TableRequest {
+    TableRequest::new("http://localhost/products", query)
+}
+
+fn products() -> Table<Product> {
+    Table::for_query(db::table("products"))
+        .name("products")
+        .column(Column::new("name"))
+        .default_sort("id")
+}
+
+fn layout_props(props: &Value) -> Value {
+    json!([
+        props["layout"],
+        props["defaultLayout"],
+        props["layoutToggle"],
+        props["gridBelow"],
+    ])
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_renders_as_a_list_without_a_layout_toggle_by_default(_app: Application) {
+    let props = products()
+        .render(&request("products_layout=grid"))
+        .await
+        .unwrap();
+
+    assert_eq!(layout_props(&props), json!(["table", "table", false, null]));
+    assert_eq!(props["queryKeys"]["layout"], "products_layout");
+}
+
+#[laravel::test(app = common::app)]
+async fn the_layout_query_key_is_ignored_without_the_toggle(_app: Application) {
+    let props = products()
+        .grid()
+        .render(&request("products_layout=table"))
+        .await
+        .unwrap();
+
+    assert_eq!(layout_props(&props), json!(["grid", "grid", false, null]));
+}
+
+#[laravel::test(app = common::app)]
+async fn the_toggle_reads_the_layout_from_the_query_and_falls_back_to_the_configured_one(
+    _app: Application,
+) {
+    let table = || products().layout(Layout::Grid).layout_toggle(true);
+
+    for (query, expected) in [
+        ("products_layout=table", "table"),
+        ("products_layout=grid", "grid"),
+        ("products_layout=cards", "grid"),
+        ("products_layout=Table", "grid"),
+        ("products_layout=", "grid"),
+        ("products_layout[]=table", "grid"),
+        ("layout=table", "grid"),
+    ] {
+        let props = table().render(&request(query)).await.unwrap();
+
+        assert_eq!(props["layout"], expected, "{query}");
+        assert_eq!(props["defaultLayout"], "grid", "{query}");
+        assert_eq!(props["layoutToggle"], true, "{query}");
+    }
+}
+
+#[laravel::test(app = common::app)]
+async fn the_layout_query_key_follows_the_query_prefix(_app: Application) {
+    let props = products()
+        .query_prefix("shop")
+        .layout_toggle(true)
+        .render(&request("shop_layout=grid"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["layout"], "grid");
+    assert_eq!(props["queryKeys"]["layout"], "shop_layout");
+}
+
+#[laravel::test(app = common::app)]
+async fn grid_below_sends_its_breakpoint_until_it_is_turned_off(_app: Application) {
+    let props = products()
+        .grid_below(Breakpoint::Md)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["gridBelow"], "md");
+
+    let props = products()
+        .grid_below(Breakpoint::Md)
+        .grid_below(None)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["gridBelow"], Value::Null);
+}

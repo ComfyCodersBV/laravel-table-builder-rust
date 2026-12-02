@@ -13,7 +13,7 @@ use serde::Serialize;
 use serde_json::{Map, Value, json};
 
 use crate::bulk_action::{BulkAction, BulkSelection};
-use crate::column::{Column, Format};
+use crate::column::{Breakpoint, Column, Format};
 use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
 use crate::dotted;
@@ -23,6 +23,7 @@ use crate::endpoint::{
 use crate::export::Export;
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
+use crate::layout::Layout;
 use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
@@ -70,6 +71,9 @@ pub struct Table<T> {
     signed: Option<SignedTable>,
     scope: ColumnScope,
     relations: Vec<Arc<dyn TableRelation<T>>>,
+    layout: Layout,
+    layout_toggle: bool,
+    grid_below: Option<Breakpoint>,
 }
 
 struct SignedTable {
@@ -145,6 +149,9 @@ where
             signed: None,
             scope: ColumnScope::default(),
             relations: Vec::new(),
+            layout: Layout::Table,
+            layout_toggle: false,
+            grid_below: None,
         }
     }
 
@@ -256,6 +263,25 @@ where
 
     pub fn reorderable(mut self, reorder: Reorder) -> Self {
         self.reorder = Some(reorder);
+        self
+    }
+
+    pub fn layout(mut self, layout: Layout) -> Self {
+        self.layout = layout;
+        self
+    }
+
+    pub fn grid(self) -> Self {
+        self.layout(Layout::Grid)
+    }
+
+    pub fn layout_toggle(mut self, enabled: bool) -> Self {
+        self.layout_toggle = enabled;
+        self
+    }
+
+    pub fn grid_below(mut self, breakpoint: impl Into<Option<Breakpoint>>) -> Self {
+        self.grid_below = breakpoint.into();
         self
     }
 
@@ -429,11 +455,22 @@ where
             "totals": totals,
             "export": export,
             "columnToggle": self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
-            "layout": "table",
-            "defaultLayout": "table",
-            "layoutToggle": false,
-            "gridBelow": null,
+            "layout": self.current_layout(request),
+            "defaultLayout": self.layout,
+            "layoutToggle": self.layout_toggle,
+            "gridBelow": self.grid_below,
         }))
+    }
+
+    fn current_layout(&self, request: &TableRequest) -> Layout {
+        if !self.layout_toggle {
+            return self.layout;
+        }
+
+        request
+            .text(&self.query_key("layout"))
+            .and_then(Layout::from_query)
+            .unwrap_or(self.layout)
     }
 
     fn validate_relations(&self) -> Result<()> {
