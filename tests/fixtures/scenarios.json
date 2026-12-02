@@ -74,6 +74,8 @@
   "global_search_on_a_relation_column": "products_filter[global]=globex",
   "select_filter_on_a_relation_column": "products_filter[supplier.name]=Contoso",
   "select_filter_on_a_relation_column_with_a_search": "products_filter[supplier.name]=Contoso&products_filter[global]=desk",
+  "layout_grid": "products_layout=grid",
+  "layout_unknown": "products_layout=tiles",
   "options_default": "",
   "options_layout_table": "products_layout=table",
   "options_layout_unknown": "products_layout=cards",

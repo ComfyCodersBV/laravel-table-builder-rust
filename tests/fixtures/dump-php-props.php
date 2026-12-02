@@ -139,6 +139,9 @@ class ProductsTable extends AbstractTable
             ], dateOnly: true)
             ->dateRangeFilter('released_in_new_york', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
             ->dateRangeFilter('release_run', column: 'released_on', endColumn: 'ends_on', presets: ['upcoming', 'past'], dateOnly: true)
+            ->layoutToggle()
+            ->density('compact')
+            ->rowClass(fn (Product $row) => ['opacity-60' => $row->active === 0, 'text-red-600' => $row->stock === 0])
             ->rowActionsIconOnly()
             ->rowAction('Edit', url: fn (object $row) => "/products/{$row->id}/edit", iconOnly: false)
             ->rowAction(
@@ -177,7 +180,7 @@ class ProductsTable extends AbstractTable
             ->rowAction('Preview', url: fn (object $row) => "/products/{$row->id}/preview", icon: 'external-link', newTab: true)
             ->column('name', 'Name', sortable: true)
             ->column('sku', 'SKU', canBeHidden: false)
-            ->column('category', 'Category')
+            ->column('category', 'Category', url: fn (Product $row) => "/products?products_filter[category]={$row->category}")
             ->column('supplier.name', 'Supplier', sortable: true, as: fn (?string $name) => $name ?? 'No supplier')
             ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'), exportAs: fn ($price) => (float) $price)
             ->column('stock', 'Stock', sortable: true, alignment: 'right')
