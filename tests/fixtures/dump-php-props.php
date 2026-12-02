@@ -62,6 +62,8 @@ $now = CarbonImmutable::parse('2026-10-18 23:30:00', 'UTC');
 Carbon::setTestNow($now);
 CarbonImmutable::setTestNow($now);
 
+TableBuilder::defaultRowActionIcons();
+
 $scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
 $output = [];
 
@@ -109,6 +111,41 @@ foreach ($scenarios as $name => $query) {
         ], dateOnly: true)
         ->dateRangeFilter('released_in_new_york', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
         ->dateRangeFilter('release_run', column: 'released_on', endColumn: 'ends_on', presets: ['upcoming', 'past'], dateOnly: true)
+        ->rowActionsIconOnly()
+        ->rowAction('Edit', url: fn (object $row) => "/products/{$row->id}/edit", iconOnly: false)
+        ->rowAction(
+            'Delete',
+            url: fn (object $row) => "/products/{$row->id}",
+            method: 'DELETE',
+            confirm: fn (object $row) => "Delete {$row->name}?",
+            variant: 'destructive',
+            visible: fn (object $row) => $row->active === 1,
+            disabled: fn (object $row) => $row->stock > 10 ? 'Still in stock' : false,
+        )
+        ->rowAction(
+            'Archive',
+            url: '/products/archive',
+            method: 'post',
+            confirm: 'Archive this product?',
+            variant: 'secondary',
+            disabled: fn (object $row) => $row->category === 'garden',
+            icon: fn (object $row) => $row->category === 'office' ? 'archive' : null,
+        )
+        ->rowAction(
+            'Export',
+            url: fn (object $row) => $row->category === 'garden' ? null : "/products/{$row->id}/export",
+            key: 'download',
+            download: 'product.csv',
+            icon: 'download',
+        )
+        ->rowAction(
+            'Datasheet',
+            url: fn (object $row) => "/products/{$row->id}/datasheet",
+            confirm: fn (object $row) => $row->stock === 0 ? 'Out of stock, open anyway?' : '',
+            download: true,
+        )
+        ->rowAction('Remove', url: '/products/remove', method: 'delete', visible: fn (object $row) => $row->stock === 0)
+        ->rowAction('Pause', url: '/products/pause', disabled: 'Paused for stocktaking', variant: 'ghost')
         ->column('name', 'Name', sortable: true)
         ->column('sku', 'SKU', canBeHidden: false)
         ->column('category', 'Category')
