@@ -5,6 +5,7 @@ use serde_json::{Map, Value, json};
 
 const PHP_PROPS: &str = include_str!("fixtures/php-props.json");
 const SCENARIOS: &str = include_str!("fixtures/scenarios.json");
+const PHP_PROPS_FILE_VARIABLE: &str = "PHP_PROPS_FILE";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -18,8 +19,27 @@ fn scenarios() -> Map<String, Value> {
     scenarios
 }
 
-fn php_props(scenario: &str) -> Value {
-    serde_json::from_str::<Value>(PHP_PROPS).unwrap()[scenario].clone()
+fn php_fixtures() -> Vec<(String, Value)> {
+    let mut fixtures = vec![(
+        "tests/fixtures/php-props.json".to_owned(),
+        serde_json::from_str::<Value>(PHP_PROPS).unwrap(),
+    )];
+
+    if let Some(path) = std::env::var_os(PHP_PROPS_FILE_VARIABLE).filter(|path| !path.is_empty()) {
+        let contents = std::fs::read_to_string(&path).unwrap_or_else(|error| {
+            panic!(
+                "{PHP_PROPS_FILE_VARIABLE} {} unreadable: {error}",
+                path.display()
+            )
+        });
+
+        fixtures.push((
+            path.to_string_lossy().into_owned(),
+            serde_json::from_str::<Value>(&contents).unwrap(),
+        ));
+    }
+
+    fixtures
 }
 
 async fn rust_props(app: &Application, query: &str) -> Value {
@@ -96,13 +116,20 @@ fn differences(path: &str, expected: &Value, actual: &Value, found: &mut Vec<Str
 async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Application) {
     let mut report = Vec::new();
 
-    for (scenario, query) in scenarios() {
-        let expected = normalize_urls(&php_props(&scenario));
-        let actual = normalize_urls(&rust_props(&app, query.as_str().unwrap()).await);
+    for (fixture, props) in php_fixtures() {
+        for (scenario, query) in scenarios() {
+            let expected = normalize_urls(&props[&scenario]);
+            let actual = normalize_urls(&rust_props(&app, query.as_str().unwrap()).await);
 
-        let mut found = Vec::new();
-        differences(&scenario, &expected, &actual, &mut found);
-        report.extend(found);
+            let mut found = Vec::new();
+            differences(
+                &format!("{fixture}: {scenario}"),
+                &expected,
+                &actual,
+                &mut found,
+            );
+            report.extend(found);
+        }
     }
 
     assert!(report.is_empty(), "props differ:\n{}", report.join("\n"));
@@ -112,13 +139,20 @@ async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Applica
 async fn raw_props_match_php_including_urls(app: Application) {
     let mut report = Vec::new();
 
-    for (scenario, query) in scenarios() {
-        let expected = php_props(&scenario);
-        let actual = rust_props(&app, query.as_str().unwrap()).await;
+    for (fixture, props) in php_fixtures() {
+        for (scenario, query) in scenarios() {
+            let expected = &props[&scenario];
+            let actual = rust_props(&app, query.as_str().unwrap()).await;
 
-        let mut found = Vec::new();
-        differences(&scenario, &expected, &actual, &mut found);
-        report.extend(found);
+            let mut found = Vec::new();
+            differences(
+                &format!("{fixture}: {scenario}"),
+                expected,
+                &actual,
+                &mut found,
+            );
+            report.extend(found);
+        }
     }
 
     assert!(
