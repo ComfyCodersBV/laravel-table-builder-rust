@@ -9,7 +9,7 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "0.1", default-features = false, features = ["database-sqlite", "inertia", "minijinja"] }
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database-sqlite", "inertia", "minijinja"] }
 tranquil-tools-table-builder = { path = ".." }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
