@@ -3,6 +3,7 @@ use std::cmp::Ordering;
 use serde_json::{Map, Value};
 
 const MAXIMUM_NESTING: usize = 32;
+const MAXIMUM_INPUT_VARIABLES: usize = 1000;
 
 #[derive(Debug, Clone, Default)]
 pub struct TableRequest {
@@ -141,7 +142,9 @@ fn php_integer_key(key: &str) -> Option<i64> {
 fn parse_query(query_string: &str) -> Map<String, Value> {
     let mut query = Map::new();
 
-    for (key, value) in form_urlencoded::parse(query_string.trim_start_matches('?').as_bytes()) {
+    for (key, value) in form_urlencoded::parse(query_string.trim_start_matches('?').as_bytes())
+        .take(MAXIMUM_INPUT_VARIABLES)
+    {
         let Some(path) = key_path(&key) else {
             continue;
         };
@@ -349,6 +352,14 @@ mod tests {
         assert_eq!(state.object("f").unwrap()["b"], "2");
         assert!(state.object("f").unwrap().get("a").is_none());
         assert!(state.value("table").is_none());
+    }
+
+    #[test]
+    fn it_reads_at_most_1000_variables_like_php_max_input_vars() {
+        let query = vec!["f[]=x"; 5000].join("&");
+        let request = TableRequest::new("http://localhost/", &query);
+
+        assert_eq!(request.texts("f").len(), 1000);
     }
 
     #[test]

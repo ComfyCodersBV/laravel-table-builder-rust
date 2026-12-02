@@ -33,3 +33,4 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * The endpoint runs an action over the posted row keys within the definition's query, or over every row matching the filters and search of the signed page or of the posted `state`, as the PHP package does. It answers JSON requests with `{"performed": true}` and redirects other requests back.
 * `BulkAction::authorize` takes the outcome of your policy or permission check. An unauthorized action is left out of the props and refused with `403`. Cross-site posts without a CSRF token get `419` from the `web` group.
 * Text row keys, such as a SKU or UUID, work for bulk actions: the endpoint pages through the rows by the row key in pages of 1000.
+* A query string is read up to its first 1000 variables, as PHP does with `max_input_vars`, so a long query or posted state cannot slow a request down.
