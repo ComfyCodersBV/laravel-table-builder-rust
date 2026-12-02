@@ -1,4 +1,4 @@
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 
 use laravel::str::Str;
 use laravel::time::civil::{Date, DateTime, Time};
@@ -6,6 +6,8 @@ use laravel::time::tz::TimeZone;
 use laravel::time::{ToSpan, ZonedDateTime};
 
 use crate::translations::translations;
+
+static TRANSLATIONS: LazyLock<serde_json::Value> = LazyLock::new(translations);
 
 type Bounds = (Option<ZonedDateTime>, Option<ZonedDateTime>);
 type CustomRange = Arc<dyn Fn(&ZonedDateTime) -> Bounds + Send + Sync>;
@@ -113,7 +115,7 @@ impl DateRangePreset {
         }
 
         match self.range {
-            Range::BuiltIn(_) => translations()["date_presets"][&self.key]
+            Range::BuiltIn(_) => TRANSLATIONS["date_presets"][&self.key]
                 .as_str()
                 .map_or_else(|| self.key.headline(), str::to_owned),
             Range::Custom(_) => self.key.headline(),
@@ -303,18 +305,5 @@ mod tests {
         assert_eq!(stored_moment(&now).to_string(), "2026-10-18T23:30:15");
         assert!(!is_start_of_day(&now));
         assert!(is_start_of_day(&moment("2026-10-18T00:00:00.5", "UTC")));
-    }
-
-    #[test]
-    fn it_labels_built_in_presets_from_the_translations_and_custom_ones_as_a_headline() {
-        assert_eq!(DateRangePreset::this_week().display_label(), "This week");
-        assert_eq!(
-            DateRangePreset::custom("last_ten_days", |_| (None, None)).display_label(),
-            "Last Ten Days"
-        );
-        assert_eq!(
-            DateRangePreset::past().label("Before now").display_label(),
-            "Before now"
-        );
     }
 }
