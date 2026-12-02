@@ -30,6 +30,7 @@ use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
 use crate::row_class::RowClass;
+use crate::row_link::RowLink;
 use crate::scope::ColumnScope;
 use crate::search::{SearchInput, SearchPlacement};
 use crate::total::{self, Total};
@@ -84,6 +85,7 @@ pub struct Table<T> {
     poll_interval: Option<u64>,
     empty_state: EmptyState,
     row_class: Option<RowClassCallback<T>>,
+    row_link: Option<RowLink<T>>,
 }
 
 struct SignedTable {
@@ -167,6 +169,7 @@ where
             poll_interval: None,
             empty_state: EmptyState::new(),
             row_class: None,
+            row_link: None,
         }
     }
 
@@ -328,6 +331,11 @@ where
         self
     }
 
+    pub fn row_link(mut self, row_link: RowLink<T>) -> Self {
+        self.row_link = Some(row_link);
+        self
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -398,6 +406,7 @@ where
         self.row_actions.iter().try_for_each(RowAction::validate)?;
         self.validate_relations()?;
         self.validate_poll_interval()?;
+        self.row_link.as_ref().map_or(Ok(()), RowLink::validate)?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
@@ -453,6 +462,15 @@ where
 
         let row_actions = self.resolve_row_actions(&rows, &data);
         let column_links = self.resolve_column_links(&rows);
+        let row_links: Vec<Value> = self
+            .row_link
+            .as_ref()
+            .map(|row_link| rows.iter().map(|row| row_link.url_for(row)).collect())
+            .unwrap_or_default();
+        let row_link = self.row_link.as_ref().map_or_else(
+            || json!({"rowLinkType": "", "rowLinkTarget": "_self", "rowLinkMethod": "get"}),
+            RowLink::props,
+        );
 
         let visible_columns = request.texts(&self.query_key("columns"));
 
@@ -485,10 +503,10 @@ where
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
             "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
-            "rowLinks": [],
-            "rowLinkType": "",
-            "rowLinkTarget": "_self",
-            "rowLinkMethod": "get",
+            "rowLinks": row_links,
+            "rowLinkType": row_link["rowLinkType"],
+            "rowLinkTarget": row_link["rowLinkTarget"],
+            "rowLinkMethod": row_link["rowLinkMethod"],
             "columnLinks": column_links,
             "cellClass": "",
             "headClass": "",

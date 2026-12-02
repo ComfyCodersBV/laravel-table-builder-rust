@@ -6,8 +6,8 @@ use laravel::testing::prelude::*;
 use serde::Serialize;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{
-    Breakpoint, Column, Density, EmptyState, Error, Layout, RowClass, SearchPlacement, Table,
-    TableRequest,
+    Breakpoint, Column, Density, EmptyState, Error, Layout, Method, RowClass, RowLink,
+    SearchPlacement, Table, TableRequest,
 };
 
 fn request(query: &str) -> TableRequest {
@@ -344,4 +344,93 @@ async fn column_links_hold_per_row_only_the_columns_that_link_on_that_row(_app: 
 
         assert_eq!(links, &expected, "{}", item["name"]);
     }
+}
+
+fn row_link_props(props: &Value) -> Value {
+    json!([
+        props["rowLinkType"],
+        props["rowLinkTarget"],
+        props["rowLinkMethod"],
+    ])
+}
+
+#[laravel::test(app = common::app)]
+async fn row_links_send_a_url_per_row_with_their_type_target_and_method(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["rowLinks"], json!([]));
+    assert_eq!(row_link_props(&props), json!(["", "_self", "get"]));
+
+    let props = products()
+        .row_link(
+            RowLink::new(|product: &Product| {
+                (product.active == 1).then(|| format!("/products/{}/switch", product.id))
+            })
+            .method(Method::Post),
+        )
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    let expected: Vec<Value> = props["data"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|item| match item["active"].as_i64() {
+            Some(1) => json!(format!("/products/{}/switch", item["id"])),
+            _ => Value::Null,
+        })
+        .collect();
+
+    assert_eq!(props["rowLinks"], json!(expected));
+    assert_eq!(row_link_props(&props), json!(["link", "_self", "post"]));
+
+    for (row_link, expected) in [
+        (
+            RowLink::new(|_: &Product| "/a".to_owned()).modal().href(),
+            json!(["modal", "_self", "get"]),
+        ),
+        (
+            RowLink::new(|_: &Product| "/a".to_owned()).href().new_tab(),
+            json!(["href", "_blank", "get"]),
+        ),
+        (
+            RowLink::new(|_: &Product| "/a".to_owned()).new_tab(),
+            json!(["link", "_blank", "get"]),
+        ),
+    ] {
+        let props = products()
+            .row_link(row_link)
+            .render(&request(""))
+            .await
+            .unwrap();
+
+        assert_eq!(row_link_props(&props), expected);
+    }
+}
+
+#[laravel::test(app = common::app)]
+async fn only_a_get_row_link_can_be_a_modal_an_href_or_open_in_a_new_tab(_app: Application) {
+    let link = || RowLink::new(|_: &Product| "/a".to_owned()).method(Method::Delete);
+
+    for row_link in [link().modal(), link().href(), link().new_tab()] {
+        let error = products()
+            .row_link(row_link)
+            .render(&request(""))
+            .await
+            .unwrap_err();
+
+        assert!(
+            matches!(&error, Error::Definition(message) if message == "a row link can only be a modal, a plain href or open in a new tab with the get method"),
+            "{error:?}"
+        );
+    }
+
+    assert!(
+        products()
+            .row_link(link())
+            .render(&request(""))
+            .await
+            .is_ok()
+    );
 }
