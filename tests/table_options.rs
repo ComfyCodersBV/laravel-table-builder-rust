@@ -4,7 +4,9 @@ use common::Product;
 use laravel::db;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
-use tranquil_tools_table_builder::{Breakpoint, Column, Density, Layout, Table, TableRequest};
+use tranquil_tools_table_builder::{
+    Breakpoint, Column, Density, Layout, SearchPlacement, Table, TableRequest,
+};
 
 fn request(query: &str) -> TableRequest {
     TableRequest::new("http://localhost/products", query)
@@ -104,8 +106,12 @@ async fn grid_below_sends_its_breakpoint_until_it_is_turned_off(_app: Applicatio
     assert_eq!(props["gridBelow"], Value::Null);
 }
 
-fn compact_app() -> Application {
-    common::app_with(|provider| provider.default_density(Density::Compact))
+fn app_with_defaults() -> Application {
+    common::app_with(|provider| {
+        provider
+            .default_density(Density::Compact)
+            .default_search_placement(SearchPlacement::Above)
+    })
 }
 
 #[laravel::test(app = common::app)]
@@ -123,7 +129,7 @@ async fn a_table_is_normal_unless_it_sets_a_density(_app: Application) {
     assert_eq!(props["density"], "compact");
 }
 
-#[laravel::test(app = compact_app)]
+#[laravel::test(app = app_with_defaults)]
 async fn the_provider_sets_the_density_of_every_table_unless_a_table_sets_its_own(
     _app: Application,
 ) {
@@ -138,4 +144,36 @@ async fn the_provider_sets_the_density_of_every_table_unless_a_table_sets_its_ow
         .unwrap();
 
     assert_eq!(props["density"], "normal");
+}
+
+#[laravel::test(app = common::app)]
+async fn the_search_is_inline_unless_the_table_places_it_above(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["searchPlacement"], "inline");
+
+    let props = products()
+        .search_placement(SearchPlacement::Above)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["searchPlacement"], "above");
+}
+
+#[laravel::test(app = app_with_defaults)]
+async fn the_provider_places_the_search_of_every_table_unless_a_table_places_its_own(
+    _app: Application,
+) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["searchPlacement"], "above");
+
+    let props = products()
+        .search_placement(SearchPlacement::Inline)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["searchPlacement"], "inline");
 }

@@ -34,7 +34,7 @@ pub use layout::Layout;
 pub use reorder::Reorder;
 pub use request::TableRequest;
 pub use row_action::{DEFAULT_ROW_ACTION_ICONS, Method, RowAction, Variant};
-pub use search::SearchInput;
+pub use search::{SearchInput, SearchPlacement};
 pub use table::{SCHEMA_VERSION, Table};
 pub use total::Total;
 pub use translations::{TRANSLATIONS_PROP, translations};

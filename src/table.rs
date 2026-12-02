@@ -29,7 +29,7 @@ use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
 use crate::scope::ColumnScope;
-use crate::search::SearchInput;
+use crate::search::{SearchInput, SearchPlacement};
 use crate::total::{self, Total};
 use crate::translations::translations;
 use crate::{Error, Result, TableRequest};
@@ -76,6 +76,7 @@ pub struct Table<T> {
     layout_toggle: bool,
     grid_below: Option<Breakpoint>,
     density: Option<Density>,
+    search_placement: Option<SearchPlacement>,
 }
 
 struct SignedTable {
@@ -155,6 +156,7 @@ where
             layout_toggle: false,
             grid_below: None,
             density: None,
+            search_placement: None,
         }
     }
 
@@ -293,6 +295,11 @@ where
         self
     }
 
+    pub fn search_placement(mut self, placement: SearchPlacement) -> Self {
+        self.search_placement = Some(placement);
+        self
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -371,6 +378,14 @@ where
             .density
             .or_else(|| registry.as_ref().map(|registry| registry.default_density()))
             .unwrap_or_default();
+        let search_placement = self
+            .search_placement
+            .or_else(|| {
+                registry
+                    .as_ref()
+                    .map(|registry| registry.default_search_placement())
+            })
+            .unwrap_or_default();
 
         let (filter_values, search_values) = self.requested_values(request);
 
@@ -435,7 +450,7 @@ where
             "pagination": pagination,
             "filters": self.filters.iter().zip(&filter_values).map(|(filter, value)| filter.props(value.as_deref())).collect::<Vec<_>>(),
             "searchInputs": php_object(self.search_inputs.iter().zip(&search_values).map(|(search, value)| (search.key.clone(), search.props(value.as_deref()))).collect::<Map<_, _>>()),
-            "searchPlacement": "inline",
+            "searchPlacement": search_placement,
             "perPageOptions": per_page_options,
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,

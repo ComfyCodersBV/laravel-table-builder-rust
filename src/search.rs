@@ -1,8 +1,17 @@
 use laravel::db::{self, Builder, Condition};
 use laravel::str::Str;
+use serde::Serialize;
 use serde_json::{Map, Value, json};
 
 use crate::scope::ColumnScope;
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SearchPlacement {
+    #[default]
+    Inline,
+    Above,
+}
 
 #[derive(Debug, Clone)]
 #[must_use]
