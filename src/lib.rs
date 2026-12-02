@@ -3,6 +3,7 @@ mod column;
 mod csv;
 mod date;
 mod definition;
+mod dotted;
 mod endpoint;
 mod error;
 mod export;

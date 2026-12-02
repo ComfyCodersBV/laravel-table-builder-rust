@@ -14,6 +14,7 @@ use crate::bulk_action::{BulkAction, BulkSelection};
 use crate::column::{Column, Format};
 use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
+use crate::dotted;
 use crate::endpoint::{
     self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
 };
@@ -995,40 +996,44 @@ where
     }
 
     fn transform_row(&self, row: &T) -> Result<Value> {
-        let Value::Object(mut item) = serde_json::to_value(row)? else {
+        let mut item = serde_json::to_value(row)?;
+
+        if !item.is_object() {
             return Err(serde_json::Error::io(std::io::Error::other(
                 "a table row must serialize to an object",
             ))
             .into());
-        };
+        }
 
-        let row_key = item.get(&self.row_key).cloned();
+        let row_key = dotted::get(&item, &self.row_key).cloned();
 
         for column in &self.columns {
-            let raw = item.get(&column.key).cloned().unwrap_or(Value::Null);
+            let raw = dotted::get(&item, &column.key).cloned();
 
             let value = match &column.format {
                 None => match raw {
-                    Value::String(text) => Value::String(escape(&text)),
-                    other => other,
+                    Some(Value::String(text)) => Value::String(escape(&text)),
+                    _ => continue,
                 },
-                Some(Format::Escaped(format)) => match format(&raw, row) {
-                    Value::String(text) => Value::String(escape(&text)),
-                    other => other,
-                },
-                Some(Format::Html(format)) => Value::String(format(&raw, row)),
+                Some(Format::Escaped(format)) => {
+                    match format(raw.as_ref().unwrap_or(&Value::Null), row) {
+                        Value::String(text) => Value::String(escape(&text)),
+                        other => other,
+                    }
+                }
+                Some(Format::Html(format)) => {
+                    Value::String(format(raw.as_ref().unwrap_or(&Value::Null), row))
+                }
             };
 
-            if column.format.is_some() || item.contains_key(&column.key) {
-                item.insert(column.key.clone(), value);
-            }
+            dotted::set(&mut item, &column.key, value);
         }
 
-        if let Some(key) = row_key {
-            item.insert("__key".to_owned(), key);
+        if let (Some(key), Value::Object(object)) = (row_key, &mut item) {
+            object.insert("__key".to_owned(), key);
         }
 
-        Ok(Value::Object(item))
+        Ok(item)
     }
 }
 
@@ -1037,7 +1042,7 @@ fn export_line<T: Serialize>(writer: &CsvWriter, columns: &[Column<T>], row: &T)
 
     let cells: Vec<Value> = columns
         .iter()
-        .map(|column| column.export_value(item.get(&column.key).unwrap_or(&Value::Null), row))
+        .map(|column| column.export_value(&dotted::export_value(&item, &column.key), row))
         .collect();
 
     Ok(writer.line(&cells))
