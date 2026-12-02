@@ -1,13 +1,18 @@
 use laravel::db::{self, Migrations};
 use laravel::http::{Json, Request};
+use laravel::url::InvalidSignature;
 use laravel::{Application, Result};
-use serde_json::Value;
-use tranquil_tools_table_builder::TableRequest;
+use serde_json::{Value, json};
+use tranquil_tools_table_builder::{TableBuilderServiceProvider, TableDefinition};
 
 #[path = "../../demo/src/products.rs"]
 mod products;
+pub mod tables;
 
-pub use products::{Product, products_table};
+#[allow(unused_imports)]
+pub use products::{Product, ProductsTable, products_table};
+
+pub const APP_KEY: &str = "base64:2fl+Ktvkfl+Fuz4Qp/A75G2RTiWVA/ZoKZvp6fiiM10=";
 
 pub fn migrations() -> Migrations {
     db::migrations!("tests/migrations")
@@ -26,14 +31,30 @@ pub fn app() -> Application {
     Application::configure()
         .for_testing("./")
         .with_env("APP_URL", "http://localhost")
+        .with_env("APP_KEY", APP_KEY)
         .with_env("DB_CONNECTION", "testing")
         .with_env("DATABASE_URL", database_url())
         .with_migrations(migrations())
         .refresh_database()
         .seed(seed)
+        .with_providers(|providers| {
+            providers.add(
+                TableBuilderServiceProvider::new()
+                    .table::<ProductsTable>()
+                    .table::<tables::CategoryProductsTable>()
+                    .table::<tables::GuardedProductsTable>()
+                    .table::<tables::SkuProductsTable>(),
+            );
+        })
         .with_routing(|routing, _| {
             routing.routes(|route| {
                 route.get("/products", products);
+                route.get("/table/bulk-action", signature);
+                route.get("/category-products/{category}", tables::category_products);
+                route.get("/guarded-products", tables::guarded_products);
+                route.get("/sku-products", tables::sku_products);
+                route.get("/unregistered-products", tables::unregistered_products);
+                route.post("/unguarded/bulk-action", tables::unguarded_bulk_action);
             });
         })
         .create()
@@ -56,7 +77,15 @@ async fn seed() -> Result<()> {
 }
 
 async fn products(request: Request) -> Result<Json<Value>> {
-    let table_request = TableRequest::from_request(&request);
+    Ok(Json(ProductsTable.render(&request).await?))
+}
 
-    Ok(Json(products_table().render(&table_request).await?))
+async fn signature(request: Request) -> Json<Value> {
+    let state = match request.validate_signature(&[]) {
+        Ok(()) => "valid",
+        Err(InvalidSignature::Expired) => "expired",
+        Err(_) => "invalid",
+    };
+
+    Json(json!({ "signature": state }))
 }

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\HtmlString;
 use Orchestra\Testbench\Foundation\Application;
+use TranquilTools\TableBuilder\AbstractTable;
 use TranquilTools\TableBuilder\Components\DateRangePreset;
 use TranquilTools\TableBuilder\TableBuilder;
 use TranquilTools\TableBuilder\TableBuilderServiceProvider;
@@ -34,6 +35,7 @@ $app = Application::create(
 );
 
 $app['config']->set('app.url', 'http://localhost');
+$app['config']->set('app.key', 'base64:2fl+Ktvkfl+Fuz4Qp/A75G2RTiWVA/ZoKZvp6fiiM10=');
 $app['config']->set('database.default', 'fixture');
 $app['config']->set('database.connections.fixture', [
     'driver' => 'sqlite',
@@ -62,6 +64,138 @@ $now = CarbonImmutable::parse('2026-10-18 23:30:00', 'UTC');
 Carbon::setTestNow($now);
 CarbonImmutable::setTestNow($now);
 
+final class ProductsTable extends AbstractTable
+{
+    public function for()
+    {
+        return DB::table('products');
+    }
+
+    public function configure(TableBuilder $table): void
+    {
+        $table
+            ->name('products')
+            ->withGlobalSearch(columns: ['name', 'sku'])
+            ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'])
+            ->textFilter('sku', 'SKU')
+            ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status')
+            ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false)
+            ->dateFilter('released_on')
+            ->dateRangeFilter('released', column: 'released_on', defaultFrom: '2000-01-01', presets: ['this_month'])
+            ->dateFilter('starts_on', column: 'starts_at', timezone: 'Europe/Amsterdam')
+            ->dateRangeFilter('starts', column: 'starts_at', timezone: 'Europe/Amsterdam', presets: ['today', 'this_week', 'next_week'])
+            ->dateRangeFilter('scheduled', column: 'starts_at', presets: ['today', 'upcoming', 'past', 'this_month'])
+            ->dateRangeFilter('period', column: 'starts_at', endColumn: 'ends_at', presets: [
+                'today',
+                'upcoming',
+                'past',
+                'this_week',
+                'last_week',
+                'next_week',
+                'this_month',
+                'last_month',
+                'next_month',
+                'this_year',
+                'past' => 'Before now',
+                'fortnight' => DateRangePreset::make('fortnight', 'Next two weeks', fn (CarbonImmutable $now) => [$now->startOfDay(), $now->startOfDay()->addWeeks(2)]),
+                'last_ten_days' => fn (CarbonImmutable $now) => [$now->subDays(10), $now],
+            ])
+            ->dateRangeFilter('sunday_period', column: 'starts_at', endColumn: 'ends_at', presets: ['this_week', 'last_week', 'next_week'])
+            ->dateFilter('released_in_new_york_on', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
+            ->dateRangeFilter('release_window', column: 'released_on', presets: [
+                'upcoming',
+                'past',
+                'next_36_hours' => fn (CarbonImmutable $now) => [$now->addHours(3), $now->addHours(36)],
+            ], dateOnly: true)
+            ->dateRangeFilter('released_in_new_york', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
+            ->dateRangeFilter('release_run', column: 'released_on', endColumn: 'ends_on', presets: ['upcoming', 'past'], dateOnly: true)
+            ->rowActionsIconOnly()
+            ->rowAction('Edit', url: fn (object $row) => "/products/{$row->id}/edit", iconOnly: false)
+            ->rowAction(
+                'Delete',
+                url: fn (object $row) => "/products/{$row->id}",
+                method: 'DELETE',
+                confirm: fn (object $row) => "Delete {$row->name}?",
+                variant: 'destructive',
+                visible: fn (object $row) => $row->active === 1,
+                disabled: fn (object $row) => $row->stock > 10 ? 'Still in stock' : false,
+            )
+            ->rowAction(
+                'Archive',
+                url: '/products/archive',
+                method: 'post',
+                confirm: 'Archive this product?',
+                variant: 'secondary',
+                disabled: fn (object $row) => $row->category === 'garden',
+                icon: fn (object $row) => $row->category === 'office' ? 'archive' : null,
+            )
+            ->rowAction(
+                'Export',
+                url: fn (object $row) => $row->category === 'garden' ? null : "/products/{$row->id}/export",
+                key: 'download',
+                download: 'product.csv',
+                icon: 'download',
+            )
+            ->rowAction(
+                'Datasheet',
+                url: fn (object $row) => "/products/{$row->id}/datasheet",
+                confirm: fn (object $row) => $row->stock === 0 ? 'Out of stock, open anyway?' : '',
+                download: true,
+            )
+            ->rowAction('Remove', url: '/products/remove', method: 'delete', visible: fn (object $row) => $row->stock === 0)
+            ->rowAction('Pause', url: '/products/pause', disabled: 'Paused for stocktaking', variant: 'ghost')
+            ->column('name', 'Name', sortable: true)
+            ->column('sku', 'SKU', canBeHidden: false)
+            ->column('category', 'Category')
+            ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
+            ->column('stock', 'Stock', sortable: true, alignment: 'right')
+            ->column('active', 'Active', boolean: true)
+            ->column('released_on', 'Released')
+            ->column('starts_at', 'Starts')
+            ->column('ends_at', 'Ends')
+            ->total('price', format: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
+            ->total('stock')
+            ->total('name', 'count', format: fn (int $count) => new HtmlString("<em>{$count} products</em>"))
+            ->total('average_stock', 'avg', column: 'stock')
+            ->total('cheapest', 'min', column: 'price')
+            ->total('most_stock', 'max', column: 'stock')
+            ->total('sku', 'max', format: fn (?string $sku) => "<b>{$sku}</b>")
+            ->total('released_on', 'max')
+            ->total('active', fn (Builder $query) => $query->where('active', 1)->count())
+            ->total('page_stock', column: 'stock', pageOnly: true)
+            ->total('page_price', column: 'price', pageOnly: true)
+            ->total('page_average_stock', 'avg', column: 'stock', pageOnly: true)
+            ->total('page_cheapest', 'min', column: 'price', pageOnly: true)
+            ->total('skus', fn (Collection $rows) => $rows->pluck('sku')->implode(', '), pageOnly: true)
+            ->totalsLabel('Total')
+            ->defaultSort('name')
+            ->perPageOptions([5, 10, 25])
+            ->paginate(5)
+            ->bulkAction(
+                'Delete selected',
+                each: fn (object $row) => DB::table('products')->where('id', $row->id)->delete(),
+                confirm: true,
+                confirmText: 'This cannot be undone.',
+                confirmButton: 'Delete',
+                cancelButton: 'Keep',
+                requirePassword: 'current_password',
+            )
+            ->bulkAction(
+                'Move to category',
+                each: fn (object $row, string $choice) => DB::table('products')->where('id', $row->id)->update(['category' => $choice]),
+                confirm: 'Move the selected products?',
+                choices: ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'],
+                choicesLabel: 'Category',
+            )
+            ->bulkAction(
+                'Deactivate',
+                each: fn (object $row) => DB::table('products')->where('id', $row->id)->update(['active' => 0]),
+                requirePassword: true,
+            )
+            ->bulkActionsAlwaysVisible();
+    }
+}
+
 TableBuilder::defaultRowActionIcons();
 
 $scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
@@ -75,106 +209,7 @@ foreach ($scenarios as $name => $query) {
     $request = Request::create('http://localhost/products' . ($query === '' ? '' : '?' . $query), 'GET');
     $app->instance('request', $request);
 
-    $table = TableBuilder::for(DB::table('products'))
-        ->name('products')
-        ->withGlobalSearch(columns: ['name', 'sku'])
-        ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'])
-        ->textFilter('sku', 'SKU')
-        ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status')
-        ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false)
-        ->dateFilter('released_on')
-        ->dateRangeFilter('released', column: 'released_on', defaultFrom: '2000-01-01', presets: ['this_month'])
-        ->dateFilter('starts_on', column: 'starts_at', timezone: 'Europe/Amsterdam')
-        ->dateRangeFilter('starts', column: 'starts_at', timezone: 'Europe/Amsterdam', presets: ['today', 'this_week', 'next_week'])
-        ->dateRangeFilter('scheduled', column: 'starts_at', presets: ['today', 'upcoming', 'past', 'this_month'])
-        ->dateRangeFilter('period', column: 'starts_at', endColumn: 'ends_at', presets: [
-            'today',
-            'upcoming',
-            'past',
-            'this_week',
-            'last_week',
-            'next_week',
-            'this_month',
-            'last_month',
-            'next_month',
-            'this_year',
-            'past' => 'Before now',
-            'fortnight' => DateRangePreset::make('fortnight', 'Next two weeks', fn (CarbonImmutable $now) => [$now->startOfDay(), $now->startOfDay()->addWeeks(2)]),
-            'last_ten_days' => fn (CarbonImmutable $now) => [$now->subDays(10), $now],
-        ])
-        ->dateRangeFilter('sunday_period', column: 'starts_at', endColumn: 'ends_at', presets: ['this_week', 'last_week', 'next_week'])
-        ->dateFilter('released_in_new_york_on', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
-        ->dateRangeFilter('release_window', column: 'released_on', presets: [
-            'upcoming',
-            'past',
-            'next_36_hours' => fn (CarbonImmutable $now) => [$now->addHours(3), $now->addHours(36)],
-        ], dateOnly: true)
-        ->dateRangeFilter('released_in_new_york', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
-        ->dateRangeFilter('release_run', column: 'released_on', endColumn: 'ends_on', presets: ['upcoming', 'past'], dateOnly: true)
-        ->rowActionsIconOnly()
-        ->rowAction('Edit', url: fn (object $row) => "/products/{$row->id}/edit", iconOnly: false)
-        ->rowAction(
-            'Delete',
-            url: fn (object $row) => "/products/{$row->id}",
-            method: 'DELETE',
-            confirm: fn (object $row) => "Delete {$row->name}?",
-            variant: 'destructive',
-            visible: fn (object $row) => $row->active === 1,
-            disabled: fn (object $row) => $row->stock > 10 ? 'Still in stock' : false,
-        )
-        ->rowAction(
-            'Archive',
-            url: '/products/archive',
-            method: 'post',
-            confirm: 'Archive this product?',
-            variant: 'secondary',
-            disabled: fn (object $row) => $row->category === 'garden',
-            icon: fn (object $row) => $row->category === 'office' ? 'archive' : null,
-        )
-        ->rowAction(
-            'Export',
-            url: fn (object $row) => $row->category === 'garden' ? null : "/products/{$row->id}/export",
-            key: 'download',
-            download: 'product.csv',
-            icon: 'download',
-        )
-        ->rowAction(
-            'Datasheet',
-            url: fn (object $row) => "/products/{$row->id}/datasheet",
-            confirm: fn (object $row) => $row->stock === 0 ? 'Out of stock, open anyway?' : '',
-            download: true,
-        )
-        ->rowAction('Remove', url: '/products/remove', method: 'delete', visible: fn (object $row) => $row->stock === 0)
-        ->rowAction('Pause', url: '/products/pause', disabled: 'Paused for stocktaking', variant: 'ghost')
-        ->column('name', 'Name', sortable: true)
-        ->column('sku', 'SKU', canBeHidden: false)
-        ->column('category', 'Category')
-        ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
-        ->column('stock', 'Stock', sortable: true, alignment: 'right')
-        ->column('active', 'Active', boolean: true)
-        ->column('released_on', 'Released')
-        ->column('starts_at', 'Starts')
-        ->column('ends_at', 'Ends')
-        ->total('price', format: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
-        ->total('stock')
-        ->total('name', 'count', format: fn (int $count) => new HtmlString("<em>{$count} products</em>"))
-        ->total('average_stock', 'avg', column: 'stock')
-        ->total('cheapest', 'min', column: 'price')
-        ->total('most_stock', 'max', column: 'stock')
-        ->total('sku', 'max', format: fn (?string $sku) => "<b>{$sku}</b>")
-        ->total('released_on', 'max')
-        ->total('active', fn (Builder $query) => $query->where('active', 1)->count())
-        ->total('page_stock', column: 'stock', pageOnly: true)
-        ->total('page_price', column: 'price', pageOnly: true)
-        ->total('page_average_stock', 'avg', column: 'stock', pageOnly: true)
-        ->total('page_cheapest', 'min', column: 'price', pageOnly: true)
-        ->total('skus', fn (Collection $rows) => $rows->pluck('sku')->implode(', '), pageOnly: true)
-        ->totalsLabel('Total')
-        ->defaultSort('name')
-        ->perPageOptions([5, 10, 25])
-        ->paginate(5);
-
-    $output[$name] = json_decode(json_encode($table), true);
+    $output[$name] = json_decode(json_encode(ProductsTable::build()), true);
 }
 
 file_put_contents($outputFile, json_encode($output, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");

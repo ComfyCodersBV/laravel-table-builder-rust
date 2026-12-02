@@ -1,0 +1,170 @@
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
+use laravel::http::{IntoResponse, Json, Redirect, Request, Response};
+use laravel::validation::InvalidInput;
+use serde_json::{Map, Value, json};
+
+use crate::TableRequest;
+use crate::definition::TableRegistry;
+
+const ALL_ROWS: &str = "*";
+const MAXIMUM_IDS: usize = 1000;
+
+pub(crate) struct BulkSubmission {
+    pub(crate) action: String,
+    pub(crate) ids: Vec<Value>,
+    pub(crate) all_rows: bool,
+    pub(crate) state: Option<String>,
+    pub(crate) choice: Option<Value>,
+    pub(crate) query: TableRequest,
+}
+
+impl BulkSubmission {
+    pub(crate) const fn selects_all_rows(&self) -> bool {
+        self.all_rows
+    }
+}
+
+pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
+    request
+        .validate_signature(&[])
+        .map_err(|invalid| laravel::Error::new(403, invalid))?;
+
+    request.load_input().await?;
+
+    let input: Map<String, Value> = request.parse()?;
+    let (ids, state) = validated_input(&input)?;
+
+    let query = TableRequest::from_request(&request);
+
+    let name = query
+        .text("table")
+        .and_then(decode_text)
+        .ok_or_else(|| laravel::abort(404))?;
+
+    let parameters = match query.value("params") {
+        None => Map::new(),
+        Some(Value::String(encoded)) => {
+            decode_parameters(encoded).ok_or_else(|| laravel::abort(404))?
+        }
+        Some(_) => return Err(laravel::abort(404)),
+    };
+
+    let registry = laravel::resolve::<TableRegistry>().await?;
+    let table = registry.table(&name).ok_or_else(|| laravel::abort(404))?;
+
+    let submission = BulkSubmission {
+        action: query.text("action").unwrap_or_default().to_owned(),
+        all_rows: matches!(
+            input.get("ids"),
+            Some(Value::Array(ids)) if matches!(ids.as_slice(), [Value::String(id)] if id == ALL_ROWS)
+        ),
+        ids,
+        state,
+        choice: input.get("choice").cloned(),
+        query,
+    };
+
+    table.perform(&request, parameters, submission).await?;
+
+    if request.expects_json() {
+        return Ok(Json(json!({ "performed": true })).into_response());
+    }
+
+    Ok(Redirect::back().into_response())
+}
+
+fn validated_input(input: &Map<String, Value>) -> laravel::Result<(Vec<Value>, Option<String>)> {
+    let mut errors = InvalidInput::new();
+
+    let ids = match input.get("ids") {
+        Some(Value::Array(ids)) => Some(ids.clone()),
+        Some(Value::Object(ids)) => Some(ids.values().cloned().collect()),
+        None | Some(Value::Null) => Some(Vec::new()),
+        Some(Value::String(id)) if id.is_empty() => Some(Vec::new()),
+        Some(_) => None,
+    };
+
+    match &ids {
+        None => {
+            errors.add("ids", "The ids field must be an array.");
+        }
+        Some(ids) if ids.is_empty() => {
+            errors.add("ids", "The ids field is required.");
+        }
+        Some(ids) if ids.len() > MAXIMUM_IDS => {
+            errors.add(
+                "ids",
+                format!("The ids field must not have more than {MAXIMUM_IDS} items."),
+            );
+        }
+        Some(ids)
+            if ids
+                .iter()
+                .any(|id| !matches!(id, Value::String(_) | Value::Number(_))) =>
+        {
+            errors.add("ids", "The ids field must hold row keys.");
+        }
+        Some(_) => {}
+    }
+
+    let state = match input.get("state") {
+        None => None,
+        Some(Value::Null) => Some(String::new()),
+        Some(Value::String(state)) => Some(state.clone()),
+        Some(_) => {
+            errors.add("state", "The state field must be a string.");
+            None
+        }
+    };
+
+    match ids {
+        Some(ids) if errors.is_empty() => Ok((ids, state)),
+        _ => Err(errors.into()),
+    }
+}
+
+pub(crate) fn decode_text(encoded: &str) -> Option<String> {
+    STANDARD
+        .decode(encoded)
+        .ok()
+        .and_then(|bytes| String::from_utf8(bytes).ok())
+}
+
+pub(crate) fn encode_text(text: &str) -> String {
+    STANDARD.encode(text)
+}
+
+pub(crate) fn decode_parameters(encoded: &str) -> Option<Map<String, Value>> {
+    match serde_json::from_str::<Value>(&decode_text(encoded)?).ok()? {
+        Value::Object(parameters) => Some(parameters),
+        Value::Array(parameters) if parameters.is_empty() => Some(Map::new()),
+        _ => None,
+    }
+}
+
+pub(crate) fn encode_parameters(parameters: &Map<String, Value>) -> String {
+    encode_text(&Value::Object(parameters.clone()).to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    use super::{decode_parameters, encode_parameters};
+
+    #[test]
+    fn it_round_trips_parameters_and_refuses_anything_else() {
+        let parameters = json!({ "category": "office", "id": 3 });
+        let encoded = encode_parameters(parameters.as_object().unwrap());
+
+        assert_eq!(
+            decode_parameters(&encoded).map(serde_json::Value::Object),
+            Some(parameters)
+        );
+        assert_eq!(decode_parameters("W10="), Some(serde_json::Map::new()));
+        assert_eq!(decode_parameters("not-base64-json!"), None);
+        assert_eq!(decode_parameters("WzFd"), None);
+        assert_eq!(decode_parameters("Im9mZmljZSI="), None);
+    }
+}

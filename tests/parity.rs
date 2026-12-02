@@ -60,6 +60,64 @@ async fn rust_props(app: &Application, query: &str) -> Value {
     response.json()
 }
 
+fn top_level_key(key: &str) -> &str {
+    key.split_once('[').map_or(key, |(top, _)| top)
+}
+
+async fn signature_state(app: &Application, url: &str) -> String {
+    let path = url.strip_prefix("http://localhost").unwrap_or(url);
+    let body: Value = app.get(path).await.json();
+
+    body["signature"]
+        .as_str()
+        .unwrap_or("unreadable")
+        .to_owned()
+}
+
+async fn normalize_signed_urls(
+    app: &Application,
+    side: &str,
+    location: &str,
+    props: &mut Value,
+    report: &mut Vec<String>,
+) {
+    let Some(actions) = props["bulkActions"].as_array_mut() else {
+        return;
+    };
+
+    for (index, action) in actions.iter_mut().enumerate() {
+        let Some(url) = action["url"].as_str().map(str::to_owned) else {
+            report.push(format!(
+                "{location}.bulkActions[{index}].url: {side} sent no url"
+            ));
+            continue;
+        };
+
+        let state = signature_state(app, &url).await;
+
+        if state != "valid" {
+            report.push(format!(
+                "{location}.bulkActions[{index}].url: {side} signature is {state}: {url}"
+            ));
+        }
+
+        let (base, query) = url.split_once('?').unwrap_or((&url, ""));
+
+        let mut pairs: Vec<(String, String)> = form_urlencoded::parse(query.as_bytes())
+            .filter(|(key, _)| key != "signature")
+            .map(|(key, value)| (key.into_owned(), value.into_owned()))
+            .collect();
+
+        pairs.sort_by(|(first, _), (second, _)| top_level_key(first).cmp(top_level_key(second)));
+
+        action["url"] = json!({
+            "url": base,
+            "signature": "checked",
+            "query": pairs.iter().map(|(key, value)| json!([key, value])).collect::<Vec<_>>(),
+        });
+    }
+}
+
 fn normalize_urls(value: &Value) -> Value {
     match value {
         Value::String(text) if text.starts_with("http://") => {
@@ -125,8 +183,16 @@ async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Applica
 
     for (fixture, props) in php_fixtures() {
         for (scenario, query) in scenarios() {
-            let expected = normalize_urls(&props[&scenario]);
-            let actual = normalize_urls(&rust_props(&app, query.as_str().unwrap()).await);
+            let location = format!("{fixture}: {scenario}");
+
+            let mut expected = props[&scenario].clone();
+            let mut actual = rust_props(&app, query.as_str().unwrap()).await;
+
+            normalize_signed_urls(&app, "php", &location, &mut expected, &mut report).await;
+            normalize_signed_urls(&app, "rust", &location, &mut actual, &mut report).await;
+
+            let expected = normalize_urls(&expected);
+            let actual = normalize_urls(&actual);
 
             let mut found = Vec::new();
             differences(
@@ -150,16 +216,16 @@ async fn raw_props_match_php_including_urls(app: Application) {
 
     for (fixture, props) in php_fixtures() {
         for (scenario, query) in scenarios() {
-            let expected = &props[&scenario];
-            let actual = rust_props(&app, query.as_str().unwrap()).await;
+            let location = format!("{fixture}: {scenario}");
+
+            let mut expected = props[&scenario].clone();
+            let mut actual = rust_props(&app, query.as_str().unwrap()).await;
+
+            normalize_signed_urls(&app, "php", &location, &mut expected, &mut report).await;
+            normalize_signed_urls(&app, "rust", &location, &mut actual, &mut report).await;
 
             let mut found = Vec::new();
-            differences(
-                &format!("{fixture}: {scenario}"),
-                expected,
-                &actual,
-                &mut found,
-            );
+            differences(&location, &expected, &actual, &mut found);
             report.extend(found);
         }
     }

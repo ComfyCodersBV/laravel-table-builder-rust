@@ -3750,6 +3750,7 @@ dependencies = [
 name = "tranquil-tools-table-builder"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "form_urlencoded",
  "laravel-rust",
  "serde",

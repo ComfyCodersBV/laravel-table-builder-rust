@@ -67,10 +67,11 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Default sort, per-page options, length-aware pagination and prefixed query keys
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
 - Row actions with per row visibility, disabled states, confirmations, icons and downloads
+- Bulk actions over selected rows or every row matching the filters, on a signed endpoint with per action authorization, confirmations and choices
 - Column visibility from the query string
 - English translations
 
-Not yet ported: bulk actions, export, reorder, model queries and relation columns, layout, polling, density and the empty state.
+Not yet ported: export, reorder, model queries and relation columns, layout, polling, density and the empty state.
 
 ### Date filters
 
@@ -220,6 +221,104 @@ let table = table.row_action(
 );
 ```
 
+### Bulk actions
+
+A table with bulk actions is defined by a type that implements `TableDefinition`, the counterpart of PHP's `AbstractTable`. The bulk action endpoint rebuilds the table from it, so the definition is registered with the `TableBuilderServiceProvider`:
+
+```rust
+use laravel::db::{self, col};
+use laravel::http::Request;
+use serde_json::{Map, Value};
+use tranquil_tools_table_builder::{BulkAction, Table, TableDefinition};
+
+pub struct ProductsTable;
+
+impl TableDefinition for ProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        let user = request.user::<User>().await?;
+        let may_delete = user.as_ref().is_some_and(ProductPolicy::delete_any);
+
+        Ok(products_table()
+            .bulk_action(
+                BulkAction::new("Delete selected")
+                    .each(|product: Product, _choice| async move {
+                        db::table("products").filter(col("id").eq(product.id)).delete().await?;
+
+                        Ok(())
+                    })
+                    .confirm()
+                    .confirm_text("This cannot be undone.")
+                    .authorize(may_delete),
+            )
+            .bulk_action(
+                BulkAction::new("Move to category")
+                    .each(|product: Product, choice| async move {
+                        db::table("products")
+                            .filter(col("id").eq(product.id))
+                            .update(db::values! { category: choice.unwrap_or_default() })
+                            .await?;
+
+                        Ok(())
+                    })
+                    .choices([("office", "Office"), ("kitchen", "Kitchen")])
+                    .choices_label("Category"),
+            ))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn index(request: Request) -> laravel::Result<Page> {
+    let table = ProductsTable.render(&request).await?;
+
+    Ok(inertia::render("Products/Index", props! { products => table }))
+}
+```
+
+```rust
+// src/app.rs
+use tranquil_tools_table_builder::TableBuilderServiceProvider;
+
+Application::configure()
+    .with_providers(|providers| {
+        providers.add(TableBuilderServiceProvider::new().table::<ProductsTable>());
+    })
+```
+
+- The provider registers `POST /table/bulk-action` in the `web` group. Every bulk action in the props carries a signed url to it.
+- `each` runs for every selected row, in pages of 1000 ordered by the row key. `before` and `after` run once around it and get a `BulkSelection` with the posted `ids` and the `choice`. A callback returns `laravel::Result<()>`, and an error stops the action with that error. Rows handled before the error stay handled: wrap the work in a transaction yourself when it has to be all or nothing.
+- The renderer posts `ids`: the selected row keys, or `["*"]` for every row matching the filters. With `["*"]` it may also post `state`, the query string of the table as the user sees it now.
+- `confirm()` asks the renderer's default question, `confirm_with(question)` your own. `confirm_text`, `confirm_button` and `cancel_button` fill the dialog.
+- `choices` lets the user pick a value in a dialog first. The value reaches the callbacks as `choice`. The endpoint only accepts a choice the action offers.
+- `require_password()` and `require_password_field(name)` only send `requirePassword` to the renderer, as in PHP. It is not a security check: neither package checks a password on the endpoint, and the Vue renderer does not ask for one yet.
+- `bulk_actions_always_visible(true)` keeps the bulk actions bar visible without a selection.
+- A definition that needs data, such as the category a page shows, returns it from `signed_parameters` and reads it back in `from_signed_parameters`. The parameters are part of the signed url, so a user cannot swap them.
+- `TableBuilderServiceProvider::new().signature_ttl(Duration)` changes how long a url stays valid, 720 minutes by default. `signatures_never_expire()` signs urls without an expiry.
+- `without_routes()` leaves the route to you, for example to add your own middleware. Register `tranquil_tools_table_builder::bulk_action` as a `POST` route in the `web` group with `ValidateSignature`.
+- `render` returns `Error::Definition` for a table with bulk actions that is not rendered through `TableDefinition::render`, or whose definition is not registered with the provider. The provider fails to boot when two definitions share a `NAME`.
+
+#### Security model
+
+- **Signed urls:** the url of each bulk action is signed with the `APP_KEY` and expires after 720 minutes. The signature covers the table name, its signed parameters, the action key and the query of the page, so its filters, search and sort. A changed, unsigned or expired url gets `403`. `ValidateSignature` checks it, and the endpoint checks it again, so a route registered without the middleware stays protected.
+- **The server rebuilds the table:** the endpoint finds the definition by the signed name, calls `from_signed_parameters` with the signed parameters and `table` with the request. Nothing in the request body picks the table, the action or its parameters.
+- **Authorization:** decide in `table(&request)` whether the user may run an action, with your policy or permission, and pass the result to `BulkAction::authorize`. An action that is not authorized is left out of the props and the endpoint answers `403`. Hiding it is not the check: the endpoint rebuilds the table for the user who posts, so a url copied from another user's page is refused too. Gate on a permission or policy, never on a role name.
+- **CSRF:** the route is in the `web` group, so `PreventRequestForgery` refuses a cross-site post without a token with `419`. The Vue renderer sends the `X-XSRF-TOKEN` header.
+- **Which rows:** posted ids only select rows of the definition's own query: `row key IN (ids)` is added to that query, so ids outside it are left alone. Posted ids are not narrowed by the filters of the page, as in PHP. With `["*"]` the action runs on every row of that query that matches the filters and search of the signed page, or of the posted `state` when there is one.
+- **`before` and `after` get the ids as posted:** only `each` is limited to the definition's query. Check the ids yourself before you use them in `before` or `after`, as in PHP.
+- **Only a list holds `*`:** `["*"]` selects every row. A map such as `{"a": "*"}` or `ids[a]=*` is a list of ids, as PHP's strict `=== ['*']` treats it.
+- **The posted state is not signed:** as in PHP, it replaces the sort and filter keys of the signed page query, and only those, so a user can choose other filters but never leave the definition's query. Put every restriction a user must not lift in the query of `table`, or in `authorize`.
+- **Validation:** `ids` must be a non-empty list of at most 1000 row keys, `state` text, and `choice` one of the offered values. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form.
+- **Responses:** a request that expects JSON gets `{"performed": true}`. Other requests, Inertia visits included, are redirected back. An unknown table, undecodable parameters or an unknown action get `404`.
+
 ### Behaviour matching `laravel-table-builder` 1.12.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
@@ -243,6 +342,13 @@ let table = table.row_action(
 - **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
 - **Row action defaults are per table:** PHP's static `TableBuilder::defaultRowActionsIconOnly()` and `defaultRowActionIcons()` become `row_actions_icon_only` and `default_row_action_icons` on each table. Build your tables from one function to share them.
 - **Row action closures are synchronous:** `visible_when` and the other closures get `&T` and return at once. Resolve an async policy check before you define the table.
+- **Table definitions replace table classes:** a `TableDefinition` with a `NAME` replaces PHP's `AbstractTable` subclass, and the provider's registry replaces the class name in the url. The props send the `NAME` as `tableClass`.
+- **Bulk action authorization is per action and hides the action:** PHP asks `authorizeBulkAction($request, $key)` on the endpoint only and still sends the action to the renderer. Rust takes `BulkAction::authorize(bool)`, leaves an unauthorized action out of the props and refuses it with `403`. A request for an action key the table does not have gets `404` before any authorization, where PHP authorizes first.
+- **Bulk callbacks always get the choice:** `each` gets the row and an `Option<String>`, `before` and `after` a `BulkSelection`, with or without choices. They are async and return `laravel::Result<()>`.
+- **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
+- **At most 1000 ids:** a request with more ids gets `422`, as a form with more fields would hit PHP's `max_input_vars`. Use `["*"]` with filters for larger selections.
+- **Posted row keys are checked against the key type:** the endpoint reads one row of the table's query to learn whether the row key is a number or text. For a number key, an id must be an integer, as a JSON number or as text such as `"12"` from a form. Anything else, such as `"abc"`, gets `422` on every database, where PHP lets the database compare it. For a text key, a number is matched as text. An id that is a list, an object or a boolean gets `422`, where PHP flattens it into the query.
+- **Signed urls are encoded differently:** PHP sorts `expires` in with the other parameters and encodes a space as `%20`. Laravel Rust appends `expires` and encodes a space as `+`. Both validate on either side with the same `APP_KEY`.
 - **Option lists are ordered pairs** such as `[("office", "Office")]`, not PHP arrays.
 - **Option keys set the bound type:** a select filter binds the request value with the type of its option keys, because PostgreSQL does not compare an integer or boolean column with a text parameter. Use integer keys for an integer column, such as `[(1, "Active"), (0, "Inactive")]`, and `bool` keys for a boolean column. One text key makes the whole filter bind text, so do not mix key types.
 - **A value of the wrong type matches no rows:** `active=abc` on an integer filter finds nothing on every database. PHP on MySQL casts `'abc'` to `0` and finds the inactive rows, and PHP on PostgreSQL throws.
@@ -278,6 +384,10 @@ The tests run on an in-memory SQLite database seeded from `tests/fixtures/produc
 TEST_DATABASE_URL=mysql://root:secret@127.0.0.1:3306/table_builder cargo test
 TEST_DATABASE_URL=postgres://postgres:secret@127.0.0.1:5432/table_builder cargo test
 ```
+
+The bulk action urls are the only normalized fields. For `bulkActions[*].url` the test first checks the signature of the PHP url and of the Rust url on the Rust endpoint, with the same `APP_KEY` the PHP fixture signs with: both must be valid at the frozen clock. It then drops `signature`, decodes the query and sorts it by parameter name, because PHP sorts `expires` in and encodes spaces as `%20`. Every other field is compared as is, including the `expires` value.
+
+`tests/bulk_actions.rs` covers the endpoint: posted ids, every row with the filters, search or posted state, choices and callbacks, text row keys, paging through more than 1000 rows, and the security checks: tampered, unsigned, expired and moved signatures, swapped parameters and tables, unauthorized users, ids outside the table's query and cross-site requests without a CSRF token. `tests/row_actions.rs` covers the row action behaviour the fixture cannot show.
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
@@ -323,6 +433,9 @@ Then open `http://127.0.0.1:8000/products`.
 - **`database` alone does not compile:** `laravel-rust` with only the `database` feature, as the package guide suggests, fails to build until a driver feature is enabled. That is why this crate has the `sqlite`, `mysql` and `postgres` features.
 - **No Vue option:** `laravel new --rust` scaffolds React only. The Vue setup in `demo/` is hand-made.
 - **No application timezone:** the clock of `laravel::now()` and the `is_today` style conditions use UTC, and there is no setting like PHP's `app.timezone`.
+- **No class names to rebuild a table from:** PHP puts the table class in the bulk action url and resolves it from the container. Rust has no reflection, so the provider keeps a registry of `TableDefinition` types by `NAME`.
+- **`chunk_by_id` only pages by integer keys:** the bulk action endpoint pages through the rows itself, ordered by the row key, so text keys such as a SKU or UUID work as in PHP.
+- **Policies need the user type:** a package cannot call `request.can(...)` for the application's `User`, so bulk actions take the outcome of your policy check as a `bool`.
 - **`props!` keys are literal identifiers,** so a `const` such as `TRANSLATIONS_PROP` cannot be used as a prop name.
 
 ## License

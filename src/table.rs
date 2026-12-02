@@ -1,15 +1,20 @@
-use laravel::db::{Builder, FromRow, col};
+use std::time::Duration;
+
+use laravel::db::{self, Builder, Condition, FromRow, col};
 use laravel::time::tz::TimeZone;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
+use crate::bulk_action::{BulkAction, BulkSelection};
 use crate::column::{Column, Format};
+use crate::definition::TableRegistry;
+use crate::endpoint::{self, BulkSubmission, decode_text, encode_parameters, encode_text};
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
 use crate::row_action::{Method, RowAction};
 use crate::search::SearchInput;
 use crate::total::{self, Total};
-use crate::{Result, TableRequest};
+use crate::{Error, Result, TableRequest};
 
 pub const SCHEMA_VERSION: &str = "1.9";
 
@@ -17,6 +22,9 @@ const DEFAULT_NAME: &str = "default";
 const GLOBAL_SEARCH_KEY: &str = "global";
 const DEFAULT_PER_PAGE: u64 = 25;
 const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
+const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
+const UNSIGNED_QUERY_KEYS: [&str; 6] =
+    ["signature", "expires", "table", "params", "action", "slug"];
 
 #[must_use]
 pub struct Table<T> {
@@ -36,6 +44,14 @@ pub struct Table<T> {
     row_actions: Vec<RowAction<T>>,
     row_actions_icon_only: bool,
     default_row_action_icons: Vec<(String, String)>,
+    bulk_actions: Vec<BulkAction<T>>,
+    bulk_actions_always_visible: bool,
+    signed: Option<SignedTable>,
+}
+
+struct SignedTable {
+    name: String,
+    parameters: Map<String, Value>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -72,6 +88,9 @@ where
             row_actions: Vec::new(),
             row_actions_icon_only: false,
             default_row_action_icons: Vec::new(),
+            bulk_actions: Vec::new(),
+            bulk_actions_always_visible: false,
+            signed: None,
         }
     }
 
@@ -166,6 +185,24 @@ where
         self
     }
 
+    pub fn bulk_action(mut self, action: BulkAction<T>) -> Self {
+        self.bulk_actions.push(action);
+        self
+    }
+
+    pub fn bulk_actions_always_visible(mut self, always_visible: bool) -> Self {
+        self.bulk_actions_always_visible = always_visible;
+        self
+    }
+
+    pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
+        self.signed = Some(SignedTable {
+            name: name.to_owned(),
+            parameters,
+        });
+        self
+    }
+
     pub fn totals_label(mut self, label: impl Into<String>) -> Self {
         self.totals_label = Some(label.into());
         self
@@ -227,22 +264,11 @@ where
         self.totals.iter().try_for_each(Total::validate)?;
         self.row_actions.iter().try_for_each(RowAction::validate)?;
 
-        let requested_filters = request.object(&self.query_key("filter"));
-        let requested_sort = request.text(&self.query_key("sort"));
+        let bulk_actions = self.bulk_action_props(request).await?;
 
-        let filter_values: Vec<Option<String>> = self
-            .filters
-            .iter()
-            .map(|filter| filter.value(requested_filters))
-            .collect();
+        let (filter_values, search_values) = self.requested_values(request);
 
-        let search_values: Vec<Option<String>> = self
-            .search_inputs
-            .iter()
-            .map(|search| search.value(requested_filters))
-            .collect();
-
-        let sort = self.applied_sort(requested_sort);
+        let sort = self.applied_sort(request.text(&self.query_key("sort")));
         let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
 
         let configured = match self.pagination {
@@ -304,8 +330,8 @@ where
             "searchPlacement": "inline",
             "perPageOptions": per_page_options,
             "defaultSort": self.default_sort,
-            "bulkActions": [],
-            "bulkActionsAlwaysVisible": false,
+            "bulkActions": bulk_actions,
+            "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
             "rowLinks": [],
             "rowLinkType": "",
             "rowLinkTarget": "_self",
@@ -339,6 +365,222 @@ where
             "layoutToggle": false,
             "gridBelow": null,
         }))
+    }
+
+    fn requested_values(
+        &self,
+        request: &TableRequest,
+    ) -> (Vec<Option<String>>, Vec<Option<String>>) {
+        let requested_filters = request.object(&self.query_key("filter"));
+
+        let filter_values = self
+            .filters
+            .iter()
+            .map(|filter| filter.value(requested_filters))
+            .collect();
+
+        let search_values = self
+            .search_inputs
+            .iter()
+            .map(|search| search.value(requested_filters))
+            .collect();
+
+        (filter_values, search_values)
+    }
+
+    async fn bulk_action_props(&self, request: &TableRequest) -> Result<Vec<Value>> {
+        if self.bulk_actions.is_empty() {
+            return Ok(Vec::new());
+        }
+
+        let Some(signed) = &self.signed else {
+            return Err(Error::Definition(
+                "a table with bulk actions must be rendered through its TableDefinition".to_owned(),
+            ));
+        };
+
+        let registry = laravel::resolve::<TableRegistry>().await.map_err(|error| {
+            Error::Definition(format!(
+                "bulk actions need the TableBuilderServiceProvider: {error}"
+            ))
+        })?;
+
+        if !registry.contains(&signed.name) {
+            return Err(Error::Definition(format!(
+                "the table [{}] is not registered with the TableBuilderServiceProvider",
+                signed.name
+            )));
+        }
+
+        self.bulk_actions
+            .iter()
+            .enumerate()
+            .filter(|(_, action)| action.authorized)
+            .map(|(key, action)| {
+                let url = bulk_action_url(
+                    request,
+                    key,
+                    &action.slug(),
+                    signed,
+                    registry.signature_ttl(),
+                )?;
+
+                Ok(action.props(key, url, &signed.name, &signed.parameters))
+            })
+            .collect()
+    }
+
+    pub(crate) async fn perform_bulk_action(
+        &self,
+        submission: BulkSubmission,
+    ) -> laravel::Result<()> {
+        let key = decode_text(&submission.action).map_or(0, |key| php_integer(&key));
+
+        let action = usize::try_from(key)
+            .ok()
+            .and_then(|key| self.bulk_actions.get(key))
+            .ok_or_else(|| laravel::abort(404))?;
+
+        if !action.authorized {
+            return Err(laravel::abort_with(403, "This action is unauthorized."));
+        }
+
+        let choice = validated_choice(action, submission.choice.as_ref())?;
+
+        let row_keys = if submission.selects_all_rows() || action.each.is_none() {
+            None
+        } else {
+            Some(self.typed_row_keys(&submission.ids).await?)
+        };
+        let selection = BulkSelection {
+            ids: submission.ids.clone(),
+            choice: choice.clone(),
+        };
+
+        if let Some(before) = &action.before {
+            before(selection.clone()).await?;
+        }
+
+        if let Some(each) = &action.each
+            && !matches!(row_keys, Some(None))
+        {
+            let query = self
+                .bulk_query(&submission, row_keys.flatten().as_deref())
+                .map_err(into_laravel_error)?;
+
+            self.each_row(query, |row| each(row, choice.clone()))
+                .await?;
+        }
+
+        if let Some(after) = &action.after {
+            after(selection).await?;
+        }
+
+        Ok(())
+    }
+
+    async fn typed_row_keys(&self, ids: &[Value]) -> laravel::Result<Option<Vec<Value>>> {
+        let sample = self.query.clone().unordered().limit(1).get::<T>().await?;
+
+        let Some(row) = sample.first() else {
+            return Ok(None);
+        };
+
+        let key = self.row_key_of(row).map_err(into_laravel_error)?;
+
+        let typed: Option<Vec<Value>> = ids.iter().map(|id| typed_row_key(&key, id)).collect();
+
+        typed.map(Some).ok_or_else(|| {
+            let mut errors = laravel::validation::InvalidInput::new();
+            errors.add("ids", "The ids field must hold keys of the rows.");
+            errors.into()
+        })
+    }
+
+    fn bulk_query(
+        &self,
+        submission: &BulkSubmission,
+        row_keys: Option<&[Value]>,
+    ) -> Result<Builder> {
+        if let Some(row_keys) = row_keys {
+            return Ok(self
+                .query
+                .clone()
+                .filter(row_keys_condition(&self.row_key, row_keys)));
+        }
+
+        let request = match &submission.state {
+            Some(state) => submission
+                .query
+                .with_posted_state(state, &[self.query_key("sort"), self.query_key("filter")]),
+            None => submission.query.clone(),
+        };
+
+        let display_timezones = self
+            .filters
+            .iter()
+            .map(Filter::validated_timezone)
+            .collect::<Result<Vec<_>>>()?;
+
+        let (filter_values, search_values) = self.requested_values(&request);
+
+        Ok(self.filtered_query("", &filter_values, &display_timezones, &search_values))
+    }
+
+    async fn each_row<F>(&self, query: Builder, each: F) -> laravel::Result<()>
+    where
+        F: Fn(
+            T,
+        )
+            -> std::pin::Pin<Box<dyn std::future::Future<Output = laravel::Result<()>> + Send>>,
+    {
+        let query = query.unordered().order_by(col(&self.row_key).asc());
+        let mut after: Option<Value> = None;
+
+        loop {
+            let mut page = query.clone().limit(BULK_ACTION_CHUNK_SIZE);
+
+            if let Some(last) = &after {
+                page = page.filter(greater_than(&self.row_key, last));
+            }
+
+            let rows = page.get::<T>().await?;
+            let complete = rows.len() as u64 == BULK_ACTION_CHUNK_SIZE;
+
+            let last = match rows.last() {
+                Some(row) => Some(self.row_key_of(row).map_err(into_laravel_error)?),
+                None => None,
+            };
+
+            if complete && last == after {
+                return Err(into_laravel_error(Error::Definition(format!(
+                    "the row key [{}] did not increase between pages, so bulk actions cannot page through the rows",
+                    self.row_key
+                ))));
+            }
+
+            for row in rows {
+                each(row).await?;
+            }
+
+            if !complete {
+                return Ok(());
+            }
+
+            after = last;
+        }
+    }
+
+    fn row_key_of(&self, row: &T) -> Result<Value> {
+        let serialized = serde_json::to_value(row)?;
+
+        match serialized.get(&self.row_key) {
+            Some(key @ (Value::Number(_) | Value::String(_))) => Ok(key.clone()),
+            _ => Err(Error::Definition(format!(
+                "bulk actions need the row key [{}] as a number or text in every row",
+                self.row_key
+            ))),
+        }
     }
 
     fn applied_sort<'sort>(&'sort self, requested_sort: Option<&'sort str>) -> &'sort str {
@@ -556,6 +798,162 @@ where
     }
 }
 
+fn bulk_action_url(
+    request: &TableRequest,
+    key: usize,
+    slug: &str,
+    signed: &SignedTable,
+    ttl: Option<Duration>,
+) -> Result<String> {
+    let mut extra = vec![
+        ("action".to_owned(), encode_text(&key.to_string())),
+        ("slug".to_owned(), slug.to_owned()),
+        ("table".to_owned(), encode_text(&signed.name)),
+    ];
+
+    if !signed.parameters.is_empty() {
+        extra.push(("params".to_owned(), encode_parameters(&signed.parameters)));
+    }
+
+    let pairs = request.signed_query_pairs(&UNSIGNED_QUERY_KEYS, extra);
+
+    let url = match ttl {
+        Some(ttl) => laravel::url::temporary_signed_route(endpoint::bulk_action, ttl, pairs),
+        None => laravel::url::signed_route(endpoint::bulk_action, pairs),
+    };
+
+    url.map_err(|error| {
+        Error::Definition(format!("the bulk action url could not be signed: {error}"))
+    })
+}
+
+fn validated_choice<T>(
+    action: &BulkAction<T>,
+    choice: Option<&Value>,
+) -> laravel::Result<Option<String>> {
+    if action.choices.is_empty() {
+        return Ok(None);
+    }
+
+    let choice = match choice {
+        None | Some(Value::Null) => None,
+        Some(Value::String(choice)) if choice.is_empty() => None,
+        Some(Value::String(choice)) => Some(Some(choice.clone())),
+        Some(Value::Number(choice)) => Some(Some(choice.to_string())),
+        Some(_) => Some(None),
+    };
+
+    let mut errors = laravel::validation::InvalidInput::new();
+
+    match choice {
+        None => {
+            errors.add("choice", "The choice field is required.");
+        }
+        Some(Some(choice)) if action.choices.iter().any(|(value, _)| *value == choice) => {
+            return Ok(Some(choice));
+        }
+        Some(_) => {
+            errors.add("choice", "The selected choice is invalid.");
+        }
+    }
+
+    Err(errors.into())
+}
+
+fn row_keys_condition(row_key: &str, ids: &[Value]) -> Condition {
+    let mut integers = Vec::new();
+    let mut floats = Vec::new();
+    let mut texts = Vec::new();
+
+    for id in ids {
+        match id {
+            Value::Number(number) => match (number.as_i64(), number.as_f64()) {
+                (Some(integer), _) => integers.push(integer),
+                (None, Some(float)) => floats.push(float),
+                (None, None) => texts.push(number.to_string()),
+            },
+            Value::String(text) => texts.push(text.clone()),
+            _ => {}
+        }
+    }
+
+    let mut conditions = Vec::new();
+
+    if !integers.is_empty() {
+        conditions.push(col(row_key).is_in(integers));
+    }
+
+    if !floats.is_empty() {
+        conditions.push(col(row_key).is_in(floats));
+    }
+
+    if !texts.is_empty() {
+        conditions.push(col(row_key).is_in(texts));
+    }
+
+    if conditions.is_empty() {
+        return col(row_key).is_in(Vec::<i64>::new());
+    }
+
+    db::any(conditions)
+}
+
+fn typed_row_key(key: &Value, id: &Value) -> Option<Value> {
+    match (key, id) {
+        (Value::String(_), Value::String(_)) => Some(id.clone()),
+        (Value::String(_), Value::Number(number)) => Some(Value::String(number.to_string())),
+        (Value::Number(key), Value::Number(number)) if key.is_f64() => {
+            number.as_f64().map(Value::from)
+        }
+        (Value::Number(key), Value::String(text)) if key.is_f64() => text
+            .trim()
+            .parse::<f64>()
+            .ok()
+            .filter(|float| float.is_finite())
+            .map(Value::from),
+        (Value::Number(_), Value::Number(number)) => number.as_i64().map(Value::from),
+        (Value::Number(_), Value::String(text)) => text
+            .parse::<i64>()
+            .ok()
+            .filter(|integer| integer.to_string() == *text)
+            .map(Value::from),
+        _ => None,
+    }
+}
+
+fn greater_than(row_key: &str, last: &Value) -> Condition {
+    match last {
+        Value::Number(number) => match (number.as_i64(), number.as_f64()) {
+            (Some(integer), _) => col(row_key).gt(integer),
+            (None, Some(float)) => col(row_key).gt(float),
+            (None, None) => col(row_key).gt(number.to_string()),
+        },
+        Value::String(text) => col(row_key).gt(text.clone()),
+        other => col(row_key).gt(other.to_string()),
+    }
+}
+
+fn into_laravel_error(error: Error) -> laravel::Error {
+    match error {
+        Error::Database(error) => error,
+        other => laravel::Error::from(other),
+    }
+}
+
+fn php_integer(text: &str) -> i64 {
+    let text = text.trim_start();
+    let (negative, digits) = match text.as_bytes().first() {
+        Some(b'-') => (true, &text[1..]),
+        Some(b'+') => (false, &text[1..]),
+        _ => (false, text),
+    };
+
+    let digits: String = digits.chars().take_while(char::is_ascii_digit).collect();
+    let value = digits.parse::<i64>().unwrap_or(0);
+
+    if negative { -value } else { value }
+}
+
 fn leading_integer(text: &str) -> u64 {
     let digits: String = text
         .trim_start()
@@ -568,7 +966,15 @@ fn leading_integer(text: &str) -> u64 {
 
 #[cfg(test)]
 mod tests {
-    use super::leading_integer;
+    use super::{leading_integer, php_integer};
+
+    #[test]
+    fn it_casts_the_action_key_like_php_int_cast() {
+        assert_eq!(php_integer("1"), 1);
+        assert_eq!(php_integer(" 12abc"), 12);
+        assert_eq!(php_integer("-1"), -1);
+        assert_eq!(php_integer("abc"), 0);
+    }
 
     #[test]
     fn it_casts_per_page_like_php_int_cast() {
