@@ -93,7 +93,7 @@ final class Product extends Model
     }
 }
 
-final class ProductsTable extends AbstractTable
+class ProductsTable extends AbstractTable
 {
     public function for()
     {
@@ -230,6 +230,35 @@ final class ProductsTable extends AbstractTable
     }
 }
 
+final class OptionsProductsTable extends ProductsTable
+{
+    public function configure(TableBuilder $table): void
+    {
+        parent::configure($table);
+
+        $table
+            ->grid()
+            ->layoutToggle()
+            ->gridBelow('md')
+            ->density('compact')
+            ->searchPlacement('above')
+            ->poll(30)
+            ->emptyState(
+                title: 'No products',
+                description: 'Add a product to get started.',
+                filteredTitle: 'No matching products',
+                filteredDescription: 'Try other filters.',
+            )
+            ->rowClass(fn (Product $row) => $row->category === 'kitchen'
+                ? ($row->active === 1 ? '' : 'muted')
+                : ['', 'row', 'opacity-60' => $row->active === 0, 'font-semibold' => $row->stock < 3])
+            ->column('name', 'Name', sortable: true, url: fn (Product $row) => $row->stock > 0 ? "/products/{$row->id}" : '')
+            ->rowLink(fn (Product $row) => $row->active === 1 ? "/products/{$row->id}/switch" : null, method: 'post')
+            ->class('py-1', 'uppercase')
+            ->withoutColumnToggle();
+    }
+}
+
 TableBuilder::defaultRowActionIcons();
 
 $scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
@@ -240,10 +269,13 @@ foreach ($scenarios as $name => $query) {
     Carbon::setLocale($locale);
     CarbonImmutable::setLocale($locale);
 
-    $request = Request::create('http://localhost/products' . ($query === '' ? '' : '?' . $query), 'GET');
+    $options = str_starts_with($name, 'options_');
+    $path = $options ? '/products-with-options' : '/products';
+    $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');
     $app->instance('request', $request);
 
-    $output[$name] = json_decode(json_encode(ProductsTable::build()), true);
+    $table = $options ? OptionsProductsTable::class : ProductsTable::class;
+    $output[$name] = json_decode(json_encode($table::build()), true);
 }
 
 Carbon::setLocale('en');

@@ -56,7 +56,8 @@ pub fn app_with(
                     .table::<tables::SelectedColumnsExportTable>()
                     .table::<tables::OfficeReorderTable>()
                     .table::<tables::GuardedReorderTable>()
-                    .table::<tables::SupplierProductsTable>(),
+                    .table::<tables::SupplierProductsTable>()
+                    .table::<tables::OptionsProductsTable>(),
             ));
         })
         .with_routing(|routing, _| {
@@ -74,6 +75,7 @@ pub fn app_with(
                 route.get("/guarded-reorder", tables::guarded_reorder);
                 route.post("/unguarded/reorder", tables::unguarded_reorder);
                 route.get("/supplier-products", tables::supplier_products);
+                route.get("/products-with-options", tables::options_products);
                 route.get(
                     "/products-without-their-relation",
                     tables::products_without_their_relation,
