@@ -1,0 +1,76 @@
+mod common;
+
+use common::{Product, products_table};
+use laravel::db::{self, Builder};
+use laravel::testing::prelude::*;
+use serde_json::{Value, json};
+use tranquil_tools_table_builder::{Column, Error, Table, TableRequest, Total};
+
+fn request(query: &str) -> TableRequest {
+    TableRequest::new("http://localhost/products", query)
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_without_totals_sends_null(_app: Application) {
+    let props = Table::<Product>::for_query(db::table("products"))
+        .column(Column::new("name"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["totals"], Value::Null);
+}
+
+#[laravel::test(app = common::app)]
+async fn a_total_with_the_same_key_replaces_the_first_in_its_place(_app: Application) {
+    let props = Table::<Product>::for_query(db::table("products"))
+        .total(Total::sum("price"))
+        .total(Total::sum("stock"))
+        .total(Total::count("price"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(
+        props["totals"],
+        json!({ "label": null, "values": { "price": 16, "stock": 216 } })
+    );
+
+    let keys: Vec<&String> = props["totals"]["values"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .collect();
+
+    assert_eq!(keys, ["price", "stock"]);
+}
+
+#[laravel::test(app = common::app)]
+async fn a_callback_total_gets_the_filtered_query_without_its_order(_app: Application) {
+    let props = products_table()
+        .total(Total::using("sql", |query: Builder| async move {
+            Ok(query.to_sql()?.text().to_lowercase())
+        }))
+        .render(&request(
+            "products_filter[category]=office&products_sort=-price",
+        ))
+        .await
+        .unwrap();
+
+    let sql = props["totals"]["values"]["sql"].as_str().unwrap();
+
+    assert!(sql.contains("category"), "{sql}");
+    assert!(!sql.contains("order by"), "{sql}");
+}
+
+#[laravel::test(app = common::app)]
+async fn a_page_only_query_callback_is_a_definition_error(_app: Application) {
+    let result = Table::<Product>::for_query(db::table("products"))
+        .total(
+            Total::using("price", |query: Builder| async move { query.count().await }).page_only(),
+        )
+        .render(&request(""))
+        .await;
+
+    assert!(matches!(result, Err(Error::Definition(_))), "{result:?}");
+}
