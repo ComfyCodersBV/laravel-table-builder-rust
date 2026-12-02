@@ -9,7 +9,7 @@ mod translations;
 
 pub use column::{Alignment, Breakpoint, Column};
 pub use error::Error;
-pub use filter::Filter;
+pub use filter::{Filter, OptionValue};
 pub use request::TableRequest;
 pub use search::SearchInput;
 pub use table::{SCHEMA_VERSION, Table};

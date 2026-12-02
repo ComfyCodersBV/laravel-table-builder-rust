@@ -1,9 +1,6 @@
-use laravel::db::{self, Condition, col};
+use laravel::db::{self, Builder, Condition, col};
 use laravel::str::Str;
 use serde_json::{Map, Value, json};
-use spatie_query_builder::AllowedFilter;
-
-use crate::filter::scalar;
 
 #[derive(Debug, Clone)]
 #[must_use]
@@ -70,34 +67,27 @@ impl SearchInput {
         })
     }
 
-    pub(crate) fn allowed(&self) -> AllowedFilter {
-        let columns = self.columns.clone();
-        let parse_terms = self.parse_terms;
+    pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
+        let terms = if self.parse_terms {
+            split_terms(value)
+        } else {
+            vec![value.to_owned()]
+        };
 
-        AllowedFilter::callback(&self.key, move |query, value| {
-            let text = scalar(value);
+        let conditions: Vec<Condition> = terms
+            .iter()
+            .flat_map(|term| {
+                self.columns
+                    .iter()
+                    .map(move |column| col(column).contains(term))
+            })
+            .collect();
 
-            let terms = if parse_terms {
-                split_terms(&text)
-            } else {
-                vec![text]
-            };
+        if conditions.is_empty() {
+            return query;
+        }
 
-            let conditions: Vec<Condition> = terms
-                .iter()
-                .flat_map(|term| {
-                    columns
-                        .iter()
-                        .map(move |column| col(column).like(format!("%{term}%")))
-                })
-                .collect();
-
-            if conditions.is_empty() {
-                return Ok(query);
-            }
-
-            Ok(query.filter(db::any(conditions)))
-        })
+        query.filter(db::any(conditions))
     }
 }
 

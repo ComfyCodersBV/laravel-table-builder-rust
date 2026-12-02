@@ -106,5 +106,23 @@
     "price": 39.0,
     "stock": 14,
     "active": 1
+  },
+  {
+    "id": 13,
+    "name": "50% off sticker",
+    "sku": "ST_500",
+    "category": "garden",
+    "price": 4.5,
+    "stock": 50,
+    "active": 1
+  },
+  {
+    "id": 14,
+    "name": "Coat hook A\\B",
+    "sku": "HK-150",
+    "category": "office",
+    "price": 7.25,
+    "stock": 40,
+    "active": 1
   }
 ]

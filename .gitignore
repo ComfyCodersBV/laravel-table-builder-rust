@@ -4,3 +4,6 @@
 /demo/public/build
 /demo/storage
 /demo/.env
+/.cargo
+/.composer-cache
+/php-props.json

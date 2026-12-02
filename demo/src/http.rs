@@ -1,6 +1,6 @@
 use laravel::inertia::{self, Page, Props, props};
 use laravel::prelude::*;
-use table_builder::{TableRequest, translations};
+use tranquil_tools_table_builder::{TableRequest, translations};
 
 use crate::products::products_table;
 
@@ -16,7 +16,7 @@ impl inertia::Middleware for HandleInertiaRequests {
 
 pub async fn products(request: Request) -> laravel::Result<Page> {
     let table = products_table()
-        .render(&TableRequest::from_request(&request)?)
+        .render(&TableRequest::from_request(&request))
         .await?;
 
     Ok(inertia::render("Products", props! { products => table }))

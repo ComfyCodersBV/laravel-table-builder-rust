@@ -2,7 +2,7 @@ use laravel::db::{self, Migrations};
 use laravel::http::{Json, Request};
 use laravel::{Application, Result};
 use serde_json::Value;
-use table_builder::TableRequest;
+use tranquil_tools_table_builder::TableRequest;
 
 #[path = "../../demo/src/products.rs"]
 mod products;
@@ -13,12 +13,21 @@ pub fn migrations() -> Migrations {
     db::migrations!("tests/migrations")
 }
 
+const DATABASE_URL_VARIABLE: &str = "TEST_DATABASE_URL";
+
+fn database_url() -> String {
+    std::env::var(DATABASE_URL_VARIABLE)
+        .ok()
+        .filter(|url| !url.is_empty())
+        .unwrap_or_else(|| "sqlite::memory:".to_owned())
+}
+
 pub fn app() -> Application {
     Application::configure()
         .for_testing("./")
         .with_env("APP_URL", "http://localhost")
-        .with_env("DB_CONNECTION", "sqlite")
-        .with_env("DATABASE_URL", "sqlite::memory:")
+        .with_env("DB_CONNECTION", "testing")
+        .with_env("DATABASE_URL", database_url())
         .with_migrations(migrations())
         .refresh_database()
         .seed(seed)
@@ -47,7 +56,7 @@ async fn seed() -> Result<()> {
 }
 
 async fn products(request: Request) -> Result<Json<Value>> {
-    let table_request = TableRequest::from_request(&request)?;
+    let table_request = TableRequest::from_request(&request);
 
     Ok(Json(products_table().render(&table_request).await?))
 }
