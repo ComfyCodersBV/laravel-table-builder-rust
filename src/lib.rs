@@ -1,4 +1,5 @@
 mod column;
+mod date;
 mod error;
 mod filter;
 mod html;
@@ -8,6 +9,7 @@ mod table;
 mod translations;
 
 pub use column::{Alignment, Breakpoint, Column};
+pub use date::DateRangePreset;
 pub use error::Error;
 pub use filter::{Filter, OptionValue};
 pub use request::TableRequest;

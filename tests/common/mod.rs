@@ -46,7 +46,7 @@ async fn seed() -> Result<()> {
 
     for product in products {
         db::query!(
-            "INSERT INTO products (id, name, sku, category, price, stock, active) VALUES ({product.id}, {product.name}, {product.sku}, {product.category}, {product.price}, {product.stock}, {product.active})"
+            "INSERT INTO products (id, name, sku, category, price, stock, active, released_on, starts_at, ends_at) VALUES ({product.id}, {product.name}, {product.sku}, {product.category}, {product.price}, {product.stock}, {product.active}, {product.released_on}, {product.starts_at}, {product.ends_at})"
         )
         .insert()
         .await?;

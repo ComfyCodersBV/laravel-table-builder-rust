@@ -9,5 +9,10 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * A sort request only sorts on columns marked `sortable()`. Any other request falls back to the default sort, and the props mark that column as `sorted`.
 * `%`, `_` and `\` in a search term or text filter value match literally.
 * A select filter binds its value with the type of its option keys: text, integer or `bool`. Filters on integer and boolean columns work on PostgreSQL too, and a value of the wrong type matches no rows.
+* Date and date range filters: `Filter::date` and `Filter::date_range` with `column`, `end_column` for overlapping periods, `timezone`, `default_from`, `default_to`, presets and `default_preset`.
+  They filter and render the same props as the PHP package 1.11.2, and invalid dates add no condition.
+* `DateRangePreset` offers the ten built-in presets of the PHP package and custom presets. Presets read the time from `laravel::now()`.
+* Weeks start on Monday. `week_start` sets another first day per date range filter, such as Sunday as PHP has it under an `en_US` locale.
+* `render` returns `Error::Definition` for an unknown timezone, a default preset that is not offered, or an invalid custom preset key.
 * Supports `laravel-rust` 0.1.4 and later 0.1 releases on SQLite, MySQL, MariaDB and PostgreSQL.
   The `sqlite`, `mysql` and `postgres` features enable a database driver when the crate is built on its own.

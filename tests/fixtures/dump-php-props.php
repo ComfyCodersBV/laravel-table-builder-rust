@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
+use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\Foundation\Application;
+use TranquilTools\TableBuilder\Components\DateRangePreset;
 use TranquilTools\TableBuilder\TableBuilder;
 use TranquilTools\TableBuilder\TableBuilderServiceProvider;
 
@@ -44,14 +47,25 @@ Schema::create('products', function ($table) {
     $table->float('price');
     $table->integer('stock');
     $table->integer('active');
+    $table->date('released_on')->nullable();
+    $table->dateTime('starts_at')->nullable();
+    $table->dateTime('ends_at')->nullable();
 });
 
 DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));
+
+$now = CarbonImmutable::parse('2026-10-18 23:30:00', 'UTC');
+Carbon::setTestNow($now);
+CarbonImmutable::setTestNow($now);
 
 $scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
 $output = [];
 
 foreach ($scenarios as $name => $query) {
+    $locale = str_starts_with($name, 'sunday_week_') ? 'en_US' : 'en';
+    Carbon::setLocale($locale);
+    CarbonImmutable::setLocale($locale);
+
     $request = Request::create('http://localhost/products' . ($query === '' ? '' : '?' . $query), 'GET');
     $app->instance('request', $request);
 
@@ -62,12 +76,36 @@ foreach ($scenarios as $name => $query) {
         ->textFilter('sku', 'SKU')
         ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status')
         ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false)
+        ->dateFilter('released_on')
+        ->dateRangeFilter('released', column: 'released_on', defaultFrom: '2000-01-01', presets: ['this_month'])
+        ->dateFilter('starts_on', column: 'starts_at', timezone: 'Europe/Amsterdam')
+        ->dateRangeFilter('starts', column: 'starts_at', timezone: 'Europe/Amsterdam', presets: ['today', 'this_week', 'next_week'])
+        ->dateRangeFilter('scheduled', column: 'starts_at', presets: ['today', 'upcoming', 'past', 'this_month'])
+        ->dateRangeFilter('period', column: 'starts_at', endColumn: 'ends_at', presets: [
+            'today',
+            'upcoming',
+            'past',
+            'this_week',
+            'last_week',
+            'next_week',
+            'this_month',
+            'last_month',
+            'next_month',
+            'this_year',
+            'past' => 'Before now',
+            'fortnight' => DateRangePreset::make('fortnight', 'Next two weeks', fn (CarbonImmutable $now) => [$now->startOfDay(), $now->startOfDay()->addWeeks(2)]),
+            'last_ten_days' => fn (CarbonImmutable $now) => [$now->subDays(10), $now],
+        ])
+        ->dateRangeFilter('sunday_period', column: 'starts_at', endColumn: 'ends_at', presets: ['this_week', 'last_week', 'next_week'])
         ->column('name', 'Name', sortable: true)
         ->column('sku', 'SKU', canBeHidden: false)
         ->column('category', 'Category')
         ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
         ->column('stock', 'Stock', sortable: true, alignment: 'right')
         ->column('active', 'Active', boolean: true)
+        ->column('released_on', 'Released')
+        ->column('starts_at', 'Starts')
+        ->column('ends_at', 'Ends')
         ->defaultSort('name')
         ->perPageOptions([5, 10, 25])
         ->paginate(5);

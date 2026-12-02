@@ -6,6 +6,7 @@ use serde_json::{Map, Value, json};
 const PHP_PROPS: &str = include_str!("fixtures/php-props.json");
 const SCENARIOS: &str = include_str!("fixtures/scenarios.json");
 const PHP_PROPS_FILE_VARIABLE: &str = "PHP_PROPS_FILE";
+const FROZEN_NOW: &str = "2026-10-18T23:30:00Z";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -40,6 +41,10 @@ fn php_fixtures() -> Vec<(String, Value)> {
     }
 
     fixtures
+}
+
+fn freeze_the_clock_like_the_php_fixture(app: &Application) {
+    app.travel_to(FROZEN_NOW.parse::<laravel::time::Timestamp>().unwrap());
 }
 
 async fn rust_props(app: &Application, query: &str) -> Value {
@@ -114,6 +119,8 @@ fn differences(path: &str, expected: &Value, actual: &Value, found: &mut Vec<Str
 
 #[laravel::test(app = common::app)]
 async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Application) {
+    freeze_the_clock_like_the_php_fixture(&app);
+
     let mut report = Vec::new();
 
     for (fixture, props) in php_fixtures() {
@@ -137,6 +144,8 @@ async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Applica
 
 #[laravel::test(app = common::app)]
 async fn raw_props_match_php_including_urls(app: Application) {
+    freeze_the_clock_like_the_php_fixture(&app);
+
     let mut report = Vec::new();
 
     for (fixture, props) in php_fixtures() {
