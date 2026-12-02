@@ -1,6 +1,6 @@
 use laravel::inertia::{self, Page, Props, props};
 use laravel::prelude::*;
-use table_builder::{TableRequest, translations};
+use tranquil_tools_table_builder::{TableRequest, translations};
 
 use crate::products::products_table;
 

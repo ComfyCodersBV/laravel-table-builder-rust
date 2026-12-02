@@ -10,7 +10,7 @@ name = "app"
 
 [dependencies]
 laravel-rust = { version = "=0.1.0", default-features = false, features = ["database-sqlite", "inertia", "minijinja"] }
-laravel-table-builder-rust = { path = ".." }
+tranquil-tools-table-builder = { path = ".." }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 

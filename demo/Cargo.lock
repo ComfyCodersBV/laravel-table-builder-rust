@@ -2206,16 +2206,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "laravel-table-builder-rust"
-version = "0.1.0"
-dependencies = [
- "laravel-rust",
- "serde",
- "serde_json",
- "spatie-laravel-query-builder",
-]
-
-[[package]]
 name = "laravel-vite-rust"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3444,9 +3434,9 @@ name = "table-builder-demo"
 version = "0.1.0"
 dependencies = [
  "laravel-rust",
- "laravel-table-builder-rust",
  "serde",
  "serde_json",
+ "tranquil-tools-table-builder",
 ]
 
 [[package]]
@@ -3777,6 +3767,16 @@ dependencies = [
  "tracing-core",
  "tracing-log",
  "tracing-serde",
+]
+
+[[package]]
+name = "tranquil-tools-table-builder"
+version = "0.1.0"
+dependencies = [
+ "laravel-rust",
+ "serde",
+ "serde_json",
+ "spatie-laravel-query-builder",
 ]
 
 [[package]]

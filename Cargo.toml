@@ -1,14 +1,26 @@
 [package]
-name = "laravel-table-builder-rust"
+name = "tranquil-tools-table-builder"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
-description = "Feasibility spike: a Laravel Rust port of tranquil-tools/laravel-table-builder"
+description = "Sortable, searchable and filterable tables for Laravel Rust, rendered by the tranquil-tools Vue table builder"
 license = "MIT"
-publish = false
+repository = "https://gitlab.comfycoders.nl/tranquil-tools/laravel-table-builder-rust"
+readme = "README.md"
+keywords = ["laravel", "table", "datatable", "inertia", "pagination"]
+categories = ["web-programming", "database"]
+include = [
+    "/src/**/*.rs",
+    "/resources/lang/**/*.json",
+    "/build.rs",
+    "/Cargo.toml",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE.md",
+]
 
 [lib]
-name = "table_builder"
+name = "tranquil_tools_table_builder"
 
 [dependencies]
 laravel-rust = { version = "=0.1.0", default-features = false, features = ["database"] }

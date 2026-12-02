@@ -2,7 +2,7 @@ use laravel::db::{self, Migrations};
 use laravel::http::{Json, Request};
 use laravel::{Application, Result};
 use serde_json::Value;
-use table_builder::TableRequest;
+use tranquil_tools_table_builder::TableRequest;
 
 #[path = "../../demo/src/products.rs"]
 mod products;

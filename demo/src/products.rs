@@ -1,7 +1,7 @@
 use laravel::db;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use table_builder::{Alignment, Column, Filter, Table};
+use tranquil_tools_table_builder::{Alignment, Column, Filter, Table};
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
 pub struct Product {
