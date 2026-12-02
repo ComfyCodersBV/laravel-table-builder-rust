@@ -71,10 +71,59 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Reordering rows by dragging, on a signed endpoint that stores the new positions
 - Tables built from a model query, with relation columns such as `supplier.name` that display, sort, search, filter and export
-- Column visibility from the query string
+- Column visibility from the query string, and a column toggle you can turn off
+- Layout: a list or a grid of tiles, a layout toggle kept in the query string and a breakpoint below which the grid shows
+- Density, search placement, polling, the empty state, row classes, cell and head classes
+- Links per column cell and per row, with a row link method
 - English translations
 
-Not yet ported: layout, polling, density and the empty state.
+### Layout and appearance
+
+```rust
+use tranquil_tools_table_builder::{
+    Breakpoint, Column, Density, EmptyState, Layout, Method, RowClass, RowLink, SearchPlacement,
+};
+
+Table::for_query(db::table("products"))
+    .name("products")
+    .layout(Layout::Grid)
+    .layout_toggle(true)
+    .grid_below(Breakpoint::Md)
+    .density(Density::Compact)
+    .search_placement(SearchPlacement::Above)
+    .poll(30)
+    .empty_state(
+        EmptyState::new()
+            .title("No products")
+            .filtered_title("No matching products"),
+    )
+    .row_class(|product: &Product| {
+        RowClass::list(["row"])
+            .when("opacity-60", product.active == 0)
+            .when("text-red-600", product.stock == 0)
+    })
+    .column(Column::new("category").url(|product: &Product| {
+        format!("/products?products_filter[category]={}", product.category)
+    }))
+    .row_link(
+        RowLink::new(|product: &Product| format!("/products/{}/switch", product.id))
+            .method(Method::Post),
+    )
+    .cell_class("py-1")
+    .head_class("uppercase")
+    .without_column_toggle()
+```
+
+- **Layout:** `layout(Layout::Grid)`, or `grid()`, renders tiles instead of rows. `layout_toggle(true)` lets the user switch between the list and the grid. The choice lives in the `layout` query key, prefixed like the other keys, such as `products_layout`. An unknown value falls back to the configured layout, and without the toggle the query key is ignored. The props send `layout`, `defaultLayout`, `layoutToggle` and `gridBelow`.
+- **Grid below a breakpoint:** `grid_below(Breakpoint::Md)` shows tiles below that breakpoint and the table from it, without a toggle. `grid_below(None)` turns it off again.
+- **Density and search placement:** `density(Density::Compact)` asks for smaller padding and `search_placement(SearchPlacement::Above)` puts the global search on its own row. The props send `normal` and `inline` unless the table or the provider sets another value. `TableBuilderServiceProvider::default_density` and `default_search_placement` set it for every table rendered in the application. A table's own setting wins.
+- **Polling:** `poll(30)` sends `poll: 30`, so the renderer reloads the table every 30 seconds. Without it the props have no `poll` key. An interval of `0` makes `render` return `Error::Definition`.
+- **Empty state:** `EmptyState` sets the title and description shown without rows, and the ones shown when filters or a search find nothing. A text that is not set is sent as `null`. A second `empty_state` replaces the first.
+- **Row classes:** `row_class` gets each row and returns its classes, sent as `__class` on the row. A text such as `"muted"` is sent as is. `RowClass::list` and `when` send a list of class names, without empty names and false conditions. A row without classes gets no `__class`. A row that already has a `__class` field makes `render` return `Error::Definition`.
+- **Column links:** `Column::url` returns the url a cell links to, or `None`. The props send `columnLinks`: per row a map of column key to url, with only the columns that link on that row, or `[]` when none does. An empty url and `"0"` are left out, as in PHP. Without any column url `columnLinks` is `[]`.
+- **Row links:** `row_link(RowLink::new(...))` sends a url per row, or `null`, as `rowLinks`. `modal()`, `href()` and `new_tab()` set `rowLinkType` and `rowLinkTarget`, and `method` sets `rowLinkMethod`. A row link with another method than `Method::Get` that is a modal, an href or opens in a new tab makes `render` return `Error::Definition`.
+- **Cell and head classes:** `cell_class` and `head_class` send `cellClass` and `headClass` for every cell and header.
+- **Column toggle:** `without_column_toggle()`, or `column_toggle(false)`, hides the column toggle. The props send `columnToggle: true` only when the toggle is on and a column can be hidden.
 
 ### Date filters
 
@@ -504,7 +553,12 @@ pub fn products_table() -> Table<Product> {
 - **Relations load through the table:** the model query you pass to `Table::for_model` is read without its own `with`, so relations load only through `Table::relation`. Its filters and connection stay. Nested relations, such as `supplier.country.name`, and relations to the model's own table, such as `parent.name`, are not supported.
 - **Sorting on a relation needs no package:** PHP needs `kirschbaum-development/eloquent-power-joins` and left joins the related table. Rust sorts on a subquery of the related column, so a row is never repeated. For a many relation it sorts on the smallest related value ascending and the largest descending, where PHP repeats the row for every related model. Rows of one related model are sorted on the model's key, where PHP leaves their order to the database.
 - **Dotted keys always read nested values:** a column, row key or page-only total with a dotted key reads the value nested in the row, as PHP's `data_get` does. A serialized row field whose name has a dot cannot be read.
-- **Free-form strings become enums:** alignment and breakpoints are enums, so typos fail at compile time.
+- **Free-form strings become enums:** alignment, breakpoints, layouts, densities and search placements are enums, so typos fail at compile time where PHP throws an `InvalidArgumentException`.
+- **App defaults are on the provider:** PHP's static `TableBuilder::defaultDensity()` and `defaultSearchPlacement()` become `default_density` and `default_search_placement` on the `TableBuilderServiceProvider`. A table rendered without the provider uses `normal` and `inline`.
+- **Row links are a builder:** `RowLink::new(url)` with `modal`, `href`, `new_tab` and `method` replaces `rowLink($callback, modal:, href:, newTab:, method:)`, and `.modal()` replaces `rowModal`. The url closure returns a `String` or an `Option<String>`, so a row link is a url or `null`, where PHP sends whatever the callback returns.
+- **Row classes are typed:** `row_class` returns a text or a `RowClass`. PHP's `['font-bold' => $condition]` becomes `RowClass::list([...]).when("font-bold", condition)`.
+- **Cell and head classes are split:** `cell_class` and `head_class` replace `class($cell, $head)`.
+- **The poll interval is checked in `render`:** an interval of `0` returns `Error::Definition` from `render`, where PHP's `poll(0)` throws.
 - **Rows are typed:** a table is `Table<T: FromRow + Serialize>`.
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
@@ -580,6 +634,8 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 
 `tests/relations.rs` covers the relation columns of a model table: sorting, searching and filtering on the supplier, one query to load the suppliers of a page, a bulk action that gets products with their supplier, and the error for a dotted column without its relation.
 
+The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling and row links, and dropped classes and links.
+
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
@@ -600,7 +656,7 @@ Without an argument it overwrites `tests/fixtures/php-props.json` and `tests/fix
 
 ## Demo
 
-`demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses, built from the `Product` model with a sortable, searchable Supplier column, its bulk actions and its Export button. `/products/order` shows the table from `demo/src/product_order.rs`, sorted by position, where you drag the products into a new order.
+`demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses, built from the `Product` model with a sortable, searchable Supplier column, its bulk actions and its Export button. It switches between a list and a grid, uses compact rows, dims inactive products, marks sold out ones red and links each category to the products of that category. `/products/order` shows the table from `demo/src/product_order.rs`, sorted by position, where you drag the products into a new order.
 
 The demo needs `laravel-vue-table-builder` as a sibling checkout of this repository:
 
