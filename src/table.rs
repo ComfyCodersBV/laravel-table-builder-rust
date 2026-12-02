@@ -447,7 +447,7 @@ where
 
         let choice = validated_choice(action, submission.choice.as_ref())?;
 
-        let row_keys = if submission.selects_all_rows() {
+        let row_keys = if submission.selects_all_rows() || action.each.is_none() {
             None
         } else {
             Some(self.typed_row_keys(&submission.ids).await?)
@@ -905,13 +905,13 @@ fn typed_row_key(key: &Value, id: &Value) -> Option<Value> {
         (Value::Number(key), Value::Number(number)) if key.is_f64() => {
             number.as_f64().map(Value::from)
         }
-        (Value::Number(key), Value::String(text)) if key.is_f64() => {
-            text.trim().parse::<f64>().ok().map(Value::from)
-        }
-        (Value::Number(_), Value::Number(number)) => number
-            .as_i64()
-            .map(Value::from)
-            .or_else(|| number.as_u64().map(Value::from)),
+        (Value::Number(key), Value::String(text)) if key.is_f64() => text
+            .trim()
+            .parse::<f64>()
+            .ok()
+            .filter(|float| float.is_finite())
+            .map(Value::from),
+        (Value::Number(_), Value::Number(number)) => number.as_i64().map(Value::from),
         (Value::Number(_), Value::String(text)) => text
             .parse::<i64>()
             .ok()
