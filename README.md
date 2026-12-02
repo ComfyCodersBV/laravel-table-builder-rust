@@ -155,7 +155,7 @@ let table = table
 - An average over the filtered query runs two queries: a sum and a count of the non-null values.
 - `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number. Text that only starts with a number, such as `12abc`, is not a number.
 
-### Behaviour matching `laravel-table-builder` 1.11.2
+### Behaviour matching `laravel-table-builder` 1.12.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -213,7 +213,7 @@ TEST_DATABASE_URL=postgres://postgres:secret@127.0.0.1:5432/table_builder cargo 
 
 Set `PHP_PROPS_FILE` to compare with a second PHP fixture as well, such as one the pipeline just generated.
 
-The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.11.2 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.12.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -221,7 +221,7 @@ The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-bui
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.11.2
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.12.0
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 
