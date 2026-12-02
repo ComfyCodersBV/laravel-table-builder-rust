@@ -45,6 +45,10 @@ impl SearchInput {
         self
     }
 
+    pub(crate) fn columns(&self) -> impl Iterator<Item = &str> {
+        self.columns.iter().map(String::as_str)
+    }
+
     pub(crate) fn value(&self, requested: Option<&Map<String, Value>>) -> Option<String> {
         match requested.and_then(|filters| filters.get(&self.key)) {
             Some(Value::String(value)) if value.is_empty() => None,

@@ -9,6 +9,7 @@ mod error;
 mod export;
 mod filter;
 mod html;
+mod relation;
 mod reorder;
 mod request;
 mod row_action;

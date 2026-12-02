@@ -1,8 +1,9 @@
+use std::sync::Arc;
 use std::time::Duration;
 
 use laravel::db::{self, Builder, Condition, FromRow, Values, col};
 use laravel::http::{Download, IntoResponse, Response};
-use laravel::model::Model;
+use laravel::model::{IntoEager, Model, Relation};
 use laravel::routing::RouteHandler;
 use laravel::str::Str;
 use laravel::stream::{self as stream, StreamExt};
@@ -22,6 +23,7 @@ use crate::endpoint::{
 use crate::export::Export;
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
+use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
 use crate::scope::ColumnScope;
@@ -39,6 +41,7 @@ const GLOBAL_SEARCH_KEY: &str = "global";
 const DEFAULT_PER_PAGE: u64 = 25;
 const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
 const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
+const EXPORT_CHUNK_SIZE: u64 = 1000;
 const UNSIGNED_QUERY_KEYS: [&str; 6] =
     ["signature", "expires", "table", "params", "action", "slug"];
 
@@ -66,6 +69,7 @@ pub struct Table<T> {
     reorder: Option<Reorder>,
     signed: Option<SignedTable>,
     scope: ColumnScope,
+    relations: Vec<Arc<dyn TableRelation<T>>>,
 }
 
 struct SignedTable {
@@ -97,6 +101,19 @@ where
         model_table.scope = ColumnScope::for_model(table, M::META.key.name());
         model_table
     }
+
+    pub fn relation<R>(mut self, name: impl Into<String>, relation: R) -> Self
+    where
+        R: Relation<M> + IntoEager<M>,
+    {
+        let relation = Arc::new(ModelRelation::new(name.into(), relation));
+
+        self.relations
+            .retain(|existing| existing.name() != relation.name());
+        self.relations.push(relation.clone());
+        self.scope.add_relation(relation);
+        self
+    }
 }
 
 impl<T> Table<T>
@@ -127,6 +144,7 @@ where
             reorder: None,
             signed: None,
             scope: ColumnScope::default(),
+            relations: Vec::new(),
         }
     }
 
@@ -309,6 +327,7 @@ where
 
         self.totals.iter().try_for_each(Total::validate)?;
         self.row_actions.iter().try_for_each(RowAction::validate)?;
+        self.validate_relations()?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
@@ -325,7 +344,7 @@ where
             Paging::ConfiguredDefault => Some(DEFAULT_PER_PAGE),
         };
 
-        let (rows, pagination, per_page_options) = match configured {
+        let (mut rows, pagination, per_page_options) = match configured {
             None => (
                 query.get::<T>().await?,
                 Value::Null,
@@ -338,6 +357,8 @@ where
                 (page.items, page.props, options)
             }
         };
+
+        self.load_relations(&mut rows).await?;
 
         let totals =
             total::resolve(&self.totals, self.totals_label.as_deref(), &query, &rows).await?;
@@ -413,6 +434,33 @@ where
             "layoutToggle": false,
             "gridBelow": null,
         }))
+    }
+
+    fn validate_relations(&self) -> Result<()> {
+        let columns = self
+            .columns
+            .iter()
+            .map(|column| column.key.as_str())
+            .chain(self.search_inputs.iter().flat_map(SearchInput::columns))
+            .chain(self.filters.iter().filter_map(Filter::matched_column));
+
+        for column in columns {
+            if let Some(relation) = self.scope.missing_relation(column) {
+                return Err(Error::Definition(format!(
+                    "the column [{column}] needs the relation [{relation}], add it with Table::relation"
+                )));
+            }
+        }
+
+        Ok(())
+    }
+
+    async fn load_relations(&self, rows: &mut [T]) -> laravel::Result<()> {
+        for relation in &self.relations {
+            relation.load(rows).await?;
+        }
+
+        Ok(())
     }
 
     fn requested_values(
@@ -602,6 +650,8 @@ where
             return Err(laravel::abort_with(403, "This action is unauthorized."));
         }
 
+        self.validate_relations().map_err(into_laravel_error)?;
+
         let display_timezones = self
             .filters
             .iter()
@@ -631,9 +681,43 @@ where
             )
         );
 
-        let rows = query.cursor::<T>().map(move |row| {
-            row.and_then(|row| export_line(&writer, &columns, &row).map_err(into_laravel_error))
-        });
+        let rows = if self.relations.is_empty() {
+            query
+                .cursor::<T>()
+                .map(move |row| {
+                    row.and_then(|row| {
+                        export_line(&writer, &columns, &row).map_err(into_laravel_error)
+                    })
+                })
+                .boxed()
+        } else {
+            let relations = self.relations.clone();
+
+            query
+                .chunk::<T>(EXPORT_CHUNK_SIZE)
+                .then(move |chunk| {
+                    let relations = relations.clone();
+
+                    async move {
+                        let mut rows = chunk?;
+
+                        for relation in &relations {
+                            relation.load(&mut rows).await?;
+                        }
+
+                        Ok(rows)
+                    }
+                })
+                .map(move |chunk| {
+                    chunk.and_then(|rows| {
+                        rows.iter()
+                            .map(|row| export_line(&writer, &columns, row))
+                            .collect::<Result<String>>()
+                            .map_err(into_laravel_error)
+                    })
+                })
+                .boxed()
+        };
 
         let body = stream::once(async move { Ok::<String, laravel::Error>(heading) }).chain(rows);
 
@@ -704,6 +788,8 @@ where
         }
 
         let choice = validated_choice(action, submission.choice.as_ref())?;
+
+        self.validate_relations().map_err(into_laravel_error)?;
 
         let row_keys = if submission.selects_all_rows() || action.each.is_none() {
             None
@@ -803,7 +889,9 @@ where
                 page = page.filter(greater_than(&row_key, last));
             }
 
-            let rows = page.get::<T>().await?;
+            let mut rows = page.get::<T>().await?;
+            self.load_relations(&mut rows).await?;
+
             let complete = rows.len() as u64 == BULK_ACTION_CHUNK_SIZE;
 
             let last = match rows.last() {
@@ -888,9 +976,9 @@ where
 
         match sort.strip_prefix('-') {
             Some("") => query,
-            Some(key) => query.order_by(col(key).desc()),
+            Some(key) => query.order_by(self.scope.order(key, true)),
             None if sort.is_empty() => query,
-            None => query.order_by(col(sort).asc()),
+            None => query.order_by(self.scope.order(sort, false)),
         }
     }
 

@@ -342,6 +342,13 @@ impl Filter {
         })
     }
 
+    pub(crate) fn matched_column(&self) -> Option<&str> {
+        match &self.kind {
+            Kind::Select(_, _, None) | Kind::Text => Some(&self.key),
+            _ => None,
+        }
+    }
+
     pub(crate) fn value(&self, requested: Option<&Map<String, Value>>) -> Option<String> {
         match requested.and_then(|filters| filters.get(&self.key)) {
             Some(Value::String(value)) if value.is_empty() => None,
