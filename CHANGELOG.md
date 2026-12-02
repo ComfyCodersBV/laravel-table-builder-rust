@@ -27,3 +27,9 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * Row actions: `RowAction` with a url per row, `Method`, `Variant`, confirmations, per row visibility, disabled states with a reason, icons, icon only actions and downloads, added with `Table::row_action`.
   They render the same `rowActions` props as the PHP package 1.12.0, including the `rowKey` of each row and the default icons of `default_row_action_icons`.
 * `__key` holds the row key before the columns escape it, as in the PHP package, so a text row key with `&` or `<` matches its row.
+* Bulk actions: `BulkAction` with async `each`, `before` and `after` callbacks, confirmations, choices and `requirePassword`, added with `Table::bulk_action`, and `bulk_actions_always_visible`.
+  A table with bulk actions is a `TableDefinition` registered with the `TableBuilderServiceProvider`, which adds the `POST /table/bulk-action` endpoint in the `web` group. The props match the PHP package 1.12.0.
+* Bulk action urls are signed with the `APP_KEY` and expire after 720 minutes, set with `signature_ttl` or `signatures_never_expire`. The signature covers the table, its signed parameters, the action and the page query. A changed, unsigned or expired url gets `403`, checked by `ValidateSignature` and again by the endpoint.
+* The endpoint runs an action over the posted row keys within the definition's query, or over every row matching the filters and search of the signed page or of the posted `state`, as the PHP package does. It answers JSON requests with `{"performed": true}` and redirects other requests back.
+* `BulkAction::authorize` takes the outcome of your policy or permission check. An unauthorized action is left out of the props and refused with `403`. Cross-site posts without a CSRF token get `419` from the `web` group.
+* Text row keys, such as a SKU or UUID, work for bulk actions: the endpoint pages through the rows by the row key in pages of 1000.
