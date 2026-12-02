@@ -9,5 +9,8 @@
   "sort_on_an_unknown_column": "products_sort=password",
   "percent_search_matches_literally": "products_filter[global]=%25",
   "underscore_text_filter_matches_literally": "products_filter[sku]=_",
-  "backslash_search_matches_literally": "products_filter[global]=%5C"
+  "backslash_search_matches_literally": "products_filter[global]=%5C",
+  "select_filter_on_an_integer_column": "products_filter[active]=0",
+  "select_filter_on_zero_stock": "products_filter[stock]=0",
+  "select_filter_with_a_non_numeric_value": "products_filter[active]=abc"
 }

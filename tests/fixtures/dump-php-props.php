@@ -60,6 +60,8 @@ foreach ($scenarios as $name => $query) {
         ->withGlobalSearch(columns: ['name', 'sku'])
         ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'])
         ->textFilter('sku', 'SKU')
+        ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status')
+        ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false)
         ->column('name', 'Name', sortable: true)
         ->column('sku', 'SKU', canBeHidden: false)
         ->column('category', 'Category')

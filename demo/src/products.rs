@@ -27,6 +27,11 @@ pub fn products_table() -> Table<Product> {
             ],
         ))
         .filter(Filter::text("sku").label("SKU"))
+        .filter(Filter::select("active", [(1, "Active"), (0, "Inactive")]).label("Status"))
+        .filter(
+            Filter::select("stock", [(0, "Out of stock"), (1, "Last one")])
+                .without_no_filter_option(),
+        )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
         .column(Column::new("category").label("Category"))

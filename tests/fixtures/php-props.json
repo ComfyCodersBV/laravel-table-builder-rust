@@ -228,6 +228,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -466,6 +511,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -708,6 +798,51 @@
                 "optionList": [],
                 "value": "lp",
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -940,6 +1075,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -1172,6 +1352,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -1456,6 +1681,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -1740,6 +2010,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -2024,6 +2339,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -2256,6 +2616,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -2488,6 +2893,51 @@
                 "optionList": [],
                 "value": "_",
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -2720,6 +3170,51 @@
                 "optionList": [],
                 "value": null,
                 "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
             }
         ],
         "searchInputs": {
@@ -2731,6 +3226,836 @@
                 },
                 "label": "Search...",
                 "value": "\\"
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": null,
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "select_filter_on_an_integer_column": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 4,
+                "name": "Filing cabinet",
+                "sku": "CB-400",
+                "category": "office",
+                "price": "€ 189,00",
+                "stock": 1,
+                "active": 0,
+                "__key": 4
+            },
+            {
+                "id": 8,
+                "name": "Kettle",
+                "sku": "KT-140",
+                "category": "kitchen",
+                "price": "€ 34,25",
+                "stock": 7,
+                "active": 0,
+                "__key": 8
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": 1,
+            "to": 2,
+            "total": 2,
+            "per_page": 5,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=0&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bactive%5D=0&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bactive%5D=0&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": "0",
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": null,
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "select_filter_on_zero_stock": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [
+            {
+                "id": 6,
+                "name": "Cast iron pan",
+                "sku": "PN-120",
+                "category": "kitchen",
+                "price": "€ 45,00",
+                "stock": 0,
+                "active": 1,
+                "__key": 6
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": 1,
+            "to": 1,
+            "total": 1,
+            "per_page": 5,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bstock%5D=0&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bstock%5D=0&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bstock%5D=0&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": "0",
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": null,
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "select_filter_with_a_non_numeric_value": {
+        "schemaVersion": "1.9",
+        "name": "products",
+        "data": [],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": null,
+            "to": null,
+            "total": 0,
+            "per_page": 5,
+            "last_page": 1,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bactive%5D=abc&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "page": null,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bactive%5D=abc&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bactive%5D=abc&products_page=1",
+            "next_page_url": null,
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": "abc",
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null
+                },
+                "label": "Search...",
+                "value": null
             }
         },
         "searchPlacement": "inline",
