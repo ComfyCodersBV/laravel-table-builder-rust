@@ -1,6 +1,8 @@
 use laravel::db::{self, seeder};
+use laravel::time::civil::{Date, DateTime};
+use serde::Deserialize;
 
-use crate::products::{Product, Supplier};
+use crate::products::Supplier;
 
 #[seeder(default)]
 pub async fn database() -> laravel::Result<()> {
@@ -14,7 +16,7 @@ pub async fn database() -> laravel::Result<()> {
             .await?;
     }
 
-    let products: Vec<Product> =
+    let products: Vec<SeededProduct> =
         serde_json::from_str(include_str!("../../tests/fixtures/products.seed.json"))
             .map_err(|error| laravel::Error::new(500, error))?;
 
@@ -27,4 +29,21 @@ pub async fn database() -> laravel::Result<()> {
     }
 
     Ok(())
+}
+
+#[derive(Deserialize)]
+struct SeededProduct {
+    id: i64,
+    name: String,
+    sku: String,
+    category: String,
+    price: f64,
+    stock: i64,
+    active: i64,
+    released_on: Option<Date>,
+    starts_at: Option<DateTime>,
+    ends_at: Option<DateTime>,
+    ends_on: Option<Date>,
+    sort_order: i64,
+    supplier_id: Option<i64>,
 }

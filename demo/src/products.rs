@@ -1,5 +1,6 @@
 use laravel::db::{self, Builder, col};
 use laravel::http::Request;
+use laravel::model::model;
 use laravel::time::civil::{Date, DateTime};
 use laravel::time::{ToSpan, Weekday};
 use serde::{Deserialize, Serialize};
@@ -9,7 +10,7 @@ use tranquil_tools_table_builder::{
     Method, Reorder, RowAction, Table, TableDefinition, Total, Variant,
 };
 
-#[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
+#[model]
 pub struct Product {
     pub id: i64,
     pub name: String,
@@ -112,7 +113,7 @@ impl TableDefinition for ProductsTable {
 }
 
 pub fn products_table() -> Table<Product> {
-    Table::for_query(db::table("products"))
+    Table::for_model(Product::query())
         .name("products")
         .with_global_search(["name", "sku"])
         .filter(Filter::select(

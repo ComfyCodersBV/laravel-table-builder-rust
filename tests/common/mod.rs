@@ -1,7 +1,9 @@
 use laravel::db::{self, Migrations};
 use laravel::http::{Json, Request};
+use laravel::time::civil::{Date, DateTime};
 use laravel::url::InvalidSignature;
 use laravel::{Application, Result};
+use serde::Deserialize;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{TableBuilderServiceProvider, TableDefinition};
 
@@ -80,7 +82,7 @@ async fn seed() -> Result<()> {
             .await?;
     }
 
-    let products: Vec<Product> =
+    let products: Vec<SeededProduct> =
         serde_json::from_str(include_str!("../fixtures/products.seed.json"))
             .map_err(|error| laravel::Error::new(500, error))?;
 
@@ -107,4 +109,21 @@ async fn signature(request: Request) -> Json<Value> {
     };
 
     Json(json!({ "signature": state }))
+}
+
+#[derive(Deserialize)]
+struct SeededProduct {
+    id: i64,
+    name: String,
+    sku: String,
+    category: String,
+    price: f64,
+    stock: i64,
+    active: i64,
+    released_on: Option<Date>,
+    starts_at: Option<DateTime>,
+    ends_at: Option<DateTime>,
+    ends_on: Option<Date>,
+    sort_order: i64,
+    supplier_id: Option<i64>,
 }

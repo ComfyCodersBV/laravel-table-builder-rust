@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -74,11 +75,16 @@ $now = CarbonImmutable::parse('2026-10-18 23:30:00', 'UTC');
 Carbon::setTestNow($now);
 CarbonImmutable::setTestNow($now);
 
+final class Product extends Model
+{
+    public $timestamps = false;
+}
+
 final class ProductsTable extends AbstractTable
 {
     public function for()
     {
-        return DB::table('products');
+        return Product::query();
     }
 
     public function configure(TableBuilder $table): void
