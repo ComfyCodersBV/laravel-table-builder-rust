@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use laravel::db::{self, Builder, Condition, col};
@@ -37,6 +38,18 @@ impl From<String> for OptionValue {
     }
 }
 
+impl From<Cow<'_, str>> for OptionValue {
+    fn from(text: Cow<'_, str>) -> Self {
+        Self::from(text.into_owned())
+    }
+}
+
+impl From<char> for OptionValue {
+    fn from(character: char) -> Self {
+        Self::from(character.to_string())
+    }
+}
+
 impl From<&String> for OptionValue {
     fn from(text: &String) -> Self {
         Self::from(text.as_str())
@@ -67,7 +80,7 @@ macro_rules! integer_option_values {
     };
 }
 
-integer_option_values!(i8, i16, i32, i64, u8, u16, u32);
+integer_option_values!(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize);
 
 #[derive(Clone)]
 enum Kind {
@@ -209,16 +222,6 @@ impl Filter {
         })
     }
 
-    pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
-        match &self.kind {
-            Kind::Select(_, value_type, None) => query.filter(self.equals(*value_type, value)),
-            Kind::Select(_, _, Some(callback)) => callback(query, value),
-            Kind::Text => query.filter(col(&self.key).contains(value)),
-        }
-    }
-}
-
-impl Filter {
     fn equals(&self, value_type: ValueType, value: &str) -> Condition {
         let column = col(&self.key);
 
@@ -229,15 +232,23 @@ impl Filter {
                 .parse::<i64>()
                 .ok()
                 .map(|number| column.eq(number)),
-            ValueType::Boolean => boolean(value).map(|flag| column.eq(flag)),
+            ValueType::Boolean => parse_boolean(value).map(|flag| column.eq(flag)),
         };
 
         condition.unwrap_or_else(|| db::any(Vec::<Condition>::new()))
     }
+
+    pub(crate) fn apply(&self, query: Builder, value: &str) -> Builder {
+        match &self.kind {
+            Kind::Select(_, value_type, None) => query.filter(self.equals(*value_type, value)),
+            Kind::Select(_, _, Some(callback)) => callback(query, value),
+            Kind::Text => query.filter(col(&self.key).contains(value)),
+        }
+    }
 }
 
-fn boolean(value: &str) -> Option<bool> {
-    match value.trim().to_ascii_lowercase().as_str() {
+fn parse_boolean(value: &str) -> Option<bool> {
+    match value.to_ascii_lowercase().as_str() {
         "1" | "true" => Some(true),
         "0" | "false" => Some(false),
         _ => None,
@@ -286,7 +297,10 @@ fn collect<K: Into<OptionValue>, L: Into<String>>(
 
 #[cfg(test)]
 mod tests {
-    use super::{Filter, ValueType, boolean, php_object};
+    use laravel::config::database::{ConnectionConfig, Database};
+    use laravel::db::{DatabaseManager, Value as DatabaseValue};
+
+    use super::{Filter, ValueType, parse_boolean, php_object};
     use serde_json::{Map, Value, json};
 
     fn value_type(filter: &Filter) -> ValueType {
@@ -314,10 +328,40 @@ mod tests {
     }
 
     #[test]
+    fn it_binds_an_integer_filter_value_as_an_integer() {
+        let connection = DatabaseManager::new(&Database::default(), std::env::temp_dir())
+            .connect(ConnectionConfig::new("sqlite::memory:"))
+            .unwrap();
+
+        let filter = Filter::select("active", [(1, "Active"), (0, "Inactive")]);
+        let sql = filter
+            .apply(connection.table("products"), "0")
+            .to_sql()
+            .unwrap();
+
+        assert_eq!(sql.bindings(), [DatabaseValue::BigInteger(Some(0))]);
+    }
+
+    #[test]
+    fn it_matches_no_rows_for_a_value_of_the_wrong_type() {
+        let connection = DatabaseManager::new(&Database::default(), std::env::temp_dir())
+            .connect(ConnectionConfig::new("sqlite::memory:"))
+            .unwrap();
+
+        let filter = Filter::select("active", [(true, "Active"), (false, "Inactive")]);
+        let sql = filter
+            .apply(connection.table("products"), " 1")
+            .to_sql()
+            .unwrap();
+
+        assert!(sql.bindings().is_empty());
+    }
+
+    #[test]
     fn it_reads_boolean_values_like_postgres_does() {
-        assert_eq!(boolean("1"), Some(true));
-        assert_eq!(boolean("FALSE"), Some(false));
-        assert_eq!(boolean("yes"), None);
+        assert_eq!(parse_boolean("1"), Some(true));
+        assert_eq!(parse_boolean("FALSE"), Some(false));
+        assert_eq!(parse_boolean("yes"), None);
     }
 
     #[test]
