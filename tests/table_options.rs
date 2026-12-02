@@ -5,7 +5,7 @@ use laravel::db;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{
-    Breakpoint, Column, Density, Error, Layout, SearchPlacement, Table, TableRequest,
+    Breakpoint, Column, Density, EmptyState, Error, Layout, SearchPlacement, Table, TableRequest,
 };
 
 fn request(query: &str) -> TableRequest {
@@ -198,5 +198,31 @@ async fn a_poll_interval_below_one_second_is_a_definition_error(_app: Applicatio
     assert!(
         matches!(&error, Error::Definition(message) if message == "the poll interval must be at least one second"),
         "{error:?}"
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn the_empty_state_sends_every_text_and_null_for_the_ones_not_set(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(
+        props["emptyState"],
+        json!({"title": null, "description": null, "filteredTitle": null, "filteredDescription": null})
+    );
+
+    let props = products()
+        .empty_state(
+            EmptyState::new()
+                .title("No products")
+                .description("Add one"),
+        )
+        .empty_state(EmptyState::new().filtered_title("Nothing matches"))
+        .render(&request("products_filter[global]=nothing"))
+        .await
+        .unwrap();
+
+    assert_eq!(
+        props["emptyState"],
+        json!({"title": null, "description": null, "filteredTitle": "Nothing matches", "filteredDescription": null})
     );
 }

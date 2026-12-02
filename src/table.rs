@@ -18,6 +18,7 @@ use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
 use crate::density::Density;
 use crate::dotted;
+use crate::empty_state::EmptyState;
 use crate::endpoint::{
     self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
 };
@@ -78,6 +79,7 @@ pub struct Table<T> {
     density: Option<Density>,
     search_placement: Option<SearchPlacement>,
     poll_interval: Option<u64>,
+    empty_state: EmptyState,
 }
 
 struct SignedTable {
@@ -159,6 +161,7 @@ where
             density: None,
             search_placement: None,
             poll_interval: None,
+            empty_state: EmptyState::new(),
         }
     }
 
@@ -304,6 +307,11 @@ where
 
     pub fn poll(mut self, seconds: u64) -> Self {
         self.poll_interval = Some(seconds);
+        self
+    }
+
+    pub fn empty_state(mut self, empty_state: EmptyState) -> Self {
+        self.empty_state = empty_state;
         self
     }
 
@@ -472,12 +480,7 @@ where
             "headClass": "",
             "density": density,
             "rowActions": row_actions,
-            "emptyState": {
-                "title": null,
-                "description": null,
-                "filteredTitle": null,
-                "filteredDescription": null,
-            },
+            "emptyState": self.empty_state,
             "rowKey": self.row_key,
             "reorder": reorder,
             "queryKeys": {
