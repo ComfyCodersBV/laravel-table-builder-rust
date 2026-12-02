@@ -86,6 +86,8 @@ pub struct Table<T> {
     empty_state: EmptyState,
     row_class: Option<RowClassCallback<T>>,
     row_link: Option<RowLink<T>>,
+    cell_class: String,
+    head_class: String,
 }
 
 struct SignedTable {
@@ -170,6 +172,8 @@ where
             empty_state: EmptyState::new(),
             row_class: None,
             row_link: None,
+            cell_class: String::new(),
+            head_class: String::new(),
         }
     }
 
@@ -333,6 +337,16 @@ where
 
     pub fn row_link(mut self, row_link: RowLink<T>) -> Self {
         self.row_link = Some(row_link);
+        self
+    }
+
+    pub fn cell_class(mut self, class: impl Into<String>) -> Self {
+        self.cell_class = class.into();
+        self
+    }
+
+    pub fn head_class(mut self, class: impl Into<String>) -> Self {
+        self.head_class = class.into();
         self
     }
 
@@ -508,8 +522,8 @@ where
             "rowLinkTarget": row_link["rowLinkTarget"],
             "rowLinkMethod": row_link["rowLinkMethod"],
             "columnLinks": column_links,
-            "cellClass": "",
-            "headClass": "",
+            "cellClass": self.cell_class,
+            "headClass": self.head_class,
             "density": density,
             "rowActions": row_actions,
             "emptyState": self.empty_state,
