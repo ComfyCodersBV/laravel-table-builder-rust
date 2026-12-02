@@ -1,4 +1,5 @@
 use laravel::db;
+use laravel::time::civil::{Date, DateTime};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tranquil_tools_table_builder::{Alignment, Column, Filter, Table};
@@ -12,6 +13,9 @@ pub struct Product {
     pub price: f64,
     pub stock: i64,
     pub active: i64,
+    pub released_on: Option<Date>,
+    pub starts_at: Option<DateTime>,
+    pub ends_at: Option<DateTime>,
 }
 
 pub fn products_table() -> Table<Product> {
@@ -49,9 +53,26 @@ pub fn products_table() -> Table<Product> {
                 .align(Alignment::Right),
         )
         .column(Column::new("active").label("Active").boolean())
+        .column(Column::new("released_on").label("Released"))
+        .column(
+            Column::new("starts_at")
+                .label("Starts")
+                .format(|_, product: &Product| stored(product.starts_at)),
+        )
+        .column(
+            Column::new("ends_at")
+                .label("Ends")
+                .format(|_, product: &Product| stored(product.ends_at)),
+        )
         .default_sort("name")
         .per_page_options([5, 10, 25])
         .paginate(5)
+}
+
+fn stored(moment: Option<DateTime>) -> Value {
+    moment.map_or(Value::Null, |moment| {
+        Value::from(moment.strftime("%Y-%m-%d %H:%M:%S").to_string())
+    })
 }
 
 fn euro(amount: f64) -> String {

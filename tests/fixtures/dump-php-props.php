@@ -44,6 +44,9 @@ Schema::create('products', function ($table) {
     $table->float('price');
     $table->integer('stock');
     $table->integer('active');
+    $table->date('released_on')->nullable();
+    $table->dateTime('starts_at')->nullable();
+    $table->dateTime('ends_at')->nullable();
 });
 
 DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));
@@ -68,6 +71,9 @@ foreach ($scenarios as $name => $query) {
         ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'))
         ->column('stock', 'Stock', sortable: true, alignment: 'right')
         ->column('active', 'Active', boolean: true)
+        ->column('released_on', 'Released')
+        ->column('starts_at', 'Starts')
+        ->column('ends_at', 'Ends')
         ->defaultSort('name')
         ->perPageOptions([5, 10, 25])
         ->paginate(5);

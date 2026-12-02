@@ -11,7 +11,23 @@
                 "price": "€ 4,50",
                 "stock": 50,
                 "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
                 "__key": 13
+            },
+            {
+                "id": 16,
+                "name": "Bird feeder",
+                "sku": "BF-240",
+                "category": "garden",
+                "price": "€ 14,95",
+                "stock": 8,
+                "active": 1,
+                "released_on": "2026-10-01",
+                "starts_at": null,
+                "ends_at": "2026-10-20 12:00:00",
+                "__key": 16
             },
             {
                 "id": 6,
@@ -21,6 +37,9 @@
                 "price": "€ 45,00",
                 "stock": 0,
                 "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
                 "__key": 6
             },
             {
@@ -31,6 +50,9 @@
                 "price": "€ 89,50",
                 "stock": 12,
                 "active": 1,
+                "released_on": "2026-07-14",
+                "starts_at": null,
+                "ends_at": null,
                 "__key": 5
             },
             {
@@ -41,17 +63,10 @@
                 "price": "€ 7,25",
                 "stock": 40,
                 "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
                 "__key": 14
-            },
-            {
-                "id": 3,
-                "name": "Desk lamp",
-                "sku": "LP-300",
-                "category": "office",
-                "price": "€ 59,95",
-                "stock": 6,
-                "active": 1,
-                "__key": 3
             }
         ],
         "columns": [
@@ -144,15 +159,60 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 14,
+            "total": 16,
             "per_page": 5,
-            "last_page": 3,
+            "last_page": 4,
             "links": [
                 {
                     "url": null,
@@ -179,6 +239,12 @@
                     "active": false
                 },
                 {
+                    "url": "http://localhost/products?products_page=4",
+                    "label": "4",
+                    "page": 4,
+                    "active": false
+                },
+                {
                     "url": "http://localhost/products?products_page=2",
                     "label": "Next &raquo;",
                     "page": 2,
@@ -186,7 +252,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_page=1",
-            "last_page_url": "http://localhost/products?products_page=3",
+            "last_page_url": "http://localhost/products?products_page=4",
             "next_page_url": "http://localhost/products?products_page=2",
             "prev_page_url": null
         },
@@ -340,6 +406,9 @@
                 "price": "€ 7,25",
                 "stock": 40,
                 "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
                 "__key": 14
             }
         ],
@@ -433,6 +502,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -623,6 +737,9 @@
                 "price": "€ 59,95",
                 "stock": 6,
                 "active": 1,
+                "released_on": "2026-11-12",
+                "starts_at": "2026-10-25 22:30:00",
+                "ends_at": null,
                 "__key": 3
             },
             {
@@ -633,6 +750,9 @@
                 "price": "€ 39,00",
                 "stock": 14,
                 "active": 1,
+                "released_on": "2026-10-06",
+                "starts_at": "2026-12-31 23:30:00",
+                "ends_at": "2027-01-01 01:00:00",
                 "__key": 12
             }
         ],
@@ -726,6 +846,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": true,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": true,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": true,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -910,6 +1075,9 @@
                 "price": "€ 59,95",
                 "stock": 6,
                 "active": 1,
+                "released_on": "2026-11-12",
+                "starts_at": "2026-10-25 22:30:00",
+                "ends_at": null,
                 "__key": 3
             }
         ],
@@ -1003,6 +1171,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -1187,6 +1400,9 @@
                 "price": "€ 12,99",
                 "stock": 30,
                 "active": 1,
+                "released_on": "2025-12-31",
+                "starts_at": "2026-09-30 10:00:00",
+                "ends_at": "2026-10-09 10:00:00",
                 "__key": 7
             }
         ],
@@ -1280,6 +1496,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -1457,6 +1718,19 @@
         "name": "products",
         "data": [
             {
+                "id": 5,
+                "name": "Chef&#039;s knife",
+                "sku": "KN-110",
+                "category": "kitchen",
+                "price": "€ 89,50",
+                "stock": 12,
+                "active": 1,
+                "released_on": "2026-07-14",
+                "starts_at": null,
+                "ends_at": null,
+                "__key": 5
+            },
+            {
                 "id": 3,
                 "name": "Desk lamp",
                 "sku": "LP-300",
@@ -1464,6 +1738,9 @@
                 "price": "€ 59,95",
                 "stock": 6,
                 "active": 1,
+                "released_on": "2026-11-12",
+                "starts_at": "2026-10-25 22:30:00",
+                "ends_at": null,
                 "__key": 3
             },
             {
@@ -1474,6 +1751,9 @@
                 "price": "€ 45,00",
                 "stock": 0,
                 "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
                 "__key": 6
             },
             {
@@ -1484,6 +1764,9 @@
                 "price": "€ 39,00",
                 "stock": 14,
                 "active": 1,
+                "released_on": "2026-10-06",
+                "starts_at": "2026-12-31 23:30:00",
+                "ends_at": "2027-01-01 01:00:00",
                 "__key": 12
             },
             {
@@ -1494,17 +1777,10 @@
                 "price": "€ 34,25",
                 "stock": 7,
                 "active": 0,
+                "released_on": "2026-10-31",
+                "starts_at": "2026-11-03 09:00:00",
+                "ends_at": "2026-11-03 17:00:00",
                 "__key": 8
-            },
-            {
-                "id": 9,
-                "name": "Garden hose",
-                "sku": "GH-210",
-                "category": "garden",
-                "price": "€ 27,50",
-                "stock": 9,
-                "active": 1,
-                "__key": 9
             }
         ],
         "columns": [
@@ -1597,15 +1873,60 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
             "current_page": 2,
             "from": 6,
             "to": 10,
-            "total": 14,
+            "total": 16,
             "per_page": 5,
-            "last_page": 3,
+            "last_page": 4,
             "links": [
                 {
                     "url": "http://localhost/products?products_sort=-price&products_page=1",
@@ -1632,6 +1953,12 @@
                     "active": false
                 },
                 {
+                    "url": "http://localhost/products?products_sort=-price&products_page=4",
+                    "label": "4",
+                    "page": 4,
+                    "active": false
+                },
+                {
                     "url": "http://localhost/products?products_sort=-price&products_page=3",
                     "label": "Next &raquo;",
                     "page": 3,
@@ -1639,7 +1966,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=-price&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=-price&products_page=3",
+            "last_page_url": "http://localhost/products?products_sort=-price&products_page=4",
             "next_page_url": "http://localhost/products?products_sort=-price&products_page=3",
             "prev_page_url": "http://localhost/products?products_sort=-price&products_page=1"
         },
@@ -1793,7 +2120,23 @@
                 "price": "€ 4,50",
                 "stock": 50,
                 "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
                 "__key": 13
+            },
+            {
+                "id": 16,
+                "name": "Bird feeder",
+                "sku": "BF-240",
+                "category": "garden",
+                "price": "€ 14,95",
+                "stock": 8,
+                "active": 1,
+                "released_on": "2026-10-01",
+                "starts_at": null,
+                "ends_at": "2026-10-20 12:00:00",
+                "__key": 16
             },
             {
                 "id": 6,
@@ -1803,6 +2146,9 @@
                 "price": "€ 45,00",
                 "stock": 0,
                 "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
                 "__key": 6
             },
             {
@@ -1813,6 +2159,9 @@
                 "price": "€ 89,50",
                 "stock": 12,
                 "active": 1,
+                "released_on": "2026-07-14",
+                "starts_at": null,
+                "ends_at": null,
                 "__key": 5
             },
             {
@@ -1823,17 +2172,10 @@
                 "price": "€ 7,25",
                 "stock": 40,
                 "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
                 "__key": 14
-            },
-            {
-                "id": 3,
-                "name": "Desk lamp",
-                "sku": "LP-300",
-                "category": "office",
-                "price": "€ 59,95",
-                "stock": 6,
-                "active": 1,
-                "__key": 3
             }
         ],
         "columns": [
@@ -1926,15 +2268,60 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 14,
+            "total": 16,
             "per_page": 5,
-            "last_page": 3,
+            "last_page": 4,
             "links": [
                 {
                     "url": null,
@@ -1961,6 +2348,12 @@
                     "active": false
                 },
                 {
+                    "url": "http://localhost/products?products_sort=-category&products_page=4",
+                    "label": "4",
+                    "page": 4,
+                    "active": false
+                },
+                {
                     "url": "http://localhost/products?products_sort=-category&products_page=2",
                     "label": "Next &raquo;",
                     "page": 2,
@@ -1968,7 +2361,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=-category&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=-category&products_page=3",
+            "last_page_url": "http://localhost/products?products_sort=-category&products_page=4",
             "next_page_url": "http://localhost/products?products_sort=-category&products_page=2",
             "prev_page_url": null
         },
@@ -2122,7 +2515,23 @@
                 "price": "€ 4,50",
                 "stock": 50,
                 "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
                 "__key": 13
+            },
+            {
+                "id": 16,
+                "name": "Bird feeder",
+                "sku": "BF-240",
+                "category": "garden",
+                "price": "€ 14,95",
+                "stock": 8,
+                "active": 1,
+                "released_on": "2026-10-01",
+                "starts_at": null,
+                "ends_at": "2026-10-20 12:00:00",
+                "__key": 16
             },
             {
                 "id": 6,
@@ -2132,6 +2541,9 @@
                 "price": "€ 45,00",
                 "stock": 0,
                 "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
                 "__key": 6
             },
             {
@@ -2142,6 +2554,9 @@
                 "price": "€ 89,50",
                 "stock": 12,
                 "active": 1,
+                "released_on": "2026-07-14",
+                "starts_at": null,
+                "ends_at": null,
                 "__key": 5
             },
             {
@@ -2152,17 +2567,10 @@
                 "price": "€ 7,25",
                 "stock": 40,
                 "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
                 "__key": 14
-            },
-            {
-                "id": 3,
-                "name": "Desk lamp",
-                "sku": "LP-300",
-                "category": "office",
-                "price": "€ 59,95",
-                "stock": 6,
-                "active": 1,
-                "__key": 3
             }
         ],
         "columns": [
@@ -2255,15 +2663,60 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
             "current_page": 1,
             "from": 1,
             "to": 5,
-            "total": 14,
+            "total": 16,
             "per_page": 5,
-            "last_page": 3,
+            "last_page": 4,
             "links": [
                 {
                     "url": null,
@@ -2290,6 +2743,12 @@
                     "active": false
                 },
                 {
+                    "url": "http://localhost/products?products_sort=password&products_page=4",
+                    "label": "4",
+                    "page": 4,
+                    "active": false
+                },
+                {
                     "url": "http://localhost/products?products_sort=password&products_page=2",
                     "label": "Next &raquo;",
                     "page": 2,
@@ -2297,7 +2756,7 @@
                 }
             ],
             "first_page_url": "http://localhost/products?products_sort=password&products_page=1",
-            "last_page_url": "http://localhost/products?products_sort=password&products_page=3",
+            "last_page_url": "http://localhost/products?products_sort=password&products_page=4",
             "next_page_url": "http://localhost/products?products_sort=password&products_page=2",
             "prev_page_url": null
         },
@@ -2451,6 +2910,9 @@
                 "price": "€ 4,50",
                 "stock": 50,
                 "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
                 "__key": 13
             }
         ],
@@ -2544,6 +3006,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -2728,6 +3235,9 @@
                 "price": "€ 4,50",
                 "stock": 50,
                 "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
                 "__key": 13
             }
         ],
@@ -2821,6 +3331,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -3005,6 +3560,9 @@
                 "price": "€ 7,25",
                 "stock": 40,
                 "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
                 "__key": 14
             }
         ],
@@ -3098,6 +3656,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -3282,6 +3885,9 @@
                 "price": "€ 189,00",
                 "stock": 1,
                 "active": 0,
+                "released_on": "2026-10-18",
+                "starts_at": "2026-10-25 23:30:00",
+                "ends_at": "2026-10-26 01:00:00",
                 "__key": 4
             },
             {
@@ -3292,6 +3898,9 @@
                 "price": "€ 34,25",
                 "stock": 7,
                 "active": 0,
+                "released_on": "2026-10-31",
+                "starts_at": "2026-11-03 09:00:00",
+                "ends_at": "2026-11-03 17:00:00",
                 "__key": 8
             }
         ],
@@ -3385,6 +3994,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -3569,6 +4223,9 @@
                 "price": "€ 45,00",
                 "stock": 0,
                 "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
                 "__key": 6
             }
         ],
@@ -3662,6 +4319,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
@@ -3928,6 +4630,51 @@
                 "alignment": "left",
                 "clickable": true,
                 "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
             }
         ],
         "pagination": {
