@@ -49,7 +49,8 @@ pub fn app() -> Application {
                     .table::<tables::ExportProductsTable>()
                     .table::<tables::SelectedColumnsExportTable>()
                     .table::<tables::OfficeReorderTable>()
-                    .table::<tables::GuardedReorderTable>(),
+                    .table::<tables::GuardedReorderTable>()
+                    .table::<tables::SupplierProductsTable>(),
             );
         })
         .with_routing(|routing, _| {
@@ -66,6 +67,11 @@ pub fn app() -> Application {
                 route.get("/office-reorder", tables::office_reorder);
                 route.get("/guarded-reorder", tables::guarded_reorder);
                 route.post("/unguarded/reorder", tables::unguarded_reorder);
+                route.get("/supplier-products", tables::supplier_products);
+                route.get(
+                    "/products-without-their-relation",
+                    tables::products_without_their_relation,
+                );
             });
         })
         .create()
