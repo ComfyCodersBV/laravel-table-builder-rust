@@ -112,10 +112,25 @@ pub fn products_table() -> Table<Product> {
                 ]),
         )
         .filter(
+            Filter::date("released_in_new_york_on")
+                .column("released_on")
+                .timezone("America/New_York")
+                .date_only(true),
+        )
+        .filter(
             Filter::date_range("release_window")
                 .column("released_on")
                 .date_only(true)
-                .presets([DateRangePreset::upcoming(), DateRangePreset::past()]),
+                .presets([
+                    DateRangePreset::upcoming(),
+                    DateRangePreset::past(),
+                    DateRangePreset::custom("next_36_hours", |now| {
+                        (
+                            now.checked_add(3.hours()).ok(),
+                            now.checked_add(36.hours()).ok(),
+                        )
+                    }),
+                ]),
         )
         .filter(
             Filter::date_range("released_in_new_york")

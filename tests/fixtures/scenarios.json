@@ -60,6 +60,8 @@
   "date_only_range_in_a_timezone": "products_filter[released_in_new_york]=2026-10-18..2026-10-18&products_perPage=25",
   "date_only_end_column_upcoming_keeps_a_row_ending_today": "products_filter[release_run]=upcoming&products_perPage=25",
   "date_only_end_column_past": "products_filter[release_run]=past&products_perPage=25",
+  "date_only_single_date_in_a_timezone": "products_filter[released_in_new_york_on]=2026-10-18&products_perPage=25",
+  "date_only_custom_preset_cut_to_the_start_of_its_days": "products_filter[release_window]=next_36_hours&products_perPage=25",
   "totals_with_a_filter": "products_filter[category]=kitchen",
   "totals_with_a_search": "products_filter[global]=desk",
   "totals_on_page_two": "products_page=2",

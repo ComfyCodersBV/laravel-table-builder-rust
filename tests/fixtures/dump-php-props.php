@@ -101,7 +101,12 @@ foreach ($scenarios as $name => $query) {
             'last_ten_days' => fn (CarbonImmutable $now) => [$now->subDays(10), $now],
         ])
         ->dateRangeFilter('sunday_period', column: 'starts_at', endColumn: 'ends_at', presets: ['this_week', 'last_week', 'next_week'])
-        ->dateRangeFilter('release_window', column: 'released_on', presets: ['upcoming', 'past'], dateOnly: true)
+        ->dateFilter('released_in_new_york_on', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
+        ->dateRangeFilter('release_window', column: 'released_on', presets: [
+            'upcoming',
+            'past',
+            'next_36_hours' => fn (CarbonImmutable $now) => [$now->addHours(3), $now->addHours(36)],
+        ], dateOnly: true)
         ->dateRangeFilter('released_in_new_york', column: 'released_on', timezone: 'America/New_York', dateOnly: true)
         ->dateRangeFilter('release_run', column: 'released_on', endColumn: 'ends_on', presets: ['upcoming', 'past'], dateOnly: true)
         ->column('name', 'Name', sortable: true)
