@@ -140,3 +140,78 @@ async fn an_empty_url_leaves_the_action_out(_app: Application) {
 
     assert_eq!(props["rowActions"][0], Value::Array(Vec::new()));
 }
+
+#[laravel::test(app = common::app)]
+async fn only_an_action_that_opens_in_a_new_tab_carries_new_tab(_app: Application) {
+    let props = products()
+        .row_action(RowAction::new("Edit").url("/edit"))
+        .row_action(
+            RowAction::new("Preview")
+                .url_for(|product: &Product| format!("/products/{}/preview", product.id))
+                .new_tab(),
+        )
+        .render(&request("products_filter[global]=chair"))
+        .await
+        .unwrap();
+
+    let edit = &props["rowActions"][0][0];
+    let preview = &props["rowActions"][0][1];
+
+    assert_eq!(edit.get("newTab"), None);
+    assert_eq!(preview["newTab"], true);
+    assert_eq!(preview["method"], "get");
+    assert!(
+        preview["url"].as_str().unwrap().ends_with("/preview"),
+        "{preview}"
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_new_tab_with_another_method_than_get_is_a_definition_error(_app: Application) {
+    let result = products()
+        .row_action(
+            RowAction::new("Preview")
+                .url("/preview")
+                .method(Method::Post)
+                .new_tab(),
+        )
+        .render(&request(""))
+        .await;
+
+    assert!(
+        matches!(&result, Err(Error::Definition(problem)) if problem.contains("can only open in a new tab with the get method")),
+        "{result:?}"
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_download_that_opens_in_a_new_tab_is_a_definition_error(_app: Application) {
+    let result = products()
+        .row_action(RowAction::new("PDF").url("/pdf").download().new_tab())
+        .render(&request(""))
+        .await;
+
+    assert!(
+        matches!(&result, Err(Error::Definition(problem)) if problem.contains("cannot both download and open in a new tab")),
+        "{result:?}"
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn an_empty_download_name_on_a_new_tab_action_is_no_download(_app: Application) {
+    let props = products()
+        .row_action(
+            RowAction::new("Preview")
+                .url("/preview")
+                .download_as("")
+                .new_tab(),
+        )
+        .render(&request("products_filter[global]=chair"))
+        .await
+        .unwrap();
+
+    let preview = &props["rowActions"][0][0];
+
+    assert_eq!(preview.get("download"), None);
+    assert_eq!(preview["newTab"], true);
+}
