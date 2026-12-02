@@ -42,3 +42,6 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * CSV export: `Table::exportable` with `Export` for the label, filename, columns, delimiter, decimal separator, url and authorization, and `export_as` and `export(false)` on columns.
   The provider adds the signed `GET /table/export` endpoint, which streams every row matching the filters, search and sort with the same header, values, escaping, formula guard and filename as the PHP package 1.13.0.
   The props send the same `export` label and url as PHP. An unauthorized export is left out of the props and refused with `403`.
+* Reordering: `Table::reorderable` with `Reorder` for the column, url and authorization. The props send the same `reorder` column, key and url as the PHP package 1.13.0.
+  The provider adds the signed `POST /table/reorder` endpoint, which moves a row to the position of another row and renumbers the rows of the definition's query in one transaction, as PHP does. It answers JSON requests with `{"reordered": true}` and redirects other requests back.
+* The reorder endpoint refuses changed, unsigned or expired urls with `403`, cross-site posts without a CSRF token with `419`, and an unauthorized table with `403`. A key that is missing, not text or an integer, or outside the definition's query gets `422`.
