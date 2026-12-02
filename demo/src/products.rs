@@ -1,8 +1,9 @@
 use laravel::db;
+use laravel::time::ToSpan;
 use laravel::time::civil::{Date, DateTime};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use tranquil_tools_table_builder::{Alignment, Column, Filter, Table};
+use tranquil_tools_table_builder::{Alignment, Column, DateRangePreset, Filter, Table};
 
 #[derive(Debug, Clone, db::FromRow, Serialize, Deserialize)]
 pub struct Product {
@@ -35,6 +36,68 @@ pub fn products_table() -> Table<Product> {
         .filter(
             Filter::select("stock", [(0, "Out of stock"), (1, "Last one")])
                 .without_no_filter_option(),
+        )
+        .filter(Filter::date("released_on"))
+        .filter(
+            Filter::date_range("released")
+                .column("released_on")
+                .default_from("2000-01-01")
+                .presets([DateRangePreset::this_month()]),
+        )
+        .filter(
+            Filter::date("starts_on")
+                .column("starts_at")
+                .timezone("Europe/Amsterdam"),
+        )
+        .filter(
+            Filter::date_range("starts")
+                .column("starts_at")
+                .timezone("Europe/Amsterdam")
+                .presets([
+                    DateRangePreset::today(),
+                    DateRangePreset::this_week(),
+                    DateRangePreset::next_week(),
+                ]),
+        )
+        .filter(
+            Filter::date_range("scheduled")
+                .column("starts_at")
+                .presets([
+                    DateRangePreset::today(),
+                    DateRangePreset::upcoming(),
+                    DateRangePreset::past(),
+                    DateRangePreset::this_month(),
+                ]),
+        )
+        .filter(
+            Filter::date_range("period")
+                .column("starts_at")
+                .end_column("ends_at")
+                .presets([
+                    DateRangePreset::today(),
+                    DateRangePreset::upcoming(),
+                    DateRangePreset::past(),
+                    DateRangePreset::this_week(),
+                    DateRangePreset::last_week(),
+                    DateRangePreset::next_week(),
+                    DateRangePreset::this_month(),
+                    DateRangePreset::last_month(),
+                    DateRangePreset::next_month(),
+                    DateRangePreset::this_year(),
+                    DateRangePreset::past().label("Before now"),
+                    DateRangePreset::custom("fortnight", |now| {
+                        let today = now.start_of_day().ok();
+                        let until = today
+                            .as_ref()
+                            .and_then(|today| today.checked_add(2.weeks()).ok());
+
+                        (today, until)
+                    })
+                    .label("Next two weeks"),
+                    DateRangePreset::custom("last_ten_days", |now| {
+                        (now.checked_sub(10.days()).ok(), Some(now.clone()))
+                    }),
+                ]),
         )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
