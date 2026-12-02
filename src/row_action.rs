@@ -108,6 +108,7 @@ pub struct RowAction<T> {
     download: Download,
     icon: Resolved<T>,
     icon_only: Option<bool>,
+    new_tab: bool,
 }
 
 impl<T> Clone for RowAction<T> {
@@ -124,6 +125,7 @@ impl<T> Clone for RowAction<T> {
             download: self.download.clone(),
             icon: self.icon.clone(),
             icon_only: self.icon_only,
+            new_tab: self.new_tab,
         }
     }
 }
@@ -144,6 +146,7 @@ impl<T> RowAction<T> {
             download: Download::No,
             icon: Resolved::Fixed(None),
             icon_only: None,
+            new_tab: false,
         }
     }
 
@@ -270,6 +273,11 @@ impl<T> RowAction<T> {
         self
     }
 
+    pub fn new_tab(mut self) -> Self {
+        self.new_tab = true;
+        self
+    }
+
     pub(crate) fn validate(&self) -> Result<()> {
         if self.url.is_none() {
             return Err(Error::Definition(format!(
@@ -281,6 +289,20 @@ impl<T> RowAction<T> {
         if self.download != Download::No && self.method != Method::Get {
             return Err(Error::Definition(format!(
                 "row action [{}] can only download with the get method",
+                self.label
+            )));
+        }
+
+        if self.new_tab && self.method != Method::Get {
+            return Err(Error::Definition(format!(
+                "row action [{}] can only open in a new tab with the get method",
+                self.label
+            )));
+        }
+
+        if self.new_tab && self.download != Download::No {
+            return Err(Error::Definition(format!(
+                "row action [{}] cannot both download and open in a new tab",
                 self.label
             )));
         }
@@ -347,6 +369,10 @@ impl<T> RowAction<T> {
             if self.icon_only.unwrap_or(icon_only_by_default) {
                 resolved.insert("iconOnly".to_owned(), Value::Bool(true));
             }
+        }
+
+        if self.new_tab {
+            resolved.insert("newTab".to_owned(), Value::Bool(true));
         }
 
         match &self.download {
