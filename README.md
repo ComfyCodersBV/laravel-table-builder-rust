@@ -107,10 +107,10 @@ let table = table
 
 - `Filter::date` reads `2026-10-05`. `Filter::date_range` reads `2026-10-01..2026-10-31`, and either end may be left out: `2026-10-01..` or `..2026-10-31`. `..` clears a default.
 - A value that is not a real `Y-m-d` date, such as `2026-02-30` or `nonsense`, adds no condition.
-- `end_column`, `presets`, `default_from`, `default_to` and `default_preset` only change `Filter::date_range`. On other filters they, like `column` and `timezone` on a select or text filter, do nothing.
+- `end_column`, `presets`, `week_start`, `default_from`, `default_to` and `default_preset` only change `Filter::date_range`. On other filters they, like `column` and `timezone` on a select or text filter, do nothing.
 - `column` filters another column than the key. `end_column` matches records whose period overlaps the range: they start before the range ends and end after it starts, or have no end.
 - `timezone` reads the dates in that timezone and compares the matching moments in UTC. Without a timezone, end column or preset, the filter compares dates.
-- Presets are offered in the date range dropdown. The built-in presets are `today`, `upcoming`, `past`, `this_week`, `last_week`, `next_week`, `this_month`, `last_month`, `next_month` and `this_year`. Weeks always start on Monday. A custom preset gets the current time in the filter's timezone and returns the start and the end of its range, each optional.
+- Presets are offered in the date range dropdown. The built-in presets are `today`, `upcoming`, `past`, `this_week`, `last_week`, `next_week`, `this_month`, `last_month`, `next_month` and `this_year`. Weeks start on Monday. `.week_start(Weekday::Sunday)`, with `laravel::time::Weekday`, starts them on another day. A custom preset gets the current time in the filter's timezone and returns the start and the end of its range, each optional.
 - Presets read the time from `laravel::now()`, so a test can move it with `app.travel_to(...)`.
 - An unknown timezone, a default preset that is not offered, or a custom preset key that is empty or contains `..` makes `render` return `Error::Definition`.
 
@@ -138,7 +138,7 @@ let table = table
 - **Date range defaults are builders:** `default_from`, `default_to` and `default_preset` instead of `defaultFrom:`, `defaultTo:` and `defaultPreset:`.
 - **Definition errors come from `render`:** PHP throws while the table is defined. Rust returns `Error::Definition` from `render`, whether a filter value is present or not.
 - **The application timezone is UTC:** Laravel Rust has no `app.timezone`, so a timezone filter compares moments in UTC, where PHP converts them to `app.timezone`. Store your date and time columns in UTC.
-- **Weeks always start on Monday:** PHP takes the first day of the week from the Carbon locale, so with `en_US` its weeks start on Sunday.
+- **The week start is set per filter:** PHP takes the first day of the week from the Carbon locale, so with `en_US` its weeks start on Sunday. Rust starts on Monday, as PHP with `en`, unless the filter sets `week_start(Weekday::Sunday)`.
 - **Timezones are IANA names** such as `Europe/Amsterdam`. PHP also accepts offsets such as `+02:00`. Dates must have a four-digit year.
 - **Moments bind as typed date-times:** a preset that does not start at midnight on a `date` column, such as `upcoming`, excludes today's rows on every database. PHP on PostgreSQL binds a string that PostgreSQL reads as a date, so there it includes them.
 - **No `display_timezone` config:** set `timezone(...)` on each date filter instead.
