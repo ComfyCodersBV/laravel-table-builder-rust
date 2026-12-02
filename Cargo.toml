@@ -12,7 +12,6 @@ categories = ["web-programming", "database"]
 include = [
     "/src/**/*.rs",
     "/resources/lang/**/*.json",
-    "/build.rs",
     "/Cargo.toml",
     "/README.md",
     "/CHANGELOG.md",
@@ -21,6 +20,14 @@ include = [
 
 [lib]
 name = "tranquil_tools_table_builder"
+
+[features]
+mysql = ["laravel-rust/database-mysql"]
+postgres = ["laravel-rust/database-postgres"]
+sqlite = ["laravel-rust/database-sqlite"]
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
 
 [dependencies]
 form_urlencoded = "1"
