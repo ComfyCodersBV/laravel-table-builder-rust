@@ -178,6 +178,39 @@ impl TableDefinition for ExportProductsTable {
     }
 }
 
+pub struct SelectedColumnsExportTable;
+
+impl TableDefinition for SelectedColumnsExportTable {
+    type Row = Product;
+
+    const NAME: &'static str = "SelectedColumnsExportTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(
+            Table::for_query(db::table("products").filter(col("id").is_in([3, 5])))
+                .column(Column::new("name").label("Name"))
+                .column(Column::new("price").label("Price"))
+                .column(Column::new("sku").label("SKU").export(false))
+                .default_sort("id")
+                .exportable(
+                    Export::new()
+                        .labelled_column("price", "Price (EUR)")
+                        .column("sku")
+                        .column("released_on")
+                        .filename("selected products")
+                        .decimal_separator(","),
+                ),
+        )
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
 pub struct UnregisteredProductsTable;
 
 impl TableDefinition for UnregisteredProductsTable {

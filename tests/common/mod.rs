@@ -44,7 +44,8 @@ pub fn app() -> Application {
                     .table::<tables::CategoryProductsTable>()
                     .table::<tables::GuardedProductsTable>()
                     .table::<tables::SkuProductsTable>()
-                    .table::<tables::ExportProductsTable>(),
+                    .table::<tables::ExportProductsTable>()
+                    .table::<tables::SelectedColumnsExportTable>(),
             );
         })
         .with_routing(|routing, _| {

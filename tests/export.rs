@@ -159,6 +159,23 @@ async fn commas_quotes_newlines_and_formulas_are_escaped(app: Application) {
 }
 
 #[laravel::test(app = common::app)]
+async fn the_export_picks_its_columns_filename_and_decimal_separator(app: Application) {
+    let url = signed(&[("table", &base64("SelectedColumnsExportTable"))]);
+    let response = app.get(url).await;
+
+    response
+        .assert_ok()
+        .assert_download("selected products.csv");
+
+    assert_eq!(
+        response.text(),
+        format!(
+            "{BYTE_ORDER_MARK}\"Price (EUR)\";SKU;\"Released On\"\n59,95;LP-300;2026-11-12\n89,5;KN-110;1999-12-31\n"
+        )
+    );
+}
+
+#[laravel::test(app = common::app)]
 async fn a_changed_unsigned_or_moved_url_is_refused(app: Application) {
     let url = export_url(&app, "/export-products").await;
     let (unsigned, signature) = url.split_once("&signature=").unwrap();
