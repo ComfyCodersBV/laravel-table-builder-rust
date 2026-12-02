@@ -1,7 +1,7 @@
 mod common;
 
 use common::{Product, products_table};
-use laravel::db::{self, Builder};
+use laravel::db::{self, Builder, col};
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{Column, Error, Table, TableRequest, Total};
@@ -73,4 +73,21 @@ async fn a_page_only_query_callback_is_a_definition_error(_app: Application) {
         .await;
 
     assert!(matches!(result, Err(Error::Definition(_))), "{result:?}");
+}
+
+#[laravel::test(app = common::app)]
+async fn a_min_of_text_keeps_numeric_looking_text(_app: Application) {
+    db::table("products")
+        .filter(col("id").eq(1))
+        .update(db::values! { sku: "007" })
+        .await
+        .unwrap();
+
+    let props = Table::<Product>::for_query(db::table("products"))
+        .total(Total::min("sku"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["totals"]["values"]["sku"], json!("007"));
 }

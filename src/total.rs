@@ -310,12 +310,12 @@ impl Decode for Aggregated {
             return Ok(Self::Float(value));
         }
 
-        if let Ok(value) = Decimal::decode(row, index) {
-            return Ok(Self::Decimal(value));
-        }
-
         if let Ok(value) = String::decode(row, index) {
             return Ok(Self::Text(value));
+        }
+
+        if let Ok(value) = Decimal::decode(row, index) {
+            return Ok(Self::Decimal(value));
         }
 
         if let Ok(value) = Date::decode(row, index) {
