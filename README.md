@@ -66,7 +66,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv`
 - Default sort, per-page options, length-aware pagination and prefixed query keys
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
-- Row actions with per row visibility, disabled states, confirmations, icons and downloads
+- Row actions with per row visibility, disabled states, confirmations, icons, downloads and new tabs
 - Bulk actions over selected rows or every row matching the filters, on a signed endpoint with per action authorization, confirmations and choices
 - Column visibility from the query string
 - English translations
@@ -194,6 +194,11 @@ let table = table
             .url_for(|product: &Product| format!("/products/{}/datasheet", product.id))
             .download_as("datasheet.pdf")
             .icon("file-text"),
+    )
+    .row_action(
+        RowAction::new("Preview")
+            .url_for(|product: &Product| format!("/products/{}/preview", product.id))
+            .new_tab(),
     );
 ```
 
@@ -204,8 +209,9 @@ let table = table
 - `confirm` and `confirm_for` ask a confirmation. Without a confirm handler the Vue renderer falls back to the browser's `window.confirm`, so register your own dialog with `registerConfirmHandler`, as `demo/resources/js/components/ConfirmDialog.vue` does. A closure that returns `None` or an empty string asks none for that row.
 - `icon` and `icon_for` set an icon. `icon_only(true)`, or `row_actions_icon_only(true)` on the table, shows only the icon of an action that has one. `default_row_action_icons` gives actions without an icon a default by their key, and the `delete` icon to any action with `Method::Delete`. `DEFAULT_ROW_ACTION_ICONS` maps `edit` to `pencil` and `delete` to `trash-2`.
 - `download` or `download_as(filename)` makes the renderer download the url. Only `Method::Get` can download.
+- `new_tab()` makes the renderer open the url in a new tab as a plain link. The action then carries `newTab: true`, other actions leave it out. Only a `Method::Get` action without a download can open in a new tab. An empty `download_as("")` counts as no download.
 - Every action carries `rowKey`: the row key of its row, the same value as the row's `__key`. A row without a key sends its actions without it.
-- `render` returns `Error::Definition` for an action without a url, and for a download with another method than `Method::Get`.
+- `render` returns `Error::Definition` for an action without a url, for a download with another method than `Method::Get`, and for a new tab action with another method than `Method::Get` or with a download.
 
 A row action points at a route of your application. Hiding it is not access control: check the same permission or policy in the handler of that route. To hide an action from users without the permission, check the policy before you define the table and capture the result or the user in `visible_when`:
 
