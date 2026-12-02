@@ -200,7 +200,7 @@ let table = table
 - The key is the slug of the label, such as `edit`. `key(...)` sets another one. An action with the key of an earlier one replaces it in its place.
 - `url` sets one url, `url_for` one per row. A closure may return `String` or `Option<String>`. An action whose url is `None` or empty is left out for that row.
 - `visible` and `visible_when` hide an action. `disabled`, `disabled_because`, `disabled_when` and `disabled_because_of` send it disabled, with or without a reason the renderer shows.
-- `confirm` and `confirm_for` ask a confirmation in the renderer's own dialog. A closure that returns `None` or an empty string asks none for that row.
+- `confirm` and `confirm_for` ask a confirmation. Without a confirm handler the Vue renderer falls back to the browser's `window.confirm`, so register your own dialog with `registerConfirmHandler`, as `demo/resources/js/components/ConfirmDialog.vue` does. A closure that returns `None` or an empty string asks none for that row.
 - `icon` and `icon_for` set an icon. `icon_only(true)`, or `row_actions_icon_only(true)` on the table, shows only the icon of an action that has one. `default_row_action_icons` gives actions without an icon a default by their key, and the `delete` icon to any action with `Method::Delete`. `DEFAULT_ROW_ACTION_ICONS` maps `edit` to `pencil` and `delete` to `trash-2`.
 - `download` or `download_as(filename)` makes the renderer download the url. Only `Method::Get` can download.
 - Every action carries `rowKey`: the row key of its row, the same value as the row's `__key`. A row without a key sends its actions without it.
