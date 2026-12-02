@@ -41,7 +41,7 @@ pub fn products_table() -> Table<Product> {
         .filter(
             Filter::date_range("released")
                 .column("released_on")
-                .default_from("2026-01-01")
+                .default_from("2000-01-01")
                 .presets([DateRangePreset::this_month()]),
         )
         .filter(
