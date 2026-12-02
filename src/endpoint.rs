@@ -8,6 +8,7 @@ use crate::TableRequest;
 use crate::definition::TableRegistry;
 
 const ALL_ROWS: &str = "*";
+const MAXIMUM_IDS: usize = 1000;
 
 pub(crate) struct BulkSubmission {
     pub(crate) action: String,
@@ -90,6 +91,12 @@ fn validated_input(input: &Map<String, Value>) -> laravel::Result<(Vec<Value>, O
         }
         Some(ids) if ids.is_empty() => {
             errors.add("ids", "The ids field is required.");
+        }
+        Some(ids) if ids.len() > MAXIMUM_IDS => {
+            errors.add(
+                "ids",
+                format!("The ids field must not have more than {MAXIMUM_IDS} items."),
+            );
         }
         Some(ids)
             if ids

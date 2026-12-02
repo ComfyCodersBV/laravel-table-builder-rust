@@ -316,7 +316,7 @@ Application::configure()
 - **`before` and `after` get the ids as posted:** only `each` is limited to the definition's query. Check the ids yourself before you use them in `before` or `after`, as in PHP.
 - **Only a list holds `*`:** `["*"]` selects every row. A map such as `{"a": "*"}` or `ids[a]=*` is a list of ids, as PHP's strict `=== ['*']` treats it.
 - **The posted state is not signed:** as in PHP, it replaces the sort and filter keys of the signed page query, and only those, so a user can choose other filters but never leave the definition's query. Put every restriction a user must not lift in the query of `table`, or in `authorize`.
-- **Validation:** `ids` must be a non-empty list of row keys, `state` text, and `choice` one of the offered values. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form.
+- **Validation:** `ids` must be a non-empty list of at most 1000 row keys, `state` text, and `choice` one of the offered values. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form.
 - **Responses:** a request that expects JSON gets `{"performed": true}`. Other requests, Inertia visits included, are redirected back. An unknown table, undecodable parameters or an unknown action get `404`.
 
 ### Behaviour matching `laravel-table-builder` 1.12.0
@@ -346,6 +346,7 @@ Application::configure()
 - **Bulk action authorization is per action and hides the action:** PHP asks `authorizeBulkAction($request, $key)` on the endpoint only and still sends the action to the renderer. Rust takes `BulkAction::authorize(bool)`, leaves an unauthorized action out of the props and refuses it with `403`. A request for an action key the table does not have gets `404` before any authorization, where PHP authorizes first.
 - **Bulk callbacks always get the choice:** `each` gets the row and an `Option<String>`, `before` and `after` a `BulkSelection`, with or without choices. They are async and return `laravel::Result<()>`.
 - **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
+- **At most 1000 ids:** a request with more ids gets `422`, as a form with more fields would hit PHP's `max_input_vars`. Use `["*"]` with filters for larger selections.
 - **Posted row keys keep their JSON type:** a number binds as a number and text as text. PostgreSQL does not compare an integer column with text, so post integer keys as JSON numbers there, as the Vue renderer does. An id that is a list, an object or a boolean gets `422`, where PHP flattens it into the query.
 - **Signed urls are encoded differently:** PHP sorts `expires` in with the other parameters and encodes a space as `%20`. Laravel Rust appends `expires` and encodes a space as `+`. Both validate on either side with the same `APP_KEY`.
 - **Option lists are ordered pairs** such as `[("office", "Office")]`, not PHP arrays.

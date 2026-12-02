@@ -544,6 +544,26 @@ async fn missing_ids_are_a_validation_error(app: Application) {
 }
 
 #[laravel::test(app = common::app)]
+async fn more_than_1000_ids_are_a_validation_error(app: Application) {
+    let url = bulk_url(&app, "/products", 0).await;
+    let ids: Vec<u64> = (1..=1001).collect();
+
+    app.post(&url)
+        .json(json!({ "ids": ids }))
+        .await
+        .assert_unprocessable()
+        .assert_invalid(&["ids"]);
+
+    assert_eq!(count().await, 16);
+
+    let ids: Vec<u64> = (1..=1000).collect();
+
+    app.post(&url).json(json!({ "ids": ids })).await.assert_ok();
+
+    assert_eq!(count().await, 0);
+}
+
+#[laravel::test(app = common::app)]
 async fn a_choice_moves_the_rows(app: Application) {
     let url = bulk_url(&app, "/products", 1).await;
 

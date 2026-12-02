@@ -34,3 +34,4 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * `BulkAction::authorize` takes the outcome of your policy or permission check. An unauthorized action is left out of the props and refused with `403`. Cross-site posts without a CSRF token get `419` from the `web` group.
 * Text row keys, such as a SKU or UUID, work for bulk actions: the endpoint pages through the rows by the row key in pages of 1000.
 * A query string is read up to its first 1000 variables, as PHP does with `max_input_vars`, so a long query or posted state cannot slow a request down.
+* The bulk action endpoint accepts at most 1000 posted ids and answers more with `422`.
