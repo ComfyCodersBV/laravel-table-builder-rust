@@ -1,14 +1,14 @@
 mod common;
 
 use common::{Product, products_table};
-use laravel::db::{self, Builder, col};
+use laravel::db::{self, Builder, Driver, col};
 use laravel::testing::prelude::*;
 use serde::Serialize;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{Column, Error, Table, TableRequest, Total};
 
 #[derive(db::FromRow, Serialize)]
-struct ProductId {
+struct RowId {
     id: i64,
 }
 
@@ -110,7 +110,7 @@ async fn a_min_or_max_of_an_unreadable_column_names_the_total_on_sqlite(_app: Ap
         .await
         .unwrap();
 
-    let result = Table::<ProductId>::for_query(db::table("products").select(["id"]))
+    let result = Table::<RowId>::for_query(db::table("products").select(["id"]))
         .total(Total::max("highest_sku").column("sku"))
         .render(&request(""))
         .await;
@@ -122,5 +122,52 @@ async fn a_min_or_max_of_an_unreadable_column_names_the_total_on_sqlite(_app: Ap
     assert!(
         problem.starts_with("total `highest_sku` cannot read the max of column `sku`: "),
         "{problem}"
+    );
+}
+
+async fn create_moments_table() {
+    let create = match db::default_connection().unwrap().driver() {
+        Driver::Postgres => db::query!(
+            "CREATE TABLE moments (id INTEGER PRIMARY KEY, opens_at TIME(6), happened_at TIMESTAMPTZ(6))"
+        ),
+        Driver::MySql | Driver::MariaDb => db::query!(
+            "CREATE TABLE moments (id INTEGER PRIMARY KEY, opens_at TIME(6), happened_at TIMESTAMP(6) NULL)"
+        ),
+        _ => db::query!(
+            "CREATE TABLE moments (id INTEGER PRIMARY KEY, opens_at TIME, happened_at DATETIME)"
+        ),
+    };
+
+    create.statement().await.unwrap();
+
+    db::query!(
+        "INSERT INTO moments (id, opens_at, happened_at) VALUES (1, '22:30:00.5', '2026-10-05 22:30:00.5'), (2, '08:15:00', '2026-10-05 08:15:00'), (3, NULL, NULL)"
+    )
+    .statement()
+    .await
+    .unwrap();
+}
+
+#[laravel::test(app = common::app)]
+async fn min_and_max_read_times_and_moments_with_fractions(_app: Application) {
+    create_moments_table().await;
+
+    let props = Table::<RowId>::for_query(db::table("moments").select(["id"]))
+        .total(Total::min("earliest_opening").column("opens_at"))
+        .total(Total::max("latest_opening").column("opens_at"))
+        .total(Total::min("first_moment").column("happened_at"))
+        .total(Total::max("last_moment").column("happened_at"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(
+        props["totals"]["values"],
+        json!({
+            "earliest_opening": "08:15:00",
+            "latest_opening": "22:30:00.5",
+            "first_moment": "2026-10-05 08:15:00",
+            "last_moment": "2026-10-05 22:30:00.5",
+        })
     );
 }
