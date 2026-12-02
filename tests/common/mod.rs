@@ -7,6 +7,7 @@ use tranquil_tools_table_builder::{TableBuilderServiceProvider, TableDefinition}
 
 #[path = "../../demo/src/products.rs"]
 mod products;
+pub mod tables;
 
 #[allow(unused_imports)]
 pub use products::{Product, ProductsTable, products_table};
@@ -37,12 +38,23 @@ pub fn app() -> Application {
         .refresh_database()
         .seed(seed)
         .with_providers(|providers| {
-            providers.add(TableBuilderServiceProvider::new().table::<ProductsTable>());
+            providers.add(
+                TableBuilderServiceProvider::new()
+                    .table::<ProductsTable>()
+                    .table::<tables::CategoryProductsTable>()
+                    .table::<tables::GuardedProductsTable>()
+                    .table::<tables::SkuProductsTable>(),
+            );
         })
         .with_routing(|routing, _| {
             routing.routes(|route| {
                 route.get("/products", products);
                 route.get("/table/bulk-action", signature);
+                route.get("/category-products/{category}", tables::category_products);
+                route.get("/guarded-products", tables::guarded_products);
+                route.get("/sku-products", tables::sku_products);
+                route.get("/unregistered-products", tables::unregistered_products);
+                route.post("/unguarded/bulk-action", tables::unguarded_bulk_action);
             });
         })
         .create()
