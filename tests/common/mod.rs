@@ -45,7 +45,9 @@ pub fn app() -> Application {
                     .table::<tables::GuardedProductsTable>()
                     .table::<tables::SkuProductsTable>()
                     .table::<tables::ExportProductsTable>()
-                    .table::<tables::SelectedColumnsExportTable>(),
+                    .table::<tables::SelectedColumnsExportTable>()
+                    .table::<tables::OfficeReorderTable>()
+                    .table::<tables::GuardedReorderTable>(),
             );
         })
         .with_routing(|routing, _| {
@@ -59,6 +61,9 @@ pub fn app() -> Application {
                 route.get("/sku-products", tables::sku_products);
                 route.get("/unregistered-products", tables::unregistered_products);
                 route.post("/unguarded/bulk-action", tables::unguarded_bulk_action);
+                route.get("/office-reorder", tables::office_reorder);
+                route.get("/guarded-reorder", tables::guarded_reorder);
+                route.post("/unguarded/reorder", tables::unguarded_reorder);
             });
         })
         .create()
