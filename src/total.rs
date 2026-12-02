@@ -146,14 +146,17 @@ impl<T> Total<T> {
         self.column.as_deref().unwrap_or(&self.key)
     }
 
-    async fn compute(&self, query: &Builder, rows: &[T]) -> Result<Value>
-    where
-        T: Serialize,
-    {
+    fn reads_serialized_rows(&self) -> bool {
+        self.page_only && matches!(self.using, Using::Aggregate(_))
+    }
+
+    async fn compute(&self, query: &Builder, rows: &[T], serialized: &[Value]) -> Result<Value> {
         match &self.using {
             Using::Rows(callback) => Ok(callback(rows)),
             Using::Query(callback) => Ok(callback(query.clone()).await?),
-            Using::Aggregate(aggregate) if self.page_only => self.compute_on_rows(*aggregate, rows),
+            Using::Aggregate(aggregate) if self.page_only => {
+                self.compute_on_rows(*aggregate, serialized)
+            }
             Using::Aggregate(aggregate) => self.compute_on_query(*aggregate, query).await,
         }
     }
@@ -191,19 +194,12 @@ impl<T> Total<T> {
         })
     }
 
-    fn compute_on_rows(&self, aggregate: Aggregate, rows: &[T]) -> Result<Value>
-    where
-        T: Serialize,
-    {
-        let mut values = Vec::with_capacity(rows.len());
-
-        for row in rows {
-            let value = data_get(serde_json::to_value(row)?, self.column_name());
-
-            if !value.is_null() {
-                values.push(value);
-            }
-        }
+    fn compute_on_rows(&self, aggregate: Aggregate, rows: &[Value]) -> Result<Value> {
+        let values: Vec<Value> = rows
+            .iter()
+            .map(|row| data_get(row, self.column_name()))
+            .filter(|value| !value.is_null())
+            .collect();
 
         match aggregate {
             Aggregate::Count => Ok(Value::from(rows.len())),
@@ -250,10 +246,19 @@ pub(crate) async fn resolve<T: Serialize>(
     }
 
     let query = query.clone().unordered();
+
+    let serialized = if totals.iter().any(Total::reads_serialized_rows) {
+        rows.iter()
+            .map(serde_json::to_value)
+            .collect::<serde_json::Result<Vec<_>>>()?
+    } else {
+        Vec::new()
+    };
+
     let mut values = Map::new();
 
     for total in totals {
-        let value = total.compute(&query, rows).await?;
+        let value = total.compute(&query, rows, &serialized).await?;
 
         values.insert(total.key.clone(), total.present(value));
     }
@@ -396,19 +401,18 @@ impl Number {
     }
 }
 
-fn data_get(mut value: Value, path: &str) -> Value {
-    for segment in path.split('.') {
-        value = match value {
-            Value::Object(mut object) => object.remove(segment).unwrap_or(Value::Null),
-            Value::Array(mut items) => match segment.parse::<usize>() {
-                Ok(index) if index < items.len() => items.swap_remove(index),
-                _ => Value::Null,
-            },
-            _ => Value::Null,
-        };
-    }
-
-    value
+fn data_get(value: &Value, path: &str) -> Value {
+    path.split('.')
+        .try_fold(value, |current, segment| match current {
+            Value::Object(object) => object.get(segment),
+            Value::Array(items) => segment
+                .parse::<usize>()
+                .ok()
+                .and_then(|index| items.get(index)),
+            _ => None,
+        })
+        .cloned()
+        .unwrap_or(Value::Null)
 }
 
 fn extreme(values: Vec<Value>, wanted: Ordering) -> Value {
@@ -494,8 +498,8 @@ mod tests {
     fn it_reads_nested_values_like_data_get() {
         let row = json!({ "supplier": { "name": "Acme" }, "tags": ["a", "b"] });
 
-        assert_eq!(data_get(row.clone(), "supplier.name"), json!("Acme"));
-        assert_eq!(data_get(row.clone(), "tags.1"), json!("b"));
-        assert_eq!(data_get(row, "missing.name"), Value::Null);
+        assert_eq!(data_get(&row, "supplier.name"), json!("Acme"));
+        assert_eq!(data_get(&row, "tags.1"), json!("b"));
+        assert_eq!(data_get(&row, "missing.name"), Value::Null);
     }
 }
