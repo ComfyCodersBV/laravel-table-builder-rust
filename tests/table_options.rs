@@ -5,7 +5,7 @@ use laravel::db;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{
-    Breakpoint, Column, Density, Layout, SearchPlacement, Table, TableRequest,
+    Breakpoint, Column, Density, Error, Layout, SearchPlacement, Table, TableRequest,
 };
 
 fn request(query: &str) -> TableRequest {
@@ -176,4 +176,27 @@ async fn the_provider_places_the_search_of_every_table_unless_a_table_places_its
         .unwrap();
 
     assert_eq!(props["searchPlacement"], "inline");
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_sends_its_poll_interval_only_when_it_polls(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert!(props.get("poll").is_none());
+
+    let props = products().poll(30).render(&request("")).await.unwrap();
+    let keys: Vec<&String> = props.as_object().unwrap().keys().collect();
+
+    assert_eq!(props["poll"], 30);
+    assert_eq!(keys.last().unwrap().as_str(), "poll");
+}
+
+#[laravel::test(app = common::app)]
+async fn a_poll_interval_below_one_second_is_a_definition_error(_app: Application) {
+    let error = products().poll(0).render(&request("")).await.unwrap_err();
+
+    assert!(
+        matches!(&error, Error::Definition(message) if message == "the poll interval must be at least one second"),
+        "{error:?}"
+    );
 }

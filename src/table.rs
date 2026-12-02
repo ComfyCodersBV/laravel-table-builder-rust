@@ -77,6 +77,7 @@ pub struct Table<T> {
     grid_below: Option<Breakpoint>,
     density: Option<Density>,
     search_placement: Option<SearchPlacement>,
+    poll_interval: Option<u64>,
 }
 
 struct SignedTable {
@@ -157,6 +158,7 @@ where
             grid_below: None,
             density: None,
             search_placement: None,
+            poll_interval: None,
         }
     }
 
@@ -300,6 +302,11 @@ where
         self
     }
 
+    pub fn poll(mut self, seconds: u64) -> Self {
+        self.poll_interval = Some(seconds);
+        self
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -369,6 +376,7 @@ where
         self.totals.iter().try_for_each(Total::validate)?;
         self.row_actions.iter().try_for_each(RowAction::validate)?;
         self.validate_relations()?;
+        self.validate_poll_interval()?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
@@ -426,7 +434,7 @@ where
 
         let visible_columns = request.texts(&self.query_key("columns"));
 
-        Ok(json!({
+        let mut props = json!({
             "schemaVersion": SCHEMA_VERSION,
             "name": self.name,
             "data": data,
@@ -487,7 +495,23 @@ where
             "defaultLayout": self.layout,
             "layoutToggle": self.layout_toggle,
             "gridBelow": self.grid_below,
-        }))
+        });
+
+        if let (Some(seconds), Value::Object(object)) = (self.poll_interval, &mut props) {
+            object.insert("poll".to_owned(), Value::from(seconds));
+        }
+
+        Ok(props)
+    }
+
+    fn validate_poll_interval(&self) -> Result<()> {
+        if self.poll_interval == Some(0) {
+            return Err(Error::Definition(
+                "the poll interval must be at least one second".to_owned(),
+            ));
+        }
+
+        Ok(())
     }
 
     fn current_layout(&self, request: &TableRequest) -> Layout {
