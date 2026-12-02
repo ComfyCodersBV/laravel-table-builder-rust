@@ -123,7 +123,14 @@ use serde_json::Value;
 use tranquil_tools_table_builder::Total;
 
 let table = table
-    .total(Total::sum("price").format(|price| Value::from(format!("€ {:.2}", price.as_f64().unwrap_or_default()))))
+    .total(Total::sum("price").format(|price| {
+        let amount = price
+            .as_f64()
+            .or_else(|| price.as_str().and_then(|text| text.parse().ok()))
+            .unwrap_or_default();
+
+        Value::from(format!("€ {amount:.2}"))
+    }))
     .total(Total::count("name").format_html(|count| format!("<em>{count} products</em>")))
     .total(Total::average("stock"))
     .total(Total::max("released_on"))
@@ -143,8 +150,10 @@ let table = table
 - `page_only` totals the rows of the current page instead.
 - `Total::using` gets the filtered query without its order and returns a future. `Total::using_rows` gets the rows of the current page.
 - A total with the key of an earlier one replaces it in its place.
-- `format` changes the value and escapes text. `format_html` returns HTML that is sent as is. Text totals without a format are escaped too.
-- `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number.
+- `format` gets the value as JSON: a number, text, or `null` for an average, min or max of no rows. A decimal column can give text, see below. `format` changes the value and escapes text. `format_html` returns HTML that is sent as is. Text totals without a format are escaped too.
+- Min and max work on number, text, date and date-time columns.
+- An average runs a sum and a count of the non-null values as two queries.
+- `render` returns `Error::Definition` for `Total::using(...).page_only()`, and for a page-only sum or average over a value that is not a number. Text that only starts with a number, such as `12abc`, is not a number.
 
 ### Behaviour matching `laravel-table-builder` 1.11.2
 
@@ -179,8 +188,8 @@ let table = table
 - **Date and time fields serialize with a `T`:** a `civil::DateTime` field sends `2026-10-10T22:30:00`, where PHP sends `2026-10-10 22:30:00`. Format the column to match, as `demo/src/products.rs` does.
 - **Aggregates are constructors:** `Total::sum("price")`, `Total::average("stock")` and `Total::min("price")` instead of `total('price', 'avg')`. An unknown aggregate cannot be written.
 - **Callbacks are split:** `Total::using` gets the query and is async. `Total::using_rows` gets `&[T]` and always totals the page. PHP passes either one to the same closure, depending on `pageOnly`.
-- **Totals have the same JSON types on every database:** a sum, min or max of integers is an integer, of floats a float, and an average is a float. That is what PHP sends on SQLite. PHP on MySQL and MariaDB sends a sum of integers as a string such as `"204"`, and PHP on MySQL, MariaDB and PostgreSQL sends an average as a decimal string such as `"2.3333"`. This crate computes an average as the sum divided by the count of non-null values, so it gives the SQLite result on every database instead of MySQL's four decimals.
-- **Decimal columns:** a sum, min or max with a fraction is sent as a decimal string such as `"3.75"`, as PHP does on MySQL, MariaDB and PostgreSQL. A whole result, such as `100.00`, is sent as the integer `100`. On SQLite a decimal column holds floats, so both send a float there.
+- **Totals have the same JSON types on every database:** a sum, min or max of integers is an integer, of floats a float, and an average is a float. That is what PHP sends on SQLite. PHP on MySQL and MariaDB sends a sum of integers as a string such as `"204"`, and PHP on MySQL, MariaDB and PostgreSQL sends an average of an integer or decimal column as a decimal string such as `"2.3333"`. This crate computes an average as the sum divided by the count of non-null values, so it gives the SQLite result on every database instead of MySQL's four decimals.
+- **Decimal columns:** a sum, min or max with a fraction is sent as a decimal string such as `"3.75"`, as PHP does on MySQL, MariaDB and PostgreSQL. A whole result, such as `100.00`, is sent as the integer `100`. On SQLite a decimal column holds floats, so this crate and PHP both send a float there.
 - **Min and max of dates** send `2026-10-05` and `2026-10-05 22:30:00` on every database, as PHP on SQLite and MySQL. Page-only totals read the serialized row, so a `civil::DateTime` field there gives `2026-10-05T22:30:00`.
 - **Float sums differ per database:** SQLite adds floats with error compensation, MySQL, MariaDB and PostgreSQL do not, so a sum of a `double` column can differ in the last digit. PHP has the same difference. Format money totals to two decimals, or use a decimal column.
 - **`LIKE` escaping uses `\`:** PHP escapes wildcards with `ESCAPE '!'`. This crate uses the `contains` condition of `laravel::db`, which escapes with `\`. Both match the same rows.
