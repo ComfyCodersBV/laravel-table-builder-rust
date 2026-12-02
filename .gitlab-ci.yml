@@ -26,7 +26,7 @@ php-fixture:
   script:
     - mkdir -p /tmp/php-fixture
     - cd /tmp/php-fixture
-    - composer require --no-interaction --no-progress orchestra/testbench "tranquil-tools/laravel-table-builder:$PHP_TABLE_BUILDER_VERSION" kirschbaum-development/eloquent-power-joins
+    - composer require --no-interaction --no-progress orchestra/testbench "tranquil-tools/laravel-table-builder:$PHP_TABLE_BUILDER_VERSION" kirschbaum-development/eloquent-power-joins:4.3.6
     - php "$CI_PROJECT_DIR/tests/fixtures/dump-php-props.php" "$CI_PROJECT_DIR/php-props.json"
   cache:
     key: php-fixture
