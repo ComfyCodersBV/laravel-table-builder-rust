@@ -29,11 +29,14 @@ use crate::layout::Layout;
 use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
+use crate::row_class::RowClass;
 use crate::scope::ColumnScope;
 use crate::search::{SearchInput, SearchPlacement};
 use crate::total::{self, Total};
 use crate::translations::translations;
 use crate::{Error, Result, TableRequest};
+
+type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 
 pub const SCHEMA_VERSION: &str = "1.10";
 
@@ -80,6 +83,7 @@ pub struct Table<T> {
     search_placement: Option<SearchPlacement>,
     poll_interval: Option<u64>,
     empty_state: EmptyState,
+    row_class: Option<RowClassCallback<T>>,
 }
 
 struct SignedTable {
@@ -162,6 +166,7 @@ where
             search_placement: None,
             poll_interval: None,
             empty_state: EmptyState::new(),
+            row_class: None,
         }
     }
 
@@ -312,6 +317,14 @@ where
 
     pub fn empty_state(mut self, empty_state: EmptyState) -> Self {
         self.empty_state = empty_state;
+        self
+    }
+
+    pub fn row_class<R: Into<RowClass>>(
+        mut self,
+        row_class: impl Fn(&T) -> R + Send + Sync + 'static,
+    ) -> Self {
+        self.row_class = Some(Arc::new(move |row| row_class(row).into()));
         self
     }
 
@@ -1246,7 +1259,27 @@ where
             object.insert("__key".to_owned(), key);
         }
 
+        self.apply_row_class(&mut item, row)?;
+
         Ok(item)
+    }
+
+    fn apply_row_class(&self, item: &mut Value, row: &T) -> Result<()> {
+        let (Some(row_class), Value::Object(object)) = (&self.row_class, item) else {
+            return Ok(());
+        };
+
+        if object.contains_key("__class") {
+            return Err(Error::Definition(
+                "a row already has a [__class] value, which row_class would overwrite: rename that column or alias it in the query".to_owned(),
+            ));
+        }
+
+        if let Some(classes) = row_class(row).into_value() {
+            object.insert("__class".to_owned(), classes);
+        }
+
+        Ok(())
     }
 }
 

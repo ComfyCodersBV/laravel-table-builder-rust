@@ -3,9 +3,11 @@ mod common;
 use common::Product;
 use laravel::db;
 use laravel::testing::prelude::*;
+use serde::Serialize;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{
-    Breakpoint, Column, Density, EmptyState, Error, Layout, SearchPlacement, Table, TableRequest,
+    Breakpoint, Column, Density, EmptyState, Error, Layout, RowClass, SearchPlacement, Table,
+    TableRequest,
 };
 
 fn request(query: &str) -> TableRequest {
@@ -224,5 +226,71 @@ async fn the_empty_state_sends_every_text_and_null_for_the_ones_not_set(_app: Ap
     assert_eq!(
         props["emptyState"],
         json!({"title": null, "description": null, "filteredTitle": "Nothing matches", "filteredDescription": null})
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn row_classes_are_sent_only_for_rows_that_get_one(_app: Application) {
+    let props = products()
+        .row_class(|product: &Product| {
+            RowClass::list(["", "row"])
+                .when("muted", product.active == 0)
+                .when("sold-out", product.stock == 0)
+        })
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    for (row, item) in props["data"].as_array().unwrap().iter().enumerate() {
+        let mut expected = vec!["row"];
+
+        if item["active"] == 0 {
+            expected.push("muted");
+        }
+
+        if item["stock"] == 0 {
+            expected.push("sold-out");
+        }
+
+        assert_eq!(item["__class"], json!(expected), "row {row}");
+    }
+
+    let props = products()
+        .row_class(|product: &Product| (product.stock == 0).then_some("sold-out"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    for item in props["data"].as_array().unwrap() {
+        let keys: Vec<&String> = item.as_object().unwrap().keys().collect();
+
+        match item["stock"].as_i64() {
+            Some(0) => {
+                assert_eq!(item["__class"], "sold-out");
+                assert_eq!(keys.last().unwrap().as_str(), "__class");
+            }
+            _ => assert!(item.get("__class").is_none()),
+        }
+    }
+}
+
+#[derive(db::FromRow, Serialize)]
+struct RowWithClass {
+    id: i64,
+    __class: String,
+}
+
+#[laravel::test(app = common::app)]
+async fn a_row_class_cannot_overwrite_a_class_column_of_the_row(_app: Application) {
+    let error =
+        Table::<RowWithClass>::for_query(db::table("products").select(["id", "name as __class"]))
+            .row_class(|_: &RowWithClass| "row")
+            .render(&request(""))
+            .await
+            .unwrap_err();
+
+    assert!(
+        matches!(&error, Error::Definition(message) if message.starts_with("a row already has a [__class] value")),
+        "{error:?}"
     );
 }
