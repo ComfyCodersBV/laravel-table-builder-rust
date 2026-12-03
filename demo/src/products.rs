@@ -5,8 +5,8 @@ use laravel::time::civil::{Date, DateTime};
 use laravel::time::{ToSpan, Weekday};
 use serde_json::{Map, Value};
 use tranquil_tools_table_builder::{
-    Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Export, Filter,
-    Method, Reorder, RowAction, Table, TableDefinition, Total, Variant,
+    Alignment, BulkAction, Column, DEFAULT_ROW_ACTION_ICONS, DateRangePreset, Density, Export,
+    Filter, Method, Reorder, RowAction, RowClass, Table, TableDefinition, Total, Variant,
 };
 
 #[model]
@@ -251,6 +251,13 @@ pub fn products_table() -> Table<Product> {
                 .date_only(true)
                 .presets([DateRangePreset::upcoming(), DateRangePreset::past()]),
         )
+        .layout_toggle(true)
+        .density(Density::Compact)
+        .row_class(|product: &Product| {
+            RowClass::none()
+                .when("opacity-60", product.active == 0)
+                .when("text-red-600", product.stock == 0)
+        })
         .default_row_action_icons(DEFAULT_ROW_ACTION_ICONS)
         .row_actions_icon_only(true)
         .row_action(
@@ -322,7 +329,13 @@ pub fn products_table() -> Table<Product> {
         )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
-        .column(Column::new("category").label("Category"))
+        .column(
+            Column::new("category")
+                .label("Category")
+                .url(|product: &Product| {
+                    format!("/products?products_filter[category]={}", product.category)
+                }),
+        )
         .column(
             Column::new("supplier.name")
                 .label("Supplier")

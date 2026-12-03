@@ -6,11 +6,12 @@ use laravel::db::{self, col};
 use laravel::http::{Json, Request, Response};
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
-    BulkAction, BulkSelection, Column, Export, Filter, Reorder, Table, TableDefinition,
-    TableRequest, bulk_action, reorder,
+    Breakpoint, BulkAction, BulkSelection, Column, Density, EmptyState, Export, Filter, Method,
+    Reorder, RowClass, RowLink, SearchPlacement, Table, TableDefinition, TableRequest, bulk_action,
+    reorder,
 };
 
-use super::Product;
+use super::{Product, ProductsTable};
 
 pub static RECORDED_CALLS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
@@ -317,6 +318,74 @@ impl TableDefinition for SupplierProductsTable {
     ) -> laravel::Result<Self> {
         Ok(Self)
     }
+}
+
+pub struct OptionsProductsTable;
+
+impl TableDefinition for OptionsProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "OptionsProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(ProductsTable
+            .table(request)
+            .await?
+            .grid()
+            .layout_toggle(true)
+            .grid_below(Breakpoint::Md)
+            .density(Density::Compact)
+            .search_placement(SearchPlacement::Above)
+            .poll(30)
+            .empty_state(
+                EmptyState::new()
+                    .title("No products")
+                    .description("Add a product to get started.")
+                    .filtered_title("No matching products")
+                    .filtered_description("Try other filters."),
+            )
+            .row_class(|product: &Product| {
+                if product.category == "kitchen" {
+                    return RowClass::from(if product.active == 1 { "" } else { "muted" });
+                }
+
+                RowClass::list(["", "row", "0"])
+                    .when("opacity-60", product.active == 0)
+                    .when("font-semibold", product.stock < 3)
+            })
+            .column(
+                Column::new("name")
+                    .label("Name")
+                    .sortable()
+                    .url(|product: &Product| {
+                        if product.stock > 0 {
+                            format!("/products/{}", product.id)
+                        } else {
+                            String::new()
+                        }
+                    }),
+            )
+            .row_link(
+                RowLink::new(|product: &Product| {
+                    (product.active == 1).then(|| format!("/products/{}/switch", product.id))
+                })
+                .method(Method::Post),
+            )
+            .cell_class("py-1")
+            .head_class("uppercase")
+            .without_column_toggle())
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn options_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(OptionsProductsTable.render(&request).await?))
 }
 
 pub async fn supplier_products(request: Request) -> laravel::Result<Json<Value>> {

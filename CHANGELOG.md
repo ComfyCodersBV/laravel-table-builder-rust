@@ -51,3 +51,11 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
   Sorting on a relation column uses a subquery instead of a join, so the PHP package's `eloquent-power-joins` is not needed and a row is never repeated. Rows of one related model are sorted on the model's key.
 * A model table with a dotted key whose relation is not named returns `Error::Definition`, where PHP throws a `RelationNotFoundException`.
 * Dotted keys read and write nested values like `data_get` and `data_set`, for columns, the row key and page-only totals. The export of a many relation writes one value per line, as PHP does.
+* Layout: `layout(Layout::Grid)` or `grid()`, `layout_toggle` with the `layout` query key and its fallback to the configured layout, and `grid_below`. The props send `layout`, `defaultLayout`, `layoutToggle` and `gridBelow` as the PHP package 1.13.0.
+* `density` and `search_placement` on a table, with `default_density` and `default_search_placement` on the `TableBuilderServiceProvider` for every table. A table's own setting wins.
+* `poll` sends the poll interval in seconds as `poll`. An interval of `0` returns `Error::Definition`.
+* `empty_state` with `EmptyState` sends the titles and descriptions for a table without rows and for filters that find nothing.
+* `row_class` gives a row a text or a list of classes as `__class`. Empty names and false conditions are dropped, and a row without classes gets no `__class`.
+* `Column::url` links a cell per row. The props send `columnLinks` with only the columns that link on each row.
+* `row_link` with `RowLink` sends a url per row as `rowLinks`, with `modal`, `href`, `new_tab` and a `method`. Only a `Method::Get` row link can be a modal, an href or open in a new tab: `render` returns `Error::Definition` for any other combination.
+* `cell_class` and `head_class` send `cellClass` and `headClass`, and `without_column_toggle` turns the column toggle off.

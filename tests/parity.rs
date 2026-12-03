@@ -10,6 +10,7 @@ const PHP_EXPORT: &str = include_str!("fixtures/php-export.csv");
 const PHP_EXPORT_FILE_VARIABLE: &str = "PHP_EXPORT_FILE";
 const EXPORT_QUERY: &str = "products_filter[active]=1&products_sort=-price";
 const FROZEN_NOW: &str = "2026-10-18T23:30:00Z";
+const OPTIONS_SCENARIO_PREFIX: &str = "options_";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -51,11 +52,20 @@ fn freeze_the_clock_like_the_php_fixture(app: &Application) {
     app.travel_to(FROZEN_NOW.parse::<laravel::time::Timestamp>().unwrap());
 }
 
-async fn rust_props(app: &Application, query: &str) -> Value {
-    let uri = if query.is_empty() {
-        "/products".to_owned()
+fn scenario_path(scenario: &str) -> &'static str {
+    if scenario.starts_with(OPTIONS_SCENARIO_PREFIX) {
+        "/products-with-options"
     } else {
-        format!("/products?{query}")
+        "/products"
+    }
+}
+
+async fn rust_props(app: &Application, scenario: &str, query: &str) -> Value {
+    let path = scenario_path(scenario);
+    let uri = if query.is_empty() {
+        path.to_owned()
+    } else {
+        format!("{path}?{query}")
     };
 
     let response = app.get(&uri).await;
@@ -246,7 +256,7 @@ async fn every_scenario_matches_the_php_props_once_urls_are_decoded(app: Applica
             let location = format!("{fixture}: {scenario}");
 
             let mut expected = props[&scenario].clone();
-            let mut actual = rust_props(&app, query.as_str().unwrap()).await;
+            let mut actual = rust_props(&app, &scenario, query.as_str().unwrap()).await;
 
             normalize_signed_urls(&app, "php", &location, &mut expected, &mut report).await;
             normalize_signed_urls(&app, "rust", &location, &mut actual, &mut report).await;
@@ -279,7 +289,7 @@ async fn raw_props_match_php_including_urls(app: Application) {
             let location = format!("{fixture}: {scenario}");
 
             let mut expected = props[&scenario].clone();
-            let mut actual = rust_props(&app, query.as_str().unwrap()).await;
+            let mut actual = rust_props(&app, &scenario, query.as_str().unwrap()).await;
 
             normalize_signed_urls(&app, "php", &location, &mut expected, &mut report).await;
             normalize_signed_urls(&app, "rust", &location, &mut actual, &mut report).await;
@@ -301,7 +311,7 @@ async fn raw_props_match_php_including_urls(app: Application) {
 async fn the_exported_csv_matches_the_php_export(app: Application) {
     freeze_the_clock_like_the_php_fixture(&app);
 
-    let props = rust_props(&app, "").await;
+    let props = rust_props(&app, "default", "").await;
     let url = props["export"]["url"].as_str().unwrap();
     let path = url.strip_prefix("http://localhost").unwrap();
 

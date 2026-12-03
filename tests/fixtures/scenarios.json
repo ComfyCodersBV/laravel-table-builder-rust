@@ -73,5 +73,13 @@
   "relation_column_sorted_descending": "products_sort=-supplier.name&products_filter[category]=kitchen",
   "global_search_on_a_relation_column": "products_filter[global]=globex",
   "select_filter_on_a_relation_column": "products_filter[supplier.name]=Contoso",
-  "select_filter_on_a_relation_column_with_a_search": "products_filter[supplier.name]=Contoso&products_filter[global]=desk"
+  "select_filter_on_a_relation_column_with_a_search": "products_filter[supplier.name]=Contoso&products_filter[global]=desk",
+  "layout_grid": "products_layout=grid",
+  "layout_unknown": "products_layout=tiles",
+  "options_default": "",
+  "options_layout_table": "products_layout=table",
+  "options_layout_unknown": "products_layout=cards",
+  "options_page_two": "products_page=2&products_sort=-stock",
+  "options_sorted_by_stock": "products_sort=stock",
+  "options_no_results": "products_filter[global]=no-such-product"
 }

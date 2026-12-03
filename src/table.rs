@@ -13,24 +13,31 @@ use serde::Serialize;
 use serde_json::{Map, Value, json};
 
 use crate::bulk_action::{BulkAction, BulkSelection};
-use crate::column::{Column, Format};
+use crate::column::{Breakpoint, Column, Format};
 use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
+use crate::density::Density;
 use crate::dotted;
+use crate::empty_state::EmptyState;
 use crate::endpoint::{
     self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
 };
 use crate::export::Export;
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
+use crate::layout::Layout;
 use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
+use crate::row_class::RowClass;
+use crate::row_link::RowLink;
 use crate::scope::ColumnScope;
-use crate::search::SearchInput;
+use crate::search::{SearchInput, SearchPlacement};
 use crate::total::{self, Total};
 use crate::translations::translations;
 use crate::{Error, Result, TableRequest};
+
+type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 
 pub const SCHEMA_VERSION: &str = "1.10";
 
@@ -70,6 +77,18 @@ pub struct Table<T> {
     signed: Option<SignedTable>,
     scope: ColumnScope,
     relations: Vec<Arc<dyn TableRelation<T>>>,
+    layout: Layout,
+    layout_toggle: bool,
+    grid_below: Option<Breakpoint>,
+    density: Option<Density>,
+    search_placement: Option<SearchPlacement>,
+    poll_interval: Option<u64>,
+    empty_state: EmptyState,
+    row_class: Option<RowClassCallback<T>>,
+    row_link: Option<RowLink<T>>,
+    cell_class: String,
+    head_class: String,
+    column_toggle: bool,
 }
 
 struct SignedTable {
@@ -145,6 +164,18 @@ where
             signed: None,
             scope: ColumnScope::default(),
             relations: Vec::new(),
+            layout: Layout::Table,
+            layout_toggle: false,
+            grid_below: None,
+            density: None,
+            search_placement: None,
+            poll_interval: None,
+            empty_state: EmptyState::new(),
+            row_class: None,
+            row_link: None,
+            cell_class: String::new(),
+            head_class: String::new(),
+            column_toggle: true,
         }
     }
 
@@ -259,6 +290,77 @@ where
         self
     }
 
+    pub fn layout(mut self, layout: Layout) -> Self {
+        self.layout = layout;
+        self
+    }
+
+    pub fn grid(self) -> Self {
+        self.layout(Layout::Grid)
+    }
+
+    pub fn layout_toggle(mut self, enabled: bool) -> Self {
+        self.layout_toggle = enabled;
+        self
+    }
+
+    pub fn grid_below(mut self, breakpoint: impl Into<Option<Breakpoint>>) -> Self {
+        self.grid_below = breakpoint.into();
+        self
+    }
+
+    pub fn density(mut self, density: Density) -> Self {
+        self.density = Some(density);
+        self
+    }
+
+    pub fn search_placement(mut self, placement: SearchPlacement) -> Self {
+        self.search_placement = Some(placement);
+        self
+    }
+
+    pub fn poll(mut self, seconds: u64) -> Self {
+        self.poll_interval = Some(seconds);
+        self
+    }
+
+    pub fn empty_state(mut self, empty_state: EmptyState) -> Self {
+        self.empty_state = empty_state;
+        self
+    }
+
+    pub fn row_class<R: Into<RowClass>>(
+        mut self,
+        row_class: impl Fn(&T) -> R + Send + Sync + 'static,
+    ) -> Self {
+        self.row_class = Some(Arc::new(move |row| row_class(row).into()));
+        self
+    }
+
+    pub fn row_link(mut self, row_link: RowLink<T>) -> Self {
+        self.row_link = Some(row_link);
+        self
+    }
+
+    pub fn cell_class(mut self, class: impl Into<String>) -> Self {
+        self.cell_class = class.into();
+        self
+    }
+
+    pub fn head_class(mut self, class: impl Into<String>) -> Self {
+        self.head_class = class.into();
+        self
+    }
+
+    pub fn column_toggle(mut self, enabled: bool) -> Self {
+        self.column_toggle = enabled;
+        self
+    }
+
+    pub fn without_column_toggle(self) -> Self {
+        self.column_toggle(false)
+    }
+
     pub(crate) fn signed_as(mut self, name: &str, parameters: Map<String, Value>) -> Self {
         self.signed = Some(SignedTable {
             name: name.to_owned(),
@@ -328,10 +430,25 @@ where
         self.totals.iter().try_for_each(Total::validate)?;
         self.row_actions.iter().try_for_each(RowAction::validate)?;
         self.validate_relations()?;
+        self.validate_poll_interval()?;
+        self.row_link.as_ref().map_or(Ok(()), RowLink::validate)?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
         let reorder = self.reorder_props().await?;
+        let registry = laravel::resolve::<TableRegistry>().await.ok();
+        let density = self
+            .density
+            .or_else(|| registry.as_ref().map(|registry| registry.default_density()))
+            .unwrap_or_default();
+        let search_placement = self
+            .search_placement
+            .or_else(|| {
+                registry
+                    .as_ref()
+                    .map(|registry| registry.default_search_placement())
+            })
+            .unwrap_or_default();
 
         let (filter_values, search_values) = self.requested_values(request);
 
@@ -369,10 +486,20 @@ where
             .collect::<Result<Vec<Value>>>()?;
 
         let row_actions = self.resolve_row_actions(&rows, &data);
+        let column_links = self.resolve_column_links(&rows);
+        let row_links: Vec<Value> = self
+            .row_link
+            .as_ref()
+            .map(|row_link| rows.iter().map(|row| row_link.url_for(row)).collect())
+            .unwrap_or_default();
+        let row_link = self.row_link.as_ref().map_or_else(
+            || json!({"rowLinkType": "", "rowLinkTarget": "_self", "rowLinkMethod": "get"}),
+            RowLink::props,
+        );
 
         let visible_columns = request.texts(&self.query_key("columns"));
 
-        Ok(json!({
+        let mut props = json!({
             "schemaVersion": SCHEMA_VERSION,
             "name": self.name,
             "data": data,
@@ -396,26 +523,21 @@ where
             "pagination": pagination,
             "filters": self.filters.iter().zip(&filter_values).map(|(filter, value)| filter.props(value.as_deref())).collect::<Vec<_>>(),
             "searchInputs": php_object(self.search_inputs.iter().zip(&search_values).map(|(search, value)| (search.key.clone(), search.props(value.as_deref()))).collect::<Map<_, _>>()),
-            "searchPlacement": "inline",
+            "searchPlacement": search_placement,
             "perPageOptions": per_page_options,
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
             "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
-            "rowLinks": [],
-            "rowLinkType": "",
-            "rowLinkTarget": "_self",
-            "rowLinkMethod": "get",
-            "columnLinks": [],
-            "cellClass": "",
-            "headClass": "",
-            "density": "normal",
+            "rowLinks": row_links,
+            "rowLinkType": row_link["rowLinkType"],
+            "rowLinkTarget": row_link["rowLinkTarget"],
+            "rowLinkMethod": row_link["rowLinkMethod"],
+            "columnLinks": column_links,
+            "cellClass": self.cell_class,
+            "headClass": self.head_class,
+            "density": density,
             "rowActions": row_actions,
-            "emptyState": {
-                "title": null,
-                "description": null,
-                "filteredTitle": null,
-                "filteredDescription": null,
-            },
+            "emptyState": self.empty_state,
             "rowKey": self.row_key,
             "reorder": reorder,
             "queryKeys": {
@@ -428,12 +550,39 @@ where
             },
             "totals": totals,
             "export": export,
-            "columnToggle": self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
-            "layout": "table",
-            "defaultLayout": "table",
-            "layoutToggle": false,
-            "gridBelow": null,
-        }))
+            "columnToggle": self.column_toggle && self.columns.iter().any(|column| column.can_be_hidden.unwrap_or(true)),
+            "layout": self.current_layout(request),
+            "defaultLayout": self.layout,
+            "layoutToggle": self.layout_toggle,
+            "gridBelow": self.grid_below,
+        });
+
+        if let (Some(seconds), Value::Object(object)) = (self.poll_interval, &mut props) {
+            object.insert("poll".to_owned(), Value::from(seconds));
+        }
+
+        Ok(props)
+    }
+
+    fn validate_poll_interval(&self) -> Result<()> {
+        if self.poll_interval == Some(0) {
+            return Err(Error::Definition(
+                "the poll interval must be at least one second".to_owned(),
+            ));
+        }
+
+        Ok(())
+    }
+
+    fn current_layout(&self, request: &TableRequest) -> Layout {
+        if !self.layout_toggle {
+            return self.layout;
+        }
+
+        request
+            .text(&self.query_key("layout"))
+            .and_then(Layout::from_query)
+            .unwrap_or(self.layout)
     }
 
     fn validate_relations(&self) -> Result<()> {
@@ -1099,6 +1248,33 @@ where
             .collect()
     }
 
+    fn resolve_column_links(&self, rows: &[T]) -> Vec<Value> {
+        let linked: Vec<&Column<T>> = self
+            .columns
+            .iter()
+            .filter(|column| column.has_url())
+            .collect();
+
+        if linked.is_empty() {
+            return Vec::new();
+        }
+
+        rows.iter()
+            .map(|row| {
+                php_object(
+                    linked
+                        .iter()
+                        .filter_map(|column| {
+                            column
+                                .url_for(row)
+                                .map(|url| (column.key.clone(), Value::String(url)))
+                        })
+                        .collect(),
+                )
+            })
+            .collect()
+    }
+
     fn default_icon_for(&self, action: &RowAction<T>) -> Option<&str> {
         let icon_for = |key: &str| {
             self.default_row_action_icons
@@ -1154,7 +1330,27 @@ where
             object.insert("__key".to_owned(), key);
         }
 
+        self.apply_row_class(&mut item, row)?;
+
         Ok(item)
+    }
+
+    fn apply_row_class(&self, item: &mut Value, row: &T) -> Result<()> {
+        let (Some(row_class), Value::Object(object)) = (&self.row_class, item) else {
+            return Ok(());
+        };
+
+        if object.contains_key("__class") {
+            return Err(Error::Definition(
+                "a row already has a [__class] value, which row_class would overwrite: rename that column or alias it in the query".to_owned(),
+            ));
+        }
+
+        if let Some(classes) = row_class(row).into_value() {
+            object.insert("__class".to_owned(), classes);
+        }
+
+        Ok(())
     }
 }
 

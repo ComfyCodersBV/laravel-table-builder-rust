@@ -30,6 +30,12 @@ fn database_url() -> String {
 }
 
 pub fn app() -> Application {
+    app_with(|provider| provider)
+}
+
+pub fn app_with(
+    configure: impl Fn(TableBuilderServiceProvider) -> TableBuilderServiceProvider + 'static,
+) -> Application {
     Application::configure()
         .for_testing("./")
         .with_env("APP_URL", "http://localhost")
@@ -40,7 +46,7 @@ pub fn app() -> Application {
         .refresh_database()
         .seed(seed)
         .with_providers(|providers| {
-            providers.add(
+            providers.add(configure(
                 TableBuilderServiceProvider::new()
                     .table::<ProductsTable>()
                     .table::<tables::CategoryProductsTable>()
@@ -50,8 +56,9 @@ pub fn app() -> Application {
                     .table::<tables::SelectedColumnsExportTable>()
                     .table::<tables::OfficeReorderTable>()
                     .table::<tables::GuardedReorderTable>()
-                    .table::<tables::SupplierProductsTable>(),
-            );
+                    .table::<tables::SupplierProductsTable>()
+                    .table::<tables::OptionsProductsTable>(),
+            ));
         })
         .with_routing(|routing, _| {
             routing.routes(|route| {
@@ -68,6 +75,7 @@ pub fn app() -> Application {
                 route.get("/guarded-reorder", tables::guarded_reorder);
                 route.post("/unguarded/reorder", tables::unguarded_reorder);
                 route.get("/supplier-products", tables::supplier_products);
+                route.get("/products-with-options", tables::options_products);
                 route.get(
                     "/products-without-their-relation",
                     tables::products_without_their_relation,

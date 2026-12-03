@@ -13,7 +13,9 @@ use laravel::http::{Request, Response};
 use serde::Serialize;
 use serde_json::{Map, Value};
 
+use crate::density::Density;
 use crate::endpoint::{BulkSubmission, ReorderSubmission, bulk_action, export, reorder};
+use crate::search::SearchPlacement;
 use crate::{Error, Result, Table, TableRequest};
 
 const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
@@ -123,6 +125,8 @@ impl<D: TableDefinition> RegisteredTable for Registered<D> {
 pub struct TableRegistry {
     tables: Arc<HashMap<&'static str, Arc<dyn RegisteredTable>>>,
     signature_ttl: Option<Duration>,
+    default_density: Density,
+    default_search_placement: SearchPlacement,
 }
 
 impl TableRegistry {
@@ -132,6 +136,14 @@ impl TableRegistry {
 
     pub fn signature_ttl(&self) -> Option<Duration> {
         self.signature_ttl
+    }
+
+    pub fn default_density(&self) -> Density {
+        self.default_density
+    }
+
+    pub fn default_search_placement(&self) -> SearchPlacement {
+        self.default_search_placement
     }
 
     pub(crate) fn table(&self, name: &str) -> Option<&Arc<dyn RegisteredTable>> {
@@ -144,6 +156,8 @@ pub struct TableBuilderServiceProvider {
     tables: Vec<(&'static str, Arc<dyn RegisteredTable>)>,
     signature_ttl: Option<Duration>,
     routes: bool,
+    default_density: Density,
+    default_search_placement: SearchPlacement,
 }
 
 impl Default for TableBuilderServiceProvider {
@@ -158,6 +172,8 @@ impl TableBuilderServiceProvider {
             tables: Vec::new(),
             signature_ttl: Some(DEFAULT_SIGNATURE_TTL),
             routes: true,
+            default_density: Density::Normal,
+            default_search_placement: SearchPlacement::Inline,
         }
     }
 
@@ -174,6 +190,16 @@ impl TableBuilderServiceProvider {
 
     pub fn signatures_never_expire(mut self) -> Self {
         self.signature_ttl = None;
+        self
+    }
+
+    pub fn default_density(mut self, density: Density) -> Self {
+        self.default_density = density;
+        self
+    }
+
+    pub fn default_search_placement(mut self, placement: SearchPlacement) -> Self {
+        self.default_search_placement = placement;
         self
     }
 
@@ -205,6 +231,8 @@ impl ServiceProvider for TableBuilderServiceProvider {
                     .collect(),
             ),
             signature_ttl: self.signature_ttl,
+            default_density: self.default_density,
+            default_search_placement: self.default_search_placement,
         });
 
         if self.routes {
