@@ -8,6 +8,8 @@ A [Laravel Rust](https://laravel.com/rust/docs) port of the core of [`tranquil-t
 cargo add tranquil-tools-table-builder
 ```
 
+Your application enables the database driver of `laravel-rust`, so no feature is needed there. Only to build the crate on its own, add one: `cargo add tranquil-tools-table-builder --features sqlite`, or `mysql` or `postgres`.
+
 The crate supports `laravel-rust` 0.1.4 and later 0.1 releases. It runs on SQLite, MySQL, MariaDB and PostgreSQL.
 
 `laravel-rust` only compiles with a database driver enabled. Your application already enables one, and Cargo shares it with this crate. To build the crate on its own, enable the matching feature: `sqlite`, `mysql` or `postgres`.
@@ -687,6 +689,12 @@ Then open `http://127.0.0.1:8000/products`, or `http://127.0.0.1:8000/products/o
 - **A model query cannot be read as rows of another type:** a `Builder<M>` only returns `M` and has no public way to become a plain query. `Table::for_model` turns it into a plain query with `select_column("<table>.*")`, which drops the relations its `with` would load. The table then loads its named relations with `ModelList::load`.
 - **Relations do not expose their keys:** the foreign key and owner key of a relation are private, so a table cannot join the related table as PHP's power joins do. Sorting runs a subquery on the related table that `exists_where` ties to the row.
 - **`props!` keys are literal identifiers,** so a `const` such as `TRANSLATIONS_PROP` cannot be used as a prop name.
+
+## Releasing
+
+Releases are tagged on `main` without a `v`, such as `0.1.0`, after the version in `Cargo.toml` and the heading in `CHANGELOG.md` match. A tag matching `X.Y.Z` adds a manual `publish-crate` job to its pipeline. It fails when the tag differs from the `version` in `Cargo.toml` and otherwise runs `cargo publish --locked --features sqlite`. The `sqlite` feature is only there so the build that `cargo publish` runs compiles, see the Laravel Rust gaps.
+
+Set a masked `CARGO_REGISTRY_TOKEN` CI/CD variable, from a crates.io token with the `publish-new` and `publish-update` scopes, before the first publish. Without it the job fails at the upload.
 
 ## License
 

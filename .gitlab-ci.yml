@@ -1,6 +1,7 @@
 stages:
   - fixtures
   - test
+  - release
 
 variables:
   PHP_TABLE_BUILDER_VERSION: "1.13.0"
@@ -96,3 +97,18 @@ test-postgres:
     POSTGRES_PASSWORD: "secret"
     POSTGRES_DB: "table_builder"
     TEST_DATABASE_URL: "postgres://postgres:secret@postgres:5432/table_builder"
+
+publish-crate:
+  stage: release
+  image: rust:1.100.1
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+$/
+      when: manual
+  script:
+    - |
+      crate_version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+      if [ "$crate_version" != "$CI_COMMIT_TAG" ]; then
+        echo "Tag $CI_COMMIT_TAG does not match version $crate_version in Cargo.toml"
+        exit 1
+      fi
+    - cargo publish --locked --features sqlite
