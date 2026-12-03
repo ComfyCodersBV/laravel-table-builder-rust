@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\HtmlString;
+use Kirschbaum\PowerJoins\PowerJoinsServiceProvider;
 use Orchestra\Testbench\Foundation\Application;
 use TranquilTools\TableBuilder\AbstractTable;
 use TranquilTools\TableBuilder\Components\DateRangePreset;
@@ -27,6 +30,7 @@ $app = Application::create(
     options: [
         'extra' => [
             'providers' => [
+                PowerJoinsServiceProvider::class,
                 TableBuilderServiceProvider::class,
             ],
             'dont-discover' => [
@@ -46,6 +50,11 @@ $app['config']->set('database.connections.fixture', [
     'foreign_key_constraints' => true,
 ]);
 
+Schema::create('suppliers', function ($table) {
+    $table->integer('id')->primary();
+    $table->string('name');
+});
+
 Schema::create('products', function ($table) {
     $table->integer('id')->primary();
     $table->string('name');
@@ -59,28 +68,46 @@ Schema::create('products', function ($table) {
     $table->dateTime('ends_at')->nullable();
     $table->date('ends_on')->nullable();
     $table->integer('sort_order')->default(0);
+    $table->integer('supplier_id')->nullable();
 });
 
+DB::table('suppliers')->insert(json_decode(file_get_contents("{$fixtures}/suppliers.seed.json"), true));
 DB::table('products')->insert(json_decode(file_get_contents("{$fixtures}/products.seed.json"), true));
 
 $now = CarbonImmutable::parse('2026-10-18 23:30:00', 'UTC');
 Carbon::setTestNow($now);
 CarbonImmutable::setTestNow($now);
 
+final class Supplier extends Model
+{
+    public $timestamps = false;
+}
+
+final class Product extends Model
+{
+    public $timestamps = false;
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+}
+
 final class ProductsTable extends AbstractTable
 {
     public function for()
     {
-        return DB::table('products');
+        return Product::query();
     }
 
     public function configure(TableBuilder $table): void
     {
         $table
             ->name('products')
-            ->withGlobalSearch(columns: ['name', 'sku'])
+            ->withGlobalSearch(columns: ['name', 'sku', 'supplier.name'])
             ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'])
             ->textFilter('sku', 'SKU')
+            ->selectFilter('supplier.name', ['Northwind' => 'Northwind', 'Contoso' => 'Contoso', 'Globex' => 'Globex'], 'Supplier')
             ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status')
             ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false)
             ->dateFilter('released_on')
@@ -151,6 +178,7 @@ final class ProductsTable extends AbstractTable
             ->column('name', 'Name', sortable: true)
             ->column('sku', 'SKU', canBeHidden: false)
             ->column('category', 'Category')
+            ->column('supplier.name', 'Supplier', sortable: true, as: fn (?string $name) => $name ?? 'No supplier')
             ->column('price', 'Price', sortable: true, alignment: 'right', as: fn ($price) => '€ ' . number_format((float) $price, 2, ',', '.'), exportAs: fn ($price) => (float) $price)
             ->column('stock', 'Stock', sortable: true, alignment: 'right')
             ->column('active', 'Active', boolean: true)

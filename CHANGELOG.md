@@ -45,3 +45,9 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * Reordering: `Table::reorderable` with `Reorder` for the column, url and authorization. The props send the same `reorder` column, key and url as the PHP package 1.13.0.
   The provider adds the signed `POST /table/reorder` endpoint, which moves a row to the position of another row and renumbers the rows of the definition's query in one transaction, as PHP does. It answers JSON requests with `{"reordered": true}` and redirects other requests back.
 * The reorder endpoint refuses changed, unsigned or expired urls with `403`, cross-site posts without a CSRF token with `419`, and an unauthorized table with `403`. A key that is missing, not text or an integer, or outside the definition's query gets `422`.
+* Model tables: `Table::for_model` builds a table from a model query. The rows are models, the row key is the model's key, and search and filter columns are qualified with the model's table, as in the PHP package. The export sorts on the model's key after the requested sort, as PHP's `lazy` export does.
+* Relation columns: `Table::relation` names a relation, so columns, search inputs and select and text filters can use dotted keys such as `supplier.name`.
+  They display, sort, search, filter and export like the PHP package 1.13.0. Each relation loads with one query per page, per 1000 exported rows and per page of a bulk action.
+  Sorting on a relation column uses a subquery instead of a join, so the PHP package's `eloquent-power-joins` is not needed and a row is never repeated. Rows of one related model are sorted on the model's key.
+* A model table with a dotted key whose relation is not named returns `Error::Definition`, where PHP throws a `RelationNotFoundException`.
+* Dotted keys read and write nested values like `data_get` and `data_set`, for columns, the row key and page-only totals. The export of a many relation writes one value per line, as PHP does.

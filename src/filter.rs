@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use laravel::db::{self, Builder, Condition, col};
+use laravel::db::{self, Builder, Condition, Expr, col};
 use laravel::str::Str;
 use laravel::time::tz::TimeZone;
 use laravel::time::{Weekday, ZonedDateTime};
@@ -10,6 +10,7 @@ use serde_json::{Map, Value, json};
 use crate::date::{
     DateRangePreset, day_after, is_start_of_day, start_of_day, stored_moment, valid_date,
 };
+use crate::scope::ColumnScope;
 use crate::{Error, Result};
 
 type Callback = Arc<dyn Fn(Builder, &str) -> Builder + Send + Sync>;
@@ -341,6 +342,13 @@ impl Filter {
         })
     }
 
+    pub(crate) fn matched_column(&self) -> Option<&str> {
+        match &self.kind {
+            Kind::Select(_, _, None) | Kind::Text => Some(&self.key),
+            _ => None,
+        }
+    }
+
     pub(crate) fn value(&self, requested: Option<&Map<String, Value>>) -> Option<String> {
         match requested.and_then(|filters| filters.get(&self.key)) {
             Some(Value::String(value)) if value.is_empty() => None,
@@ -419,9 +427,7 @@ impl Filter {
         })
     }
 
-    fn equals(&self, value_type: ValueType, value: &str) -> Condition {
-        let column = col(&self.key);
-
+    fn equals(column: Expr, value_type: ValueType, value: &str) -> Condition {
         let condition = match value_type {
             ValueType::Text => Some(column.eq(value)),
             ValueType::Integer => value
@@ -440,12 +446,15 @@ impl Filter {
         query: Builder,
         value: &str,
         display_timezone: Option<&TimeZone>,
+        scope: &ColumnScope,
     ) -> Builder {
         match &self.kind {
-            Kind::Select(_, value_type, None) => query.filter(self.equals(*value_type, value)),
+            Kind::Select(_, value_type, None) => query.filter(
+                scope.condition(&self.key, |column| Self::equals(column, *value_type, value)),
+            ),
             Kind::Select(_, _, Some(callback)) => callback(query, value),
-            Kind::Text => query.filter(col(&self.key).contains(value)),
-            Kind::Date(options) => self.apply_date(options, query, value, display_timezone),
+            Kind::Text => query.filter(scope.condition(&self.key, |column| column.contains(value))),
+            Kind::Date(options) => self.apply_date(options, query, value, display_timezone, scope),
         }
     }
 
@@ -455,14 +464,19 @@ impl Filter {
         mut query: Builder,
         value: &str,
         display_timezone: Option<&TimeZone>,
+        scope: &ColumnScope,
     ) -> Builder {
-        let column = options.column.as_deref().unwrap_or(&self.key);
+        let column = &scope.qualified(options.column.as_deref().unwrap_or(&self.key));
+        let end_column = options
+            .end_column
+            .as_deref()
+            .map(|end_column| scope.qualified(end_column));
         let preset = options.presets.iter().find(|preset| preset.key == value);
         let (from, to) = date_range(options.is_range, value);
 
         if !options.date_only
             && display_timezone.is_none()
-            && options.end_column.is_none()
+            && end_column.is_none()
             && preset.is_none()
         {
             if let Some(from) = from {
@@ -491,13 +505,7 @@ impl Filter {
         };
 
         if options.date_only {
-            return apply_date_only_bounds(
-                query,
-                column,
-                options.end_column.as_deref(),
-                from,
-                until,
-            );
+            return apply_date_only_bounds(query, column, end_column.as_deref(), from, until);
         }
 
         if let Some(until) = until {
@@ -514,7 +522,7 @@ impl Filter {
             return query;
         };
 
-        if let Some(end_column) = &options.end_column {
+        if let Some(end_column) = &end_column {
             return query.filter(db::any([
                 col(end_column).gt(stored_moment(&from)),
                 col(end_column).is_null(),
@@ -628,6 +636,7 @@ mod tests {
     use laravel::db::{DatabaseManager, Value as DatabaseValue};
 
     use super::{Filter, ValueType, parse_boolean, php_object};
+    use crate::scope::ColumnScope;
     use crate::{DateRangePreset, Error};
     use serde_json::{Map, Value, json};
 
@@ -663,7 +672,12 @@ mod tests {
 
         let filter = Filter::select("active", [(1, "Active"), (0, "Inactive")]);
         let sql = filter
-            .apply(connection.table("products"), "0", None)
+            .apply(
+                connection.table("products"),
+                "0",
+                None,
+                &ColumnScope::default(),
+            )
             .to_sql()
             .unwrap();
 
@@ -678,7 +692,12 @@ mod tests {
 
         let filter = Filter::select("active", [(true, "Active"), (false, "Inactive")]);
         let sql = filter
-            .apply(connection.table("products"), " 1", None)
+            .apply(
+                connection.table("products"),
+                " 1",
+                None,
+                &ColumnScope::default(),
+            )
             .to_sql()
             .unwrap();
 

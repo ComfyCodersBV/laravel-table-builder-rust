@@ -7,7 +7,7 @@ use laravel::http::{Json, Request, Response};
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
     BulkAction, BulkSelection, Column, Export, Filter, Reorder, Table, TableDefinition,
-    bulk_action, reorder,
+    TableRequest, bulk_action, reorder,
 };
 
 use super::Product;
@@ -281,6 +281,54 @@ impl TableDefinition for UnregisteredProductsTable {
         _request: &Request,
     ) -> laravel::Result<Self> {
         Ok(Self)
+    }
+}
+
+pub struct SupplierProductsTable;
+
+impl TableDefinition for SupplierProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "SupplierProductsTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(Table::for_model(Product::query())
+            .relation("supplier", Product::supplier)
+            .name("supplier_products")
+            .column(Column::new("name"))
+            .column(Column::new("supplier.name").sortable())
+            .exportable(Export::new())
+            .bulk_action(BulkAction::new("Record suppliers").each(
+                |product: Product, _| async move {
+                    record(json!(product.supplier.try_loaded().map(|supplier| {
+                        supplier
+                            .as_ref()
+                            .map_or("none".to_owned(), |supplier| supplier.name.clone())
+                    })));
+
+                    Ok(())
+                },
+            )))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn supplier_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(SupplierProductsTable.render(&request).await?))
+}
+
+pub async fn products_without_their_relation(request: Request) -> Json<Value> {
+    let table = Table::for_model(Product::query()).column(Column::new("supplier.name"));
+
+    match table.render(&TableRequest::from_request(&request)).await {
+        Ok(props) => Json(props),
+        Err(error) => Json(json!({ "error": error.to_string() })),
     }
 }
 

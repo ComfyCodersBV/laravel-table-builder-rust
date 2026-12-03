@@ -1,7 +1,9 @@
 use laravel::db::{self, Migrations};
 use laravel::http::{Json, Request};
+use laravel::time::civil::{Date, DateTime};
 use laravel::url::InvalidSignature;
 use laravel::{Application, Result};
+use serde::Deserialize;
 use serde_json::{Value, json};
 use tranquil_tools_table_builder::{TableBuilderServiceProvider, TableDefinition};
 
@@ -47,7 +49,8 @@ pub fn app() -> Application {
                     .table::<tables::ExportProductsTable>()
                     .table::<tables::SelectedColumnsExportTable>()
                     .table::<tables::OfficeReorderTable>()
-                    .table::<tables::GuardedReorderTable>(),
+                    .table::<tables::GuardedReorderTable>()
+                    .table::<tables::SupplierProductsTable>(),
             );
         })
         .with_routing(|routing, _| {
@@ -64,19 +67,34 @@ pub fn app() -> Application {
                 route.get("/office-reorder", tables::office_reorder);
                 route.get("/guarded-reorder", tables::guarded_reorder);
                 route.post("/unguarded/reorder", tables::unguarded_reorder);
+                route.get("/supplier-products", tables::supplier_products);
+                route.get(
+                    "/products-without-their-relation",
+                    tables::products_without_their_relation,
+                );
             });
         })
         .create()
 }
 
 async fn seed() -> Result<()> {
-    let products: Vec<Product> =
+    let suppliers: Vec<SeededSupplier> =
+        serde_json::from_str(include_str!("../fixtures/suppliers.seed.json"))
+            .map_err(|error| laravel::Error::new(500, error))?;
+
+    for supplier in suppliers {
+        db::query!("INSERT INTO suppliers (id, name) VALUES ({supplier.id}, {supplier.name})")
+            .insert()
+            .await?;
+    }
+
+    let products: Vec<SeededProduct> =
         serde_json::from_str(include_str!("../fixtures/products.seed.json"))
             .map_err(|error| laravel::Error::new(500, error))?;
 
     for product in products {
         db::query!(
-            "INSERT INTO products (id, name, sku, category, price, stock, active, released_on, starts_at, ends_at, ends_on, sort_order) VALUES ({product.id}, {product.name}, {product.sku}, {product.category}, {product.price}, {product.stock}, {product.active}, {product.released_on}, {product.starts_at}, {product.ends_at}, {product.ends_on}, {product.sort_order})"
+            "INSERT INTO products (id, name, sku, category, price, stock, active, released_on, starts_at, ends_at, ends_on, sort_order, supplier_id) VALUES ({product.id}, {product.name}, {product.sku}, {product.category}, {product.price}, {product.stock}, {product.active}, {product.released_on}, {product.starts_at}, {product.ends_at}, {product.ends_on}, {product.sort_order}, {product.supplier_id})"
         )
         .insert()
         .await?;
@@ -97,4 +115,27 @@ async fn signature(request: Request) -> Json<Value> {
     };
 
     Json(json!({ "signature": state }))
+}
+
+#[derive(Deserialize)]
+struct SeededProduct {
+    id: i64,
+    name: String,
+    sku: String,
+    category: String,
+    price: f64,
+    stock: i64,
+    active: i64,
+    released_on: Option<Date>,
+    starts_at: Option<DateTime>,
+    ends_at: Option<DateTime>,
+    ends_on: Option<Date>,
+    sort_order: i64,
+    supplier_id: Option<i64>,
+}
+
+#[derive(Deserialize)]
+struct SeededSupplier {
+    id: i64,
+    name: String,
 }

@@ -68,5 +68,10 @@
   "totals_with_a_filter_and_a_search_on_page_two": "products_filter[active]=1&products_filter[global]=e&products_page=2",
   "totals_of_an_empty_result": "products_filter[global]=nothing-matches",
   "totals_with_every_row_on_one_page": "products_perPage=25",
-  "row_actions_on_kitchen_rows": "products_filter[category]=kitchen&products_perPage=10"
+  "row_actions_on_kitchen_rows": "products_filter[category]=kitchen&products_perPage=10",
+  "relation_column_sorted_ascending": "products_sort=supplier.name&products_filter[category]=kitchen",
+  "relation_column_sorted_descending": "products_sort=-supplier.name&products_filter[category]=kitchen",
+  "global_search_on_a_relation_column": "products_filter[global]=globex",
+  "select_filter_on_a_relation_column": "products_filter[supplier.name]=Contoso",
+  "select_filter_on_a_relation_column_with_a_search": "products_filter[supplier.name]=Contoso&products_filter[global]=desk"
 }

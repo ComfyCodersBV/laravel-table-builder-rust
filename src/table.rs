@@ -1,7 +1,9 @@
+use std::sync::Arc;
 use std::time::Duration;
 
 use laravel::db::{self, Builder, Condition, FromRow, Values, col};
 use laravel::http::{Download, IntoResponse, Response};
+use laravel::model::{IntoEager, Model, Relation};
 use laravel::routing::RouteHandler;
 use laravel::str::Str;
 use laravel::stream::{self as stream, StreamExt};
@@ -14,14 +16,17 @@ use crate::bulk_action::{BulkAction, BulkSelection};
 use crate::column::{Column, Format};
 use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
+use crate::dotted;
 use crate::endpoint::{
     self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
 };
 use crate::export::Export;
 use crate::filter::{Filter, php_object};
 use crate::html::escape;
+use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
 use crate::reorder::{Reorder, StoredKey, StoredPosition};
 use crate::row_action::{Method, RowAction};
+use crate::scope::ColumnScope;
 use crate::search::SearchInput;
 use crate::total::{self, Total};
 use crate::translations::translations;
@@ -36,6 +41,7 @@ const GLOBAL_SEARCH_KEY: &str = "global";
 const DEFAULT_PER_PAGE: u64 = 25;
 const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
 const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
+const EXPORT_CHUNK_SIZE: u64 = 1000;
 const UNSIGNED_QUERY_KEYS: [&str; 6] =
     ["signature", "expires", "table", "params", "action", "slug"];
 
@@ -62,6 +68,8 @@ pub struct Table<T> {
     export: Option<Export>,
     reorder: Option<Reorder>,
     signed: Option<SignedTable>,
+    scope: ColumnScope,
+    relations: Vec<Arc<dyn TableRelation<T>>>,
 }
 
 struct SignedTable {
@@ -79,6 +87,33 @@ enum Paging {
 struct Pagination<T> {
     items: Vec<T>,
     props: Value,
+}
+
+impl<M> Table<M>
+where
+    M: Model + Serialize,
+{
+    pub fn for_model(query: db::Builder<M>) -> Self {
+        let table = M::META.table;
+        let mut model_table = Self::for_query(query.select_column(col(format!("{table}.*"))));
+
+        model_table.row_key = M::META.key.name().to_owned();
+        model_table.scope = ColumnScope::for_model(table, M::META.key.name());
+        model_table
+    }
+
+    pub fn relation<R>(mut self, name: impl Into<String>, relation: R) -> Self
+    where
+        R: Relation<M> + IntoEager<M>,
+    {
+        let relation = Arc::new(ModelRelation::new(name.into(), relation));
+
+        self.relations
+            .retain(|existing| existing.name() != relation.name());
+        self.relations.push(relation.clone());
+        self.scope.add_relation(relation);
+        self
+    }
 }
 
 impl<T> Table<T>
@@ -108,6 +143,8 @@ where
             export: None,
             reorder: None,
             signed: None,
+            scope: ColumnScope::default(),
+            relations: Vec::new(),
         }
     }
 
@@ -290,6 +327,7 @@ where
 
         self.totals.iter().try_for_each(Total::validate)?;
         self.row_actions.iter().try_for_each(RowAction::validate)?;
+        self.validate_relations()?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
@@ -306,7 +344,7 @@ where
             Paging::ConfiguredDefault => Some(DEFAULT_PER_PAGE),
         };
 
-        let (rows, pagination, per_page_options) = match configured {
+        let (mut rows, pagination, per_page_options) = match configured {
             None => (
                 query.get::<T>().await?,
                 Value::Null,
@@ -319,6 +357,8 @@ where
                 (page.items, page.props, options)
             }
         };
+
+        self.load_relations(&mut rows).await?;
 
         let totals =
             total::resolve(&self.totals, self.totals_label.as_deref(), &query, &rows).await?;
@@ -394,6 +434,33 @@ where
             "layoutToggle": false,
             "gridBelow": null,
         }))
+    }
+
+    fn validate_relations(&self) -> Result<()> {
+        let columns = self
+            .columns
+            .iter()
+            .map(|column| column.key.as_str())
+            .chain(self.search_inputs.iter().flat_map(SearchInput::columns))
+            .chain(self.filters.iter().filter_map(Filter::matched_column));
+
+        for column in columns {
+            if let Some(relation) = self.scope.missing_relation(column) {
+                return Err(Error::Definition(format!(
+                    "the column [{column}] needs the relation [{relation}], add it with Table::relation"
+                )));
+            }
+        }
+
+        Ok(())
+    }
+
+    async fn load_relations(&self, rows: &mut [T]) -> laravel::Result<()> {
+        for relation in &self.relations {
+            relation.load(rows).await?;
+        }
+
+        Ok(())
     }
 
     fn requested_values(
@@ -583,6 +650,8 @@ where
             return Err(laravel::abort_with(403, "This action is unauthorized."));
         }
 
+        self.validate_relations().map_err(into_laravel_error)?;
+
         let display_timezones = self
             .filters
             .iter()
@@ -593,6 +662,11 @@ where
         let (filter_values, search_values) = self.requested_values(request);
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
         let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
+
+        let query = match self.scope.qualified_model_key() {
+            Some(key) => query.order_by(col(key).asc()),
+            None => query,
+        };
 
         let writer = CsvWriter::new(export.delimiter, export.decimal_separator.as_deref());
         let columns = self.export_columns(export);
@@ -607,9 +681,43 @@ where
             )
         );
 
-        let rows = query.cursor::<T>().map(move |row| {
-            row.and_then(|row| export_line(&writer, &columns, &row).map_err(into_laravel_error))
-        });
+        let rows = if self.relations.is_empty() {
+            query
+                .cursor::<T>()
+                .map(move |row| {
+                    row.and_then(|row| {
+                        export_line(&writer, &columns, &row).map_err(into_laravel_error)
+                    })
+                })
+                .boxed()
+        } else {
+            let relations = self.relations.clone();
+
+            query
+                .chunk::<T>(EXPORT_CHUNK_SIZE)
+                .then(move |chunk| {
+                    let relations = relations.clone();
+
+                    async move {
+                        let mut rows = chunk?;
+
+                        for relation in &relations {
+                            relation.load(&mut rows).await?;
+                        }
+
+                        Ok(rows)
+                    }
+                })
+                .map(move |chunk| {
+                    chunk.and_then(|rows| {
+                        rows.iter()
+                            .map(|row| export_line(&writer, &columns, row))
+                            .collect::<Result<String>>()
+                            .map_err(into_laravel_error)
+                    })
+                })
+                .boxed()
+        };
 
         let body = stream::once(async move { Ok::<String, laravel::Error>(heading) }).chain(rows);
 
@@ -681,6 +789,8 @@ where
 
         let choice = validated_choice(action, submission.choice.as_ref())?;
 
+        self.validate_relations().map_err(into_laravel_error)?;
+
         let row_keys = if submission.selects_all_rows() || action.each.is_none() {
             None
         } else {
@@ -737,10 +847,10 @@ where
         row_keys: Option<&[Value]>,
     ) -> Result<Builder> {
         if let Some(row_keys) = row_keys {
-            return Ok(self
-                .query
-                .clone()
-                .filter(row_keys_condition(&self.row_key, row_keys)));
+            return Ok(self.query.clone().filter(row_keys_condition(
+                &self.scope.qualified(&self.row_key),
+                row_keys,
+            )));
         }
 
         let request = match &submission.state {
@@ -768,17 +878,20 @@ where
         )
             -> std::pin::Pin<Box<dyn std::future::Future<Output = laravel::Result<()>> + Send>>,
     {
-        let query = query.unordered().order_by(col(&self.row_key).asc());
+        let row_key = self.scope.qualified(&self.row_key);
+        let query = query.unordered().order_by(col(&row_key).asc());
         let mut after: Option<Value> = None;
 
         loop {
             let mut page = query.clone().limit(BULK_ACTION_CHUNK_SIZE);
 
             if let Some(last) = &after {
-                page = page.filter(greater_than(&self.row_key, last));
+                page = page.filter(greater_than(&row_key, last));
             }
 
-            let rows = page.get::<T>().await?;
+            let mut rows = page.get::<T>().await?;
+            self.load_relations(&mut rows).await?;
+
             let complete = rows.len() as u64 == BULK_ACTION_CHUNK_SIZE;
 
             let last = match rows.last() {
@@ -851,21 +964,30 @@ where
             .zip(display_timezones)
         {
             if let Some(value) = value {
-                query = filter.apply(query, value, display_timezone.as_ref());
+                query = filter.apply(query, value, display_timezone.as_ref(), &self.scope);
             }
         }
 
         for (search, value) in self.search_inputs.iter().zip(search_values) {
             if let Some(value) = value {
-                query = search.apply(query, value);
+                query = search.apply(query, value, &self.scope);
             }
         }
 
-        match sort.strip_prefix('-') {
-            Some("") => query,
-            Some(key) => query.order_by(col(key).desc()),
-            None if sort.is_empty() => query,
-            None => query.order_by(col(sort).asc()),
+        let (key, descending) = match sort.strip_prefix('-') {
+            Some(key) => (key, true),
+            None => (sort, false),
+        };
+
+        if key.is_empty() {
+            return query;
+        }
+
+        let query = query.order_by(self.scope.order(key, descending));
+
+        match self.scope.qualified_model_key() {
+            Some(model_key) if self.scope.is_related(key) => query.order_by(col(model_key).asc()),
+            _ => query,
         }
     }
 
@@ -995,40 +1117,44 @@ where
     }
 
     fn transform_row(&self, row: &T) -> Result<Value> {
-        let Value::Object(mut item) = serde_json::to_value(row)? else {
+        let mut item = serde_json::to_value(row)?;
+
+        if !item.is_object() {
             return Err(serde_json::Error::io(std::io::Error::other(
                 "a table row must serialize to an object",
             ))
             .into());
-        };
+        }
 
-        let row_key = item.get(&self.row_key).cloned();
+        let row_key = dotted::get(&item, &self.row_key).cloned();
 
         for column in &self.columns {
-            let raw = item.get(&column.key).cloned().unwrap_or(Value::Null);
+            let raw = dotted::get(&item, &column.key).cloned();
 
             let value = match &column.format {
                 None => match raw {
-                    Value::String(text) => Value::String(escape(&text)),
-                    other => other,
+                    Some(Value::String(text)) => Value::String(escape(&text)),
+                    _ => continue,
                 },
-                Some(Format::Escaped(format)) => match format(&raw, row) {
-                    Value::String(text) => Value::String(escape(&text)),
-                    other => other,
-                },
-                Some(Format::Html(format)) => Value::String(format(&raw, row)),
+                Some(Format::Escaped(format)) => {
+                    match format(raw.as_ref().unwrap_or(&Value::Null), row) {
+                        Value::String(text) => Value::String(escape(&text)),
+                        other => other,
+                    }
+                }
+                Some(Format::Html(format)) => {
+                    Value::String(format(raw.as_ref().unwrap_or(&Value::Null), row))
+                }
             };
 
-            if column.format.is_some() || item.contains_key(&column.key) {
-                item.insert(column.key.clone(), value);
-            }
+            dotted::set(&mut item, &column.key, value);
         }
 
-        if let Some(key) = row_key {
-            item.insert("__key".to_owned(), key);
+        if let (Some(key), Value::Object(object)) = (row_key, &mut item) {
+            object.insert("__key".to_owned(), key);
         }
 
-        Ok(Value::Object(item))
+        Ok(item)
     }
 }
 
@@ -1037,7 +1163,7 @@ fn export_line<T: Serialize>(writer: &CsvWriter, columns: &[Column<T>], row: &T)
 
     let cells: Vec<Value> = columns
         .iter()
-        .map(|column| column.export_value(item.get(&column.key).unwrap_or(&Value::Null), row))
+        .map(|column| column.export_value(&dotted::export_value(&item, &column.key), row))
         .collect();
 
     Ok(writer.line(&cells))

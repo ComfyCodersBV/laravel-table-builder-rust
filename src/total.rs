@@ -10,6 +10,7 @@ use laravel::time::civil::{Date, DateTime, Time};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
+use crate::dotted;
 use crate::html::escape;
 use crate::{Error, Result};
 
@@ -224,7 +225,11 @@ impl<T> Total<T> {
     fn compute_on_rows(&self, aggregate: Aggregate, rows: &[Value]) -> Result<Value> {
         let values: Vec<Value> = rows
             .iter()
-            .map(|row| data_get(row, self.column_name()))
+            .map(|row| {
+                dotted::get(row, self.column_name())
+                    .cloned()
+                    .unwrap_or(Value::Null)
+            })
             .filter(|value| !value.is_null())
             .collect();
 
@@ -444,20 +449,6 @@ impl Number {
     }
 }
 
-fn data_get(value: &Value, path: &str) -> Value {
-    path.split('.')
-        .try_fold(value, |current, segment| match current {
-            Value::Object(object) => object.get(segment),
-            Value::Array(items) => segment
-                .parse::<usize>()
-                .ok()
-                .and_then(|index| items.get(index)),
-            _ => None,
-        })
-        .cloned()
-        .unwrap_or(Value::Null)
-}
-
 fn extreme(values: Vec<Value>, wanted: Ordering) -> Value {
     values.into_iter().fold(Value::Null, |result, value| {
         if result.is_null() || php_compare(&value, &result) == wanted {
@@ -510,9 +501,9 @@ fn php_json(value: Value) -> Value {
 
 #[cfg(test)]
 mod tests {
-    use serde_json::{Value, json};
+    use serde_json::json;
 
-    use super::{Number, data_get, php_number};
+    use super::{Number, php_number};
 
     #[test]
     fn it_encodes_whole_floats_like_php_json_encode() {
@@ -535,14 +526,5 @@ mod tests {
         assert_eq!(Number::Integer(20).divide(5), Number::Integer(4));
         assert_eq!(Number::Integer(23).divide(5), Number::Float(4.6));
         assert_eq!(Number::Float(5.0).divide(2), Number::Float(2.5));
-    }
-
-    #[test]
-    fn it_reads_nested_values_like_data_get() {
-        let row = json!({ "supplier": { "name": "Acme" }, "tags": ["a", "b"] });
-
-        assert_eq!(data_get(&row, "supplier.name"), json!("Acme"));
-        assert_eq!(data_get(&row, "tags.1"), json!("b"));
-        assert_eq!(data_get(&row, "missing.name"), Value::Null);
     }
 }
