@@ -2,6 +2,9 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.1.1 - 2026-12-04
+* The crate metadata and the README link to the public GitHub repositories instead of the private GitLab ones, ahead of the first release on crates.io.
+
 ## 0.1.0 - 2026-12-02
 * First release: a Laravel Rust port of the core of `tranquil-tools/laravel-table-builder`, with columns, select, text and callback filters, global and per-column search, sorting, pagination and column visibility.
   It renders the same props as the PHP package 1.13.0, so the Vue renderer `laravel-vue-table-builder` displays it unchanged.
