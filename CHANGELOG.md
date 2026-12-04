@@ -2,6 +2,11 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.2.0 - 2026-12-04
+* `replace`, `preserve_state`, `preserve_scroll` and `only` on a row action send the Inertia visit options under `visit`, only the ones that are set, like the same options of `rowAction()` in the PHP package 1.14.0.
+  An action without them has no `visit` key. Visit options on an action that downloads or opens in a new tab make `render` return `Error::Definition`.
+* The props send `schemaVersion` `1.11`, as the PHP package 1.14.0 does. The parity fixture is generated from the PHP package 1.14.0.
+
 ## 0.1.1 - 2026-12-04
 * The crate metadata and the README link to the public GitHub repositories instead of the private GitLab ones, ahead of the first release on crates.io.
 
