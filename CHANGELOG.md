@@ -2,6 +2,10 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.2.1 - 2026-12-04
+* The README links to the docs on docs.comfycoders.nl.
+* The README says that the Vue renderer asks a confirmation through its own dialog when no confirm handler is registered, not through `window.confirm`, and that each bulk action sends the table's `NAME` as `tableClass`, not the table props.
+
 ## 0.2.0 - 2026-12-04
 * `replace`, `preserve_state`, `preserve_scroll` and `only` on a row action send the Inertia visit options under `visit`, only the ones that are set, like the same options of `rowAction()` in the PHP package 1.14.0.
   An action without them has no `visit` key. Visit options on an action that downloads or opens in a new tab make `render` return `Error::Definition`.
