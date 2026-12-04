@@ -1,6 +1,6 @@
 [package]
 name = "tranquil-tools-table-builder"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Sortable, searchable and filterable tables for Laravel Rust, rendered by the tranquil-tools Vue table builder"
