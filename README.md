@@ -1,6 +1,6 @@
 # tranquil-tools-table-builder
 
-A [Laravel Rust](https://laravel.com/rust/docs) port of the core of [`tranquil-tools/laravel-table-builder`](https://gitlab.comfycoders.nl/tranquil-tools/laravel-table-builder). Define a table in Rust: columns, filters, search, sorting and pagination. The crate turns it into the same Inertia props as the PHP package, so the unchanged Vue renderer [`laravel-vue-table-builder`](https://gitlab.comfycoders.nl/tranquil-tools/laravel-vue-table-builder) displays it.
+A [Laravel Rust](https://laravel.com/rust/docs) port of the core of [`tranquil-tools/laravel-table-builder`](https://github.com/ComfyCodersBV/laravel-table-builder). Define a table in Rust: columns, filters, search, sorting and pagination. The crate turns it into the same Inertia props as the PHP package, so the unchanged Vue renderer [`laravel-vue-table-builder`](https://github.com/ComfyCodersBV/laravel-vue-table-builder) displays it.
 
 ## Installation
 
@@ -642,7 +642,7 @@ The scenarios whose name starts with `options_` render `/products-with-options`,
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The GitLab pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.13.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.13.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
