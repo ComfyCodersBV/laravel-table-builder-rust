@@ -327,6 +327,14 @@ pub fn products_table() -> Table<Product> {
                 .icon("external-link")
                 .new_tab(),
         )
+        .row_action(
+            RowAction::new("Restock")
+                .url_for(|product: &Product| format!("/products?restock={}", product.id))
+                .replace(true)
+                .preserve_state(true)
+                .preserve_scroll(true)
+                .only(["products"]),
+        )
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("sku").label("SKU").can_be_hidden(false))
         .column(

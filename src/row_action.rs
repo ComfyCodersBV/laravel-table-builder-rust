@@ -109,6 +109,10 @@ pub struct RowAction<T> {
     icon: Resolved<T>,
     icon_only: Option<bool>,
     new_tab: bool,
+    replace: Option<bool>,
+    preserve_state: Option<bool>,
+    preserve_scroll: Option<bool>,
+    only: Vec<String>,
 }
 
 impl<T> Clone for RowAction<T> {
@@ -126,6 +130,10 @@ impl<T> Clone for RowAction<T> {
             icon: self.icon.clone(),
             icon_only: self.icon_only,
             new_tab: self.new_tab,
+            replace: self.replace,
+            preserve_state: self.preserve_state,
+            preserve_scroll: self.preserve_scroll,
+            only: self.only.clone(),
         }
     }
 }
@@ -147,6 +155,10 @@ impl<T> RowAction<T> {
             icon: Resolved::Fixed(None),
             icon_only: None,
             new_tab: false,
+            replace: None,
+            preserve_state: None,
+            preserve_scroll: None,
+            only: Vec::new(),
         }
     }
 
@@ -278,6 +290,50 @@ impl<T> RowAction<T> {
         self
     }
 
+    pub fn replace(mut self, replace: bool) -> Self {
+        self.replace = Some(replace);
+        self
+    }
+
+    pub fn preserve_state(mut self, preserve_state: bool) -> Self {
+        self.preserve_state = Some(preserve_state);
+        self
+    }
+
+    pub fn preserve_scroll(mut self, preserve_scroll: bool) -> Self {
+        self.preserve_scroll = Some(preserve_scroll);
+        self
+    }
+
+    pub fn only<I, S>(mut self, props: I) -> Self
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        self.only = props.into_iter().map(Into::into).collect();
+        self
+    }
+
+    fn visit_options(&self) -> Map<String, Value> {
+        let mut visit = Map::new();
+
+        for (key, option) in [
+            ("replace", self.replace),
+            ("preserveState", self.preserve_state),
+            ("preserveScroll", self.preserve_scroll),
+        ] {
+            if let Some(option) = option {
+                visit.insert(key.to_owned(), Value::Bool(option));
+            }
+        }
+
+        if !self.only.is_empty() {
+            visit.insert("only".to_owned(), Value::from(self.only.clone()));
+        }
+
+        visit
+    }
+
     pub(crate) fn validate(&self) -> Result<()> {
         if self.url.is_none() {
             return Err(Error::Definition(format!(
@@ -303,6 +359,13 @@ impl<T> RowAction<T> {
         if self.new_tab && self.download != Download::No {
             return Err(Error::Definition(format!(
                 "row action [{}] cannot both download and open in a new tab",
+                self.label
+            )));
+        }
+
+        if (self.new_tab || self.download != Download::No) && !self.visit_options().is_empty() {
+            return Err(Error::Definition(format!(
+                "row action [{}] cannot take visit options when it downloads or opens in a new tab",
                 self.label
             )));
         }
@@ -373,6 +436,12 @@ impl<T> RowAction<T> {
 
         if self.new_tab {
             resolved.insert("newTab".to_owned(), Value::Bool(true));
+        }
+
+        let visit = self.visit_options();
+
+        if !visit.is_empty() {
+            resolved.insert("visit".to_owned(), Value::Object(visit));
         }
 
         match &self.download {

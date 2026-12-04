@@ -68,7 +68,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv`
 - Default sort, per-page options, length-aware pagination and prefixed query keys
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
-- Row actions with per row visibility, disabled states, confirmations, icons, downloads and new tabs
+- Row actions with per row visibility, disabled states, confirmations, icons, downloads, new tabs and Inertia visit options
 - Bulk actions over selected rows or every row matching the filters, on a signed endpoint with per action authorization, confirmations and choices
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Reordering rows by dragging, on a signed endpoint that stores the new positions
@@ -253,6 +253,14 @@ let table = table
         RowAction::new("Preview")
             .url_for(|product: &Product| format!("/products/{}/preview", product.id))
             .new_tab(),
+    )
+    .row_action(
+        RowAction::new("Restock")
+            .url_for(|product: &Product| format!("/products?restock={}", product.id))
+            .replace(true)
+            .preserve_state(true)
+            .preserve_scroll(true)
+            .only(["products"]),
     );
 ```
 
@@ -264,8 +272,9 @@ let table = table
 - `icon` and `icon_for` set an icon. `icon_only(true)`, or `row_actions_icon_only(true)` on the table, shows only the icon of an action that has one. `default_row_action_icons` gives actions without an icon a default by their key, and the `delete` icon to any action with `Method::Delete`. `DEFAULT_ROW_ACTION_ICONS` maps `edit` to `pencil` and `delete` to `trash-2`.
 - `download` or `download_as(filename)` makes the renderer download the url. Only `Method::Get` can download.
 - `new_tab()` makes the renderer open the url in a new tab as a plain link. The action then carries `newTab: true`, other actions leave it out. Only a `Method::Get` action without a download can open in a new tab. An empty `download_as("")` counts as no download.
+- `replace`, `preserve_state`, `preserve_scroll` and `only` set the options of the Inertia visit the renderer makes for the action. The action then carries them under `visit`, only the ones that are set, such as `{"replace": true, "preserveScroll": false}`. Other actions leave `visit` out, and an empty `only` list counts as not set. An action that downloads or opens in a new tab makes no Inertia visit, so it cannot take them.
 - Every action carries `rowKey`: the row key of its row, the same value as the row's `__key`. A row without a key sends its actions without it.
-- `render` returns `Error::Definition` for an action without a url, for a download with another method than `Method::Get`, and for a new tab action with another method than `Method::Get` or with a download.
+- `render` returns `Error::Definition` for an action without a url, for a download with another method than `Method::Get`, for a new tab action with another method than `Method::Get` or with a download, and for visit options on an action that downloads or opens in a new tab.
 
 A row action points at a route of your application. Hiding it is not access control: check the same permission or policy in the handler of that route. To hide an action from users without the permission, check the policy before you define the table and capture the result or the user in `visible_when`:
 
@@ -538,7 +547,7 @@ pub fn products_table() -> Table<Product> {
 - **Plain queries:** on a `Table::for_query` table, a dotted key is a column of a joined table in search, filters and sorting, as on a PHP query builder table. Display and export read the key as a nested value, so the row struct needs a nested field, such as `supplier: Supplier` with a `name`, for `supplier.name` to show.
 - **Date filters:** a date filter on a dotted column compares that column as it is, as PHP does. A date filter on a relation column is not supported.
 
-### Behaviour matching `laravel-table-builder` 1.13.0
+### Behaviour matching `laravel-table-builder` 1.14.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -642,7 +651,7 @@ The scenarios whose name starts with `options_` render `/products-with-options`,
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.13.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.14.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -650,7 +659,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.13.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.14.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

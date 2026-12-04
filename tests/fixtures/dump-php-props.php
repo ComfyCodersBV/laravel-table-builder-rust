@@ -178,6 +178,7 @@ class ProductsTable extends AbstractTable
             ->rowAction('Remove', url: '/products/remove', method: 'delete', visible: fn (object $row) => $row->stock === 0)
             ->rowAction('Pause', url: '/products/pause', disabled: 'Paused for stocktaking', variant: 'ghost')
             ->rowAction('Preview', url: fn (object $row) => "/products/{$row->id}/preview", icon: 'external-link', newTab: true)
+            ->rowAction('Restock', url: fn (object $row) => "/products?restock={$row->id}", replace: true, preserveState: true, preserveScroll: true, only: ['products'])
             ->column('name', 'Name', sortable: true)
             ->column('sku', 'SKU', canBeHidden: false)
             ->column('category', 'Category', url: fn (Product $row) => "/products?products_filter[category]={$row->category}")

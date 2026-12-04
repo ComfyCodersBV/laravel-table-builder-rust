@@ -215,3 +215,83 @@ async fn an_empty_download_name_on_a_new_tab_action_is_no_download(_app: Applica
     assert_eq!(preview.get("download"), None);
     assert_eq!(preview["newTab"], true);
 }
+
+#[laravel::test(app = common::app)]
+async fn only_the_visit_options_that_are_set_are_sent(_app: Application) {
+    let props = products()
+        .row_action(RowAction::new("Edit").url("/edit"))
+        .row_action(
+            RowAction::new("Call")
+                .url_for(|product: &Product| format!("/products?call={}", product.id))
+                .replace(true)
+                .preserve_state(true)
+                .preserve_scroll(true),
+        )
+        .row_action(
+            RowAction::new("Refresh")
+                .url("/refresh")
+                .method(Method::Post)
+                .preserve_scroll(false)
+                .only(["products", "flash"]),
+        )
+        .row_action(
+            RowAction::new("Show")
+                .url("/show")
+                .only(Vec::<String>::new()),
+        )
+        .render(&request("products_filter[global]=chair"))
+        .await
+        .unwrap();
+
+    let edit = &props["rowActions"][0][0];
+    let call = &props["rowActions"][0][1];
+    let refresh = &props["rowActions"][0][2];
+    let show = &props["rowActions"][0][3];
+
+    assert_eq!(edit.get("visit"), None);
+    assert_eq!(show.get("visit"), None);
+    assert_eq!(
+        call["visit"],
+        json!({"replace": true, "preserveState": true, "preserveScroll": true})
+    );
+    assert_eq!(
+        refresh["visit"],
+        json!({"preserveScroll": false, "only": ["products", "flash"]})
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn visit_options_on_a_new_tab_action_are_a_definition_error(_app: Application) {
+    let result = products()
+        .row_action(
+            RowAction::new("Preview")
+                .url("/preview")
+                .new_tab()
+                .replace(true),
+        )
+        .render(&request(""))
+        .await;
+
+    assert!(
+        matches!(&result, Err(Error::Definition(problem)) if problem.contains("cannot take visit options when it downloads or opens in a new tab")),
+        "{result:?}"
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn visit_options_on_a_download_action_are_a_definition_error(_app: Application) {
+    let result = products()
+        .row_action(
+            RowAction::new("PDF")
+                .url("/pdf")
+                .download_as("invoice.pdf")
+                .preserve_scroll(true),
+        )
+        .render(&request(""))
+        .await;
+
+    assert!(
+        matches!(&result, Err(Error::Definition(problem)) if problem.contains("cannot take visit options when it downloads or opens in a new tab")),
+        "{result:?}"
+    );
+}
