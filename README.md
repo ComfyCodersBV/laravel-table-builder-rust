@@ -2,6 +2,8 @@
 
 A [Laravel Rust](https://laravel.com/rust/docs) port of the core of [`tranquil-tools/laravel-table-builder`](https://github.com/ComfyCodersBV/laravel-table-builder). Define a table in Rust: columns, filters, search, sorting and pagination. The crate turns it into the same Inertia props as the PHP package, so the unchanged Vue renderer [`laravel-vue-table-builder`](https://github.com/ComfyCodersBV/laravel-vue-table-builder) displays it.
 
+The documentation is on [docs.comfycoders.nl](https://docs.comfycoders.nl/laravel-crud-builder-rust/v1/table-builder/index).
+
 ## Installation
 
 ```shell
