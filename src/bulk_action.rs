@@ -28,6 +28,7 @@ pub struct BulkAction<T> {
     require_password: Value,
     pub(crate) choices: Vec<(String, String)>,
     choices_label: String,
+    button: bool,
     pub(crate) authorized: bool,
 }
 
@@ -45,6 +46,7 @@ impl<T> Clone for BulkAction<T> {
             require_password: self.require_password.clone(),
             choices: self.choices.clone(),
             choices_label: self.choices_label.clone(),
+            button: self.button,
             authorized: self.authorized,
         }
     }
@@ -64,6 +66,7 @@ impl<T> BulkAction<T> {
             require_password: Value::Bool(false),
             choices: Vec::new(),
             choices_label: String::new(),
+            button: false,
             authorized: true,
         }
     }
@@ -152,6 +155,11 @@ impl<T> BulkAction<T> {
         self
     }
 
+    pub fn button(mut self, button: bool) -> Self {
+        self.button = button;
+        self
+    }
+
     pub fn authorize(mut self, authorized: bool) -> Self {
         self.authorized = authorized;
         self
@@ -196,6 +204,7 @@ impl<T> BulkAction<T> {
                 Value::Object(table_parameters.clone())
             },
         );
+        props.insert("button".to_owned(), Value::Bool(self.button));
 
         if !self.choices.is_empty() {
             props.insert(

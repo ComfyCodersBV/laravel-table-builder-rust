@@ -2,6 +2,12 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.3.0 - 2026-12-07
+* `button(true)` on a bulk action sends `button: true`, so the renderer shows the action as a button on the bulk actions bar, like `button` of `bulkAction()` in the PHP package 1.15.0. Every bulk action sends `button`, `false` by default.
+* `selection_preset(label, matches)` on a table sends `selectionPresets`, a list of `key` and `label`, and `__selectionPresets` on every row it matches, like `selectionPreset()` in the PHP package 1.15.0.
+  A row that already has a `__selectionPresets` field makes `render` return `Error::Definition`.
+* The props send `schemaVersion` `1.12`, as the PHP package 1.15.0 does. The parity fixture is generated from the PHP package 1.15.0, with a button action and a selection preset on the products table.
+
 ## 0.2.1 - 2026-12-04
 * The README links to the docs on docs.comfycoders.nl.
 * The README says that the Vue renderer asks a confirmation through its own dialog when no confirm handler is registered, not through `window.confirm`, and that each bulk action sends the table's `NAME` as `tableClass`, not the table props.

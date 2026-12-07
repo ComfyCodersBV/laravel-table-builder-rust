@@ -296,6 +296,81 @@ async fn a_row_class_cannot_overwrite_a_class_column_of_the_row(_app: Applicatio
 }
 
 #[laravel::test(app = common::app)]
+async fn selection_presets_mark_only_the_rows_they_match(_app: Application) {
+    let props = products()
+        .selection_preset("Select inactive", |product: &Product| product.active == 0)
+        .selection_preset("Select sold out", |product: &Product| product.stock == 0)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(
+        props["selectionPresets"],
+        json!([
+            {"key": "0", "label": "Select inactive"},
+            {"key": "1", "label": "Select sold out"},
+        ])
+    );
+
+    for (row, item) in props["data"].as_array().unwrap().iter().enumerate() {
+        let mut expected = Vec::new();
+
+        if item["active"] == 0 {
+            expected.push("0");
+        }
+
+        if item["stock"] == 0 {
+            expected.push("1");
+        }
+
+        if expected.is_empty() {
+            assert!(item.get("__selectionPresets").is_none(), "row {row}");
+
+            continue;
+        }
+
+        assert_eq!(item["__selectionPresets"], json!(expected), "row {row}");
+    }
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_without_selection_presets_sends_an_empty_list(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["selectionPresets"], json!([]));
+    assert!(
+        props["data"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|item| item.get("__selectionPresets").is_none())
+    );
+}
+
+#[allow(non_snake_case)]
+#[derive(db::FromRow, Serialize)]
+struct RowWithSelectionPresets {
+    id: i64,
+    __selectionPresets: String,
+}
+
+#[laravel::test(app = common::app)]
+async fn a_selection_preset_cannot_overwrite_a_presets_column_of_the_row(_app: Application) {
+    let error = Table::<RowWithSelectionPresets>::for_query(
+        db::table("products").select(["id", "name as __selectionPresets"]),
+    )
+    .selection_preset("Select all", |_: &RowWithSelectionPresets| true)
+    .render(&request(""))
+    .await
+    .unwrap_err();
+
+    assert!(
+        matches!(&error, Error::Definition(message) if message.starts_with("a row already has a [__selectionPresets] value")),
+        "{error:?}"
+    );
+}
+
+#[laravel::test(app = common::app)]
 async fn column_links_hold_per_row_only_the_columns_that_link_on_that_row(_app: Application) {
     let props = products().render(&request("")).await.unwrap();
 

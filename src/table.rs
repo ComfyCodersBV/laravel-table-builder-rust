@@ -38,8 +38,9 @@ use crate::translations::translations;
 use crate::{Error, Result, TableRequest};
 
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
+type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.11";
+pub const SCHEMA_VERSION: &str = "1.12";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -72,6 +73,7 @@ pub struct Table<T> {
     default_row_action_icons: Vec<(String, String)>,
     bulk_actions: Vec<BulkAction<T>>,
     bulk_actions_always_visible: bool,
+    selection_presets: Vec<(String, SelectionPresetCallback<T>)>,
     export: Option<Export>,
     reorder: Option<Reorder>,
     signed: Option<SignedTable>,
@@ -159,6 +161,7 @@ where
             default_row_action_icons: Vec::new(),
             bulk_actions: Vec::new(),
             bulk_actions_always_visible: false,
+            selection_presets: Vec::new(),
             export: None,
             reorder: None,
             signed: None,
@@ -277,6 +280,16 @@ where
 
     pub fn bulk_actions_always_visible(mut self, always_visible: bool) -> Self {
         self.bulk_actions_always_visible = always_visible;
+        self
+    }
+
+    pub fn selection_preset(
+        mut self,
+        label: impl Into<String>,
+        matches: impl Fn(&T) -> bool + Send + Sync + 'static,
+    ) -> Self {
+        self.selection_presets
+            .push((label.into(), Arc::new(matches)));
         self
     }
 
@@ -528,6 +541,7 @@ where
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
             "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
+            "selectionPresets": self.selection_presets.iter().enumerate().map(|(key, (label, _))| json!({"key": key.to_string(), "label": label})).collect::<Vec<_>>(),
             "rowLinks": row_links,
             "rowLinkType": row_link["rowLinkType"],
             "rowLinkTarget": row_link["rowLinkTarget"],
@@ -1331,6 +1345,7 @@ where
         }
 
         self.apply_row_class(&mut item, row)?;
+        self.apply_selection_presets(&mut item, row)?;
 
         Ok(item)
     }
@@ -1348,6 +1363,36 @@ where
 
         if let Some(classes) = row_class(row).into_value() {
             object.insert("__class".to_owned(), classes);
+        }
+
+        Ok(())
+    }
+
+    fn apply_selection_presets(&self, item: &mut Value, row: &T) -> Result<()> {
+        let Value::Object(object) = item else {
+            return Ok(());
+        };
+
+        if self.selection_presets.is_empty() {
+            return Ok(());
+        }
+
+        if object.contains_key("__selectionPresets") {
+            return Err(Error::Definition(
+                "a row already has a [__selectionPresets] value, which selection_preset would overwrite: rename that column or alias it in the query".to_owned(),
+            ));
+        }
+
+        let matching: Vec<Value> = self
+            .selection_presets
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, matches))| matches(row))
+            .map(|(key, _)| Value::String(key.to_string()))
+            .collect();
+
+        if !matching.is_empty() {
+            object.insert("__selectionPresets".to_owned(), Value::Array(matching));
         }
 
         Ok(())
