@@ -717,3 +717,11 @@ async fn a_table_that_sets_its_page_size_ignores_the_provider_default(_app: Appl
     assert_eq!(props["pagination"]["per_page"], 5);
     assert_eq!(props["perPageOptions"], json!([5, 10, 25]));
 }
+
+#[laravel::test(app = app_with_default_per_page)]
+async fn paginate_zero_pages_by_the_default_page_size(_app: Application) {
+    let props = products().paginate(0).render(&request("")).await.unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 7);
+    assert_eq!(props["perPageOptions"], json!([5, 7, 10, 25]));
+}

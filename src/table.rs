@@ -724,8 +724,8 @@ where
     ) -> Result<(Vec<T>, Value, Vec<u64>)> {
         let configured = match self.pagination {
             Paging::Disabled => None,
-            Paging::PerPage(per_page) => Some(per_page),
-            Paging::ConfiguredDefault => Some(default_per_page),
+            Paging::PerPage(per_page) if per_page != 0 => Some(per_page),
+            Paging::PerPage(_) | Paging::ConfiguredDefault => Some(default_per_page),
         };
 
         let Some(per_page) = configured else {
@@ -1407,7 +1407,9 @@ where
     ) -> (Vec<u64>, u64) {
         let mut options = configured_options.to_vec();
 
-        if matches!(self.pagination, Paging::PerPage(_)) && !options.contains(&configured) {
+        if matches!(self.pagination, Paging::PerPage(size) if size != 0)
+            && !options.contains(&configured)
+        {
             options.push(configured);
         }
 
