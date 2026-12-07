@@ -3,6 +3,7 @@
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
 ## 0.4.0 - 2026-12-07
+* `TableBuilderServiceProvider::per_page_options(options)` sets the per page options of every table that sets none with `per_page_options`, like `per_page_options` in the `table-builder` config of the PHP package. Without it the options stay `10, 25, 50, 100`. A table's own options replace them, and the page size of `paginate(n)` is added, as in PHP.
 * `Table::for_rows(rows)` builds a table from rows in memory, as `TableBuilder::for()` with a `Collection` in the PHP package does. Search inputs filter the rows ignoring ASCII case, totals add up the matching rows, the export writes them, and filters, sorting and pagination are not applied, as in PHP.
   `paginate` or a `Total::using` on such a table makes `render` return `Error::Definition`. A bulk action runs no callbacks and reordering answers `500`, as in PHP.
 * Reordering numbers rows that share a position by the orders of the table's query before the default sort and the row key, as `ReorderRows` in the PHP package does. The endpoint reads the rows in the order of the query and sorts them on the reorder column in memory, because Laravel Rust cannot put an order in front of the orders of a query. Rows without a position come first, and last on PostgreSQL, as the database puts them.

@@ -47,7 +47,7 @@ const DEFAULT_EXPORT_NAME: &str = "export";
 const CSV_CONTENT_TYPE: &str = "text/csv; charset=UTF-8";
 const GLOBAL_SEARCH_KEY: &str = "global";
 const DEFAULT_PER_PAGE: u64 = 25;
-const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
+pub(crate) const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
 const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
 const EXPORT_CHUNK_SIZE: u64 = 1000;
 const UNSIGNED_QUERY_KEYS: [&str; 6] =
@@ -63,7 +63,7 @@ pub struct Table<T> {
     filters: Vec<Filter>,
     search_inputs: Vec<SearchInput>,
     default_sort: String,
-    per_page_options: Vec<u64>,
+    per_page_options: Option<Vec<u64>>,
     pagination: Paging,
     row_key: String,
     totals: Vec<Total<T>>,
@@ -176,7 +176,7 @@ where
             filters: Vec::new(),
             search_inputs: Vec::new(),
             default_sort: String::new(),
-            per_page_options: DEFAULT_PER_PAGE_OPTIONS.to_vec(),
+            per_page_options: None,
             pagination: Paging::Disabled,
             row_key: "id".to_owned(),
             totals: Vec::new(),
@@ -457,7 +457,7 @@ where
     }
 
     pub fn per_page_options(mut self, options: impl IntoIterator<Item = u64>) -> Self {
-        self.per_page_options = options.into_iter().collect();
+        self.per_page_options = Some(options.into_iter().collect());
         self
     }
 
@@ -523,6 +523,15 @@ where
             })
             .unwrap_or_default();
 
+        let default_per_page_options = registry.as_ref().map_or_else(
+            || DEFAULT_PER_PAGE_OPTIONS.to_vec(),
+            |registry| registry.default_per_page_options().to_vec(),
+        );
+        let configured_per_page_options = self
+            .per_page_options
+            .clone()
+            .unwrap_or(default_per_page_options);
+
         let (filter_values, search_values) = self.requested_values(request);
 
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
@@ -536,7 +545,9 @@ where
                     &display_timezones,
                     &search_values,
                 );
-                let (rows, pagination, options) = self.load_page(&query, request).await?;
+                let (rows, pagination, options) = self
+                    .load_page(&query, request, &configured_per_page_options)
+                    .await?;
 
                 (rows, pagination, options, Some(query))
             }
@@ -546,7 +557,7 @@ where
                 (
                     self.searched_rows(source, &search_values)?,
                     Value::Null,
-                    self.per_page_options.clone(),
+                    configured_per_page_options.clone(),
                     None,
                 )
             }
@@ -652,6 +663,7 @@ where
         &self,
         query: &Builder,
         request: &TableRequest,
+        configured_options: &[u64],
     ) -> Result<(Vec<T>, Value, Vec<u64>)> {
         let configured = match self.pagination {
             Paging::Disabled => None,
@@ -663,11 +675,11 @@ where
             return Ok((
                 query.get::<T>().await?,
                 Value::Null,
-                self.per_page_options.clone(),
+                configured_options.to_vec(),
             ));
         };
 
-        let (options, per_page) = self.resolve_per_page(per_page, request);
+        let (options, per_page) = self.resolve_per_page(configured_options, per_page, request);
         let page = self.paginate_query(query, per_page, request).await?;
 
         Ok((page.items, page.props, options))
@@ -1330,8 +1342,13 @@ where
         }
     }
 
-    fn resolve_per_page(&self, configured: u64, request: &TableRequest) -> (Vec<u64>, u64) {
-        let mut options = self.per_page_options.clone();
+    fn resolve_per_page(
+        &self,
+        configured_options: &[u64],
+        configured: u64,
+        request: &TableRequest,
+    ) -> (Vec<u64>, u64) {
+        let mut options = configured_options.to_vec();
 
         if matches!(self.pagination, Paging::PerPage(_)) && !options.contains(&configured) {
             options.push(configured);

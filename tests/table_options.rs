@@ -531,3 +531,69 @@ async fn the_column_toggle_shows_only_when_enabled_and_a_column_can_be_hidden(_a
         assert_eq!(props["columnToggle"], expected);
     }
 }
+
+fn app_with_per_page_options() -> Application {
+    common::app_with(|provider| provider.per_page_options([5, 10, 25, 50]))
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_offers_ten_to_a_hundred_per_page_unless_anything_sets_options(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([10, 25, 50, 100]));
+}
+
+#[laravel::test(app = app_with_per_page_options)]
+async fn the_provider_sets_the_per_page_options_of_every_table_unless_a_table_sets_its_own(
+    _app: Application,
+) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([5, 10, 25, 50]));
+
+    let props = products()
+        .per_page_options([20, 40])
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([20, 40]));
+}
+
+#[laravel::test(app = app_with_per_page_options)]
+async fn a_paginated_table_adds_its_page_size_to_the_provider_options_and_accepts_them(
+    _app: Application,
+) {
+    let props = products().paginate(15).render(&request("")).await.unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([5, 10, 15, 25, 50]));
+    assert_eq!(props["pagination"]["per_page"], 15);
+
+    let props = products()
+        .paginate(15)
+        .render(&request("products_perPage=5"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 5);
+
+    let props = products()
+        .paginate(15)
+        .render(&request("products_perPage=7"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 15);
+}
+
+#[laravel::test(app = app_with_per_page_options)]
+async fn a_table_of_rows_sends_the_provider_options(_app: Application) {
+    let props = Table::<Value>::for_rows(vec![json!({ "id": 1, "name": "Lamp" })])
+        .name("products")
+        .column(Column::new("name"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([5, 10, 25, 50]));
+}
