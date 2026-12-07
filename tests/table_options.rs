@@ -531,3 +531,197 @@ async fn the_column_toggle_shows_only_when_enabled_and_a_column_can_be_hidden(_a
         assert_eq!(props["columnToggle"], expected);
     }
 }
+
+fn app_with_per_page_options() -> Application {
+    common::app_with(|provider| provider.per_page_options([5, 10, 25, 50]))
+}
+
+#[laravel::test(app = common::app)]
+async fn a_table_offers_ten_to_a_hundred_per_page_unless_anything_sets_options(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([10, 25, 50, 100]));
+}
+
+#[laravel::test(app = app_with_per_page_options)]
+async fn the_provider_sets_the_per_page_options_of_every_table_unless_a_table_sets_its_own(
+    _app: Application,
+) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([5, 10, 25, 50]));
+
+    let props = products()
+        .per_page_options([20, 40])
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([20, 40]));
+}
+
+#[laravel::test(app = app_with_per_page_options)]
+async fn a_paginated_table_adds_its_page_size_to_the_provider_options_and_accepts_them(
+    _app: Application,
+) {
+    let props = products().paginate(15).render(&request("")).await.unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([5, 10, 15, 25, 50]));
+    assert_eq!(props["pagination"]["per_page"], 15);
+
+    let props = products()
+        .paginate(15)
+        .render(&request("products_perPage=5"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 5);
+
+    let props = products()
+        .paginate(15)
+        .render(&request("products_perPage=7"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 15);
+}
+
+#[laravel::test(app = app_with_per_page_options)]
+async fn a_table_of_rows_sends_the_provider_options(_app: Application) {
+    let props = Table::<Value>::for_rows(vec![json!({ "id": 1, "name": "Lamp" })])
+        .name("products")
+        .column(Column::new("name"))
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["perPageOptions"], json!([5, 10, 25, 50]));
+}
+
+fn global_search_label(props: &Value) -> &Value {
+    &props["searchInputs"]["global"]["label"]
+}
+
+#[laravel::test(app = common::app)]
+async fn the_global_search_is_labelled_search_unless_the_table_sets_a_label(_app: Application) {
+    let props = products()
+        .with_global_search(["name"])
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(global_search_label(&props), "Search...");
+
+    let props = products()
+        .with_normalized_global_search(["name"], |term: &str| term.to_owned())
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(global_search_label(&props), "Search...");
+}
+
+#[laravel::test(app = common::app)]
+async fn a_global_search_label_applies_whatever_the_order_of_the_calls(_app: Application) {
+    let before = products()
+        .global_search_label("Find products")
+        .with_global_search(["name"])
+        .render(&request(""))
+        .await
+        .unwrap();
+    let after = products()
+        .with_normalized_global_search(["name"], |term: &str| term.to_owned())
+        .global_search_label("Find products")
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(global_search_label(&before), "Find products");
+    assert_eq!(global_search_label(&after), "Find products");
+}
+
+#[laravel::test(app = common::app)]
+async fn an_empty_or_zero_global_search_label_falls_back_to_the_default(_app: Application) {
+    for label in ["", "0"] {
+        let props = products()
+            .with_global_search(["name"])
+            .global_search_label(label)
+            .render(&request(""))
+            .await
+            .unwrap();
+
+        assert_eq!(global_search_label(&props), "Search...");
+    }
+}
+
+#[laravel::test(app = common::app)]
+async fn a_global_search_label_adds_no_search_to_a_table_without_one(_app: Application) {
+    let props = products()
+        .global_search_label("Find products")
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["searchInputs"], json!([]));
+}
+
+fn app_with_default_per_page() -> Application {
+    common::app_with(|provider| provider.default_per_page(7).per_page_options([5, 10, 25]))
+}
+
+#[laravel::test(app = common::app)]
+async fn paginate_with_default_pages_by_twenty_five_unless_the_provider_sets_another(
+    _app: Application,
+) {
+    let props = products()
+        .paginate_with_default()
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 25);
+}
+
+#[laravel::test(app = app_with_default_per_page)]
+async fn the_provider_sets_the_default_page_size_and_adds_it_to_the_options(_app: Application) {
+    let props = products()
+        .paginate_with_default()
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 7);
+    assert_eq!(props["perPageOptions"], json!([5, 7, 10, 25]));
+
+    let props = products()
+        .paginate_with_default()
+        .render(&request("products_perPage=10"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 10);
+
+    let props = products()
+        .paginate_with_default()
+        .render(&request("products_perPage=9"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 7);
+}
+
+#[laravel::test(app = app_with_default_per_page)]
+async fn a_table_that_sets_its_page_size_ignores_the_provider_default(_app: Application) {
+    let props = products().paginate(5).render(&request("")).await.unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 5);
+    assert_eq!(props["perPageOptions"], json!([5, 10, 25]));
+}
+
+#[laravel::test(app = app_with_default_per_page)]
+async fn paginate_zero_pages_by_the_default_page_size(_app: Application) {
+    let props = products().paginate(0).render(&request("")).await.unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 7);
+    assert_eq!(props["perPageOptions"], json!([5, 7, 10, 25]));
+}

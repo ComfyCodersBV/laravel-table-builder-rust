@@ -276,6 +276,7 @@ final class NormalizedProductsTable extends ProductsTable
 
         $table
             ->withGlobalSearch(
+                label: 'Find products',
                 columns: ['name', 'sku', 'supplier.name'],
                 normalize: fn (string $term): string => Str::squish($term),
             )

@@ -426,6 +426,7 @@ impl TableDefinition for NormalizedProductsTable {
             .with_normalized_global_search(["name", "sku", "supplier.name"], |term: &str| {
                 term.squish()
             })
+            .global_search_label("Find products")
             .column(
                 Column::new("name")
                     .label("Name")

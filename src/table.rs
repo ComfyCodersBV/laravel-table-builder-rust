@@ -46,8 +46,8 @@ const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
 const CSV_CONTENT_TYPE: &str = "text/csv; charset=UTF-8";
 const GLOBAL_SEARCH_KEY: &str = "global";
-const DEFAULT_PER_PAGE: u64 = 25;
-const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
+pub(crate) const DEFAULT_PER_PAGE: u64 = 25;
+pub(crate) const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
 const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
 const EXPORT_CHUNK_SIZE: u64 = 1000;
 const UNSIGNED_QUERY_KEYS: [&str; 6] =
@@ -63,7 +63,7 @@ pub struct Table<T> {
     filters: Vec<Filter>,
     search_inputs: Vec<SearchInput>,
     default_sort: String,
-    per_page_options: Vec<u64>,
+    per_page_options: Option<Vec<u64>>,
     pagination: Paging,
     row_key: String,
     totals: Vec<Total<T>>,
@@ -85,6 +85,7 @@ pub struct Table<T> {
     grid_below: Option<Breakpoint>,
     density: Option<Density>,
     search_placement: Option<SearchPlacement>,
+    global_search_label: Option<String>,
     poll_interval: Option<u64>,
     empty_state: EmptyState,
     row_class: Option<RowClassCallback<T>>,
@@ -176,7 +177,7 @@ where
             filters: Vec::new(),
             search_inputs: Vec::new(),
             default_sort: String::new(),
-            per_page_options: DEFAULT_PER_PAGE_OPTIONS.to_vec(),
+            per_page_options: None,
             pagination: Paging::Disabled,
             row_key: "id".to_owned(),
             totals: Vec::new(),
@@ -198,6 +199,7 @@ where
             grid_below: None,
             density: None,
             search_placement: None,
+            global_search_label: None,
             poll_interval: None,
             empty_state: EmptyState::new(),
             row_class: None,
@@ -256,7 +258,9 @@ where
     }
 
     pub fn with_global_search(self, columns: impl IntoIterator<Item = impl Into<String>>) -> Self {
-        self.search_input(SearchInput::new(GLOBAL_SEARCH_KEY, columns).label("Search..."))
+        let search = self.global_search_input(columns);
+
+        self.search_input(search)
     }
 
     pub fn with_normalized_global_search(
@@ -264,11 +268,54 @@ where
         columns: impl IntoIterator<Item = impl Into<String>>,
         normalize: impl Fn(&str) -> String + Send + Sync + 'static,
     ) -> Self {
-        self.search_input(
-            SearchInput::new(GLOBAL_SEARCH_KEY, columns)
-                .label("Search...")
-                .normalize(normalize),
-        )
+        let search = self.global_search_input(columns).normalize(normalize);
+
+        self.search_input(search)
+    }
+
+    pub fn global_search_label(mut self, label: impl Into<String>) -> Self {
+        let label = label.into();
+        let label = Self::usable_global_search_label(&label);
+
+        for search in self
+            .search_inputs
+            .iter_mut()
+            .filter(|search| search.key == GLOBAL_SEARCH_KEY)
+        {
+            *search = search.clone().label(label.clone());
+        }
+
+        self.global_search_label = Some(label);
+        self
+    }
+
+    fn usable_global_search_label(label: &str) -> String {
+        if label.is_empty() || label == "0" {
+            return Self::default_global_search_label();
+        }
+
+        label.to_owned()
+    }
+
+    fn default_global_search_label() -> String {
+        let search = translations()["search"]
+            .as_str()
+            .unwrap_or_default()
+            .to_owned();
+
+        format!("{search}...")
+    }
+
+    fn global_search_input(
+        &self,
+        columns: impl IntoIterator<Item = impl Into<String>>,
+    ) -> SearchInput {
+        let label = self
+            .global_search_label
+            .clone()
+            .unwrap_or_else(Self::default_global_search_label);
+
+        SearchInput::new(GLOBAL_SEARCH_KEY, columns).label(label)
     }
 
     pub fn total(mut self, total: Total<T>) -> Self {
@@ -457,7 +504,7 @@ where
     }
 
     pub fn per_page_options(mut self, options: impl IntoIterator<Item = u64>) -> Self {
-        self.per_page_options = options.into_iter().collect();
+        self.per_page_options = Some(options.into_iter().collect());
         self
     }
 
@@ -523,6 +570,19 @@ where
             })
             .unwrap_or_default();
 
+        let default_per_page_options = registry.as_ref().map_or_else(
+            || DEFAULT_PER_PAGE_OPTIONS.to_vec(),
+            |registry| registry.default_per_page_options().to_vec(),
+        );
+        let configured_per_page_options = self
+            .per_page_options
+            .clone()
+            .unwrap_or(default_per_page_options);
+
+        let default_per_page = registry
+            .as_ref()
+            .map_or(DEFAULT_PER_PAGE, |registry| registry.default_per_page());
+
         let (filter_values, search_values) = self.requested_values(request);
 
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
@@ -536,7 +596,14 @@ where
                     &display_timezones,
                     &search_values,
                 );
-                let (rows, pagination, options) = self.load_page(&query, request).await?;
+                let (rows, pagination, options) = self
+                    .load_page(
+                        &query,
+                        request,
+                        &configured_per_page_options,
+                        default_per_page,
+                    )
+                    .await?;
 
                 (rows, pagination, options, Some(query))
             }
@@ -546,7 +613,7 @@ where
                 (
                     self.searched_rows(source, &search_values)?,
                     Value::Null,
-                    self.per_page_options.clone(),
+                    configured_per_page_options.clone(),
                     None,
                 )
             }
@@ -652,22 +719,24 @@ where
         &self,
         query: &Builder,
         request: &TableRequest,
+        configured_options: &[u64],
+        default_per_page: u64,
     ) -> Result<(Vec<T>, Value, Vec<u64>)> {
         let configured = match self.pagination {
             Paging::Disabled => None,
-            Paging::PerPage(per_page) => Some(per_page),
-            Paging::ConfiguredDefault => Some(DEFAULT_PER_PAGE),
+            Paging::PerPage(per_page) if per_page != 0 => Some(per_page),
+            Paging::PerPage(_) | Paging::ConfiguredDefault => Some(default_per_page),
         };
 
         let Some(per_page) = configured else {
             return Ok((
                 query.get::<T>().await?,
                 Value::Null,
-                self.per_page_options.clone(),
+                configured_options.to_vec(),
             ));
         };
 
-        let (options, per_page) = self.resolve_per_page(per_page, request);
+        let (options, per_page) = self.resolve_per_page(configured_options, per_page, request);
         let page = self.paginate_query(query, per_page, request).await?;
 
         Ok((page.items, page.props, options))
@@ -1330,10 +1399,17 @@ where
         }
     }
 
-    fn resolve_per_page(&self, configured: u64, request: &TableRequest) -> (Vec<u64>, u64) {
-        let mut options = self.per_page_options.clone();
+    fn resolve_per_page(
+        &self,
+        configured_options: &[u64],
+        configured: u64,
+        request: &TableRequest,
+    ) -> (Vec<u64>, u64) {
+        let mut options = configured_options.to_vec();
 
-        if matches!(self.pagination, Paging::PerPage(_)) && !options.contains(&configured) {
+        if matches!(self.pagination, Paging::PerPage(size) if size != 0)
+            && !options.contains(&configured)
+        {
             options.push(configured);
         }
 

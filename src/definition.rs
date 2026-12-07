@@ -16,6 +16,7 @@ use serde_json::{Map, Value};
 use crate::density::Density;
 use crate::endpoint::{BulkSubmission, ReorderSubmission, bulk_action, export, reorder};
 use crate::search::SearchPlacement;
+use crate::table::{DEFAULT_PER_PAGE, DEFAULT_PER_PAGE_OPTIONS};
 use crate::{Error, Result, Table, TableRequest};
 
 const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
@@ -127,6 +128,8 @@ pub struct TableRegistry {
     signature_ttl: Option<Duration>,
     default_density: Density,
     default_search_placement: SearchPlacement,
+    default_per_page_options: Vec<u64>,
+    default_per_page: u64,
 }
 
 impl TableRegistry {
@@ -146,6 +149,14 @@ impl TableRegistry {
         self.default_search_placement
     }
 
+    pub fn default_per_page_options(&self) -> &[u64] {
+        &self.default_per_page_options
+    }
+
+    pub fn default_per_page(&self) -> u64 {
+        self.default_per_page
+    }
+
     pub(crate) fn table(&self, name: &str) -> Option<&Arc<dyn RegisteredTable>> {
         self.tables.get(name)
     }
@@ -158,6 +169,8 @@ pub struct TableBuilderServiceProvider {
     routes: bool,
     default_density: Density,
     default_search_placement: SearchPlacement,
+    default_per_page_options: Vec<u64>,
+    default_per_page: u64,
 }
 
 impl Default for TableBuilderServiceProvider {
@@ -174,6 +187,8 @@ impl TableBuilderServiceProvider {
             routes: true,
             default_density: Density::Normal,
             default_search_placement: SearchPlacement::Inline,
+            default_per_page_options: DEFAULT_PER_PAGE_OPTIONS.to_vec(),
+            default_per_page: DEFAULT_PER_PAGE,
         }
     }
 
@@ -200,6 +215,16 @@ impl TableBuilderServiceProvider {
 
     pub fn default_search_placement(mut self, placement: SearchPlacement) -> Self {
         self.default_search_placement = placement;
+        self
+    }
+
+    pub fn per_page_options(mut self, options: impl IntoIterator<Item = u64>) -> Self {
+        self.default_per_page_options = options.into_iter().collect();
+        self
+    }
+
+    pub fn default_per_page(mut self, per_page: u64) -> Self {
+        self.default_per_page = per_page;
         self
     }
 
@@ -233,6 +258,8 @@ impl ServiceProvider for TableBuilderServiceProvider {
             signature_ttl: self.signature_ttl,
             default_density: self.default_density,
             default_search_placement: self.default_search_placement,
+            default_per_page_options: self.default_per_page_options.clone(),
+            default_per_page: self.default_per_page,
         });
 
         if self.routes {
