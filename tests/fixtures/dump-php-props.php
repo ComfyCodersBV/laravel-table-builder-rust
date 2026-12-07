@@ -142,6 +142,7 @@ class ProductsTable extends AbstractTable
             ->layoutToggle()
             ->density('compact')
             ->rowClass(fn (Product $row) => ['opacity-60' => $row->active === 0, 'text-red-600' => $row->stock === 0])
+            ->selectionPreset('Select sold out', fn (Product $row) => $row->stock === 0)
             ->rowActionsIconOnly()
             ->rowAction('Edit', url: fn (object $row) => "/products/{$row->id}/edit", iconOnly: false)
             ->rowAction(
@@ -227,6 +228,7 @@ class ProductsTable extends AbstractTable
                 'Deactivate',
                 each: fn (object $row) => DB::table('products')->where('id', $row->id)->update(['active' => 0]),
                 requirePassword: true,
+                button: true,
             )
             ->bulkActionsAlwaysVisible()
             ->exportable()

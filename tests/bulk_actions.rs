@@ -410,6 +410,26 @@ async fn a_cross_site_request_without_a_csrf_token_is_rejected(app: Application)
 }
 
 #[laravel::test(app = common::app)]
+async fn only_an_action_marked_as_button_asks_for_a_button(app: Application) {
+    let props: Value = app.get("/products").await.assert_ok().json();
+    let buttons: Vec<(&Value, &Value)> = props["bulkActions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|action| (&action["label"], &action["button"]))
+        .collect();
+
+    assert_eq!(
+        buttons,
+        vec![
+            (&json!("Delete selected"), &json!(false)),
+            (&json!("Move to category"), &json!(false)),
+            (&json!("Deactivate"), &json!(true)),
+        ]
+    );
+}
+
+#[laravel::test(app = common::app)]
 async fn an_unauthorized_action_is_left_out_of_the_props(app: Application) {
     let props: Value = app.get("/guarded-products").await.assert_ok().json();
     let actions = props["bulkActions"].as_array().unwrap();
