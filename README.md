@@ -76,6 +76,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Reordering rows by dragging, on a signed endpoint that stores the new positions
 - Tables built from a model query, with relation columns such as `supplier.name` that display, sort, search, filter and export
+- Tables built from rows in memory, as PHP builds a table from a `Collection`, with search, totals, the empty state and the column toggle
 - Column visibility from the query string, and a column toggle you can turn off
 - Layout: a list or a grid of tiles, a layout toggle kept in the query string and a breakpoint below which the grid shows
 - Density, search placement, polling, the empty state, row classes, cell and head classes
@@ -555,6 +556,41 @@ pub fn products_table() -> Table<Product> {
 - **Plain queries:** on a `Table::for_query` table, a dotted key is a column of a joined table in search, filters and sorting, as on a PHP query builder table. Display and export read the key as a nested value, so the row struct needs a nested field, such as `supplier: Supplier` with a `name`, for `supplier.name` to show.
 - **Date filters:** a date filter on a dotted column compares that column as it is, as PHP does. A date filter on a relation column is not supported.
 
+### Tables from rows
+
+`Table::for_rows` builds a table from rows you already have, as PHP's `TableBuilder::for(collect([...]))` does. The rows need `Clone`. A `serde_json::Value` row works like a PHP array:
+
+```rust
+use serde_json::{Value, json};
+use tranquil_tools_table_builder::{Column, EmptyState, Table, TableRequest, Total};
+
+let contacts: Vec<Value> = vec![
+    json!({ "id": 1, "name": "Jane Doe", "email": "jane@example.com", "calls": 12 }),
+    json!({ "id": 2, "name": "Jan de Vries", "email": "jan@example.com", "calls": 3 }),
+];
+
+let props = Table::for_rows(contacts)
+    .name("contacts")
+    .with_global_search(["name", "email"])
+    .column(Column::new("name").label("Name"))
+    .column(Column::new("email").label("E-mail"))
+    .total(Total::sum("calls"))
+    .empty_state(EmptyState::new().title("No contacts"))
+    .render(&TableRequest::from_request(&request))
+    .await?;
+```
+
+It does what PHP does with a collection, no more:
+
+- Search inputs keep the rows where one of their columns contains the value, ignoring ASCII case. They compare the raw value, before escaping, as text: a number as PHP writes it, `true` as `1`, `null` and `false` as empty text. The value is not split into terms, and a value of `0` is ignored, as PHP skips a falsy value.
+- Filters and sorting are not applied. The props still send the requested filter values and mark the sorted column, as PHP does.
+- The rows are not paginated: `pagination` is `null` and `paginate` makes `render` return `Error::Definition`, where PHP throws a `PaginationException`.
+- Totals add up every row that matches the search. `Total::using` needs a query, so it makes `render` return `Error::Definition`. Use `Total::using_rows`.
+- The row key is `id` unless `row_key` sets another one.
+- The export writes the rows that match the search, in their own order.
+- A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
+- Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
+
 ### Behaviour matching `laravel-table-builder` 1.16.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
@@ -653,6 +689,8 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 `tests/relations.rs` covers the relation columns of a model table: sorting, searching and filtering on the supplier, one query to load the suppliers of a page, a bulk action that gets products with their supplier, and the error for a dotted column without its relation.
 
 The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling, row links and selection presets, and dropped classes and links.
+
+The scenarios whose name starts with `contacts_` render `/contacts`, a table built from the rows in `tests/fixtures/contacts.seed.json`: search ignoring case, a value with a space, raw values, a column search, the value `0`, a sort and filter that are not applied, hidden columns and a page that is ignored. The PHP fixture builds the same `ContactsTable` from a collection. `tests/rows.rs` covers what the fixture cannot show: the export, bulk actions and reordering of rows, and the definition errors of pagination and query totals.
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 

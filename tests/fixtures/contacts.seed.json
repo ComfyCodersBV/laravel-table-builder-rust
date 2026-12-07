@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "phone": "0612345678",
+    "team": "sales",
+    "calls": 12,
+    "rate": 4.5
+  },
+  {
+    "id": 2,
+    "name": "Jan de Vries",
+    "email": "jan@example.com",
+    "phone": "0687654321",
+    "team": "support",
+    "calls": 3,
+    "rate": 3.25
+  },
+  {
+    "id": 3,
+    "name": "Fatima el Amrani",
+    "email": "fatima@example.com",
+    "phone": "0201234567",
+    "team": "sales",
+    "calls": 0,
+    "rate": 5
+  },
+  {
+    "id": 4,
+    "name": "Pieter Bakker",
+    "email": "pieter@example.com",
+    "phone": "0104567890",
+    "team": "support",
+    "calls": 7,
+    "rate": null
+  },
+  {
+    "id": 5,
+    "name": "Sanne <Visser>",
+    "email": "SANNE@EXAMPLE.COM",
+    "phone": "0653219876",
+    "team": "sales",
+    "calls": 9,
+    "rate": 2.75
+  },
+  {
+    "id": 6,
+    "name": "Tom Smit",
+    "email": "tom@example.com",
+    "phone": "0302223344",
+    "team": "support",
+    "calls": 1,
+    "rate": 4
+  }
+]

@@ -160,18 +160,27 @@ impl<T> Total<T> {
         self.column.as_deref().unwrap_or(&self.key)
     }
 
-    fn reads_serialized_rows(&self) -> bool {
-        self.page_only && matches!(self.using, Using::Aggregate(_))
+    fn reads_serialized_rows(&self, query: Option<&Builder>) -> bool {
+        (self.page_only || query.is_none()) && matches!(self.using, Using::Aggregate(_))
     }
 
-    async fn compute(&self, query: &Builder, rows: &[T], serialized: &[Value]) -> Result<Value> {
-        match &self.using {
-            Using::Rows(callback) => Ok(callback(rows)),
-            Using::Query(callback) => Ok(callback(query.clone()).await?),
-            Using::Aggregate(aggregate) if self.page_only => {
-                self.compute_on_rows(*aggregate, serialized)
+    async fn compute(
+        &self,
+        query: Option<&Builder>,
+        rows: &[T],
+        serialized: &[Value],
+    ) -> Result<Value> {
+        match (&self.using, query) {
+            (Using::Rows(callback), _) => Ok(callback(rows)),
+            (Using::Query(callback), Some(query)) => Ok(callback(query.clone()).await?),
+            (Using::Query(_), None) => Err(Error::Definition(format!(
+                "total `{}` totals rows without a query, so it needs `Total::using_rows` instead of `Total::using`",
+                self.key
+            ))),
+            (Using::Aggregate(aggregate), Some(query)) if !self.page_only => {
+                self.compute_on_query(*aggregate, query).await
             }
-            Using::Aggregate(aggregate) => self.compute_on_query(*aggregate, query).await,
+            (Using::Aggregate(aggregate), _) => self.compute_on_rows(*aggregate, serialized),
         }
     }
 
@@ -270,16 +279,19 @@ impl<T> Total<T> {
 pub(crate) async fn resolve<T: Serialize>(
     totals: &[Total<T>],
     label: Option<&str>,
-    query: &Builder,
+    query: Option<&Builder>,
     rows: &[T],
 ) -> Result<Value> {
     if totals.is_empty() {
         return Ok(Value::Null);
     }
 
-    let query = query.clone().unordered();
+    let query = query.map(|query| query.clone().unordered());
 
-    let serialized = if totals.iter().any(Total::reads_serialized_rows) {
+    let serialized = if totals
+        .iter()
+        .any(|total| total.reads_serialized_rows(query.as_ref()))
+    {
         rows.iter()
             .map(serde_json::to_value)
             .collect::<serde_json::Result<Vec<_>>>()?
@@ -290,7 +302,7 @@ pub(crate) async fn resolve<T: Serialize>(
     let mut values = Map::new();
 
     for total in totals {
-        let value = total.compute(&query, rows, &serialized).await?;
+        let value = total.compute(query.as_ref(), rows, &serialized).await?;
 
         values.insert(total.key.clone(), total.present(value));
     }

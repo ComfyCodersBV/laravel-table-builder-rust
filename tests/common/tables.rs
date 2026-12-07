@@ -7,8 +7,8 @@ use laravel::http::{Json, Request, Response};
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
     Breakpoint, BulkAction, BulkSelection, Column, Density, EmptyState, Export, Filter, Method,
-    Reorder, RowClass, RowLink, SearchPlacement, Table, TableDefinition, TableRequest, bulk_action,
-    reorder,
+    Reorder, RowAction, RowClass, RowLink, SearchPlacement, Table, TableDefinition, TableRequest,
+    Total, bulk_action, reorder,
 };
 
 use super::{Product, ProductsTable};
@@ -489,4 +489,90 @@ fn record(call: Value) {
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)
         .push(call);
+}
+
+pub fn contacts() -> Vec<Value> {
+    serde_json::from_str(include_str!("../fixtures/contacts.seed.json")).unwrap()
+}
+
+pub fn contacts_table() -> Table<Value> {
+    Table::for_rows(contacts())
+        .name("contacts")
+        .with_global_search(["name", "email"])
+        .filter(Filter::select(
+            "team",
+            [("sales", "Sales"), ("support", "Support")],
+        ))
+        .column(Column::new("name").label("Name").sortable())
+        .column(Column::new("email").label("E-mail"))
+        .column(Column::new("phone").label("Phone").searchable())
+        .column(Column::new("calls").label("Calls").sortable())
+        .column(Column::new("rate").label("Rate"))
+        .row_action(
+            RowAction::new("Call").url_for(|row: &Value| {
+                format!("tel:{}", row["phone"].as_str().unwrap_or_default())
+            }),
+        )
+        .total(Total::sum("calls"))
+        .total(Total::average("rate"))
+        .total(Total::count("name"))
+        .total(Total::min("lowest_rate").column("rate"))
+        .total(Total::sum("page_calls").column("calls").page_only())
+        .total(Total::using_rows("names", |rows: &[Value]| {
+            rows.iter()
+                .filter_map(|row| row["name"].as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        }))
+        .totals_label("Total")
+        .empty_state(
+            EmptyState::new()
+                .title("No contacts")
+                .filtered_title("No matching contacts"),
+        )
+        .default_sort("name")
+}
+
+pub async fn contacts_page(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(
+        contacts_table()
+            .render(&TableRequest::from_request(&request))
+            .await?,
+    ))
+}
+
+pub struct ContactRowsTable;
+
+impl TableDefinition for ContactRowsTable {
+    type Row = Value;
+
+    const NAME: &'static str = "ContactRowsTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Value>> {
+        Ok(contacts_table()
+            .exportable(Export::new().filename("contacts"))
+            .reorderable(Reorder::new())
+            .bulk_action(
+                BulkAction::new("Remember")
+                    .before(|selection: BulkSelection| async move {
+                        record(json!(["before", selection.ids]));
+                        Ok(())
+                    })
+                    .each(|row: Value, _| async move {
+                        record(json!(["each", row["id"]]));
+                        Ok(())
+                    }),
+            ))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn contact_rows(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(ContactRowsTable.render(&request).await?))
 }

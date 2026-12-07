@@ -55,7 +55,7 @@ const UNSIGNED_QUERY_KEYS: [&str; 6] =
 
 #[must_use]
 pub struct Table<T> {
-    query: Builder,
+    source: Source<T>,
     name: String,
     query_prefix: Option<String>,
     filter_query_key: Option<String>,
@@ -92,6 +92,16 @@ pub struct Table<T> {
     cell_class: String,
     head_class: String,
     column_toggle: bool,
+}
+
+enum Source<T> {
+    Query(Box<Builder>),
+    Rows(Rows<T>),
+}
+
+struct Rows<T> {
+    items: Vec<T>,
+    clone_row: fn(&T) -> T,
 }
 
 struct SignedTable {
@@ -143,8 +153,22 @@ where
     T: FromRow + Serialize + Send + 'static,
 {
     pub fn for_query(query: Builder) -> Self {
+        Self::from_source(Source::Query(Box::new(query)))
+    }
+
+    pub fn for_rows(rows: impl IntoIterator<Item = T>) -> Self
+    where
+        T: Clone,
+    {
+        Self::from_source(Source::Rows(Rows {
+            items: rows.into_iter().collect(),
+            clone_row: T::clone,
+        }))
+    }
+
+    fn from_source(source: Source<T>) -> Self {
         Self {
-            query,
+            source,
             name: DEFAULT_NAME.to_owned(),
             query_prefix: None,
             filter_query_key: None,
@@ -488,32 +512,41 @@ where
         let (filter_values, search_values) = self.requested_values(request);
 
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
-        let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
 
-        let configured = match self.pagination {
-            Paging::Disabled => None,
-            Paging::PerPage(per_page) => Some(per_page),
-            Paging::ConfiguredDefault => Some(DEFAULT_PER_PAGE),
-        };
+        let (mut rows, pagination, per_page_options, query) = match &self.source {
+            Source::Query(base) => {
+                let query = self.filtered_query(
+                    base,
+                    sort,
+                    &filter_values,
+                    &display_timezones,
+                    &search_values,
+                );
+                let (rows, pagination, options) = self.load_page(&query, request).await?;
 
-        let (mut rows, pagination, per_page_options) = match configured {
-            None => (
-                query.get::<T>().await?,
-                Value::Null,
-                self.per_page_options.clone(),
-            ),
-            Some(per_page) => {
-                let (options, per_page) = self.resolve_per_page(per_page, request);
-                let page = self.paginate_query(&query, per_page, request).await?;
+                (rows, pagination, options, Some(query))
+            }
+            Source::Rows(source) => {
+                self.validate_unpaginated()?;
 
-                (page.items, page.props, options)
+                (
+                    self.searched_rows(source, &search_values)?,
+                    Value::Null,
+                    self.per_page_options.clone(),
+                    None,
+                )
             }
         };
 
         self.load_relations(&mut rows).await?;
 
-        let totals =
-            total::resolve(&self.totals, self.totals_label.as_deref(), &query, &rows).await?;
+        let totals = total::resolve(
+            &self.totals,
+            self.totals_label.as_deref(),
+            query.as_ref(),
+            &rows,
+        )
+        .await?;
 
         let data = rows
             .iter()
@@ -599,6 +632,74 @@ where
         }
 
         Ok(props)
+    }
+
+    async fn load_page(
+        &self,
+        query: &Builder,
+        request: &TableRequest,
+    ) -> Result<(Vec<T>, Value, Vec<u64>)> {
+        let configured = match self.pagination {
+            Paging::Disabled => None,
+            Paging::PerPage(per_page) => Some(per_page),
+            Paging::ConfiguredDefault => Some(DEFAULT_PER_PAGE),
+        };
+
+        let Some(per_page) = configured else {
+            return Ok((
+                query.get::<T>().await?,
+                Value::Null,
+                self.per_page_options.clone(),
+            ));
+        };
+
+        let (options, per_page) = self.resolve_per_page(per_page, request);
+        let page = self.paginate_query(query, per_page, request).await?;
+
+        Ok((page.items, page.props, options))
+    }
+
+    fn validate_unpaginated(&self) -> Result<()> {
+        if matches!(self.pagination, Paging::Disabled) {
+            return Ok(());
+        }
+
+        Err(Error::Definition(
+            "a table built from rows cannot be paginated, as PHP throws a PaginationException for a collection".to_owned(),
+        ))
+    }
+
+    fn searched_rows(&self, source: &Rows<T>, search_values: &[Option<String>]) -> Result<Vec<T>> {
+        let searches: Vec<(&SearchInput, String)> = self
+            .search_inputs
+            .iter()
+            .zip(search_values)
+            .filter_map(|(search, value)| {
+                value
+                    .as_deref()
+                    .filter(|value| *value != "0")
+                    .map(|value| (search, value.to_ascii_lowercase()))
+            })
+            .collect();
+
+        if searches.is_empty() {
+            return Ok(source.items.iter().map(source.clone_row).collect());
+        }
+
+        let mut matching = Vec::new();
+
+        for row in &source.items {
+            let item = serde_json::to_value(row)?;
+
+            if searches
+                .iter()
+                .all(|(search, term)| search.matches(&item, term))
+            {
+                matching.push((source.clone_row)(row));
+            }
+        }
+
+        Ok(matching)
     }
 
     fn validate_poll_interval(&self) -> Result<()> {
@@ -762,11 +863,17 @@ where
             return Err(laravel::abort_with(403, "This action is unauthorized."));
         }
 
+        let Source::Query(base) = &self.source else {
+            return Err(into_laravel_error(Error::Definition(
+                "rows can only be reordered on a table that is built from a query".to_owned(),
+            )));
+        };
+
         if submission.id == submission.to {
             return Ok(());
         }
 
-        let positions = self.position_query(&reorder.column);
+        let positions = self.position_query(base, &reorder.column);
 
         db::transaction(async |transaction| {
             let mut rows = positions
@@ -795,8 +902,7 @@ where
                     continue;
                 }
 
-                self.query
-                    .clone()
+                base.clone()
                     .unordered()
                     .filter(row_key_equals(&self.row_key, key))
                     .update(Values::new().set(&reorder.column, position))
@@ -808,8 +914,8 @@ where
         .await
     }
 
-    fn position_query(&self, column: &str) -> Builder {
-        let mut query = self.query.clone().select([self.row_key.as_str(), column]);
+    fn position_query(&self, base: &Builder, column: &str) -> Builder {
+        let mut query = base.clone().select([self.row_key.as_str(), column]);
 
         let default_sort = self.default_sort.strip_prefix('-');
         let default_column = default_sort.unwrap_or(&self.default_sort);
@@ -843,13 +949,6 @@ where
             .map_err(into_laravel_error)?;
 
         let (filter_values, search_values) = self.requested_values(request);
-        let sort = self.applied_sort(request.text(&self.query_key("sort")));
-        let query = self.filtered_query(sort, &filter_values, &display_timezones, &search_values);
-
-        let query = match self.scope.qualified_model_key() {
-            Some(key) => query.order_by(col(key).asc()),
-            None => query,
-        };
 
         let writer = CsvWriter::new(export.delimiter, export.decimal_separator.as_deref());
         let columns = self.export_columns(export);
@@ -863,6 +962,39 @@ where
                     .collect::<Vec<_>>()
             )
         );
+
+        let base = match &self.source {
+            Source::Query(base) => base,
+            Source::Rows(source) => {
+                let lines: Vec<laravel::Result<String>> = self
+                    .searched_rows(source, &search_values)
+                    .map_err(into_laravel_error)?
+                    .iter()
+                    .map(|row| export_line(&writer, &columns, row).map_err(into_laravel_error))
+                    .collect();
+
+                let body = stream::once(async move { Ok::<String, laravel::Error>(heading) })
+                    .chain(stream::iter(lines));
+
+                return Ok(Download::try_stream(self.export_filename(export), body)
+                    .content_type(CSV_CONTENT_TYPE)
+                    .into_response());
+            }
+        };
+
+        let sort = self.applied_sort(request.text(&self.query_key("sort")));
+        let query = self.filtered_query(
+            base,
+            sort,
+            &filter_values,
+            &display_timezones,
+            &search_values,
+        );
+
+        let query = match self.scope.qualified_model_key() {
+            Some(key) => query.order_by(col(key).asc()),
+            None => query,
+        };
 
         let rows = if self.relations.is_empty() {
             query
@@ -972,12 +1104,16 @@ where
 
         let choice = validated_choice(action, submission.choice.as_ref())?;
 
+        let Source::Query(base) = &self.source else {
+            return Ok(());
+        };
+
         self.validate_relations().map_err(into_laravel_error)?;
 
         let row_keys = if submission.selects_all_rows() || action.each.is_none() {
             None
         } else {
-            Some(self.typed_row_keys(&submission.ids).await?)
+            Some(self.typed_row_keys(base, &submission.ids).await?)
         };
         let selection = BulkSelection {
             ids: submission.ids.clone(),
@@ -992,7 +1128,7 @@ where
             && !matches!(row_keys, Some(None))
         {
             let query = self
-                .bulk_query(&submission, row_keys.flatten().as_deref())
+                .bulk_query(base, &submission, row_keys.flatten().as_deref())
                 .map_err(into_laravel_error)?;
 
             self.each_row(query, |row| each(row, choice.clone()))
@@ -1006,8 +1142,12 @@ where
         Ok(())
     }
 
-    async fn typed_row_keys(&self, ids: &[Value]) -> laravel::Result<Option<Vec<Value>>> {
-        let sample = self.query.clone().unordered().limit(1).get::<T>().await?;
+    async fn typed_row_keys(
+        &self,
+        base: &Builder,
+        ids: &[Value],
+    ) -> laravel::Result<Option<Vec<Value>>> {
+        let sample = base.clone().unordered().limit(1).get::<T>().await?;
 
         let Some(row) = sample.first() else {
             return Ok(None);
@@ -1026,11 +1166,12 @@ where
 
     fn bulk_query(
         &self,
+        base: &Builder,
         submission: &BulkSubmission,
         row_keys: Option<&[Value]>,
     ) -> Result<Builder> {
         if let Some(row_keys) = row_keys {
-            return Ok(self.query.clone().filter(row_keys_condition(
+            return Ok(base.clone().filter(row_keys_condition(
                 &self.scope.qualified(&self.row_key),
                 row_keys,
             )));
@@ -1051,7 +1192,7 @@ where
 
         let (filter_values, search_values) = self.requested_values(&request);
 
-        Ok(self.filtered_query("", &filter_values, &display_timezones, &search_values))
+        Ok(self.filtered_query(base, "", &filter_values, &display_timezones, &search_values))
     }
 
     async fn each_row<F>(&self, query: Builder, each: F) -> laravel::Result<()>
@@ -1133,12 +1274,13 @@ where
 
     fn filtered_query(
         &self,
+        base: &Builder,
         sort: &str,
         filter_values: &[Option<String>],
         display_timezones: &[Option<TimeZone>],
         search_values: &[Option<String>],
     ) -> Builder {
-        let mut query = self.query.clone();
+        let mut query = base.clone();
 
         for ((filter, value), display_timezone) in self
             .filters

@@ -3,6 +3,8 @@ use laravel::str::Str;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
+use crate::csv::php_float;
+use crate::dotted;
 use crate::scope::ColumnScope;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -104,6 +106,28 @@ impl SearchInput {
 
         query.filter(db::any(conditions))
     }
+
+    pub(crate) fn matches(&self, item: &Value, lowercase_term: &str) -> bool {
+        self.columns.iter().any(|column| {
+            php_string(dotted::get(item, column))
+                .to_ascii_lowercase()
+                .contains(lowercase_term)
+        })
+    }
+}
+
+fn php_string(value: Option<&Value>) -> String {
+    match value {
+        Some(Value::String(text)) => text.clone(),
+        Some(Value::Bool(true)) => "1".to_owned(),
+        Some(Value::Number(number)) => match (number.as_i64(), number.as_u64(), number.as_f64()) {
+            (Some(integer), _, _) => integer.to_string(),
+            (None, Some(integer), _) => integer.to_string(),
+            (None, None, Some(float)) => php_float(float),
+            (None, None, None) => number.to_string(),
+        },
+        _ => String::new(),
+    }
 }
 
 pub(crate) fn split_terms(text: &str) -> Vec<String> {
@@ -141,7 +165,9 @@ pub(crate) fn split_terms(text: &str) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::split_terms;
+    use serde_json::json;
+
+    use super::{SearchInput, split_terms};
 
     #[test]
     fn it_splits_on_spaces_like_str_getcsv() {
@@ -151,6 +177,20 @@ mod tests {
     #[test]
     fn it_keeps_quoted_phrases_together() {
         assert_eq!(split_terms(r#""desk lamp" chair"#), ["desk lamp", "chair"]);
+    }
+
+    #[test]
+    fn it_matches_a_row_like_the_collection_search_of_php() {
+        let search = SearchInput::new("global", ["name", "team.name", "calls", "rate", "vip"]);
+        let row = json!({ "name": "Jan de Vries", "team": { "name": "Sales" }, "calls": 12, "rate": 2.5, "vip": true });
+
+        assert!(search.matches(&row, "de v"));
+        assert!(search.matches(&row, "sales"));
+        assert!(search.matches(&row, "12"));
+        assert!(search.matches(&row, "2.5"));
+        assert!(SearchInput::new("vip", ["vip"]).matches(&row, "1"));
+        assert!(!search.matches(&row, "jan vries"));
+        assert!(!search.matches(&json!({ "name": null }), "null"));
     }
 
     #[test]
