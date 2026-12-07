@@ -198,6 +198,28 @@ async fn tied_positions_are_numbered_in_the_order_of_the_default_sort(app: Appli
 }
 
 #[laravel::test(app = common::app)]
+async fn tied_positions_follow_the_order_of_the_query_before_the_default_sort(app: Application) {
+    db::table("products")
+        .filter(col("category").eq("office"))
+        .update(db::values! { sort_order: 0 })
+        .await
+        .unwrap();
+
+    let url = reorder_url(&app, "/named-office-reorder").await;
+
+    app.post(&url)
+        .json(json!({ "id": 14, "to": 11 }))
+        .await
+        .assert_ok();
+
+    assert_eq!(order_of("office").await, [3, 11, 14, 4, 1, 2]);
+    assert_eq!(
+        positions_of(&[3, 11, 14, 4, 1, 2]).await,
+        [1, 2, 3, 4, 5, 6]
+    );
+}
+
+#[laravel::test(app = common::app)]
 async fn text_row_keys_are_moved_by_their_key(app: Application) {
     let url = reorder_url(&app, "/sku-products").await;
 

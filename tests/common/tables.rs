@@ -240,6 +240,33 @@ impl TableDefinition for OfficeReorderTable {
     }
 }
 
+pub struct NamedOfficeReorderTable;
+
+impl TableDefinition for NamedOfficeReorderTable {
+    type Row = Product;
+
+    const NAME: &'static str = "NamedOfficeReorderTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(Table::for_query(
+            db::table("products")
+                .filter(col("category").eq("office"))
+                .order_by(col("name").asc()),
+        )
+        .name("named_office_products")
+        .column(Column::new("name"))
+        .default_sort("-id")
+        .reorderable(Reorder::new()))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
 pub struct GuardedReorderTable;
 
 impl TableDefinition for GuardedReorderTable {
@@ -415,6 +442,10 @@ pub async fn export_products(request: Request) -> laravel::Result<Json<Value>> {
 
 pub async fn office_reorder(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(OfficeReorderTable.render(&request).await?))
+}
+
+pub async fn named_office_reorder(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(NamedOfficeReorderTable.render(&request).await?))
 }
 
 pub async fn guarded_reorder(request: Request) -> laravel::Result<Json<Value>> {

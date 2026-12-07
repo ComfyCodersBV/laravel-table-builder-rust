@@ -1,3 +1,5 @@
+use std::cmp::Ordering;
+
 use laravel::db::{AnyRow, Decode};
 use serde_json::Value;
 
@@ -69,6 +71,26 @@ impl StoredPosition {
     pub(crate) fn is(&self, position: i64) -> bool {
         self.0 == Some(position as f64)
     }
+}
+
+pub(crate) fn sort_by_position(rows: &mut [(StoredKey, Option<StoredPosition>)], nulls_last: bool) {
+    let null_order = if nulls_last {
+        Ordering::Greater
+    } else {
+        Ordering::Less
+    };
+
+    rows.sort_by(|(_, first), (_, second)| {
+        let first = first.as_ref().and_then(|position| position.0);
+        let second = second.as_ref().and_then(|position| position.0);
+
+        match (first, second) {
+            (Some(first), Some(second)) => first.total_cmp(&second),
+            (None, Some(_)) => null_order,
+            (Some(_), None) => null_order.reverse(),
+            (None, None) => Ordering::Equal,
+        }
+    });
 }
 
 impl Decode for StoredPosition {

@@ -2,6 +2,9 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.4.0 - 2026-12-07
+* Reordering numbers rows that share a position by the orders of the table's query before the default sort and the row key, as `ReorderRows` in the PHP package does. The endpoint reads the rows in the order of the query and sorts them on the reorder column in memory, because Laravel Rust cannot put an order in front of the orders of a query. Rows without a position come first, and last on PostgreSQL, as the database puts them.
+
 ## 0.3.0 - 2026-12-07
 * `button(true)` on a bulk action sends `button: true`, so the renderer shows the action as a button on the bulk actions bar, like `button` of `bulkAction()` in the PHP package 1.15.0. Every bulk action sends `button`, `false` by default.
 * `selection_preset(label, matches)` on a table sends `selectionPresets`, a list of `key` and `label`, and `__selectionPresets` on every row it matches, like `selectionPreset()` in the PHP package 1.15.0.

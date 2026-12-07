@@ -27,7 +27,7 @@ use crate::filter::{Filter, php_object};
 use crate::html::escape;
 use crate::layout::Layout;
 use crate::relation::{ModelRelation, RelatedColumns, TableRelation};
-use crate::reorder::{Reorder, StoredKey, StoredPosition};
+use crate::reorder::{Reorder, StoredKey, StoredPosition, sort_by_position};
 use crate::row_action::{Method, RowAction};
 use crate::row_class::RowClass;
 use crate::row_link::RowLink;
@@ -768,10 +768,12 @@ where
 
         let positions = self.position_query(&reorder.column);
 
-        db::transaction(async |_transaction| {
+        db::transaction(async |transaction| {
             let mut rows = positions
                 .get::<(StoredKey, Option<StoredPosition>)>()
                 .await?;
+
+            sort_by_position(&mut rows, transaction.driver() == db::Driver::Postgres);
 
             let index_of = |id: &str| rows.iter().position(|(key, _)| key.text() == id);
 
@@ -807,12 +809,7 @@ where
     }
 
     fn position_query(&self, column: &str) -> Builder {
-        let mut query = self
-            .query
-            .clone()
-            .unordered()
-            .select([self.row_key.as_str(), column])
-            .order_by(col(column).asc());
+        let mut query = self.query.clone().select([self.row_key.as_str(), column]);
 
         let default_sort = self.default_sort.strip_prefix('-');
         let default_column = default_sort.unwrap_or(&self.default_sort);

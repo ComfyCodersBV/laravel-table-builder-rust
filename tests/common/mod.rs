@@ -55,6 +55,7 @@ pub fn app_with(
                     .table::<tables::ExportProductsTable>()
                     .table::<tables::SelectedColumnsExportTable>()
                     .table::<tables::OfficeReorderTable>()
+                    .table::<tables::NamedOfficeReorderTable>()
                     .table::<tables::GuardedReorderTable>()
                     .table::<tables::SupplierProductsTable>()
                     .table::<tables::OptionsProductsTable>(),
@@ -72,6 +73,7 @@ pub fn app_with(
                 route.get("/unregistered-products", tables::unregistered_products);
                 route.post("/unguarded/bulk-action", tables::unguarded_bulk_action);
                 route.get("/office-reorder", tables::office_reorder);
+                route.get("/named-office-reorder", tables::named_office_reorder);
                 route.get("/guarded-reorder", tables::guarded_reorder);
                 route.post("/unguarded/reorder", tables::unguarded_reorder);
                 route.get("/supplier-products", tables::supplier_products);
