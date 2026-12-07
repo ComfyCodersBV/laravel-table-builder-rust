@@ -597,3 +597,70 @@ async fn a_table_of_rows_sends_the_provider_options(_app: Application) {
 
     assert_eq!(props["perPageOptions"], json!([5, 10, 25, 50]));
 }
+
+fn global_search_label(props: &Value) -> &Value {
+    &props["searchInputs"]["global"]["label"]
+}
+
+#[laravel::test(app = common::app)]
+async fn the_global_search_is_labelled_search_unless_the_table_sets_a_label(_app: Application) {
+    let props = products()
+        .with_global_search(["name"])
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(global_search_label(&props), "Search...");
+
+    let props = products()
+        .with_normalized_global_search(["name"], |term: &str| term.to_owned())
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(global_search_label(&props), "Search...");
+}
+
+#[laravel::test(app = common::app)]
+async fn a_global_search_label_applies_whatever_the_order_of_the_calls(_app: Application) {
+    let before = products()
+        .global_search_label("Find products")
+        .with_global_search(["name"])
+        .render(&request(""))
+        .await
+        .unwrap();
+    let after = products()
+        .with_normalized_global_search(["name"], |term: &str| term.to_owned())
+        .global_search_label("Find products")
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(global_search_label(&before), "Find products");
+    assert_eq!(global_search_label(&after), "Find products");
+}
+
+#[laravel::test(app = common::app)]
+async fn an_empty_or_zero_global_search_label_falls_back_to_the_default(_app: Application) {
+    for label in ["", "0"] {
+        let props = products()
+            .with_global_search(["name"])
+            .global_search_label(label)
+            .render(&request(""))
+            .await
+            .unwrap();
+
+        assert_eq!(global_search_label(&props), "Search...");
+    }
+}
+
+#[laravel::test(app = common::app)]
+async fn a_global_search_label_adds_no_search_to_a_table_without_one(_app: Application) {
+    let props = products()
+        .global_search_label("Find products")
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["searchInputs"], json!([]));
+}

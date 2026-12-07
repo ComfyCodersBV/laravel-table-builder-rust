@@ -85,6 +85,7 @@ pub struct Table<T> {
     grid_below: Option<Breakpoint>,
     density: Option<Density>,
     search_placement: Option<SearchPlacement>,
+    global_search_label: Option<String>,
     poll_interval: Option<u64>,
     empty_state: EmptyState,
     row_class: Option<RowClassCallback<T>>,
@@ -198,6 +199,7 @@ where
             grid_below: None,
             density: None,
             search_placement: None,
+            global_search_label: None,
             poll_interval: None,
             empty_state: EmptyState::new(),
             row_class: None,
@@ -256,7 +258,9 @@ where
     }
 
     pub fn with_global_search(self, columns: impl IntoIterator<Item = impl Into<String>>) -> Self {
-        self.search_input(SearchInput::new(GLOBAL_SEARCH_KEY, columns).label("Search..."))
+        let search = self.global_search_input(columns);
+
+        self.search_input(search)
     }
 
     pub fn with_normalized_global_search(
@@ -264,11 +268,54 @@ where
         columns: impl IntoIterator<Item = impl Into<String>>,
         normalize: impl Fn(&str) -> String + Send + Sync + 'static,
     ) -> Self {
-        self.search_input(
-            SearchInput::new(GLOBAL_SEARCH_KEY, columns)
-                .label("Search...")
-                .normalize(normalize),
-        )
+        let search = self.global_search_input(columns).normalize(normalize);
+
+        self.search_input(search)
+    }
+
+    pub fn global_search_label(mut self, label: impl Into<String>) -> Self {
+        let label = label.into();
+        let label = Self::usable_global_search_label(&label);
+
+        for search in self
+            .search_inputs
+            .iter_mut()
+            .filter(|search| search.key == GLOBAL_SEARCH_KEY)
+        {
+            *search = search.clone().label(label.clone());
+        }
+
+        self.global_search_label = Some(label);
+        self
+    }
+
+    fn usable_global_search_label(label: &str) -> String {
+        if label.is_empty() || label == "0" {
+            return Self::default_global_search_label();
+        }
+
+        label.to_owned()
+    }
+
+    fn default_global_search_label() -> String {
+        let search = translations()["search"]
+            .as_str()
+            .unwrap_or_default()
+            .to_owned();
+
+        format!("{search}...")
+    }
+
+    fn global_search_input(
+        &self,
+        columns: impl IntoIterator<Item = impl Into<String>>,
+    ) -> SearchInput {
+        let label = self
+            .global_search_label
+            .clone()
+            .unwrap_or_else(Self::default_global_search_label);
+
+        SearchInput::new(GLOBAL_SEARCH_KEY, columns).label(label)
     }
 
     pub fn total(mut self, total: Total<T>) -> Self {

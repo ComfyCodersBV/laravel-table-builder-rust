@@ -156,6 +156,7 @@ let table = Table::for_query(db::table("contacts"))
 ```
 
 - **Global search:** `with_global_search(columns)` adds the search bar. `with_normalized_global_search(columns, normalize)` adds it with one normalizer for all its columns, like `withGlobalSearch(normalize:)` in PHP.
+  `global_search_label(label)` sets the label of the global search, like `label` of `withGlobalSearch()` in PHP, whether it comes before or after the search is added. The label is `Search...` by default, and an empty label or `0` falls back to it, as PHP's `?:` does.
 - **Column search:** `searchable()` adds a search input for the column. `normalize_search(normalize)` sets its normalizer, like `normalizeSearch:` in PHP. Without `searchable()` it does nothing. A phone column that keeps only digits finds `0612345678` for `06-12`.
 - **Search inputs:** `SearchInput::new(key, columns)` with `normalize(normalize)` sets the normalizer of any search input, like `searchInput(normalize:)` in PHP.
 - **What a normalizer gets:** the whole typed value, before it is split into terms, on query tables and on tables of rows. A search whose normalized value is empty, or holds only the characters PHP's `trim` removes, is skipped. A value of `0` is skipped before it is normalized, so a value that normalizes to `0`, such as `0-`, is still applied. The props send the value as typed.
@@ -649,7 +650,7 @@ It does what PHP does with a collection, no more:
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
-- **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`.
+- **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`. The label of `withGlobalSearch(label:)` becomes `global_search_label`.
 - **Row action options are builders and enums:** `Method::Delete` and `Variant::Destructive` instead of strings. A row action takes `url` or `url_for`. PHP's `route:` option becomes `url_for` with `laravel::url::route`, which returns an error you turn into `None` or handle yourself.
 - **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
 - **Row action defaults are per table:** PHP's static `TableBuilder::defaultRowActionsIconOnly()` and `defaultRowActionIcons()` become `row_actions_icon_only` and `default_row_action_icons` on each table. Build your tables from one function to share them.
