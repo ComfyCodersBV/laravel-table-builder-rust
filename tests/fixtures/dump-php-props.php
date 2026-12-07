@@ -267,6 +267,37 @@ final class OptionsProductsTable extends ProductsTable
     }
 }
 
+final class ContactsTable extends AbstractTable
+{
+    public function for()
+    {
+        return collect(json_decode(file_get_contents(__DIR__ . '/contacts.seed.json'), true));
+    }
+
+    public function configure(TableBuilder $table): void
+    {
+        $table
+            ->name('contacts')
+            ->withGlobalSearch(columns: ['name', 'email'])
+            ->selectFilter('team', ['sales' => 'Sales', 'support' => 'Support'])
+            ->column('name', 'Name', sortable: true)
+            ->column('email', 'E-mail')
+            ->column('phone', 'Phone', searchable: true)
+            ->column('calls', 'Calls', sortable: true)
+            ->column('rate', 'Rate')
+            ->rowAction('Call', url: fn (array $row) => "tel:{$row['phone']}")
+            ->total('calls')
+            ->total('rate', 'avg')
+            ->total('name', 'count')
+            ->total('lowest_rate', 'min', column: 'rate')
+            ->total('page_calls', column: 'calls', pageOnly: true)
+            ->total('names', fn (Collection $rows) => $rows->pluck('name')->implode(', '))
+            ->totalsLabel('Total')
+            ->emptyState(title: 'No contacts', filteredTitle: 'No matching contacts')
+            ->defaultSort('name');
+    }
+}
+
 TableBuilder::defaultRowActionIcons();
 
 $scenarios = json_decode(file_get_contents("{$fixtures}/scenarios.json"), true);
@@ -277,12 +308,14 @@ foreach ($scenarios as $name => $query) {
     Carbon::setLocale($locale);
     CarbonImmutable::setLocale($locale);
 
-    $options = str_starts_with($name, 'options_');
-    $path = $options ? '/products-with-options' : '/products';
+    [$path, $table] = match (true) {
+        str_starts_with($name, 'options_') => ['/products-with-options', OptionsProductsTable::class],
+        str_starts_with($name, 'contacts_') => ['/contacts', ContactsTable::class],
+        default => ['/products', ProductsTable::class],
+    };
     $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');
     $app->instance('request', $request);
 
-    $table = $options ? OptionsProductsTable::class : ProductsTable::class;
     $output[$name] = json_decode(json_encode($table::build()), true);
 }
 

@@ -76,6 +76,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Reordering rows by dragging, on a signed endpoint that stores the new positions
 - Tables built from a model query, with relation columns such as `supplier.name` that display, sort, search, filter and export
+- Tables built from rows in memory, as PHP builds a table from a `Collection`, with search, totals, the empty state and the column toggle
 - Column visibility from the query string, and a column toggle you can turn off
 - Layout: a list or a grid of tiles, a layout toggle kept in the query string and a breakpoint below which the grid shows
 - Density, search placement, polling, the empty state, row classes, cell and head classes
@@ -487,7 +488,8 @@ impl TableDefinition for ProductsTable {
 - `Reorder::new()` stores the positions in `sort_order`. `column` picks another integer column. `key` in the props is the table's `row_key`.
 - The renderer only shows the drag handles while the table is sorted on the reorder column or not sorted at all, so sort the table on that column by default.
 - The endpoint takes `id`, the key of the moved row, and `to`, the key of the row it is dropped on. The moved row takes the place of that row, and every row of the table's query is numbered `1`, `2`, `3` and on in its new order. Only rows whose position changes are written. A decimal column, which this crate reads as neither an integer nor a float on MySQL, is written for every row on each move.
-- The current order is the reorder column ascending, then the table's default sort, then the row key. Rows that share a position, such as new rows that all have `0`, are numbered in that order on the first move.
+- The current order is the reorder column ascending, then the orders of the table's query, then the table's default sort, then the row key, as in PHP. Rows that share a position, such as new rows that all have `0`, are numbered in that order on the first move. Rows without a position come first, and last on PostgreSQL, as an ascending `ORDER BY` puts them.
+- The endpoint reads the rows in the order of the table's query, its default sort and its row key, and sorts them on the reorder column in memory with a stable sort, because Laravel Rust cannot put an order in front of the orders of a query.
 - The positions are read with `lock_for_update` and written in one transaction on the default connection.
 - `url` sends your own url instead of the signed one, for an endpoint you serve yourself. A table rendered with `Table::render` instead of its `TableDefinition` sends a `null` url, as PHP does for a table without a table class, so the renderer does not save the new order.
 
@@ -554,6 +556,41 @@ pub fn products_table() -> Table<Product> {
 - **Plain queries:** on a `Table::for_query` table, a dotted key is a column of a joined table in search, filters and sorting, as on a PHP query builder table. Display and export read the key as a nested value, so the row struct needs a nested field, such as `supplier: Supplier` with a `name`, for `supplier.name` to show.
 - **Date filters:** a date filter on a dotted column compares that column as it is, as PHP does. A date filter on a relation column is not supported.
 
+### Tables from rows
+
+`Table::for_rows` builds a table from rows you already have, as PHP's `TableBuilder::for(collect([...]))` does. The rows need `Clone`. A `serde_json::Value` row works like a PHP array:
+
+```rust
+use serde_json::{Value, json};
+use tranquil_tools_table_builder::{Column, EmptyState, Table, TableRequest, Total};
+
+let contacts: Vec<Value> = vec![
+    json!({ "id": 1, "name": "Jane Doe", "email": "jane@example.com", "calls": 12 }),
+    json!({ "id": 2, "name": "Jan de Vries", "email": "jan@example.com", "calls": 3 }),
+];
+
+let props = Table::for_rows(contacts)
+    .name("contacts")
+    .with_global_search(["name", "email"])
+    .column(Column::new("name").label("Name"))
+    .column(Column::new("email").label("E-mail"))
+    .total(Total::sum("calls"))
+    .empty_state(EmptyState::new().title("No contacts"))
+    .render(&TableRequest::from_request(&request))
+    .await?;
+```
+
+It does what PHP does with a collection, no more:
+
+- Search inputs keep the rows where one of their columns contains the value, ignoring ASCII case. They compare the raw value, before escaping, as text: a number as PHP writes it, `true` as `1`, `null` and `false` as empty text. The value is not split into terms, and a value of `0` is ignored, as PHP skips a falsy value.
+- Filters and sorting are not applied. The props still send the requested filter values and mark the sorted column, as PHP does.
+- The rows are not paginated: `pagination` is `null` and `paginate` makes `render` return `Error::Definition`, where PHP throws a `PaginationException`.
+- Totals add up every row that matches the search. `Total::using` needs a query, so it makes `render` return `Error::Definition`. Use `Total::using_rows`.
+- The row key is `id` unless `row_key` sets another one.
+- The export writes the rows that match the search, in their own order.
+- A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
+- Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
+
 ### Behaviour matching `laravel-table-builder` 1.16.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
@@ -598,7 +635,6 @@ pub fn products_table() -> Table<Product> {
 - **The download name is quoted:** Laravel Rust sends `attachment; filename="products-2026-10-18.csv"`, PHP sends it without quotes. Browsers save the same file.
 - **Reordering takes its options from a builder:** `Reorder::new().column(...).url(...)` replaces `reorderable($column, url: ...)`.
 - **Reorder authorization hides the drag handles:** PHP asks `authorizeReorder($request)` on the endpoint only and still sends the reorder config. Rust takes `Reorder::authorize(bool)`, sends `reorder: null` when it is `false` and refuses the move with `403`. A table without reordering gets `404` before any authorization, where PHP authorizes first.
-- **The query's own order is not a tie breaker:** PHP numbers rows that share a position by the reorder column, then by the orders of the table's query, then by the default sort and the key. Laravel Rust cannot read the orders of a query, so Rust drops them and numbers ties by the default sort and the key. Set `default_sort` to the tie breaker you want.
 - **Row keys are integers or text:** the endpoint reads the stored keys as integers, or as text when they are not. A key column of another type, such as a PostgreSQL `uuid`, cannot be reordered. Cast it in the query or use another row key.
 - **Updates keep the table's query:** PHP writes the positions with a fresh query on the table. Rust writes them through the table's query and the row key, so a query with joins, a limit or a union cannot be reordered and the endpoint answers `500`.
 - **The transaction is on the default connection:** a table on another connection is still reordered, but its reads and writes do not share the transaction.
@@ -654,6 +690,8 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 
 The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling, row links and selection presets, and dropped classes and links.
 
+The scenarios whose name starts with `contacts_` render `/contacts`, a table built from the rows in `tests/fixtures/contacts.seed.json`: search ignoring case, a value with a space, raw values, a column search, the value `0`, a sort and filter that are not applied, hidden columns and a page that is ignored. The PHP fixture builds the same `ContactsTable` from a collection. `tests/rows.rs` covers what the fixture cannot show: the export, bulk actions and reordering of rows, and the definition errors of pagination and query totals.
+
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
@@ -700,7 +738,6 @@ Then open `http://127.0.0.1:8000/products`, or `http://127.0.0.1:8000/products/o
 - **No application timezone:** the clock of `laravel::now()` and the `is_today` style conditions use UTC, and there is no setting like PHP's `app.timezone`.
 - **No class names to rebuild a table from:** PHP puts the table class in the bulk action url and resolves it from the container. Rust has no reflection, so the provider keeps a registry of `TableDefinition` types by `NAME`.
 - **`chunk_by_id` only pages by integer keys:** the bulk action endpoint pages through the rows itself, ordered by the row key, so text keys such as a SKU or UUID work as in PHP.
-- **A query's orders cannot be read:** a package cannot see the `order_by` of a `laravel::db::Builder`, so reordering cannot keep a query's own order as a tie breaker after the reorder column, as PHP does.
 - **Policies need the user type:** a package cannot call `request.can(...)` for the application's `User`, so bulk actions take the outcome of your policy check as a `bool`.
 - **A model query cannot be read as rows of another type:** a `Builder<M>` only returns `M` and has no public way to become a plain query. `Table::for_model` turns it into a plain query with `select_column("<table>.*")`, which drops the relations its `with` would load. The table then loads its named relations with `ModelList::load`.
 - **Relations do not expose their keys:** the foreign key and owner key of a relation are private, so a table cannot join the related table as PHP's power joins do. Sorting runs a subquery on the related table that `exists_where` ties to the row.
