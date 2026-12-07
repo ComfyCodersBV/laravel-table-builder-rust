@@ -81,5 +81,14 @@
   "options_layout_unknown": "products_layout=cards",
   "options_page_two": "products_page=2&products_sort=-stock",
   "options_sorted_by_stock": "products_sort=stock",
-  "options_no_results": "products_filter[global]=no-such-product"
+  "options_no_results": "products_filter[global]=no-such-product",
+  "contacts_default": "",
+  "contacts_global_search_ignores_case": "contacts_filter[global]=JAN",
+  "contacts_global_search_is_not_split_into_terms": "contacts_filter[global]=jan%20doe",
+  "contacts_search_matches_the_raw_value": "contacts_filter[global]=%3Cvis",
+  "contacts_column_search_and_global_search": "contacts_filter[global]=example&contacts_filter[phone]=06",
+  "contacts_zero_search_is_ignored": "contacts_filter[global]=0",
+  "contacts_sort_and_filter_are_not_applied": "contacts_sort=-calls&contacts_filter[team]=sales",
+  "contacts_hidden_columns": "contacts_columns[]=name&contacts_columns[]=calls",
+  "contacts_page_and_per_page_are_ignored": "contacts_perPage=2&contacts_page=2"
 }

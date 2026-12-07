@@ -110981,5 +110981,2496 @@
         "layoutToggle": true,
         "gridBelow": "md",
         "poll": 30
+    },
+    "contacts_default": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            },
+            {
+                "id": 3,
+                "name": "Fatima el Amrani",
+                "email": "fatima@example.com",
+                "phone": "0201234567",
+                "team": "sales",
+                "calls": 0,
+                "rate": 5,
+                "__key": 3
+            },
+            {
+                "id": 4,
+                "name": "Pieter Bakker",
+                "email": "pieter@example.com",
+                "phone": "0104567890",
+                "team": "support",
+                "calls": 7,
+                "rate": null,
+                "__key": 4
+            },
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            },
+            {
+                "id": 6,
+                "name": "Tom Smit",
+                "email": "tom@example.com",
+                "phone": "0302223344",
+                "team": "support",
+                "calls": 1,
+                "rate": 4,
+                "__key": 6
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": null
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0201234567",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 3
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0104567890",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 4
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0302223344",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 6
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 32,
+                "rate": 3.9,
+                "name": 6,
+                "lowest_rate": 2.75,
+                "page_calls": 32,
+                "names": "Jane Doe, Jan de Vries, Fatima el Amrani, Pieter Bakker, Sanne &lt;Visser&gt;, Tom Smit"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_global_search_ignores_case": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": "JAN"
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 15,
+                "rate": 3.875,
+                "name": 2,
+                "lowest_rate": 3.25,
+                "page_calls": 15,
+                "names": "Jane Doe, Jan de Vries"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_global_search_is_not_split_into_terms": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": "jan doe"
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 0,
+                "rate": null,
+                "name": 0,
+                "lowest_rate": null,
+                "page_calls": 0,
+                "names": ""
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_search_matches_the_raw_value": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": "<vis"
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 9,
+                "rate": 2.75,
+                "name": 1,
+                "lowest_rate": 2.75,
+                "page_calls": 9,
+                "names": "Sanne &lt;Visser&gt;"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_column_search_and_global_search": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            },
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": "example"
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": "06"
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 24,
+                "rate": 3.5,
+                "name": 3,
+                "lowest_rate": 2.75,
+                "page_calls": 24,
+                "names": "Jane Doe, Jan de Vries, Sanne &lt;Visser&gt;"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_zero_search_is_ignored": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            },
+            {
+                "id": 3,
+                "name": "Fatima el Amrani",
+                "email": "fatima@example.com",
+                "phone": "0201234567",
+                "team": "sales",
+                "calls": 0,
+                "rate": 5,
+                "__key": 3
+            },
+            {
+                "id": 4,
+                "name": "Pieter Bakker",
+                "email": "pieter@example.com",
+                "phone": "0104567890",
+                "team": "support",
+                "calls": 7,
+                "rate": null,
+                "__key": 4
+            },
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            },
+            {
+                "id": 6,
+                "name": "Tom Smit",
+                "email": "tom@example.com",
+                "phone": "0302223344",
+                "team": "support",
+                "calls": 1,
+                "rate": 4,
+                "__key": 6
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": "0"
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0201234567",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 3
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0104567890",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 4
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0302223344",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 6
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 32,
+                "rate": 3.9,
+                "name": 6,
+                "lowest_rate": 2.75,
+                "page_calls": 32,
+                "names": "Jane Doe, Jan de Vries, Fatima el Amrani, Pieter Bakker, Sanne &lt;Visser&gt;, Tom Smit"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_sort_and_filter_are_not_applied": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            },
+            {
+                "id": 3,
+                "name": "Fatima el Amrani",
+                "email": "fatima@example.com",
+                "phone": "0201234567",
+                "team": "sales",
+                "calls": 0,
+                "rate": 5,
+                "__key": 3
+            },
+            {
+                "id": 4,
+                "name": "Pieter Bakker",
+                "email": "pieter@example.com",
+                "phone": "0104567890",
+                "team": "support",
+                "calls": 7,
+                "rate": null,
+                "__key": 4
+            },
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            },
+            {
+                "id": 6,
+                "name": "Tom Smit",
+                "email": "tom@example.com",
+                "phone": "0302223344",
+                "team": "support",
+                "calls": 1,
+                "rate": 4,
+                "__key": 6
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "desc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": "sales",
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": null
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0201234567",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 3
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0104567890",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 4
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0302223344",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 6
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 32,
+                "rate": 3.9,
+                "name": 6,
+                "lowest_rate": 2.75,
+                "page_calls": 32,
+                "names": "Jane Doe, Jan de Vries, Fatima el Amrani, Pieter Bakker, Sanne &lt;Visser&gt;, Tom Smit"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_hidden_columns": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            },
+            {
+                "id": 3,
+                "name": "Fatima el Amrani",
+                "email": "fatima@example.com",
+                "phone": "0201234567",
+                "team": "sales",
+                "calls": 0,
+                "rate": 5,
+                "__key": 3
+            },
+            {
+                "id": 4,
+                "name": "Pieter Bakker",
+                "email": "pieter@example.com",
+                "phone": "0104567890",
+                "team": "support",
+                "calls": 7,
+                "rate": null,
+                "__key": 4
+            },
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            },
+            {
+                "id": 6,
+                "name": "Tom Smit",
+                "email": "tom@example.com",
+                "phone": "0302223344",
+                "team": "support",
+                "calls": 1,
+                "rate": 4,
+                "__key": 6
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": true,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": true,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": true,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": null
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0201234567",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 3
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0104567890",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 4
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0302223344",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 6
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 32,
+                "rate": 3.9,
+                "name": 6,
+                "lowest_rate": 2.75,
+                "page_calls": 32,
+                "names": "Jane Doe, Jan de Vries, Fatima el Amrani, Pieter Bakker, Sanne &lt;Visser&gt;, Tom Smit"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
+    },
+    "contacts_page_and_per_page_are_ignored": {
+        "schemaVersion": "1.13",
+        "name": "contacts",
+        "data": [
+            {
+                "id": 1,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "phone": "0612345678",
+                "team": "sales",
+                "calls": 12,
+                "rate": 4.5,
+                "__key": 1
+            },
+            {
+                "id": 2,
+                "name": "Jan de Vries",
+                "email": "jan@example.com",
+                "phone": "0687654321",
+                "team": "support",
+                "calls": 3,
+                "rate": 3.25,
+                "__key": 2
+            },
+            {
+                "id": 3,
+                "name": "Fatima el Amrani",
+                "email": "fatima@example.com",
+                "phone": "0201234567",
+                "team": "sales",
+                "calls": 0,
+                "rate": 5,
+                "__key": 3
+            },
+            {
+                "id": 4,
+                "name": "Pieter Bakker",
+                "email": "pieter@example.com",
+                "phone": "0104567890",
+                "team": "support",
+                "calls": 7,
+                "rate": null,
+                "__key": 4
+            },
+            {
+                "id": 5,
+                "name": "Sanne &lt;Visser&gt;",
+                "email": "SANNE@EXAMPLE.COM",
+                "phone": "0653219876",
+                "team": "sales",
+                "calls": 9,
+                "rate": 2.75,
+                "__key": 5
+            },
+            {
+                "id": 6,
+                "name": "Tom Smit",
+                "email": "tom@example.com",
+                "phone": "0302223344",
+                "team": "support",
+                "calls": 1,
+                "rate": 4,
+                "__key": 6
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "email",
+                "label": "E-mail",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "phone",
+                "label": "Phone",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "calls",
+                "label": "Calls",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "rate",
+                "label": "Rate",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": null,
+        "filters": [
+            {
+                "key": "team",
+                "label": "Team",
+                "options": {
+                    "": "-",
+                    "sales": "Sales",
+                    "support": "Support"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "sales",
+                        "label": "Sales"
+                    },
+                    {
+                        "value": "support",
+                        "label": "Support"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "email": null
+                },
+                "label": "Search...",
+                "value": null
+            },
+            "phone": {
+                "key": "phone",
+                "columns": {
+                    "phone": null
+                },
+                "label": "Phone",
+                "value": null
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            10,
+            25,
+            50,
+            100
+        ],
+        "defaultSort": "name",
+        "bulkActions": [],
+        "bulkActionsAlwaysVisible": false,
+        "selectionNoun": null,
+        "selectionPresets": [],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [],
+        "cellClass": "",
+        "headClass": "",
+        "density": "normal",
+        "rowActions": [
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0612345678",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 1
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0687654321",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 2
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0201234567",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 3
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0104567890",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 4
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0653219876",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 5
+                }
+            ],
+            [
+                {
+                    "key": "call",
+                    "label": "Call",
+                    "url": "tel:0302223344",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 6
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": "No contacts",
+            "description": null,
+            "filteredTitle": "No matching contacts",
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": null,
+        "queryKeys": {
+            "sort": "contacts_sort",
+            "filter": "contacts_filter",
+            "page": "contacts_page",
+            "perPage": "contacts_perPage",
+            "columns": "contacts_columns",
+            "layout": "contacts_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "calls": 32,
+                "rate": 3.9,
+                "name": 6,
+                "lowest_rate": 2.75,
+                "page_calls": 32,
+                "names": "Jane Doe, Jan de Vries, Fatima el Amrani, Pieter Bakker, Sanne &lt;Visser&gt;, Tom Smit"
+            }
+        },
+        "export": null,
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": false,
+        "gridBelow": null
     }
 }

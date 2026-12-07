@@ -11,6 +11,7 @@ const PHP_EXPORT_FILE_VARIABLE: &str = "PHP_EXPORT_FILE";
 const EXPORT_QUERY: &str = "products_filter[active]=1&products_sort=-price";
 const FROZEN_NOW: &str = "2026-10-18T23:30:00Z";
 const OPTIONS_SCENARIO_PREFIX: &str = "options_";
+const CONTACTS_SCENARIO_PREFIX: &str = "contacts_";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -54,10 +55,14 @@ fn freeze_the_clock_like_the_php_fixture(app: &Application) {
 
 fn scenario_path(scenario: &str) -> &'static str {
     if scenario.starts_with(OPTIONS_SCENARIO_PREFIX) {
-        "/products-with-options"
-    } else {
-        "/products"
+        return "/products-with-options";
     }
+
+    if scenario.starts_with(CONTACTS_SCENARIO_PREFIX) {
+        return "/contacts";
+    }
+
+    "/products"
 }
 
 async fn rust_props(app: &Application, scenario: &str, query: &str) -> Value {
@@ -112,6 +117,10 @@ async fn normalize_export_url(
     props: &mut Value,
     report: &mut Vec<String>,
 ) {
+    if props["export"].is_null() {
+        return;
+    }
+
     let Some(url) = props["export"]["url"].as_str().map(str::to_owned) else {
         report.push(format!("{location}.export.url: {side} sent no url"));
         return;
@@ -138,6 +147,10 @@ async fn normalize_reorder_url(
     props: &mut Value,
     report: &mut Vec<String>,
 ) {
+    if props["reorder"].is_null() {
+        return;
+    }
+
     let Some(url) = props["reorder"]["url"].as_str().map(str::to_owned) else {
         report.push(format!("{location}.reorder.url: {side} sent no url"));
         return;
