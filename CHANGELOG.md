@@ -6,6 +6,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * `Table::for_rows(rows)` builds a table from rows in memory, as `TableBuilder::for()` with a `Collection` in the PHP package does. Search inputs filter the rows ignoring ASCII case, totals add up the matching rows, the export writes them, and filters, sorting and pagination are not applied, as in PHP.
   `paginate` or a `Total::using` on such a table makes `render` return `Error::Definition`. A bulk action runs no callbacks and reordering answers `500`, as in PHP.
 * Reordering numbers rows that share a position by the orders of the table's query before the default sort and the row key, as `ReorderRows` in the PHP package does. The endpoint reads the rows in the order of the query and sorts them on the reorder column in memory, because Laravel Rust cannot put an order in front of the orders of a query. Rows without a position come first, and last on PostgreSQL, as the database puts them.
+* A search value of `0` is ignored on query tables too, for the global search and for every column search, as PHP skips a falsy search value. The props still send `0` as the value. The parity fixture adds the scenario `zero_global_search_is_ignored`.
 
 ## 0.3.0 - 2026-12-07
 * `button(true)` on a bulk action sends `button: true`, so the renderer shows the action as a button on the bulk actions bar, like `button` of `bulkAction()` in the PHP package 1.15.0. Every bulk action sends `button`, `false` by default.

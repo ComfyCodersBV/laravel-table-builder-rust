@@ -595,6 +595,7 @@ It does what PHP does with a collection, no more:
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
+- A search value of `0` is ignored, for the global search and for every column search, as PHP skips a falsy value. The props still send `0` as the value.
 - Select filters work on integer and boolean columns on every database, PostgreSQL included.
 - Date filters build the same conditions as PHP: `whereDate` for plain dates, and `Y-m-d H:i:s` moments for a timezone, an end column or a preset. A moment drops its fractions of a second.
 - Totals: a sum of no rows is `0`, an average, min or max of no rows is `null`. A page-only average of whole numbers that divides evenly is a whole number, as PHP's `/` gives.

@@ -7,6 +7,8 @@ use crate::csv::php_float;
 use crate::dotted;
 use crate::scope::ColumnScope;
 
+const PHP_FALSY_SEARCH_VALUE: &str = "0";
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SearchPlacement {
@@ -54,6 +56,14 @@ impl SearchInput {
     pub fn parse_terms(mut self, parse_terms: bool) -> Self {
         self.parse_terms = parse_terms;
         self
+    }
+
+    pub(crate) fn term(&self, value: &str) -> Option<String> {
+        if value.is_empty() || value == PHP_FALSY_SEARCH_VALUE {
+            return None;
+        }
+
+        Some(value.to_owned())
     }
 
     pub(crate) fn columns(&self) -> impl Iterator<Item = &str> {
@@ -191,6 +201,15 @@ mod tests {
         assert!(SearchInput::new("vip", ["vip"]).matches(&row, "1"));
         assert!(!search.matches(&row, "jan vries"));
         assert!(!search.matches(&json!({ "name": null }), "null"));
+    }
+
+    #[test]
+    fn it_skips_an_empty_value_and_the_value_zero_like_php() {
+        let search = SearchInput::new("name", ["name"]);
+
+        assert_eq!(search.term(""), None);
+        assert_eq!(search.term("0"), None);
+        assert_eq!(search.term("0 ").as_deref(), Some("0 "));
     }
 
     #[test]

@@ -677,8 +677,8 @@ where
             .filter_map(|(search, value)| {
                 value
                     .as_deref()
-                    .filter(|value| *value != "0")
-                    .map(|value| (search, value.to_ascii_lowercase()))
+                    .and_then(|value| search.term(value))
+                    .map(|term| (search, term.to_ascii_lowercase()))
             })
             .collect();
 
@@ -1294,8 +1294,8 @@ where
         }
 
         for (search, value) in self.search_inputs.iter().zip(search_values) {
-            if let Some(value) = value {
-                query = search.apply(query, value, &self.scope);
+            if let Some(term) = value.as_deref().and_then(|value| search.term(value)) {
+                query = search.apply(query, &term, &self.scope);
             }
         }
 

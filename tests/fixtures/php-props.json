@@ -113472,5 +113472,1333 @@
         "defaultLayout": "table",
         "layoutToggle": false,
         "gridBelow": null
+    },
+    "zero_global_search_is_ignored": {
+        "schemaVersion": "1.13",
+        "name": "products",
+        "data": [
+            {
+                "id": 13,
+                "name": "50% off sticker",
+                "sku": "ST_500",
+                "category": "garden",
+                "price": "€ 4,50",
+                "stock": 50,
+                "active": 1,
+                "released_on": "2026-10-05",
+                "starts_at": "2026-10-18 23:30:00",
+                "ends_at": null,
+                "ends_on": null,
+                "sort_order": 13,
+                "supplier_id": 2,
+                "supplier": {
+                    "id": 2,
+                    "name": "Contoso"
+                },
+                "__key": 13
+            },
+            {
+                "id": 16,
+                "name": "Bird feeder",
+                "sku": "BF-240",
+                "category": "garden",
+                "price": "€ 14,95",
+                "stock": 8,
+                "active": 1,
+                "released_on": "2026-10-01",
+                "starts_at": null,
+                "ends_at": "2026-10-20 12:00:00",
+                "ends_on": null,
+                "sort_order": 16,
+                "supplier_id": null,
+                "supplier": {
+                    "name": "No supplier"
+                },
+                "__key": 16
+            },
+            {
+                "id": 6,
+                "name": "Cast iron pan",
+                "sku": "PN-120",
+                "category": "kitchen",
+                "price": "€ 45,00",
+                "stock": 0,
+                "active": 1,
+                "released_on": "2026-01-01",
+                "starts_at": "2026-09-28 10:00:00",
+                "ends_at": "2026-10-02 00:00:00",
+                "ends_on": "2026-10-01",
+                "sort_order": 6,
+                "supplier_id": 2,
+                "supplier": {
+                    "id": 2,
+                    "name": "Contoso"
+                },
+                "__key": 6,
+                "__class": [
+                    "text-red-600"
+                ],
+                "__selectionPresets": [
+                    "0"
+                ]
+            },
+            {
+                "id": 14,
+                "name": "Coat hook A\\B",
+                "sku": "HK-150",
+                "category": "office",
+                "price": "€ 7,25",
+                "stock": 40,
+                "active": 1,
+                "released_on": "2026-02-28",
+                "starts_at": "2026-08-31 23:59:59",
+                "ends_at": "2026-09-01 00:00:00",
+                "ends_on": null,
+                "sort_order": 14,
+                "supplier_id": null,
+                "supplier": {
+                    "name": "No supplier"
+                },
+                "__key": 14
+            },
+            {
+                "id": 3,
+                "name": "Desk lamp",
+                "sku": "LP-300",
+                "category": "office",
+                "price": "€ 59,95",
+                "stock": 6,
+                "active": 1,
+                "released_on": "2026-11-12",
+                "starts_at": "2026-10-25 22:30:00",
+                "ends_at": null,
+                "ends_on": null,
+                "sort_order": 3,
+                "supplier_id": 3,
+                "supplier": {
+                    "id": 3,
+                    "name": "Globex"
+                },
+                "__key": 3
+            }
+        ],
+        "columns": [
+            {
+                "key": "name",
+                "label": "Name",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": "asc",
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "can_be_hidden": false,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "supplier.name",
+                "label": "Supplier",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": true,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "right",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "active",
+                "label": "Active",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": true
+            },
+            {
+                "key": "released_on",
+                "label": "Released",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "starts_at",
+                "label": "Starts",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            },
+            {
+                "key": "ends_at",
+                "label": "Ends",
+                "can_be_hidden": true,
+                "hidden": false,
+                "sortable": false,
+                "sorted": false,
+                "highlight": false,
+                "class": "",
+                "head_class": "",
+                "hide_below": null,
+                "alignment": "left",
+                "clickable": true,
+                "boolean": false
+            }
+        ],
+        "pagination": {
+            "current_page": 1,
+            "from": 1,
+            "to": 5,
+            "total": 15,
+            "per_page": 5,
+            "last_page": 3,
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "page": null,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=1",
+                    "label": "1",
+                    "page": 1,
+                    "active": true
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=2",
+                    "label": "2",
+                    "page": 2,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=3",
+                    "label": "3",
+                    "page": 3,
+                    "active": false
+                },
+                {
+                    "url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=2",
+                    "label": "Next &raquo;",
+                    "page": 2,
+                    "active": false
+                }
+            ],
+            "first_page_url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=1",
+            "last_page_url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=3",
+            "next_page_url": "http://localhost/products?products_filter%5Bglobal%5D=0&products_page=2",
+            "prev_page_url": null
+        },
+        "filters": [
+            {
+                "key": "category",
+                "label": "Category",
+                "options": {
+                    "": "-",
+                    "office": "Office",
+                    "kitchen": "Kitchen",
+                    "garden": "Garden"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "sku",
+                "label": "SKU",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "text"
+            },
+            {
+                "key": "supplier.name",
+                "label": "Supplier",
+                "options": {
+                    "": "-",
+                    "Northwind": "Northwind",
+                    "Contoso": "Contoso",
+                    "Globex": "Globex"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "Northwind",
+                        "label": "Northwind"
+                    },
+                    {
+                        "value": "Contoso",
+                        "label": "Contoso"
+                    },
+                    {
+                        "value": "Globex",
+                        "label": "Globex"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "active",
+                "label": "Status",
+                "options": {
+                    "": "-",
+                    "1": "Active",
+                    "0": "Inactive"
+                },
+                "optionList": [
+                    {
+                        "value": "",
+                        "label": "-"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Active"
+                    },
+                    {
+                        "value": "0",
+                        "label": "Inactive"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "stock",
+                "label": "Stock",
+                "options": [
+                    "Out of stock",
+                    "Last one"
+                ],
+                "optionList": [
+                    {
+                        "value": "0",
+                        "label": "Out of stock"
+                    },
+                    {
+                        "value": "1",
+                        "label": "Last one"
+                    }
+                ],
+                "value": null,
+                "type": "select"
+            },
+            {
+                "key": "released_on",
+                "label": "Released On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "released",
+                "label": "Released",
+                "options": [],
+                "optionList": [],
+                "value": "2000-01-01..",
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "starts_on",
+                "label": "Starts On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "starts",
+                "label": "Starts",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "scheduled",
+                "label": "Scheduled",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    }
+                ]
+            },
+            {
+                "key": "period",
+                "label": "Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "today",
+                        "label": "Today"
+                    },
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Before now"
+                    },
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    },
+                    {
+                        "key": "this_month",
+                        "label": "This month"
+                    },
+                    {
+                        "key": "last_month",
+                        "label": "Last month"
+                    },
+                    {
+                        "key": "next_month",
+                        "label": "Next month"
+                    },
+                    {
+                        "key": "this_year",
+                        "label": "This year"
+                    },
+                    {
+                        "key": "fortnight",
+                        "label": "Next two weeks"
+                    },
+                    {
+                        "key": "last_ten_days",
+                        "label": "Last Ten Days"
+                    }
+                ]
+            },
+            {
+                "key": "sunday_period",
+                "label": "Sunday Period",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "this_week",
+                        "label": "This week"
+                    },
+                    {
+                        "key": "last_week",
+                        "label": "Last week"
+                    },
+                    {
+                        "key": "next_week",
+                        "label": "Next week"
+                    }
+                ]
+            },
+            {
+                "key": "released_in_new_york_on",
+                "label": "Released In New York On",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date"
+            },
+            {
+                "key": "release_window",
+                "label": "Release Window",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    },
+                    {
+                        "key": "next_36_hours",
+                        "label": "Next 36 Hours"
+                    }
+                ]
+            },
+            {
+                "key": "released_in_new_york",
+                "label": "Released In New York",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range"
+            },
+            {
+                "key": "release_run",
+                "label": "Release Run",
+                "options": [],
+                "optionList": [],
+                "value": null,
+                "type": "date_range",
+                "presets": [
+                    {
+                        "key": "upcoming",
+                        "label": "Upcoming"
+                    },
+                    {
+                        "key": "past",
+                        "label": "Past"
+                    }
+                ]
+            }
+        ],
+        "searchInputs": {
+            "global": {
+                "key": "global",
+                "columns": {
+                    "name": null,
+                    "sku": null,
+                    "supplier.name": null
+                },
+                "label": "Search...",
+                "value": "0"
+            }
+        },
+        "searchPlacement": "inline",
+        "perPageOptions": [
+            5,
+            10,
+            25
+        ],
+        "defaultSort": "name",
+        "bulkActions": [
+            {
+                "requirePassword": "current_password",
+                "url": "http://localhost/table/bulk-action?action=MA%3D%3D&expires=1792409400&products_filter%5Bglobal%5D=0&slug=delete-selected&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=3d16ec3e98dbecbd5a4cc123bbf2bff7c686060d09adb0bf1ac1ee420f3ad992",
+                "key": "0",
+                "label": "Delete selected",
+                "tableClass": "ProductsTable",
+                "confirm": true,
+                "confirmText": "This cannot be undone.",
+                "confirmButton": "Delete",
+                "cancelButton": "Keep",
+                "tableParameters": [],
+                "button": false,
+                "icon": null
+            },
+            {
+                "requirePassword": false,
+                "url": "http://localhost/table/bulk-action?action=MQ%3D%3D&expires=1792409400&products_filter%5Bglobal%5D=0&slug=move-to-category&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=be5bc267ae78d04efc7d38420a0b63fe965d58b96c05f0203ec4a0014f4c705a",
+                "key": "1",
+                "label": "Move to category",
+                "tableClass": "ProductsTable",
+                "confirm": "Move the selected products?",
+                "confirmText": "",
+                "confirmButton": "",
+                "cancelButton": "",
+                "tableParameters": [],
+                "button": false,
+                "icon": null,
+                "choices": [
+                    {
+                        "value": "office",
+                        "label": "Office"
+                    },
+                    {
+                        "value": "kitchen",
+                        "label": "Kitchen"
+                    },
+                    {
+                        "value": "garden",
+                        "label": "Garden"
+                    }
+                ],
+                "choicesLabel": "Category"
+            },
+            {
+                "requirePassword": "password",
+                "url": "http://localhost/table/bulk-action?action=Mg%3D%3D&expires=1792409400&products_filter%5Bglobal%5D=0&slug=deactivate&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=d46fb1a78fd6a5b44d754acbc09ec82fb7ac8ccdcce5301db884857fe8d77c0c",
+                "key": "2",
+                "label": "Deactivate",
+                "tableClass": "ProductsTable",
+                "confirm": "",
+                "confirmText": "",
+                "confirmButton": "",
+                "cancelButton": "",
+                "tableParameters": [],
+                "button": true,
+                "icon": "archive"
+            }
+        ],
+        "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
+        "selectionPresets": [
+            {
+                "key": "0",
+                "label": "Select sold out",
+                "icon": "list-checks"
+            }
+        ],
+        "rowLinks": [],
+        "rowLinkType": "",
+        "rowLinkTarget": "_self",
+        "rowLinkMethod": "get",
+        "columnLinks": [
+            {
+                "category": "/products?products_filter[category]=garden"
+            },
+            {
+                "category": "/products?products_filter[category]=garden"
+            },
+            {
+                "category": "/products?products_filter[category]=kitchen"
+            },
+            {
+                "category": "/products?products_filter[category]=office"
+            },
+            {
+                "category": "/products?products_filter[category]=office"
+            }
+        ],
+        "cellClass": "",
+        "headClass": "",
+        "density": "compact",
+        "rowActions": [
+            [
+                {
+                    "key": "edit",
+                    "label": "Edit",
+                    "url": "/products/13/edit",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "pencil",
+                    "rowKey": 13
+                },
+                {
+                    "key": "delete",
+                    "label": "Delete",
+                    "url": "/products/13",
+                    "method": "delete",
+                    "confirm": "Delete 50% off sticker?",
+                    "variant": "destructive",
+                    "disabled": true,
+                    "disabledReason": "Still in stock",
+                    "icon": "trash-2",
+                    "iconOnly": true,
+                    "rowKey": 13
+                },
+                {
+                    "key": "archive",
+                    "label": "Archive",
+                    "url": "/products/archive",
+                    "method": "post",
+                    "confirm": "Archive this product?",
+                    "variant": "secondary",
+                    "disabled": true,
+                    "disabledReason": null,
+                    "rowKey": 13
+                },
+                {
+                    "key": "datasheet",
+                    "label": "Datasheet",
+                    "url": "/products/13/datasheet",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "download": true,
+                    "rowKey": 13
+                },
+                {
+                    "key": "pause",
+                    "label": "Pause",
+                    "url": "/products/pause",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "ghost",
+                    "disabled": true,
+                    "disabledReason": "Paused for stocktaking",
+                    "rowKey": 13
+                },
+                {
+                    "key": "preview",
+                    "label": "Preview",
+                    "url": "/products/13/preview",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "external-link",
+                    "iconOnly": true,
+                    "newTab": true,
+                    "rowKey": 13
+                },
+                {
+                    "key": "restock",
+                    "label": "Restock",
+                    "url": "/products?restock=13",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "visit": {
+                        "replace": true,
+                        "preserveState": true,
+                        "preserveScroll": true,
+                        "only": [
+                            "products"
+                        ]
+                    },
+                    "rowKey": 13
+                }
+            ],
+            [
+                {
+                    "key": "edit",
+                    "label": "Edit",
+                    "url": "/products/16/edit",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "pencil",
+                    "rowKey": 16
+                },
+                {
+                    "key": "delete",
+                    "label": "Delete",
+                    "url": "/products/16",
+                    "method": "delete",
+                    "confirm": "Delete Bird feeder?",
+                    "variant": "destructive",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "trash-2",
+                    "iconOnly": true,
+                    "rowKey": 16
+                },
+                {
+                    "key": "archive",
+                    "label": "Archive",
+                    "url": "/products/archive",
+                    "method": "post",
+                    "confirm": "Archive this product?",
+                    "variant": "secondary",
+                    "disabled": true,
+                    "disabledReason": null,
+                    "rowKey": 16
+                },
+                {
+                    "key": "datasheet",
+                    "label": "Datasheet",
+                    "url": "/products/16/datasheet",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "download": true,
+                    "rowKey": 16
+                },
+                {
+                    "key": "pause",
+                    "label": "Pause",
+                    "url": "/products/pause",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "ghost",
+                    "disabled": true,
+                    "disabledReason": "Paused for stocktaking",
+                    "rowKey": 16
+                },
+                {
+                    "key": "preview",
+                    "label": "Preview",
+                    "url": "/products/16/preview",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "external-link",
+                    "iconOnly": true,
+                    "newTab": true,
+                    "rowKey": 16
+                },
+                {
+                    "key": "restock",
+                    "label": "Restock",
+                    "url": "/products?restock=16",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "visit": {
+                        "replace": true,
+                        "preserveState": true,
+                        "preserveScroll": true,
+                        "only": [
+                            "products"
+                        ]
+                    },
+                    "rowKey": 16
+                }
+            ],
+            [
+                {
+                    "key": "edit",
+                    "label": "Edit",
+                    "url": "/products/6/edit",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "pencil",
+                    "rowKey": 6
+                },
+                {
+                    "key": "delete",
+                    "label": "Delete",
+                    "url": "/products/6",
+                    "method": "delete",
+                    "confirm": "Delete Cast iron pan?",
+                    "variant": "destructive",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "trash-2",
+                    "iconOnly": true,
+                    "rowKey": 6
+                },
+                {
+                    "key": "archive",
+                    "label": "Archive",
+                    "url": "/products/archive",
+                    "method": "post",
+                    "confirm": "Archive this product?",
+                    "variant": "secondary",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "rowKey": 6
+                },
+                {
+                    "key": "download",
+                    "label": "Export",
+                    "url": "/products/6/export",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "download",
+                    "iconOnly": true,
+                    "download": "product.csv",
+                    "rowKey": 6
+                },
+                {
+                    "key": "datasheet",
+                    "label": "Datasheet",
+                    "url": "/products/6/datasheet",
+                    "method": "get",
+                    "confirm": "Out of stock, open anyway?",
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "download": true,
+                    "rowKey": 6
+                },
+                {
+                    "key": "remove",
+                    "label": "Remove",
+                    "url": "/products/remove",
+                    "method": "delete",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "trash-2",
+                    "iconOnly": true,
+                    "rowKey": 6
+                },
+                {
+                    "key": "pause",
+                    "label": "Pause",
+                    "url": "/products/pause",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "ghost",
+                    "disabled": true,
+                    "disabledReason": "Paused for stocktaking",
+                    "rowKey": 6
+                },
+                {
+                    "key": "preview",
+                    "label": "Preview",
+                    "url": "/products/6/preview",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "external-link",
+                    "iconOnly": true,
+                    "newTab": true,
+                    "rowKey": 6
+                },
+                {
+                    "key": "restock",
+                    "label": "Restock",
+                    "url": "/products?restock=6",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "visit": {
+                        "replace": true,
+                        "preserveState": true,
+                        "preserveScroll": true,
+                        "only": [
+                            "products"
+                        ]
+                    },
+                    "rowKey": 6
+                }
+            ],
+            [
+                {
+                    "key": "edit",
+                    "label": "Edit",
+                    "url": "/products/14/edit",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "pencil",
+                    "rowKey": 14
+                },
+                {
+                    "key": "delete",
+                    "label": "Delete",
+                    "url": "/products/14",
+                    "method": "delete",
+                    "confirm": "Delete Coat hook A\\B?",
+                    "variant": "destructive",
+                    "disabled": true,
+                    "disabledReason": "Still in stock",
+                    "icon": "trash-2",
+                    "iconOnly": true,
+                    "rowKey": 14
+                },
+                {
+                    "key": "archive",
+                    "label": "Archive",
+                    "url": "/products/archive",
+                    "method": "post",
+                    "confirm": "Archive this product?",
+                    "variant": "secondary",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "archive",
+                    "iconOnly": true,
+                    "rowKey": 14
+                },
+                {
+                    "key": "download",
+                    "label": "Export",
+                    "url": "/products/14/export",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "download",
+                    "iconOnly": true,
+                    "download": "product.csv",
+                    "rowKey": 14
+                },
+                {
+                    "key": "datasheet",
+                    "label": "Datasheet",
+                    "url": "/products/14/datasheet",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "download": true,
+                    "rowKey": 14
+                },
+                {
+                    "key": "pause",
+                    "label": "Pause",
+                    "url": "/products/pause",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "ghost",
+                    "disabled": true,
+                    "disabledReason": "Paused for stocktaking",
+                    "rowKey": 14
+                },
+                {
+                    "key": "preview",
+                    "label": "Preview",
+                    "url": "/products/14/preview",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "external-link",
+                    "iconOnly": true,
+                    "newTab": true,
+                    "rowKey": 14
+                },
+                {
+                    "key": "restock",
+                    "label": "Restock",
+                    "url": "/products?restock=14",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "visit": {
+                        "replace": true,
+                        "preserveState": true,
+                        "preserveScroll": true,
+                        "only": [
+                            "products"
+                        ]
+                    },
+                    "rowKey": 14
+                }
+            ],
+            [
+                {
+                    "key": "edit",
+                    "label": "Edit",
+                    "url": "/products/3/edit",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "pencil",
+                    "rowKey": 3
+                },
+                {
+                    "key": "delete",
+                    "label": "Delete",
+                    "url": "/products/3",
+                    "method": "delete",
+                    "confirm": "Delete Desk lamp?",
+                    "variant": "destructive",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "trash-2",
+                    "iconOnly": true,
+                    "rowKey": 3
+                },
+                {
+                    "key": "archive",
+                    "label": "Archive",
+                    "url": "/products/archive",
+                    "method": "post",
+                    "confirm": "Archive this product?",
+                    "variant": "secondary",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "archive",
+                    "iconOnly": true,
+                    "rowKey": 3
+                },
+                {
+                    "key": "download",
+                    "label": "Export",
+                    "url": "/products/3/export",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "download",
+                    "iconOnly": true,
+                    "download": "product.csv",
+                    "rowKey": 3
+                },
+                {
+                    "key": "datasheet",
+                    "label": "Datasheet",
+                    "url": "/products/3/datasheet",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "download": true,
+                    "rowKey": 3
+                },
+                {
+                    "key": "pause",
+                    "label": "Pause",
+                    "url": "/products/pause",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "ghost",
+                    "disabled": true,
+                    "disabledReason": "Paused for stocktaking",
+                    "rowKey": 3
+                },
+                {
+                    "key": "preview",
+                    "label": "Preview",
+                    "url": "/products/3/preview",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "icon": "external-link",
+                    "iconOnly": true,
+                    "newTab": true,
+                    "rowKey": 3
+                },
+                {
+                    "key": "restock",
+                    "label": "Restock",
+                    "url": "/products?restock=3",
+                    "method": "get",
+                    "confirm": null,
+                    "variant": "outline",
+                    "disabled": false,
+                    "disabledReason": null,
+                    "visit": {
+                        "replace": true,
+                        "preserveState": true,
+                        "preserveScroll": true,
+                        "only": [
+                            "products"
+                        ]
+                    },
+                    "rowKey": 3
+                }
+            ]
+        ],
+        "emptyState": {
+            "title": null,
+            "description": null,
+            "filteredTitle": null,
+            "filteredDescription": null
+        },
+        "rowKey": "id",
+        "reorder": {
+            "column": "sort_order",
+            "key": "id",
+            "url": "http://localhost/table/reorder?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=dfbe06ddc054b3216d011b5d9ebde95b801f60fbaa0a99f8db56c2000439f66d"
+        },
+        "queryKeys": {
+            "sort": "products_sort",
+            "filter": "products_filter",
+            "page": "products_page",
+            "perPage": "products_perPage",
+            "columns": "products_columns",
+            "layout": "products_layout"
+        },
+        "totals": {
+            "label": "Total",
+            "values": {
+                "price": "€ 2.810,34",
+                "stock": 204,
+                "name": "<em>15 products</em>",
+                "average_stock": 13.6,
+                "cheapest": 4.5,
+                "most_stock": 50,
+                "sku": "&lt;b&gt;ST_500&lt;/b&gt;",
+                "released_on": "2027-02-01",
+                "active": 13,
+                "page_stock": 104,
+                "page_price": 131.65,
+                "page_average_stock": 20.8,
+                "page_cheapest": 4.5,
+                "skus": "ST_500, BF-240, PN-120, HK-150, LP-300"
+            }
+        },
+        "export": {
+            "label": "Export",
+            "url": "http://localhost/table/export?expires=1792409400&table=UHJvZHVjdHNUYWJsZQ%3D%3D&signature=0e32d0c9166a55d007a6adda66e066db26bbc7baca1af862c9983f1c101be8a1"
+        },
+        "columnToggle": true,
+        "layout": "table",
+        "defaultLayout": "table",
+        "layoutToggle": true,
+        "gridBelow": null
     }
 }

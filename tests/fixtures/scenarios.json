@@ -90,5 +90,6 @@
   "contacts_zero_search_is_ignored": "contacts_filter[global]=0",
   "contacts_sort_and_filter_are_not_applied": "contacts_sort=-calls&contacts_filter[team]=sales",
   "contacts_hidden_columns": "contacts_columns[]=name&contacts_columns[]=calls",
-  "contacts_page_and_per_page_are_ignored": "contacts_perPage=2&contacts_page=2"
+  "contacts_page_and_per_page_are_ignored": "contacts_perPage=2&contacts_page=2",
+  "zero_global_search_is_ignored": "products_filter[global]=0"
 }
