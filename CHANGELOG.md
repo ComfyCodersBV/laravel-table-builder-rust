@@ -8,6 +8,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
   A row that already has a `__selectionPresets` field makes `render` return `Error::Definition`.
 * `icon(name)` on a bulk action sends `icon`, like `icon` of `bulkAction()` in the PHP package 1.16.0. Every bulk action sends `icon`, `null` by default.
 * `selection_preset_with_icon(label, icon, matches)` adds a selection preset with an icon, like `icon` of `selectionPreset()` in the PHP package 1.16.0. Every entry of `selectionPresets` sends `icon`, `null` for a preset added with `selection_preset`.
+* `selection_noun(singular, plural)` on a table sends `selectionNoun`, `singular` and `plural`, or `null` without one, like `selectionNoun()` in the PHP package 1.16.0. The renderer counts the selection with it, such as "1 product selected".
 * The translations have `bulk_actions.selected_count` (`:count selected`), the shorter count of the bulk actions bar, like the PHP package 1.16.0.
 * The props send `schemaVersion` `1.13`, as the PHP package 1.16.0 does. The parity fixture is generated from the PHP package 1.16.0, with a button action with an icon and a selection preset with an icon on the products table.
 

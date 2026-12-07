@@ -712,6 +712,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -1945,6 +1949,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -2762,6 +2770,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -3656,6 +3668,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -4453,6 +4469,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -5349,6 +5369,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -6658,6 +6682,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -7982,6 +8010,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -9210,6 +9242,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -9991,6 +10027,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -10771,6 +10811,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -11594,6 +11638,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -12482,6 +12530,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -13269,6 +13321,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -13971,6 +14027,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -15155,6 +15215,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -17564,6 +17628,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -19143,6 +19211,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -20453,6 +20525,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -22025,6 +22101,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -23621,6 +23701,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -26306,6 +26390,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -28971,6 +29059,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -31255,6 +31347,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -32133,6 +32229,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -32970,6 +33070,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -33981,6 +34085,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -34875,6 +34983,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -35815,6 +35927,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -37416,6 +37532,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -39045,6 +39165,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -41349,6 +41473,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -42501,6 +42629,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -44142,6 +44274,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -45767,6 +45903,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -46931,6 +47071,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -48116,6 +48260,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -49529,6 +49677,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -51414,6 +51566,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -52376,6 +52532,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -53639,6 +53799,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -55909,6 +56073,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -57326,6 +57494,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -58694,6 +58866,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -59807,6 +59983,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -61238,6 +61418,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -62966,6 +63150,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -64630,6 +64818,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -65681,6 +65873,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -66788,6 +66984,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -67862,6 +68062,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -70416,6 +70620,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -72825,6 +73033,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -74381,6 +74593,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -75525,6 +75741,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -76559,6 +76779,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -77659,6 +77883,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -79109,6 +79337,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -80774,6 +81006,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -81802,6 +82038,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -83993,6 +84233,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -85658,6 +85902,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -86442,6 +86690,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -87272,6 +87524,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -88329,6 +88585,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -89450,6 +89710,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -90731,6 +90995,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -91911,6 +92179,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -92883,6 +93155,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -95196,6 +95472,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -96262,6 +96542,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -97328,6 +97612,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -98385,6 +98673,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -99436,6 +99728,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -100454,6 +100750,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -101347,6 +101647,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -102671,6 +102975,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -104008,6 +104316,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -105356,6 +105668,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -106704,6 +107020,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -108051,6 +108371,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -109363,6 +109687,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
@@ -110584,6 +110912,10 @@
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",

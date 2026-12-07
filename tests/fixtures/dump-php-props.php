@@ -232,6 +232,7 @@ class ProductsTable extends AbstractTable
                 icon: 'archive',
             )
             ->bulkActionsAlwaysVisible()
+            ->selectionNoun('product', 'products')
             ->exportable()
             ->reorderable();
     }

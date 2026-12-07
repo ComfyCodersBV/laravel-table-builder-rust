@@ -73,6 +73,7 @@ pub struct Table<T> {
     default_row_action_icons: Vec<(String, String)>,
     bulk_actions: Vec<BulkAction<T>>,
     bulk_actions_always_visible: bool,
+    selection_noun: Option<(String, String)>,
     selection_presets: Vec<(String, Option<String>, SelectionPresetCallback<T>)>,
     export: Option<Export>,
     reorder: Option<Reorder>,
@@ -161,6 +162,7 @@ where
             default_row_action_icons: Vec::new(),
             bulk_actions: Vec::new(),
             bulk_actions_always_visible: false,
+            selection_noun: None,
             selection_presets: Vec::new(),
             export: None,
             reorder: None,
@@ -280,6 +282,15 @@ where
 
     pub fn bulk_actions_always_visible(mut self, always_visible: bool) -> Self {
         self.bulk_actions_always_visible = always_visible;
+        self
+    }
+
+    pub fn selection_noun(
+        mut self,
+        singular: impl Into<String>,
+        plural: impl Into<String>,
+    ) -> Self {
+        self.selection_noun = Some((singular.into(), plural.into()));
         self
     }
 
@@ -552,6 +563,7 @@ where
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
             "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
+            "selectionNoun": self.selection_noun.as_ref().map(|(singular, plural)| json!({"singular": singular, "plural": plural})),
             "selectionPresets": self.selection_presets.iter().enumerate().map(|(key, (label, icon, _))| json!({"key": key.to_string(), "label": label, "icon": icon})).collect::<Vec<_>>(),
             "rowLinks": row_links,
             "rowLinkType": row_link["rowLinkType"],

@@ -105,6 +105,7 @@ impl TableDefinition for ProductsTable {
                     .authorize(false),
             )
             .bulk_actions_always_visible(true)
+            .selection_noun("product", "products")
             .reorderable(Reorder::new()))
     }
 
