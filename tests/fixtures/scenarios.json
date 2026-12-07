@@ -91,5 +91,16 @@
   "contacts_sort_and_filter_are_not_applied": "contacts_sort=-calls&contacts_filter[team]=sales",
   "contacts_hidden_columns": "contacts_columns[]=name&contacts_columns[]=calls",
   "contacts_page_and_per_page_are_ignored": "contacts_perPage=2&contacts_page=2",
-  "zero_global_search_is_ignored": "products_filter[global]=0"
+  "zero_global_search_is_ignored": "products_filter[global]=0",
+  "normalized_default": "",
+  "normalized_global_search_collapses_spaces": "products_filter[global]=%22standing%20%20desk%22",
+  "normalized_global_search_of_only_spaces_is_ignored": "products_filter[global]=%20%20",
+  "normalized_column_search_replaces_dashes": "products_filter[name]=standing-desk",
+  "normalized_column_search_of_only_dashes_is_ignored": "products_filter[name]=---",
+  "normalized_zero_column_search_is_ignored": "products_filter[name]=0",
+  "normalized_zero_after_normalizing_is_applied": "products_filter[name]=0-",
+  "contacts_column_search_is_normalized": "contacts_filter[phone]=06-12",
+  "contacts_global_search_collapses_spaces": "contacts_filter[global]=jan%20%20de",
+  "contacts_search_empty_after_normalizing_is_ignored": "contacts_filter[global]=%20%20",
+  "contacts_zero_with_a_space_is_applied": "contacts_filter[global]=0%20"
 }
