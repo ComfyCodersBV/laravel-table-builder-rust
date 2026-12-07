@@ -40,7 +40,7 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.12";
+pub const SCHEMA_VERSION: &str = "1.13";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -73,7 +73,8 @@ pub struct Table<T> {
     default_row_action_icons: Vec<(String, String)>,
     bulk_actions: Vec<BulkAction<T>>,
     bulk_actions_always_visible: bool,
-    selection_presets: Vec<(String, SelectionPresetCallback<T>)>,
+    selection_noun: Option<(String, String)>,
+    selection_presets: Vec<(String, Option<String>, SelectionPresetCallback<T>)>,
     export: Option<Export>,
     reorder: Option<Reorder>,
     signed: Option<SignedTable>,
@@ -161,6 +162,7 @@ where
             default_row_action_icons: Vec::new(),
             bulk_actions: Vec::new(),
             bulk_actions_always_visible: false,
+            selection_noun: None,
             selection_presets: Vec::new(),
             export: None,
             reorder: None,
@@ -283,13 +285,33 @@ where
         self
     }
 
+    pub fn selection_noun(
+        mut self,
+        singular: impl Into<String>,
+        plural: impl Into<String>,
+    ) -> Self {
+        self.selection_noun = Some((singular.into(), plural.into()));
+        self
+    }
+
     pub fn selection_preset(
         mut self,
         label: impl Into<String>,
         matches: impl Fn(&T) -> bool + Send + Sync + 'static,
     ) -> Self {
         self.selection_presets
-            .push((label.into(), Arc::new(matches)));
+            .push((label.into(), None, Arc::new(matches)));
+        self
+    }
+
+    pub fn selection_preset_with_icon(
+        mut self,
+        label: impl Into<String>,
+        icon: impl Into<String>,
+        matches: impl Fn(&T) -> bool + Send + Sync + 'static,
+    ) -> Self {
+        self.selection_presets
+            .push((label.into(), Some(icon.into()), Arc::new(matches)));
         self
     }
 
@@ -541,7 +563,8 @@ where
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
             "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
-            "selectionPresets": self.selection_presets.iter().enumerate().map(|(key, (label, _))| json!({"key": key.to_string(), "label": label})).collect::<Vec<_>>(),
+            "selectionNoun": self.selection_noun.as_ref().map(|(singular, plural)| json!({"singular": singular, "plural": plural})),
+            "selectionPresets": self.selection_presets.iter().enumerate().map(|(key, (label, icon, _))| json!({"key": key.to_string(), "label": label, "icon": icon})).collect::<Vec<_>>(),
             "rowLinks": row_links,
             "rowLinkType": row_link["rowLinkType"],
             "rowLinkTarget": row_link["rowLinkTarget"],
@@ -1387,7 +1410,7 @@ where
             .selection_presets
             .iter()
             .enumerate()
-            .filter(|(_, (_, matches))| matches(row))
+            .filter(|(_, (_, _, matches))| matches(row))
             .map(|(key, _)| Value::String(key.to_string()))
             .collect();
 

@@ -1,6 +1,6 @@
 {
     "default": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -664,7 +664,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -678,6 +679,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -705,14 +707,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -1320,7 +1328,7 @@
         "gridBelow": null
     },
     "sorted_filtered_page_two": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -1893,7 +1901,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -1907,6 +1916,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -1934,14 +1944,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -2118,7 +2134,7 @@
         "gridBelow": null
     },
     "search_text_filter_columns": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -2706,7 +2722,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -2720,6 +2737,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -2747,14 +2765,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -3028,7 +3052,7 @@
         "gridBelow": null
     },
     "quoted_search_invalid_per_page": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -3596,7 +3620,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -3610,6 +3635,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -3637,14 +3663,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -3821,7 +3853,7 @@
         "gridBelow": null
     },
     "escaped_name_search": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -4389,7 +4421,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -4403,6 +4436,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -4430,14 +4464,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -4612,7 +4652,7 @@
         "gridBelow": null
     },
     "sorted_page_two": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -5281,7 +5321,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -5295,6 +5336,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -5322,14 +5364,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -5922,7 +5970,7 @@
         "gridBelow": null
     },
     "sort_on_a_column_that_is_not_sortable": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -6586,7 +6634,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -6600,6 +6649,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -6627,14 +6677,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -7242,7 +7298,7 @@
         "gridBelow": null
     },
     "sort_on_an_unknown_column": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -7906,7 +7962,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -7920,6 +7977,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -7947,14 +8005,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -8562,7 +8626,7 @@
         "gridBelow": null
     },
     "percent_search_matches_literally": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -9130,7 +9194,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -9144,6 +9209,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -9171,14 +9237,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -9339,7 +9411,7 @@
         "gridBelow": null
     },
     "underscore_text_filter_matches_literally": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -9907,7 +9979,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -9921,6 +9994,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -9948,14 +10022,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -10116,7 +10196,7 @@
         "gridBelow": null
     },
     "backslash_search_matches_literally": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -10683,7 +10763,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -10697,6 +10778,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -10724,14 +10806,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -10908,7 +10996,7 @@
         "gridBelow": null
     },
     "select_filter_on_an_integer_column": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -11502,7 +11590,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -11516,6 +11605,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -11543,14 +11633,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -11812,7 +11908,7 @@
         "gridBelow": null
     },
     "select_filter_on_zero_stock": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -12386,7 +12482,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -12400,6 +12497,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -12427,14 +12525,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -12622,7 +12726,7 @@
         "gridBelow": null
     },
     "select_filter_with_a_non_numeric_value": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [],
         "columns": [
@@ -13169,7 +13273,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -13183,6 +13288,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -13210,14 +13316,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -13279,7 +13391,7 @@
         "gridBelow": null
     },
     "date_filter_on_a_single_day": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -13867,7 +13979,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -13881,6 +13994,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -13908,14 +14022,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -14189,7 +14309,7 @@
         "gridBelow": null
     },
     "date_filter_with_an_invalid_date": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -15047,7 +15167,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -15061,6 +15182,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -15088,14 +15210,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -16739,7 +16867,7 @@
         "gridBelow": null
     },
     "date_range_with_both_ends": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -17452,7 +17580,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -17466,6 +17595,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -17493,14 +17623,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -18376,7 +18512,7 @@
         "gridBelow": null
     },
     "date_range_open_at_the_end": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -19027,7 +19163,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -19041,6 +19178,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -19068,14 +19206,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -19641,7 +19785,7 @@
         "gridBelow": null
     },
     "date_range_open_at_the_start": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -20333,7 +20477,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -20347,6 +20492,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -20374,14 +20520,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -21227,7 +21379,7 @@
         "gridBelow": null
     },
     "date_range_with_only_a_start_date": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -21901,7 +22053,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -21915,6 +22068,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -21942,14 +22096,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -22615,7 +22775,7 @@
         "gridBelow": null
     },
     "date_range_cleared_with_two_dots": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -23493,7 +23653,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -23507,6 +23668,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -23534,14 +23696,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -25296,7 +25464,7 @@
         "gridBelow": null
     },
     "date_range_with_invalid_dates": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -26174,7 +26342,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -26188,6 +26357,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -26215,14 +26385,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -27977,7 +28153,7 @@
         "gridBelow": null
     },
     "date_range_array_value_keeps_the_default": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -28835,7 +29011,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -28849,6 +29026,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -28876,14 +29054,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -30527,7 +30711,7 @@
         "gridBelow": null
     },
     "date_range_in_a_timezone": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -31115,7 +31299,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -31129,6 +31314,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -31156,14 +31342,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -31421,7 +31613,7 @@
         "gridBelow": null
     },
     "date_range_in_a_timezone_across_daylight_saving_time": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -31989,7 +32181,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -32003,6 +32196,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -32030,14 +32224,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -32214,7 +32414,7 @@
         "gridBelow": null
     },
     "date_in_a_timezone": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -32822,7 +33022,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -32836,6 +33037,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -32863,14 +33065,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -33241,7 +33449,7 @@
         "gridBelow": null
     },
     "datetime_column_compared_as_dates_without_a_timezone": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -33829,7 +34037,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -33843,6 +34052,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -33870,14 +34080,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -34151,7 +34367,7 @@
         "gridBelow": null
     },
     "overlap_with_an_end_column": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -34719,7 +34935,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -34733,6 +34950,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -34760,14 +34978,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -34942,7 +35166,7 @@
         "gridBelow": null
     },
     "overlap_open_at_the_end": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -35655,7 +35879,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -35669,6 +35894,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -35696,14 +35922,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -36579,7 +36811,7 @@
         "gridBelow": null
     },
     "overlap_open_at_the_start": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -37252,7 +37484,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -37266,6 +37499,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -37293,14 +37527,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -38019,7 +38259,7 @@
         "gridBelow": null
     },
     "unknown_preset_is_ignored": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -38877,7 +39117,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -38891,6 +39132,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -38918,14 +39160,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -40569,7 +40817,7 @@
         "gridBelow": null
     },
     "period_preset_today": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -41177,7 +41425,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -41191,6 +41440,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -41218,14 +41468,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -41612,7 +41868,7 @@
         "gridBelow": null
     },
     "period_preset_upcoming": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -42325,7 +42581,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -42339,6 +42596,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -42366,14 +42624,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -43249,7 +43513,7 @@
         "gridBelow": null
     },
     "period_preset_past": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -43962,7 +44226,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -43976,6 +44241,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -44003,14 +44269,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -44955,7 +45227,7 @@
         "gridBelow": null
     },
     "period_preset_this_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -45583,7 +45855,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -45597,6 +45870,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -45624,14 +45898,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -46115,7 +46395,7 @@
         "gridBelow": null
     },
     "period_preset_last_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -46743,7 +47023,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -46757,6 +47038,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -46784,14 +47066,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -47273,7 +47561,7 @@
         "gridBelow": null
     },
     "period_preset_next_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -47924,7 +48212,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -47938,6 +48227,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -47965,14 +48255,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -48556,7 +48852,7 @@
         "gridBelow": null
     },
     "period_preset_this_month": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -49333,7 +49629,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -49347,6 +49644,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -49374,14 +49672,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -50620,7 +50924,7 @@
         "gridBelow": null
     },
     "period_preset_last_month": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -51214,7 +51518,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -51228,6 +51533,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -51255,14 +51561,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -51561,7 +51873,7 @@
         "gridBelow": null
     },
     "period_preset_next_month": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -52172,7 +52484,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -52186,6 +52499,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -52213,14 +52527,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -52592,7 +52912,7 @@
         "gridBelow": null
     },
     "period_preset_this_year": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -53431,7 +53751,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -53445,6 +53766,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -53472,14 +53794,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -55026,7 +55354,7 @@
         "gridBelow": null
     },
     "period_preset_fortnight": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -55697,7 +56025,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -55711,6 +56040,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -55738,14 +56068,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -56442,7 +56778,7 @@
         "gridBelow": null
     },
     "period_preset_last_ten_days": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -57110,7 +57446,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -57124,6 +57461,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -57151,14 +57489,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -57866,7 +58210,7 @@
         "gridBelow": null
     },
     "scheduled_preset_today": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -58474,7 +58818,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -58488,6 +58833,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -58515,14 +58861,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -58909,7 +59261,7 @@
         "gridBelow": null
     },
     "scheduled_preset_upcoming": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -59583,7 +59935,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -59597,6 +59950,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -59624,14 +59978,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -60297,7 +60657,7 @@
         "gridBelow": null
     },
     "scheduled_preset_past": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -61010,7 +61370,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -61024,6 +61385,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -61051,14 +61413,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -62003,7 +62371,7 @@
         "gridBelow": null
     },
     "scheduled_preset_this_month": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -62734,7 +63102,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -62748,6 +63117,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -62775,14 +63145,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -63786,7 +64162,7 @@
         "gridBelow": null
     },
     "timezone_preset_today": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -64394,7 +64770,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -64408,6 +64785,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -64435,14 +64813,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -64813,7 +65197,7 @@
         "gridBelow": null
     },
     "timezone_preset_this_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -65441,7 +65825,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -65455,6 +65840,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -65482,14 +65868,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -65973,7 +66365,7 @@
         "gridBelow": null
     },
     "timezone_preset_next_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -66544,7 +66936,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -66558,6 +66951,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -66585,14 +66979,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -66756,7 +67156,7 @@
         "gridBelow": null
     },
     "timezone_preset_not_offered_is_ignored": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -67614,7 +68014,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -67628,6 +68029,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -67655,14 +68057,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -69306,7 +69714,7 @@
         "gridBelow": null
     },
     "date_filter_with_trailing_text": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -70164,7 +70572,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -70178,6 +70587,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -70205,14 +70615,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -71856,7 +72272,7 @@
         "gridBelow": null
     },
     "date_column_preset_compares_dates": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -72569,7 +72985,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -72583,6 +73000,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -72610,14 +73028,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -73493,7 +73917,7 @@
         "gridBelow": null
     },
     "sunday_week_this_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -74121,7 +74545,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -74135,6 +74560,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -74162,14 +74588,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -74653,7 +75085,7 @@
         "gridBelow": null
     },
     "sunday_week_last_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -75261,7 +75693,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -75275,6 +75708,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -75302,14 +75736,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -75680,7 +76120,7 @@
         "gridBelow": null
     },
     "sunday_week_next_week": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -76291,7 +76731,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -76305,6 +76746,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -76332,14 +76774,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -76713,7 +77161,7 @@
         "gridBelow": null
     },
     "date_only_upcoming_counts_today": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -77387,7 +77835,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -77401,6 +77850,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -77428,14 +77878,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -78101,7 +78557,7 @@
         "gridBelow": null
     },
     "date_only_past_leaves_today_out": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -78833,7 +79289,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -78847,6 +79304,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -78874,14 +79332,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -79923,7 +80387,7 @@
         "gridBelow": null
     },
     "date_only_range_in_a_timezone": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -80494,7 +80958,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -80508,6 +80973,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -80535,14 +81001,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -80706,7 +81178,7 @@
         "gridBelow": null
     },
     "date_only_end_column_upcoming_keeps_a_row_ending_today": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -81518,7 +81990,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -81532,6 +82005,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -81559,14 +82033,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -82973,7 +83453,7 @@
         "gridBelow": null
     },
     "date_only_end_column_past": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -83705,7 +84185,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -83719,6 +84200,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -83746,14 +84228,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -84795,7 +85283,7 @@
         "gridBelow": null
     },
     "date_only_single_date_in_a_timezone": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -85366,7 +85854,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -85380,6 +85869,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -85407,14 +85897,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -85578,7 +86074,7 @@
         "gridBelow": null
     },
     "date_only_custom_preset_cut_to_the_start_of_its_days": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -86146,7 +86642,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -86160,6 +86657,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -86187,14 +86685,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -86355,7 +86859,7 @@
         "gridBelow": null
     },
     "totals_with_a_filter": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -86972,7 +87476,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -86986,6 +87491,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -87013,14 +87519,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -87417,7 +87929,7 @@
         "gridBelow": null
     },
     "totals_with_a_search": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -88025,7 +88537,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -88039,6 +88552,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -88066,14 +88580,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -88476,7 +88996,7 @@
         "gridBelow": null
     },
     "totals_on_page_two": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -89142,7 +89662,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -89156,6 +89677,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -89183,14 +89705,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -89759,7 +90287,7 @@
         "gridBelow": null
     },
     "totals_with_a_filter_and_a_search_on_page_two": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -90419,7 +90947,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -90433,6 +90962,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -90460,14 +90990,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -91048,7 +91584,7 @@
         "gridBelow": null
     },
     "totals_of_an_empty_result": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [],
         "columns": [
@@ -91595,7 +92131,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -91609,6 +92146,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -91636,14 +92174,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -91705,7 +92249,7 @@
         "gridBelow": null
     },
     "totals_with_every_row_on_one_page": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -92563,7 +93107,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -92577,6 +93122,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -92604,14 +93150,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -94255,7 +94807,7 @@
         "gridBelow": null
     },
     "row_actions_on_kitchen_rows": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -94872,7 +95424,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -94886,6 +95439,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -94913,14 +95467,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -95317,7 +95877,7 @@
         "gridBelow": null
     },
     "relation_column_sorted_ascending": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -95934,7 +96494,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -95948,6 +96509,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -95975,14 +96537,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -96379,7 +96947,7 @@
         "gridBelow": null
     },
     "relation_column_sorted_descending": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -96996,7 +97564,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -97010,6 +97579,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -97037,14 +97607,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -97441,7 +98017,7 @@
         "gridBelow": null
     },
     "global_search_on_a_relation_column": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -98049,7 +98625,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -98063,6 +98640,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -98090,14 +98668,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -98482,7 +99066,7 @@
         "gridBelow": null
     },
     "select_filter_on_a_relation_column": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -99096,7 +99680,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -99110,6 +99695,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -99137,14 +99723,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -99542,7 +100134,7 @@
         "gridBelow": null
     },
     "select_filter_on_a_relation_column_with_a_search": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -100110,7 +100702,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -100124,6 +100717,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -100151,14 +100745,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -100335,7 +100935,7 @@
         "gridBelow": null
     },
     "layout_grid": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -100999,7 +101599,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -101013,6 +101614,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -101040,14 +101642,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -101655,7 +102263,7 @@
         "gridBelow": null
     },
     "layout_unknown": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -102319,7 +102927,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -102333,6 +102942,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -102360,14 +102970,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
@@ -102975,7 +103591,7 @@
         "gridBelow": null
     },
     "options_default": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -103652,7 +104268,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -103666,6 +104283,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -103693,14 +104311,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [
@@ -104319,7 +104943,7 @@
         "poll": 30
     },
     "options_layout_table": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -104996,7 +105620,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -105010,6 +105635,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -105037,14 +105663,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [
@@ -105663,7 +106295,7 @@
         "poll": 30
     },
     "options_layout_unknown": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -106340,7 +106972,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -106354,6 +106987,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -106381,14 +107015,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [
@@ -107007,7 +107647,7 @@
         "poll": 30
     },
     "options_page_two": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -107683,7 +108323,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -107697,6 +108338,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -107724,14 +108366,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [
@@ -108309,7 +108957,7 @@
         "poll": 30
     },
     "options_sorted_by_stock": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [
             {
@@ -108991,7 +109639,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -109005,6 +109654,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -109032,14 +109682,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [
@@ -109661,7 +110317,7 @@
         "poll": 30
     },
     "options_no_results": {
-        "schemaVersion": "1.12",
+        "schemaVersion": "1.13",
         "name": "products",
         "data": [],
         "columns": [
@@ -110208,7 +110864,8 @@
                 "confirmButton": "Delete",
                 "cancelButton": "Keep",
                 "tableParameters": [],
-                "button": false
+                "button": false,
+                "icon": null
             },
             {
                 "requirePassword": false,
@@ -110222,6 +110879,7 @@
                 "cancelButton": "",
                 "tableParameters": [],
                 "button": false,
+                "icon": null,
                 "choices": [
                     {
                         "value": "office",
@@ -110249,14 +110907,20 @@
                 "confirmButton": "",
                 "cancelButton": "",
                 "tableParameters": [],
-                "button": true
+                "button": true,
+                "icon": "archive"
             }
         ],
         "bulkActionsAlwaysVisible": true,
+        "selectionNoun": {
+            "singular": "product",
+            "plural": "products"
+        },
         "selectionPresets": [
             {
                 "key": "0",
-                "label": "Select sold out"
+                "label": "Select sold out",
+                "icon": "list-checks"
             }
         ],
         "rowLinks": [],
