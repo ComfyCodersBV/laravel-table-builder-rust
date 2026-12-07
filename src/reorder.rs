@@ -104,3 +104,42 @@ impl Decode for StoredPosition {
         Ok(Self(f64::decode(row, index).ok()))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use serde_json::Value;
+
+    use super::{StoredKey, StoredPosition, sort_by_position};
+
+    fn rows() -> Vec<(StoredKey, Option<StoredPosition>)> {
+        vec![
+            (StoredKey(Value::from(1)), Some(StoredPosition(Some(2.0)))),
+            (StoredKey(Value::from(2)), None),
+            (StoredKey(Value::from(3)), Some(StoredPosition(Some(1.0)))),
+            (StoredKey(Value::from(4)), Some(StoredPosition(None))),
+            (StoredKey(Value::from(5)), Some(StoredPosition(Some(1.0)))),
+        ]
+    }
+
+    fn keys(rows: &[(StoredKey, Option<StoredPosition>)]) -> Vec<String> {
+        rows.iter().map(|(key, _)| key.text()).collect()
+    }
+
+    #[test]
+    fn it_puts_rows_without_a_position_first_and_keeps_ties_in_their_order() {
+        let mut rows = rows();
+
+        sort_by_position(&mut rows, false);
+
+        assert_eq!(keys(&rows), ["2", "4", "3", "5", "1"]);
+    }
+
+    #[test]
+    fn it_puts_rows_without_a_position_last_like_postgres() {
+        let mut rows = rows();
+
+        sort_by_position(&mut rows, true);
+
+        assert_eq!(keys(&rows), ["3", "5", "1", "2", "4"]);
+    }
+}
