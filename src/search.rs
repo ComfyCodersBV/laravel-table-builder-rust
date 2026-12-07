@@ -1,3 +1,6 @@
+use std::fmt;
+use std::sync::Arc;
+
 use laravel::db::{self, Builder, Condition};
 use laravel::str::Str;
 use serde::Serialize;
@@ -7,6 +10,9 @@ use crate::csv::php_float;
 use crate::dotted;
 use crate::scope::ColumnScope;
 
+pub(crate) type Normalizer = Arc<dyn Fn(&str) -> String + Send + Sync>;
+
+const PHP_TRIMMED_CHARACTERS: [char; 6] = [' ', '\t', '\n', '\r', '\0', '\x0B'];
 const PHP_FALSY_SEARCH_VALUE: &str = "0";
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -17,7 +23,7 @@ pub enum SearchPlacement {
     Above,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 #[must_use]
 pub struct SearchInput {
     pub(crate) key: String,
@@ -25,6 +31,21 @@ pub struct SearchInput {
     columns: Vec<String>,
     default_value: Option<String>,
     parse_terms: bool,
+    normalize: Option<Normalizer>,
+}
+
+impl fmt::Debug for SearchInput {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("SearchInput")
+            .field("key", &self.key)
+            .field("label", &self.label)
+            .field("columns", &self.columns)
+            .field("default_value", &self.default_value)
+            .field("parse_terms", &self.parse_terms)
+            .field("normalize", &self.normalize.is_some())
+            .finish()
+    }
 }
 
 impl SearchInput {
@@ -40,6 +61,7 @@ impl SearchInput {
             columns: columns.into_iter().map(Into::into).collect(),
             default_value: None,
             parse_terms: true,
+            normalize: None,
         }
     }
 
@@ -58,12 +80,32 @@ impl SearchInput {
         self
     }
 
+    pub fn normalize(mut self, normalize: impl Fn(&str) -> String + Send + Sync + 'static) -> Self {
+        self.normalize = Some(Arc::new(normalize));
+        self
+    }
+
+    pub(crate) fn normalize_with(mut self, normalize: Option<Normalizer>) -> Self {
+        self.normalize = normalize;
+        self
+    }
+
     pub(crate) fn term(&self, value: &str) -> Option<String> {
         if value.is_empty() || value == PHP_FALSY_SEARCH_VALUE {
             return None;
         }
 
-        Some(value.to_owned())
+        let Some(normalize) = &self.normalize else {
+            return Some(value.to_owned());
+        };
+
+        let term = normalize(value);
+
+        if term.trim_matches(PHP_TRIMMED_CHARACTERS).is_empty() {
+            return None;
+        }
+
+        Some(term)
     }
 
     pub(crate) fn columns(&self) -> impl Iterator<Item = &str> {
@@ -210,6 +252,27 @@ mod tests {
         assert_eq!(search.term(""), None);
         assert_eq!(search.term("0"), None);
         assert_eq!(search.term("0 ").as_deref(), Some("0 "));
+    }
+
+    #[test]
+    fn it_skips_the_value_zero_before_normalizing_like_php() {
+        let search = SearchInput::new("name", ["name"]).normalize(|term| term.replace('-', ""));
+
+        assert_eq!(search.term("0"), None);
+        assert_eq!(search.term("0-").as_deref(), Some("0"));
+    }
+
+    #[test]
+    fn it_skips_a_normalized_term_that_php_trims_to_nothing() {
+        let search = SearchInput::new("name", ["name"]).normalize(|term| term.replace('-', " "));
+        let unchanged = SearchInput::new("name", ["name"]).normalize(str::to_owned);
+
+        assert_eq!(search.term("-\t-"), None);
+        assert_eq!(unchanged.term("\u{a0}").as_deref(), Some("\u{a0}"));
+        assert_eq!(
+            SearchInput::new("name", ["name"]).term("  ").as_deref(),
+            Some("  ")
+        );
     }
 
     #[test]

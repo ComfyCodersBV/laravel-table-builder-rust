@@ -232,7 +232,9 @@ where
         self.columns.retain(|existing| existing.key != column.key);
 
         if column.searchable {
-            let search = SearchInput::new(&column.key, [&column.key]).label(&column.label);
+            let search = SearchInput::new(&column.key, [&column.key])
+                .label(&column.label)
+                .normalize_with(column.normalize_search.clone());
             self = self.search_input(search);
         }
 
@@ -255,6 +257,18 @@ where
 
     pub fn with_global_search(self, columns: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.search_input(SearchInput::new(GLOBAL_SEARCH_KEY, columns).label("Search..."))
+    }
+
+    pub fn with_normalized_global_search(
+        self,
+        columns: impl IntoIterator<Item = impl Into<String>>,
+        normalize: impl Fn(&str) -> String + Send + Sync + 'static,
+    ) -> Self {
+        self.search_input(
+            SearchInput::new(GLOBAL_SEARCH_KEY, columns)
+                .label("Search...")
+                .normalize(normalize),
+        )
     }
 
     pub fn total(mut self, total: Total<T>) -> Self {
