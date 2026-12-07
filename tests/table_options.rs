@@ -664,3 +664,56 @@ async fn a_global_search_label_adds_no_search_to_a_table_without_one(_app: Appli
 
     assert_eq!(props["searchInputs"], json!([]));
 }
+
+fn app_with_default_per_page() -> Application {
+    common::app_with(|provider| provider.default_per_page(7).per_page_options([5, 10, 25]))
+}
+
+#[laravel::test(app = common::app)]
+async fn paginate_with_default_pages_by_twenty_five_unless_the_provider_sets_another(
+    _app: Application,
+) {
+    let props = products()
+        .paginate_with_default()
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 25);
+}
+
+#[laravel::test(app = app_with_default_per_page)]
+async fn the_provider_sets_the_default_page_size_and_adds_it_to_the_options(_app: Application) {
+    let props = products()
+        .paginate_with_default()
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 7);
+    assert_eq!(props["perPageOptions"], json!([5, 7, 10, 25]));
+
+    let props = products()
+        .paginate_with_default()
+        .render(&request("products_perPage=10"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 10);
+
+    let props = products()
+        .paginate_with_default()
+        .render(&request("products_perPage=9"))
+        .await
+        .unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 7);
+}
+
+#[laravel::test(app = app_with_default_per_page)]
+async fn a_table_that_sets_its_page_size_ignores_the_provider_default(_app: Application) {
+    let props = products().paginate(5).render(&request("")).await.unwrap();
+
+    assert_eq!(props["pagination"]["per_page"], 5);
+    assert_eq!(props["perPageOptions"], json!([5, 10, 25]));
+}

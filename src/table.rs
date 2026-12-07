@@ -46,7 +46,7 @@ const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
 const CSV_CONTENT_TYPE: &str = "text/csv; charset=UTF-8";
 const GLOBAL_SEARCH_KEY: &str = "global";
-const DEFAULT_PER_PAGE: u64 = 25;
+pub(crate) const DEFAULT_PER_PAGE: u64 = 25;
 pub(crate) const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
 const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
 const EXPORT_CHUNK_SIZE: u64 = 1000;
@@ -579,6 +579,10 @@ where
             .clone()
             .unwrap_or(default_per_page_options);
 
+        let default_per_page = registry
+            .as_ref()
+            .map_or(DEFAULT_PER_PAGE, |registry| registry.default_per_page());
+
         let (filter_values, search_values) = self.requested_values(request);
 
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
@@ -593,7 +597,12 @@ where
                     &search_values,
                 );
                 let (rows, pagination, options) = self
-                    .load_page(&query, request, &configured_per_page_options)
+                    .load_page(
+                        &query,
+                        request,
+                        &configured_per_page_options,
+                        default_per_page,
+                    )
                     .await?;
 
                 (rows, pagination, options, Some(query))
@@ -711,11 +720,12 @@ where
         query: &Builder,
         request: &TableRequest,
         configured_options: &[u64],
+        default_per_page: u64,
     ) -> Result<(Vec<T>, Value, Vec<u64>)> {
         let configured = match self.pagination {
             Paging::Disabled => None,
             Paging::PerPage(per_page) => Some(per_page),
-            Paging::ConfiguredDefault => Some(DEFAULT_PER_PAGE),
+            Paging::ConfiguredDefault => Some(default_per_page),
         };
 
         let Some(per_page) = configured else {
