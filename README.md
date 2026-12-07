@@ -373,8 +373,9 @@ Application::configure()
 - `choices` lets the user pick a value in a dialog first. The value reaches the callbacks as `choice`. The endpoint only accepts a choice the action offers.
 - `require_password()` and `require_password_field(name)` only send `requirePassword` to the renderer, as in PHP. It is not a security check: neither package checks a password on the endpoint, and the Vue renderer does not ask for one yet.
 - `button(true)` shows the action as a button on the bulk actions bar instead of in its menu. Every bulk action sends `button`, `false` by default.
+- `icon(name)` sends `icon`, a name the renderer resolves like a row action icon, such as `archive`. Every bulk action sends `icon`, `null` by default.
 - `bulk_actions_always_visible(true)` keeps the bulk actions bar visible without a selection.
-- `selection_preset(label, matches)` on the table adds a button to the bar that selects the rows of the current page `matches` returns `true` for, such as `.selection_preset("Select sold out", |product: &Product| product.stock == 0)`. The props send `selectionPresets`, a list of `key` and `label`, and each matching row carries `__selectionPresets`, the keys of the presets it matches. A row that matches none has no `__selectionPresets`. A row that already has a `__selectionPresets` field makes `render` return `Error::Definition`.
+- `selection_preset(label, matches)` on the table adds a button to the bar that selects the rows of the current page `matches` returns `true` for, such as `.selection_preset("Select sold out", |product: &Product| product.stock == 0)`. The props send `selectionPresets`, a list of `key` and `label`, and each matching row carries `__selectionPresets`, the keys of the presets it matches. A row that matches none has no `__selectionPresets`. A row that already has a `__selectionPresets` field makes `render` return `Error::Definition`. `selection_preset_with_icon(label, icon, matches)` adds a preset with an icon. Every preset sends `icon`, `null` without one.
 - A definition that needs data, such as the category a page shows, returns it from `signed_parameters` and reads it back in `from_signed_parameters`. The parameters are part of the signed url, so a user cannot swap them.
 - `TableBuilderServiceProvider::new().signature_ttl(Duration)` changes how long a url stays valid, 720 minutes by default. `signatures_never_expire()` signs urls without an expiry.
 - `without_routes()` leaves the routes to you, for example to add your own middleware. Register `tranquil_tools_table_builder::bulk_action` and `tranquil_tools_table_builder::reorder` as `POST` routes in the `web` group with `ValidateSignature`, and `tranquil_tools_table_builder::export` as a `GET` route in the `web` group without it (see [CSV export](#csv-export)).
@@ -552,7 +553,7 @@ pub fn products_table() -> Table<Product> {
 - **Plain queries:** on a `Table::for_query` table, a dotted key is a column of a joined table in search, filters and sorting, as on a PHP query builder table. Display and export read the key as a nested value, so the row struct needs a nested field, such as `supplier: Supplier` with a `name`, for `supplier.name` to show.
 - **Date filters:** a date filter on a dotted column compares that column as it is, as PHP does. A date filter on a relation column is not supported.
 
-### Behaviour matching `laravel-table-builder` 1.15.0
+### Behaviour matching `laravel-table-builder` 1.16.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -656,7 +657,7 @@ The scenarios whose name starts with `options_` render `/products-with-options`,
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.15.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.16.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -664,7 +665,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.15.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.16.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

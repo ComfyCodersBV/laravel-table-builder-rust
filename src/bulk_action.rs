@@ -29,6 +29,7 @@ pub struct BulkAction<T> {
     pub(crate) choices: Vec<(String, String)>,
     choices_label: String,
     button: bool,
+    icon: Option<String>,
     pub(crate) authorized: bool,
 }
 
@@ -47,6 +48,7 @@ impl<T> Clone for BulkAction<T> {
             choices: self.choices.clone(),
             choices_label: self.choices_label.clone(),
             button: self.button,
+            icon: self.icon.clone(),
             authorized: self.authorized,
         }
     }
@@ -67,6 +69,7 @@ impl<T> BulkAction<T> {
             choices: Vec::new(),
             choices_label: String::new(),
             button: false,
+            icon: None,
             authorized: true,
         }
     }
@@ -160,6 +163,11 @@ impl<T> BulkAction<T> {
         self
     }
 
+    pub fn icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+
     pub fn authorize(mut self, authorized: bool) -> Self {
         self.authorized = authorized;
         self
@@ -205,6 +213,10 @@ impl<T> BulkAction<T> {
             },
         );
         props.insert("button".to_owned(), Value::Bool(self.button));
+        props.insert(
+            "icon".to_owned(),
+            self.icon.as_deref().map_or(Value::Null, Value::from),
+        );
 
         if !self.choices.is_empty() {
             props.insert(

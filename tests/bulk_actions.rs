@@ -430,6 +430,19 @@ async fn only_an_action_marked_as_button_asks_for_a_button(app: Application) {
 }
 
 #[laravel::test(app = common::app)]
+async fn only_an_action_with_an_icon_sends_one(app: Application) {
+    let props: Value = app.get("/products").await.assert_ok().json();
+    let icons: Vec<&Value> = props["bulkActions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|action| &action["icon"])
+        .collect();
+
+    assert_eq!(icons, vec![&Value::Null, &Value::Null, &json!("archive")]);
+}
+
+#[laravel::test(app = common::app)]
 async fn an_unauthorized_action_is_left_out_of_the_props(app: Application) {
     let props: Value = app.get("/guarded-products").await.assert_ok().json();
     let actions = props["bulkActions"].as_array().unwrap();

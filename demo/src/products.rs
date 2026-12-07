@@ -89,7 +89,8 @@ impl TableDefinition for ProductsTable {
                         Ok(())
                     })
                     .require_password()
-                    .button(true),
+                    .button(true)
+                    .icon("archive"),
             )
             .bulk_action(
                 BulkAction::new("Purge")
@@ -259,7 +260,9 @@ pub fn products_table() -> Table<Product> {
                 .when("opacity-60", product.active == 0)
                 .when("text-red-600", product.stock == 0)
         })
-        .selection_preset("Select sold out", |product: &Product| product.stock == 0)
+        .selection_preset_with_icon("Select sold out", "list-checks", |product: &Product| {
+            product.stock == 0
+        })
         .default_row_action_icons(DEFAULT_ROW_ACTION_ICONS)
         .row_actions_icon_only(true)
         .row_action(

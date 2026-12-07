@@ -299,7 +299,9 @@ async fn a_row_class_cannot_overwrite_a_class_column_of_the_row(_app: Applicatio
 async fn selection_presets_mark_only_the_rows_they_match(_app: Application) {
     let props = products()
         .selection_preset("Select inactive", |product: &Product| product.active == 0)
-        .selection_preset("Select sold out", |product: &Product| product.stock == 0)
+        .selection_preset_with_icon("Select sold out", "list-checks", |product: &Product| {
+            product.stock == 0
+        })
         .render(&request(""))
         .await
         .unwrap();
@@ -307,8 +309,8 @@ async fn selection_presets_mark_only_the_rows_they_match(_app: Application) {
     assert_eq!(
         props["selectionPresets"],
         json!([
-            {"key": "0", "label": "Select inactive"},
-            {"key": "1", "label": "Select sold out"},
+            {"key": "0", "label": "Select inactive", "icon": null},
+            {"key": "1", "label": "Select sold out", "icon": "list-checks"},
         ])
     );
 

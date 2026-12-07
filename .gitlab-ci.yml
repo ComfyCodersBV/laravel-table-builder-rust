@@ -4,7 +4,7 @@ stages:
   - release
 
 variables:
-  PHP_TABLE_BUILDER_VERSION: "1.15.0"
+  PHP_TABLE_BUILDER_VERSION: "1.16.0"
   CARGO_HOME: "$CI_PROJECT_DIR/.cargo"
   CARGO_TERM_COLOR: "always"
   CARGO_INCREMENTAL: "0"
