@@ -59,6 +59,7 @@ pub fn app_with(
                     .table::<tables::GuardedReorderTable>()
                     .table::<tables::SupplierProductsTable>()
                     .table::<tables::OptionsProductsTable>()
+                    .table::<tables::NormalizedProductsTable>()
                     .table::<tables::ContactRowsTable>(),
             ));
         })
@@ -79,6 +80,7 @@ pub fn app_with(
                 route.post("/unguarded/reorder", tables::unguarded_reorder);
                 route.get("/supplier-products", tables::supplier_products);
                 route.get("/products-with-options", tables::options_products);
+                route.get("/normalized-products", tables::normalized_products);
                 route.get("/contacts", tables::contacts_page);
                 route.get("/contact-rows", tables::contact_rows);
                 route.get(

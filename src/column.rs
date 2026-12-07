@@ -5,6 +5,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 
 use crate::html::plain_text;
+use crate::search::Normalizer;
 
 type Formatter<T> = Arc<dyn Fn(&Value, &T) -> Value + Send + Sync>;
 type Link<T> = Arc<dyn Fn(&T) -> Option<String> + Send + Sync>;
@@ -50,6 +51,7 @@ pub struct Column<T> {
     pub(crate) hidden: bool,
     pub(crate) sortable: bool,
     pub(crate) searchable: bool,
+    pub(crate) normalize_search: Option<Normalizer>,
     pub(crate) highlight: Option<bool>,
     pub(crate) class: String,
     pub(crate) head_class: String,
@@ -72,6 +74,7 @@ impl<T> Clone for Column<T> {
             hidden: self.hidden,
             sortable: self.sortable,
             searchable: self.searchable,
+            normalize_search: self.normalize_search.clone(),
             highlight: self.highlight,
             class: self.class.clone(),
             head_class: self.head_class.clone(),
@@ -98,6 +101,7 @@ impl<T> Column<T> {
             hidden: false,
             sortable: false,
             searchable: false,
+            normalize_search: None,
             highlight: None,
             class: String::new(),
             head_class: String::new(),
@@ -124,6 +128,14 @@ impl<T> Column<T> {
 
     pub fn searchable(mut self) -> Self {
         self.searchable = true;
+        self
+    }
+
+    pub fn normalize_search(
+        mut self,
+        normalize: impl Fn(&str) -> String + Send + Sync + 'static,
+    ) -> Self {
+        self.normalize_search = Some(Arc::new(normalize));
         self
     }
 

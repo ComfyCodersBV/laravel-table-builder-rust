@@ -4,6 +4,7 @@ use std::sync::Mutex;
 
 use laravel::db::{self, col};
 use laravel::http::{Json, Request, Response};
+use laravel::str::Str;
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
     Breakpoint, BulkAction, BulkSelection, Column, Density, EmptyState, Export, Filter, Method,
@@ -411,6 +412,41 @@ impl TableDefinition for OptionsProductsTable {
     }
 }
 
+pub struct NormalizedProductsTable;
+
+impl TableDefinition for NormalizedProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "NormalizedProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(ProductsTable
+            .table(request)
+            .await?
+            .with_normalized_global_search(["name", "sku", "supplier.name"], |term: &str| {
+                term.squish()
+            })
+            .column(
+                Column::new("name")
+                    .label("Name")
+                    .sortable()
+                    .searchable()
+                    .normalize_search(|term: &str| term.replace('-', " ")),
+            ))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn normalized_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(NormalizedProductsTable.render(&request).await?))
+}
+
 pub async fn options_products(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(OptionsProductsTable.render(&request).await?))
 }
@@ -498,14 +534,23 @@ pub fn contacts() -> Vec<Value> {
 pub fn contacts_table() -> Table<Value> {
     Table::for_rows(contacts())
         .name("contacts")
-        .with_global_search(["name", "email"])
+        .with_normalized_global_search(["name", "email"], |term: &str| term.squish())
         .filter(Filter::select(
             "team",
             [("sales", "Sales"), ("support", "Support")],
         ))
         .column(Column::new("name").label("Name").sortable())
         .column(Column::new("email").label("E-mail"))
-        .column(Column::new("phone").label("Phone").searchable())
+        .column(
+            Column::new("phone")
+                .label("Phone")
+                .searchable()
+                .normalize_search(|term: &str| {
+                    term.chars()
+                        .filter(|character| character.is_ascii_digit() || *character == '+')
+                        .collect()
+                }),
+        )
         .column(Column::new("calls").label("Calls").sortable())
         .column(Column::new("rate").label("Rate"))
         .row_action(

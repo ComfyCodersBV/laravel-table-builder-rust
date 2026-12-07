@@ -12,6 +12,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Kirschbaum\PowerJoins\PowerJoinsServiceProvider;
 use Orchestra\Testbench\Foundation\Application;
 use TranquilTools\TableBuilder\AbstractTable;
@@ -267,6 +268,27 @@ final class OptionsProductsTable extends ProductsTable
     }
 }
 
+final class NormalizedProductsTable extends ProductsTable
+{
+    public function configure(TableBuilder $table): void
+    {
+        parent::configure($table);
+
+        $table
+            ->withGlobalSearch(
+                columns: ['name', 'sku', 'supplier.name'],
+                normalize: fn (string $term): string => Str::squish($term),
+            )
+            ->column(
+                'name',
+                'Name',
+                sortable: true,
+                searchable: true,
+                normalizeSearch: fn (string $term): string => str_replace('-', ' ', $term),
+            );
+    }
+}
+
 final class ContactsTable extends AbstractTable
 {
     public function for()
@@ -278,11 +300,19 @@ final class ContactsTable extends AbstractTable
     {
         $table
             ->name('contacts')
-            ->withGlobalSearch(columns: ['name', 'email'])
+            ->withGlobalSearch(
+                columns: ['name', 'email'],
+                normalize: fn (string $term): string => Str::squish($term),
+            )
             ->selectFilter('team', ['sales' => 'Sales', 'support' => 'Support'])
             ->column('name', 'Name', sortable: true)
             ->column('email', 'E-mail')
-            ->column('phone', 'Phone', searchable: true)
+            ->column(
+                'phone',
+                'Phone',
+                searchable: true,
+                normalizeSearch: fn (string $term): string => preg_replace('/[^0-9+]/', '', $term) ?? '',
+            )
             ->column('calls', 'Calls', sortable: true)
             ->column('rate', 'Rate')
             ->rowAction('Call', url: fn (array $row) => "tel:{$row['phone']}")
@@ -311,6 +341,7 @@ foreach ($scenarios as $name => $query) {
     [$path, $table] = match (true) {
         str_starts_with($name, 'options_') => ['/products-with-options', OptionsProductsTable::class],
         str_starts_with($name, 'contacts_') => ['/contacts', ContactsTable::class],
+        str_starts_with($name, 'normalized_') => ['/normalized-products', NormalizedProductsTable::class],
         default => ['/products', ProductsTable::class],
     };
     $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');

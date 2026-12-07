@@ -232,7 +232,9 @@ where
         self.columns.retain(|existing| existing.key != column.key);
 
         if column.searchable {
-            let search = SearchInput::new(&column.key, [&column.key]).label(&column.label);
+            let search = SearchInput::new(&column.key, [&column.key])
+                .label(&column.label)
+                .normalize_with(column.normalize_search.clone());
             self = self.search_input(search);
         }
 
@@ -255,6 +257,18 @@ where
 
     pub fn with_global_search(self, columns: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.search_input(SearchInput::new(GLOBAL_SEARCH_KEY, columns).label("Search..."))
+    }
+
+    pub fn with_normalized_global_search(
+        self,
+        columns: impl IntoIterator<Item = impl Into<String>>,
+        normalize: impl Fn(&str) -> String + Send + Sync + 'static,
+    ) -> Self {
+        self.search_input(
+            SearchInput::new(GLOBAL_SEARCH_KEY, columns)
+                .label("Search...")
+                .normalize(normalize),
+        )
     }
 
     pub fn total(mut self, total: Total<T>) -> Self {
@@ -677,8 +691,8 @@ where
             .filter_map(|(search, value)| {
                 value
                     .as_deref()
-                    .filter(|value| *value != "0")
-                    .map(|value| (search, value.to_ascii_lowercase()))
+                    .and_then(|value| search.term(value))
+                    .map(|term| (search, term.to_ascii_lowercase()))
             })
             .collect();
 
@@ -1294,8 +1308,8 @@ where
         }
 
         for (search, value) in self.search_inputs.iter().zip(search_values) {
-            if let Some(value) = value {
-                query = search.apply(query, value, &self.scope);
+            if let Some(term) = value.as_deref().and_then(|value| search.term(value)) {
+                query = search.apply(query, &term, &self.scope);
             }
         }
 

@@ -67,7 +67,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Columns with label, sortable, searchable, hideable, alignment, classes, boolean and a format closure
 - Select, text and callback filters
 - Date and date range filters with presets, a display timezone and an end column for overlapping periods
-- Global search and per-column search inputs, with terms split like PHP `str_getcsv`
+- Global search and per-column search inputs, with terms split like PHP `str_getcsv` and a closure that normalizes the typed value
 - Default sort, per-page options, length-aware pagination and prefixed query keys
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
 - Row actions with per row visibility, disabled states, confirmations, icons, downloads, new tabs and Inertia visit options
@@ -130,6 +130,34 @@ Table::for_query(db::table("products"))
 - **Row links:** `row_link(RowLink::new(...))` sends a url per row, or `null`, as `rowLinks`. `modal()`, `href()` and `new_tab()` set `rowLinkType` and `rowLinkTarget`, and `method` sets `rowLinkMethod`. A row link with another method than `Method::Get` that is a modal, an href or opens in a new tab makes `render` return `Error::Definition`.
 - **Cell and head classes:** `cell_class` and `head_class` send `cellClass` and `headClass` for every cell and header.
 - **Column toggle:** `without_column_toggle()`, or `column_toggle(false)`, hides the column toggle. The props send `columnToggle: true` only when the toggle is on and a column can be hidden.
+
+### Search
+
+```rust
+use laravel::str::Str;
+use tranquil_tools_table_builder::{Column, SearchInput, Table};
+
+let table = Table::for_query(db::table("contacts"))
+    .with_normalized_global_search(["name", "email"], |term: &str| term.squish())
+    .column(
+        Column::new("phone")
+            .label("Phone")
+            .searchable()
+            .normalize_search(|term: &str| {
+                term.chars()
+                    .filter(|character| character.is_ascii_digit() || *character == '+')
+                    .collect()
+            }),
+    )
+    .search_input(
+        SearchInput::new("city", ["city"]).normalize(|term: &str| term.trim().to_owned()),
+    );
+```
+
+- **Global search:** `with_global_search(columns)` adds the search bar. `with_normalized_global_search(columns, normalize)` adds it with one normalizer for all its columns, like `withGlobalSearch(normalize:)` in PHP.
+- **Column search:** `searchable()` adds a search input for the column. `normalize_search(normalize)` sets its normalizer, like `normalizeSearch:` in PHP. Without `searchable()` it does nothing. A phone column that keeps only digits finds `0612345678` for `06-12`.
+- **Search inputs:** `SearchInput::new(key, columns)` with `normalize(normalize)` sets the normalizer of any search input, like `searchInput(normalize:)` in PHP.
+- **What a normalizer gets:** the whole typed value, before it is split into terms, on query tables and on tables of rows. A search whose normalized value is empty, or holds only the characters PHP's `trim` removes, is skipped. A value of `0` is skipped before it is normalized, so a value that normalizes to `0`, such as `0-`, is still applied. The props send the value as typed.
 
 ### Date filters
 
@@ -582,7 +610,7 @@ let props = Table::for_rows(contacts)
 
 It does what PHP does with a collection, no more:
 
-- Search inputs keep the rows where one of their columns contains the value, ignoring ASCII case. They compare the raw value, before escaping, as text: a number as PHP writes it, `true` as `1`, `null` and `false` as empty text. The value is not split into terms, and a value of `0` is ignored, as PHP skips a falsy value.
+- Search inputs keep the rows where one of their columns contains the value, ignoring ASCII case. They compare the raw value, before escaping, as text: a number as PHP writes it, `true` as `1`, `null` and `false` as empty text. The value is not split into terms, and a value of `0` is ignored, as PHP skips a falsy value. A normalizer runs on the value before it is compared, as described under [Search](#search).
 - Filters and sorting are not applied. The props still send the requested filter values and mark the sorted column, as PHP does.
 - The rows are not paginated: `pagination` is `null` and `paginate` makes `render` return `Error::Definition`, where PHP throws a `PaginationException`.
 - Totals add up every row that matches the search. `Total::using` needs a query, so it makes `render` return `Error::Definition`. Use `Total::using_rows`.
@@ -595,6 +623,7 @@ It does what PHP does with a collection, no more:
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
+- A search value of `0` is ignored, for the global search and for every column search, as PHP skips a falsy value. The props still send `0` as the value.
 - Select filters work on integer and boolean columns on every database, PostgreSQL included.
 - Date filters build the same conditions as PHP: `whereDate` for plain dates, and `Y-m-d H:i:s` moments for a timezone, an end column or a preset. A moment drops its fractions of a second.
 - Totals: a sum of no rows is `0`, an average, min or max of no rows is `null`. A page-only average of whole numbers that divides evenly is a whole number, as PHP's `/` gives.
@@ -618,7 +647,8 @@ It does what PHP does with a collection, no more:
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
-- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`.
+- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
+- **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`.
 - **Row action options are builders and enums:** `Method::Delete` and `Variant::Destructive` instead of strings. A row action takes `url` or `url_for`. PHP's `route:` option becomes `url_for` with `laravel::url::route`, which returns an error you turn into `None` or handle yourself.
 - **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
 - **Row action defaults are per table:** PHP's static `TableBuilder::defaultRowActionsIconOnly()` and `defaultRowActionIcons()` become `row_actions_icon_only` and `default_row_action_icons` on each table. Build your tables from one function to share them.
@@ -690,7 +720,9 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 
 The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling, row links and selection presets, and dropped classes and links.
 
-The scenarios whose name starts with `contacts_` render `/contacts`, a table built from the rows in `tests/fixtures/contacts.seed.json`: search ignoring case, a value with a space, raw values, a column search, the value `0`, a sort and filter that are not applied, hidden columns and a page that is ignored. The PHP fixture builds the same `ContactsTable` from a collection. `tests/rows.rs` covers what the fixture cannot show: the export, bulk actions and reordering of rows, and the definition errors of pagination and query totals.
+The scenarios whose name starts with `contacts_` render `/contacts`, a table built from the rows in `tests/fixtures/contacts.seed.json`: search ignoring case, a value with a space, raw values, a column search, the value `0`, a global search that collapses spaces and a phone search that keeps only digits, a normalized value that is empty or `0`, a sort and filter that are not applied, hidden columns and a page that is ignored. The PHP fixture builds the same `ContactsTable` from a collection. `tests/rows.rs` covers what the fixture cannot show: the export, bulk actions and reordering of rows, and the definition errors of pagination and query totals.
+
+The scenarios whose name starts with `normalized_` render `/normalized-products`, the products table with a global search that collapses spaces and a name search that turns dashes into spaces: a quoted phrase with two spaces, a value that normalizes to nothing, the value `0` and a value that normalizes to `0`. The PHP fixture builds the same `NormalizedProductsTable`.
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
