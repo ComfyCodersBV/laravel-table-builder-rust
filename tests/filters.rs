@@ -72,6 +72,34 @@ async fn a_multiple_select_filter_ignores_values_that_are_not_among_its_options(
 }
 
 #[laravel::test(app = common::app)]
+async fn a_multiple_filter_trims_its_values_and_counts_each_once(_app: Application) {
+    let select = Filter::select("sku", SKUS).multiple(true);
+
+    assert_eq!(
+        names(
+            select,
+            "products_filter[sku]=%20LP-300,%20CH-100,,LP-300%20,CH-100"
+        )
+        .await,
+        ["Office chair", "Desk lamp"]
+    );
+
+    let received = Received::default();
+    let callback = Filter::multiple_callback("skus", SKUS, recording_callback(&received));
+
+    names(
+        callback,
+        "products_filter[skus]=%20LP-300,%20CH-100,,LP-300%20,CH-100",
+    )
+    .await;
+
+    assert_eq!(
+        received.lock().unwrap()[0].1,
+        ["LP-300".to_owned(), "CH-100".to_owned()]
+    );
+}
+
+#[laravel::test(app = common::app)]
 async fn a_multiple_select_filter_without_a_known_value_applies_nothing(_app: Application) {
     let filter = Filter::select("sku", SKUS).multiple(true);
 
