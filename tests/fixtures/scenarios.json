@@ -102,5 +102,14 @@
   "contacts_column_search_is_normalized": "contacts_filter[phone]=06-12",
   "contacts_global_search_collapses_spaces": "contacts_filter[global]=jan%20%20de",
   "contacts_search_empty_after_normalizing_is_ignored": "contacts_filter[global]=%20%20",
-  "contacts_zero_with_a_space_is_applied": "contacts_filter[global]=0%20"
+  "contacts_zero_with_a_space_is_applied": "contacts_filter[global]=0%20",
+  "multiple_default": "",
+  "multiple_select_filter_with_two_values": "products_filter[category]=office,garden&products_perPage=25",
+  "multiple_select_filter_ignores_unknown_values": "products_filter[category]=kitchen,Office,%20kitchen,unknown",
+  "multiple_select_filter_without_a_known_value": "products_filter[category]=unknown,",
+  "multiple_select_filter_on_a_relation_column": "products_filter[supplier.name]=Contoso,Globex&products_perPage=25",
+  "multiple_select_filter_on_an_integer_column": "products_filter[active]=0",
+  "multiple_select_filters_combined": "products_filter[category]=office,kitchen&products_filter[active]=1&products_filter[supplier.name]=Northwind",
+  "multiple_callback_filter": "products_filter[skus]=CH-100,ZZ-1,LP-300",
+  "multiple_callback_filter_without_a_known_value": "products_filter[skus]=ZZ-1"
 }

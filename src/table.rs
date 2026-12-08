@@ -40,7 +40,7 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.13";
+pub const SCHEMA_VERSION: &str = "1.14";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -541,6 +541,10 @@ where
     }
 
     pub async fn render(&self, request: &TableRequest) -> Result<Value> {
+        self.filters
+            .iter()
+            .try_for_each(Filter::validate_multiple_options)?;
+
         let display_timezones = self
             .filters
             .iter()
@@ -1024,6 +1028,11 @@ where
 
         self.validate_relations().map_err(into_laravel_error)?;
 
+        self.filters
+            .iter()
+            .try_for_each(Filter::validate_multiple_options)
+            .map_err(into_laravel_error)?;
+
         let display_timezones = self
             .filters
             .iter()
@@ -1266,6 +1275,10 @@ where
                 .with_posted_state(state, &[self.query_key("sort"), self.query_key("filter")]),
             None => submission.query.clone(),
         };
+
+        self.filters
+            .iter()
+            .try_for_each(Filter::validate_multiple_options)?;
 
         let display_timezones = self
             .filters
@@ -1892,7 +1905,53 @@ fn leading_integer(text: &str) -> u64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{leading_integer, php_integer};
+    use laravel::db;
+    use serde::Serialize;
+
+    use super::{Table, leading_integer, php_integer};
+    use crate::endpoint::BulkSubmission;
+    use crate::{Error, Export, Filter, TableRequest};
+
+    #[derive(db::FromRow, Serialize)]
+    struct Row {
+        id: i64,
+    }
+
+    const COMMA_OPTION_ERROR: &str = "the option [open,closed] of the multiple [status] filter contains a comma, which separates its values";
+
+    fn table_with_a_comma_option() -> Table<Row> {
+        Table::for_query(db::table("tickets"))
+            .filter(Filter::select("status", [("open,closed", "Open or closed")]).multiple(true))
+            .exportable(Export::new())
+    }
+
+    #[test]
+    fn the_export_refuses_a_multiple_filter_with_a_comma_option() {
+        let request = TableRequest::new("http://localhost/table/export", "");
+        let Err(error) = table_with_a_comma_option().export_response(&request) else {
+            panic!("the export was not refused");
+        };
+
+        assert!(error.to_string().contains(COMMA_OPTION_ERROR), "{error}");
+    }
+
+    #[test]
+    fn the_bulk_query_refuses_a_multiple_filter_with_a_comma_option() {
+        let submission = BulkSubmission {
+            action: "0".to_owned(),
+            ids: Vec::new(),
+            all_rows: true,
+            state: None,
+            choice: None,
+            query: TableRequest::new("http://localhost/table/bulk-action", ""),
+        };
+
+        let error = table_with_a_comma_option()
+            .bulk_query(&db::table("tickets"), &submission, None)
+            .unwrap_err();
+
+        assert!(matches!(&error, Error::Definition(message) if message == COMMA_OPTION_ERROR));
+    }
 
     #[test]
     fn it_casts_the_action_key_like_php_int_cast() {

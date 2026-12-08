@@ -2,6 +2,13 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.5.0 - 2026-12-08
+* `multiple(true)` on `Filter::select` and `Filter::callback` lets a filter take several values, like `multiple` of `selectFilter()` and `callbackFilter()` in the PHP package 1.17.0. Every filter sends `multiple`, `false` by default. The value stays one comma separated string in the query, such as `products_filter[status]=open,in_progress`, and a default value can be comma separated too.
+* A multiple select filter applies an `in (...)` condition on the values that are among its option keys, bound with the type of those keys, also on a relation column such as `supplier.name`. Values are trimmed and matched case sensitively, unknown values are dropped, and without any known value the filter applies nothing.
+* `Filter::multiple_callback(key, options, callback)` adds a multiple callback filter whose closure gets the query, the raw value and the known values as `&[String]`, like the third argument of a multiple `callbackFilter()` in PHP. A multiple callback filter is not called when no value matches a known option. A callback filter without `multiple` is called as before.
+* An option key with a comma on a multiple filter makes `render` return `Error::Definition`, as PHP throws an `InvalidArgumentException` for it.
+* The props send `schemaVersion` `1.14`, as the PHP package 1.17.0 does. The parity fixture is generated from the PHP package 1.17.0, with the `multiple_` scenarios on a products table with multiple select filters and a multiple callback filter.
+
 ## 0.4.0 - 2026-12-07
 * `paginate(0)` pages by the default page size, as PHP's `paginate(0)` does, instead of asking the database for pages of 0 rows.
 * `TableBuilderServiceProvider::default_per_page(per_page)` sets the page size of `paginate_with_default()` for every table, like `default_per_page` in the `table-builder` config of the PHP package. It stays `25` without it. A page size that the per page options do not hold is added to them, and `paginate(n)` ignores it, as in PHP.

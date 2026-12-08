@@ -13,6 +13,7 @@ const FROZEN_NOW: &str = "2026-10-18T23:30:00Z";
 const OPTIONS_SCENARIO_PREFIX: &str = "options_";
 const CONTACTS_SCENARIO_PREFIX: &str = "contacts_";
 const NORMALIZED_SCENARIO_PREFIX: &str = "normalized_";
+const MULTIPLE_SCENARIO_PREFIX: &str = "multiple_";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -65,6 +66,10 @@ fn scenario_path(scenario: &str) -> &'static str {
 
     if scenario.starts_with(NORMALIZED_SCENARIO_PREFIX) {
         return "/normalized-products";
+    }
+
+    if scenario.starts_with(MULTIPLE_SCENARIO_PREFIX) {
+        return "/multiple-products";
     }
 
     "/products"
