@@ -40,7 +40,7 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.13";
+pub const SCHEMA_VERSION: &str = "1.14";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";

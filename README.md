@@ -65,7 +65,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 ### What it covers
 
 - Columns with label, sortable, searchable, hideable, alignment, classes, boolean and a format closure
-- Select, text and callback filters
+- Select, text and callback filters, select and callback filters with several values
 - Date and date range filters with presets, a display timezone and an end column for overlapping periods
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv` and a closure that normalizes the typed value
 - Default sort, per-page options, length-aware pagination and prefixed query keys
@@ -161,6 +161,32 @@ let table = Table::for_query(db::table("contacts"))
 - **Column search:** `searchable()` adds a search input for the column. `normalize_search(normalize)` sets its normalizer, like `normalizeSearch:` in PHP. Without `searchable()` it does nothing. A phone column that keeps only digits finds `0612345678` for `06-12`.
 - **Search inputs:** `SearchInput::new(key, columns)` with `normalize(normalize)` sets the normalizer of any search input, like `searchInput(normalize:)` in PHP.
 - **What a normalizer gets:** the whole typed value, before it is split into terms, on query tables and on tables of rows. A search whose normalized value is empty, or holds only the characters PHP's `trim` removes, is skipped. A value of `0` is skipped before it is normalized, so a value that normalizes to `0`, such as `0-`, is still applied. The props send the value as typed.
+
+### Select filters with several values
+
+```rust
+use laravel::db::col;
+use tranquil_tools_table_builder::Filter;
+
+let table = table
+    .filter(
+        Filter::select("status", [("open", "Open"), ("in_progress", "In progress"), ("closed", "Closed")])
+            .multiple(true)
+            .default_value("open,in_progress"),
+    )
+    .filter(Filter::multiple_callback(
+        "skus",
+        [("CH-100", "Chair"), ("DK-200", "Desk")],
+        |query, _raw, skus| query.filter(col("sku").is_in(skus.to_vec())),
+    ));
+```
+
+- `multiple(true)` on `Filter::select` or `Filter::callback` lets the renderer offer several values at once, like `multiple: true` of `selectFilter()` and `callbackFilter()` in the PHP package 1.17.0. Every filter sends `multiple`, `false` by default. On text and date filters `multiple` does nothing.
+- The value stays one comma separated string in the query, such as `products_filter[status]=open,in_progress`. A default value can be comma separated too.
+- The values are trimmed as PHP's `trim` does and matched case sensitively against the option keys. Unknown and empty values are dropped, and a value given twice counts once.
+- A multiple select filter applies an `in (...)` condition on the known values, bound with the type of the option keys, also on a relation column such as `supplier.name`. Without any known value left it applies nothing.
+- `Filter::multiple_callback(key, options, callback)` gets the query, the raw value and the known values as `&[String]`, like the third argument of a multiple `callbackFilter()` in PHP. It is not called when no value matches a known option. A `Filter::callback` with `multiple(true)` gets the raw value only and is skipped the same way. Without `multiple`, a callback filter is called with every value, known or not, as before.
+- An option key with a comma can never be chosen, so a multiple filter with one makes `render` return `Error::Definition`, where PHP throws an `InvalidArgumentException`. A single value filter may have such a key.
 
 ### Date filters
 
@@ -622,12 +648,12 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.16.0
+### Behaviour matching `laravel-table-builder` 1.17.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
 - A search value of `0` is ignored, for the global search and for every column search, as PHP skips a falsy value. The props still send `0` as the value.
-- Select filters work on integer and boolean columns on every database, PostgreSQL included.
+- Select filters work on integer and boolean columns on every database, PostgreSQL included, with one value or several.
 - Date filters build the same conditions as PHP: `whereDate` for plain dates, and `Y-m-d H:i:s` moments for a timezone, an end column or a preset. A moment drops its fractions of a second.
 - Totals: a sum of no rows is `0`, an average, min or max of no rows is `null`. A page-only average of whole numbers that divides evenly is a whole number, as PHP's `/` gives.
 - A float that is a whole number is sent as an integer, such as `13` for `13.0`, as PHP's `json_encode` does.
@@ -650,7 +676,7 @@ It does what PHP does with a collection, no more:
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
-- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
+- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
 - **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`. The label of `withGlobalSearch(label:)` becomes `global_search_label`.
 - **Row action options are builders and enums:** `Method::Delete` and `Variant::Destructive` instead of strings. A row action takes `url` or `url_for`. PHP's `route:` option becomes `url_for` with `laravel::url::route`, which returns an error you turn into `None` or handle yourself.
 - **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
@@ -727,11 +753,13 @@ The scenarios whose name starts with `contacts_` render `/contacts`, a table bui
 
 The scenarios whose name starts with `normalized_` render `/normalized-products`, the products table with a global search that collapses spaces and a name search that turns dashes into spaces: a quoted phrase with two spaces, a value that normalizes to nothing, the value `0` and a value that normalizes to `0`. The PHP fixture builds the same `NormalizedProductsTable`.
 
+The scenarios whose name starts with `multiple_` render `/multiple-products`, the products table whose category, supplier and status filters take several values, with a multiple callback filter on the SKU: two values, unknown and differently cased values, no known value, a relation column, an integer column, combined filters and the callback with and without a known value. The PHP fixture builds the same `MultipleProductsTable`. `tests/filters.rs` covers what the fixture cannot show: the values a multiple callback gets, that it is not called without a known value, a comma separated default and the definition error of an option with a comma.
+
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.16.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.17.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -739,7 +767,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.16.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.17.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

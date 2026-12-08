@@ -12,7 +12,7 @@ use crate::scope::ColumnScope;
 
 pub(crate) type Normalizer = Arc<dyn Fn(&str) -> String + Send + Sync>;
 
-const PHP_TRIMMED_CHARACTERS: [char; 6] = [' ', '\t', '\n', '\r', '\0', '\x0B'];
+pub(crate) const PHP_TRIMMED_CHARACTERS: [char; 6] = [' ', '\t', '\n', '\r', '\0', '\x0B'];
 const PHP_FALSY_SEARCH_VALUE: &str = "0";
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]

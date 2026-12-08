@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use laravel::db::{self, Builder, Condition, Expr, col};
+use laravel::db::{self, Builder, Condition, Expr, IntoExpr, col};
 use laravel::str::Str;
 use laravel::time::tz::TimeZone;
 use laravel::time::{Weekday, ZonedDateTime};
@@ -11,9 +11,10 @@ use crate::date::{
     DateRangePreset, day_after, is_start_of_day, start_of_day, stored_moment, valid_date,
 };
 use crate::scope::ColumnScope;
+use crate::search::PHP_TRIMMED_CHARACTERS;
 use crate::{Error, Result};
 
-type Callback = Arc<dyn Fn(Builder, &str) -> Builder + Send + Sync>;
+type Callback = Arc<dyn Fn(Builder, &str, &[String]) -> Builder + Send + Sync>;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ValueType {
@@ -137,6 +138,7 @@ pub struct Filter {
     default_value: Option<String>,
     no_filter_option: bool,
     no_filter_option_label: String,
+    multiple: bool,
 }
 
 impl Filter {
@@ -150,6 +152,7 @@ impl Filter {
             default_value: None,
             no_filter_option,
             no_filter_option_label: "-".to_owned(),
+            multiple: false,
         }
     }
 
@@ -189,6 +192,30 @@ impl Filter {
         K: Into<OptionValue>,
         L: Into<String>,
     {
+        Self::with_callback(key, options, move |query, value, _| callback(query, value))
+    }
+
+    pub fn multiple_callback<K, L>(
+        key: impl Into<String>,
+        options: impl IntoIterator<Item = (K, L)>,
+        callback: impl Fn(Builder, &str, &[String]) -> Builder + Send + Sync + 'static,
+    ) -> Self
+    where
+        K: Into<OptionValue>,
+        L: Into<String>,
+    {
+        Self::with_callback(key, options, callback).multiple(true)
+    }
+
+    fn with_callback<K, L>(
+        key: impl Into<String>,
+        options: impl IntoIterator<Item = (K, L)>,
+        callback: impl Fn(Builder, &str, &[String]) -> Builder + Send + Sync + 'static,
+    ) -> Self
+    where
+        K: Into<OptionValue>,
+        L: Into<String>,
+    {
         let (options, value_type) = collect(options);
 
         Self::new(
@@ -215,6 +242,14 @@ impl Filter {
 
     pub fn no_filter_option_label(mut self, label: impl Into<String>) -> Self {
         self.no_filter_option_label = label.into();
+        self
+    }
+
+    pub fn multiple(mut self, multiple: bool) -> Self {
+        if matches!(self.kind, Kind::Select(..)) {
+            self.multiple = multiple;
+        }
+
         self
     }
 
@@ -303,6 +338,8 @@ impl Filter {
     }
 
     pub(crate) fn validated_timezone(&self) -> Result<Option<TimeZone>> {
+        self.validate_multiple_options()?;
+
         let Kind::Date(options) = &self.kind else {
             return Ok(None);
         };
@@ -340,6 +377,45 @@ impl Filter {
                 self.key,
             ))
         })
+    }
+
+    fn validate_multiple_options(&self) -> Result<()> {
+        let Kind::Select(options, ..) = &self.kind else {
+            return Ok(());
+        };
+
+        if !self.multiple {
+            return Ok(());
+        }
+
+        match options.iter().find(|(value, _)| value.contains(',')) {
+            Some((value, _)) => Err(Error::Definition(format!(
+                "the option [{value}] of the multiple [{}] filter contains a comma, which separates its values",
+                self.key,
+            ))),
+            None => Ok(()),
+        }
+    }
+
+    pub(crate) fn selected_values(&self, value: &str) -> Vec<String> {
+        let Kind::Select(options, ..) = &self.kind else {
+            return Vec::new();
+        };
+
+        let mut selected: Vec<String> = Vec::new();
+
+        for value in value
+            .split(',')
+            .map(|value| value.trim_matches(PHP_TRIMMED_CHARACTERS))
+        {
+            let is_known = options.iter().any(|(known, _)| known == value);
+
+            if !value.is_empty() && is_known && !selected.iter().any(|chosen| chosen == value) {
+                selected.push(value.to_owned());
+            }
+        }
+
+        selected
     }
 
     pub(crate) fn matched_column(&self) -> Option<&str> {
@@ -424,6 +500,7 @@ impl Filter {
                 Kind::Date(options) if options.is_range => "date_range",
                 Kind::Date(_) => "date",
             },
+            "multiple": self.multiple,
         })
     }
 
@@ -441,6 +518,19 @@ impl Filter {
         condition.unwrap_or_else(|| db::any(Vec::<Condition>::new()))
     }
 
+    fn is_in(column: Expr, value_type: ValueType, values: &[String]) -> Condition {
+        let items: Vec<Expr> = values
+            .iter()
+            .filter_map(|value| match value_type {
+                ValueType::Text => Some(value.as_str().into_expr()),
+                ValueType::Integer => value.trim().parse::<i64>().ok().map(IntoExpr::into_expr),
+                ValueType::Boolean => parse_boolean(value).map(IntoExpr::into_expr),
+            })
+            .collect();
+
+        column.is_in(items)
+    }
+
     pub(crate) fn apply(
         &self,
         query: Builder,
@@ -449,13 +539,37 @@ impl Filter {
         scope: &ColumnScope,
     ) -> Builder {
         match &self.kind {
+            Kind::Select(_, value_type, callback) if self.multiple => {
+                self.apply_multiple(query, value, *value_type, callback.as_ref(), scope)
+            }
             Kind::Select(_, value_type, None) => query.filter(
                 scope.condition(&self.key, |column| Self::equals(column, *value_type, value)),
             ),
-            Kind::Select(_, _, Some(callback)) => callback(query, value),
+            Kind::Select(_, _, Some(callback)) => callback(query, value, &[]),
             Kind::Text => query.filter(scope.condition(&self.key, |column| column.contains(value))),
             Kind::Date(options) => self.apply_date(options, query, value, display_timezone, scope),
         }
+    }
+
+    fn apply_multiple(
+        &self,
+        query: Builder,
+        value: &str,
+        value_type: ValueType,
+        callback: Option<&Callback>,
+        scope: &ColumnScope,
+    ) -> Builder {
+        let values = self.selected_values(value);
+
+        if values.is_empty() {
+            return query;
+        }
+
+        if let Some(callback) = callback {
+            return callback(query, value, &values);
+        }
+
+        query.filter(scope.condition(&self.key, |column| Self::is_in(column, value_type, &values)))
     }
 
     fn apply_date(
@@ -702,6 +816,70 @@ mod tests {
             .unwrap();
 
         assert!(sql.bindings().is_empty());
+    }
+
+    #[test]
+    fn it_keeps_only_the_known_values_of_a_multiple_value_once() {
+        let filter = Filter::select("active", [(1, "Active"), (0, "Inactive")]).multiple(true);
+
+        assert_eq!(filter.selected_values(" 1, 2,,1 ,0"), ["1", "0"]);
+        assert!(filter.selected_values(",,").is_empty());
+    }
+
+    #[test]
+    fn it_matches_multiple_values_case_sensitively() {
+        let filter = Filter::select("category", [("office", "Office")]).multiple(true);
+
+        assert!(filter.selected_values("Office,OFFICE").is_empty());
+        assert_eq!(filter.selected_values("Office,office"), ["office"]);
+    }
+
+    #[test]
+    fn it_binds_multiple_integer_values_as_integers() {
+        let connection = DatabaseManager::new(&Database::default(), std::env::temp_dir())
+            .connect(ConnectionConfig::new("sqlite::memory:"))
+            .unwrap();
+
+        let filter = Filter::select("active", [(1, "Active"), (0, "Inactive")]).multiple(true);
+        let sql = filter
+            .apply(
+                connection.table("products"),
+                "0,1,7",
+                None,
+                &ColumnScope::default(),
+            )
+            .to_sql()
+            .unwrap();
+
+        assert_eq!(
+            sql.bindings(),
+            [
+                DatabaseValue::BigInteger(Some(0)),
+                DatabaseValue::BigInteger(Some(1))
+            ]
+        );
+    }
+
+    #[test]
+    fn it_refuses_an_option_with_a_comma_on_a_multiple_filter_only() {
+        let options = [("open,closed", "Open or closed")];
+        let invalid = [
+            Filter::select("status", options).multiple(true),
+            Filter::multiple_callback("status", options, |query, _, _| query),
+        ];
+
+        for filter in invalid {
+            assert!(matches!(
+                filter.validated_timezone(),
+                Err(Error::Definition(message)) if message.contains("[open,closed]")
+            ));
+        }
+
+        assert!(
+            Filter::select("status", options)
+                .validated_timezone()
+                .is_ok()
+        );
     }
 
     #[test]
