@@ -290,6 +290,26 @@ final class NormalizedProductsTable extends ProductsTable
     }
 }
 
+final class MultipleProductsTable extends ProductsTable
+{
+    public function configure(TableBuilder $table): void
+    {
+        parent::configure($table);
+
+        $table
+            ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'], multiple: true)
+            ->selectFilter('supplier.name', ['Northwind' => 'Northwind', 'Contoso' => 'Contoso', 'Globex' => 'Globex'], 'Supplier', multiple: true)
+            ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status', multiple: true)
+            ->callbackFilter(
+                'skus',
+                ['CH-100' => 'Chair', 'DK-200' => 'Desk', 'LP-300' => 'Lamp'],
+                fn (Builder $query, string $value, array $skus) => $query->whereIn('sku', $skus),
+                'SKUs',
+                multiple: true,
+            );
+    }
+}
+
 final class ContactsTable extends AbstractTable
 {
     public function for()
@@ -343,6 +363,7 @@ foreach ($scenarios as $name => $query) {
         str_starts_with($name, 'options_') => ['/products-with-options', OptionsProductsTable::class],
         str_starts_with($name, 'contacts_') => ['/contacts', ContactsTable::class],
         str_starts_with($name, 'normalized_') => ['/normalized-products', NormalizedProductsTable::class],
+        str_starts_with($name, 'multiple_') => ['/multiple-products', MultipleProductsTable::class],
         default => ['/products', ProductsTable::class],
     };
     $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');

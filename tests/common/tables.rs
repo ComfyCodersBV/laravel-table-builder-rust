@@ -444,6 +444,67 @@ impl TableDefinition for NormalizedProductsTable {
     }
 }
 
+pub struct MultipleProductsTable;
+
+impl TableDefinition for MultipleProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "MultipleProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(ProductsTable
+            .table(request)
+            .await?
+            .filter(
+                Filter::select(
+                    "category",
+                    [
+                        ("office", "Office"),
+                        ("kitchen", "Kitchen"),
+                        ("garden", "Garden"),
+                    ],
+                )
+                .multiple(true),
+            )
+            .filter(
+                Filter::select(
+                    "supplier.name",
+                    [
+                        ("Northwind", "Northwind"),
+                        ("Contoso", "Contoso"),
+                        ("Globex", "Globex"),
+                    ],
+                )
+                .label("Supplier")
+                .multiple(true),
+            )
+            .filter(
+                Filter::select("active", [(1, "Active"), (0, "Inactive")])
+                    .label("Status")
+                    .multiple(true),
+            )
+            .filter(
+                Filter::multiple_callback(
+                    "skus",
+                    [("CH-100", "Chair"), ("DK-200", "Desk"), ("LP-300", "Lamp")],
+                    |query, _, skus| query.filter(col("sku").is_in(skus.to_vec())),
+                )
+                .label("SKUs"),
+            ))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn multiple_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(MultipleProductsTable.render(&request).await?))
+}
+
 pub async fn normalized_products(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(NormalizedProductsTable.render(&request).await?))
 }
