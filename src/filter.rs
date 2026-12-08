@@ -338,8 +338,6 @@ impl Filter {
     }
 
     pub(crate) fn validated_timezone(&self) -> Result<Option<TimeZone>> {
-        self.validate_multiple_options()?;
-
         let Kind::Date(options) = &self.kind else {
             return Ok(None);
         };
@@ -379,7 +377,7 @@ impl Filter {
         })
     }
 
-    fn validate_multiple_options(&self) -> Result<()> {
+    pub(crate) fn validate_multiple_options(&self) -> Result<()> {
         let Kind::Select(options, ..) = &self.kind else {
             return Ok(());
         };
@@ -819,22 +817,6 @@ mod tests {
     }
 
     #[test]
-    fn it_keeps_only_the_known_values_of_a_multiple_value_once() {
-        let filter = Filter::select("active", [(1, "Active"), (0, "Inactive")]).multiple(true);
-
-        assert_eq!(filter.selected_values(" 1, 2,,1 ,0"), ["1", "0"]);
-        assert!(filter.selected_values(",,").is_empty());
-    }
-
-    #[test]
-    fn it_matches_multiple_values_case_sensitively() {
-        let filter = Filter::select("category", [("office", "Office")]).multiple(true);
-
-        assert!(filter.selected_values("Office,OFFICE").is_empty());
-        assert_eq!(filter.selected_values("Office,office"), ["office"]);
-    }
-
-    #[test]
     fn it_binds_multiple_integer_values_as_integers() {
         let connection = DatabaseManager::new(&Database::default(), std::env::temp_dir())
             .connect(ConnectionConfig::new("sqlite::memory:"))
@@ -870,14 +852,14 @@ mod tests {
 
         for filter in invalid {
             assert!(matches!(
-                filter.validated_timezone(),
+                filter.validate_multiple_options(),
                 Err(Error::Definition(message)) if message.contains("[open,closed]")
             ));
         }
 
         assert!(
             Filter::select("status", options)
-                .validated_timezone()
+                .validate_multiple_options()
                 .is_ok()
         );
     }

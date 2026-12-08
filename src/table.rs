@@ -541,6 +541,10 @@ where
     }
 
     pub async fn render(&self, request: &TableRequest) -> Result<Value> {
+        self.filters
+            .iter()
+            .try_for_each(Filter::validate_multiple_options)?;
+
         let display_timezones = self
             .filters
             .iter()
@@ -1024,6 +1028,11 @@ where
 
         self.validate_relations().map_err(into_laravel_error)?;
 
+        self.filters
+            .iter()
+            .try_for_each(Filter::validate_multiple_options)
+            .map_err(into_laravel_error)?;
+
         let display_timezones = self
             .filters
             .iter()
@@ -1266,6 +1275,10 @@ where
                 .with_posted_state(state, &[self.query_key("sort"), self.query_key("filter")]),
             None => submission.query.clone(),
         };
+
+        self.filters
+            .iter()
+            .try_for_each(Filter::validate_multiple_options)?;
 
         let display_timezones = self
             .filters
