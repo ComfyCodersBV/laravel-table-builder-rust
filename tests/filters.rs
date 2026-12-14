@@ -196,3 +196,17 @@ async fn a_multiple_filter_with_a_comma_in_an_option_is_a_definition_error(_app:
 
     assert_eq!(props["data"].as_array().unwrap().len(), 16);
 }
+
+#[laravel::test(app = common::app)]
+async fn a_preset_with_a_value_that_is_not_an_option_is_a_definition_error(_app: Application) {
+    let filter = Filter::select("category", [("office", "Office"), ("kitchen", "Kitchen")])
+        .multiple(true)
+        .select_presets([("Indoor", ["office", "garden"])]);
+
+    let error = products(filter).render(&request("")).await.unwrap_err();
+
+    assert!(matches!(
+        &error,
+        Error::Definition(message) if message == "the value [garden] of the preset [Indoor] is not an option of the [category] filter"
+    ));
+}

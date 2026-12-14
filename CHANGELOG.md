@@ -4,7 +4,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 
 ## 0.6.0 - 2026-12-14
 * `select_presets(presets)` on a select or callback filter takes label and option value pairs in order, like `presets:` of `selectFilter()` and `callbackFilter()` in the PHP package 1.18.0. The props send `presets` next to the options of a filter that has them, a list of `label` and `values` with the values as strings, and no `presets` without them.
-* A preset without a label or values, with a value that is not an option key, or on a filter that is not multiple makes `render` return `Error::Definition`, as PHP throws an `InvalidArgumentException` for it.
+* A preset without a label or values, with a value that is not an option key, or on a filter that is not multiple makes `render` return `Error::Definition`, as PHP throws an `InvalidArgumentException` for it. A preset value converts like an option key, so a bool becomes `1` or `0`, where PHP throws for a value that is not an int or a string.
 * The props send `schemaVersion` `1.15`, as the PHP package 1.18.0 does. The parity fixture is generated from the PHP package 1.18.0, with presets on the category, status and SKU filters of the `multiple_` scenarios.
 * `translations()` carries the new English strings `filters.presets`, `filters.only`, `filters.only_option` and `filters.clear_all` of the PHP package 1.18.0, for the row of presets and the actions in the list of a multiple select filter.
 
