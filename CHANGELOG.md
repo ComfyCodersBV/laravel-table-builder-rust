@@ -6,6 +6,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * `select_presets(presets)` on a select or callback filter takes label and option value pairs in order, like `presets:` of `selectFilter()` and `callbackFilter()` in the PHP package 1.18.0. The props send `presets` next to the options of a filter that has them, a list of `label` and `values` with the values as strings, and no `presets` without them.
 * A preset without a label or values, with a value that is not an option key, or on a filter that is not multiple makes `render` return `Error::Definition`, as PHP throws an `InvalidArgumentException` for it.
 * The props send `schemaVersion` `1.15`, as the PHP package 1.18.0 does. The parity fixture is generated from the PHP package 1.18.0, with presets on the category, status and SKU filters of the `multiple_` scenarios.
+* `translations()` carries the new English strings `filters.presets`, `filters.only`, `filters.only_option` and `filters.clear_all` of the PHP package 1.18.0, for the row of presets and the actions in the list of a multiple select filter.
 
 ## 0.5.0 - 2026-12-08
 * `multiple(true)` on `Filter::select` and `Filter::callback` lets a filter take several values, like `multiple` of `selectFilter()` and `callbackFilter()` in the PHP package 1.17.0. Every filter sends `multiple`, `false` by default. The value stays one comma separated string in the query, such as `products_filter[status]=open,in_progress`, and a default value can be comma separated too.
