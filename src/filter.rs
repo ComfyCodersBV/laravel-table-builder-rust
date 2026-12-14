@@ -139,6 +139,7 @@ pub struct Filter {
     no_filter_option: bool,
     no_filter_option_label: String,
     multiple: bool,
+    select_presets: Vec<(String, Vec<String>)>,
 }
 
 impl Filter {
@@ -153,6 +154,7 @@ impl Filter {
             no_filter_option,
             no_filter_option_label: "-".to_owned(),
             multiple: false,
+            select_presets: Vec::new(),
         }
     }
 
@@ -248,6 +250,41 @@ impl Filter {
     pub fn multiple(mut self, multiple: bool) -> Self {
         if matches!(self.kind, Kind::Select(..)) {
             self.multiple = multiple;
+        }
+
+        self
+    }
+
+    pub fn select_presets<L, I, V>(mut self, presets: impl IntoIterator<Item = (L, I)>) -> Self
+    where
+        L: Into<String>,
+        I: IntoIterator<Item = V>,
+        V: Into<OptionValue>,
+    {
+        if !matches!(self.kind, Kind::Select(..)) {
+            return self;
+        }
+
+        for (label, values) in presets {
+            let label = label.into();
+            let mut unique: Vec<String> = Vec::new();
+
+            for value in values {
+                let value: OptionValue = value.into();
+
+                if !unique.contains(&value.text) {
+                    unique.push(value.text);
+                }
+            }
+
+            match self
+                .select_presets
+                .iter_mut()
+                .find(|preset| preset.0 == label)
+            {
+                Some((_, existing)) => *existing = unique,
+                None => self.select_presets.push((label, unique)),
+            }
         }
 
         self
@@ -383,12 +420,59 @@ impl Filter {
         };
 
         if !self.multiple {
+            return self.validate_presets_need_multiple();
+        }
+
+        if let Some((value, _)) = options.iter().find(|(value, _)| value.contains(',')) {
+            return Err(Error::Definition(format!(
+                "the option [{value}] of the multiple [{}] filter contains a comma, which separates its values",
+                self.key,
+            )));
+        }
+
+        self.select_presets
+            .iter()
+            .try_for_each(|(label, values)| self.validate_preset(options, label, values))
+    }
+
+    fn validate_presets_need_multiple(&self) -> Result<()> {
+        if self.select_presets.is_empty() {
             return Ok(());
         }
 
-        match options.iter().find(|(value, _)| value.contains(',')) {
-            Some((value, _)) => Err(Error::Definition(format!(
-                "the option [{value}] of the multiple [{}] filter contains a comma, which separates its values",
+        Err(Error::Definition(format!(
+            "the [{}] filter takes presets only when it is multiple",
+            self.key,
+        )))
+    }
+
+    fn validate_preset(
+        &self,
+        options: &[(String, String)],
+        label: &str,
+        values: &[String],
+    ) -> Result<()> {
+        if label.is_empty() {
+            return Err(Error::Definition(format!(
+                "a preset of the [{}] filter needs a label",
+                self.key,
+            )));
+        }
+
+        if values.is_empty() {
+            return Err(Error::Definition(format!(
+                "the preset [{label}] of the [{}] filter needs a list of option values",
+                self.key,
+            )));
+        }
+
+        let is_option =
+            |value: &str| !value.is_empty() && options.iter().any(|(known, _)| known == value);
+        let unknown = values.iter().find(|value| !is_option(value.as_str()));
+
+        match unknown {
+            Some(value) => Err(Error::Definition(format!(
+                "the value [{value}] of the preset [{label}] is not an option of the [{}] filter",
                 self.key,
             ))),
             None => Ok(()),
@@ -465,6 +549,18 @@ impl Filter {
                 .presets
                 .iter()
                 .map(|preset| json!({ "key": preset.key, "label": preset.display_label() }))
+                .collect();
+
+            props.insert("presets".to_owned(), Value::Array(presets));
+        }
+
+        if !self.select_presets.is_empty()
+            && let Value::Object(props) = &mut props
+        {
+            let presets: Vec<Value> = self
+                .select_presets
+                .iter()
+                .map(|(label, values)| json!({ "label": label, "values": values }))
                 .collect();
 
             props.insert("presets".to_owned(), Value::Array(presets));
@@ -861,6 +957,53 @@ mod tests {
             Filter::select("status", options)
                 .validate_multiple_options()
                 .is_ok()
+        );
+    }
+
+    #[test]
+    fn it_refuses_invalid_presets_of_a_select_filter() {
+        let options = [("open", "Open"), ("closed", "Closed")];
+        let invalid = [
+            Filter::select("status", options).select_presets([("Open", ["open"])]),
+            Filter::select("status", options)
+                .multiple(true)
+                .select_presets([("Open", ["open", "archived"])]),
+            Filter::select("status", options)
+                .multiple(true)
+                .select_presets([("Open", Vec::<&str>::new())]),
+            Filter::select("status", options)
+                .multiple(true)
+                .select_presets([("", ["open"])]),
+        ];
+
+        for filter in invalid {
+            assert!(matches!(
+                filter.validate_multiple_options(),
+                Err(Error::Definition(_))
+            ));
+        }
+
+        assert!(
+            Filter::multiple_callback("status", options, |query, _, _| query)
+                .select_presets([("Open", ["open"])])
+                .validate_multiple_options()
+                .is_ok()
+        );
+    }
+
+    #[test]
+    fn it_replaces_a_preset_with_the_same_label_in_place() {
+        let filter = Filter::select("status", [("open", "Open"), ("closed", "Closed")])
+            .multiple(true)
+            .select_presets([("All", vec!["open", "closed"]), ("Open", vec!["open"])])
+            .select_presets([("All", vec!["closed", "open", "closed"])]);
+
+        assert_eq!(
+            filter.props(None)["presets"],
+            json!([
+                { "label": "All", "values": ["closed", "open"] },
+                { "label": "Open", "values": ["open"] },
+            ])
         );
     }
 

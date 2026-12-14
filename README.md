@@ -188,6 +188,20 @@ let table = table
 - `Filter::multiple_callback(key, options, callback)` gets the query, the raw value and the known values as `&[String]`, like the third argument of a multiple `callbackFilter()` in PHP. It is not called when no value matches a known option. A `Filter::callback` with `multiple(true)` gets the raw value only and is skipped the same way. Without `multiple`, a callback filter is called with every value, known or not, as before.
 - An option key with a comma can never be chosen, so a multiple filter with one makes `render` return `Error::Definition`, where PHP throws an `InvalidArgumentException`. A single value filter may have such a key.
 
+#### Presets of a multiple filter
+
+```rust
+let table = table.filter(
+    Filter::select("status", [(1, "Open"), (2, "Waiting"), (5, "Review"), (7, "Feedback")])
+        .multiple(true)
+        .select_presets([("Action needed", vec![7, 5]), ("All open", vec![1, 2])]),
+);
+```
+
+- `select_presets(presets)` on `Filter::select`, `Filter::callback` or `Filter::multiple_callback` takes label and option value pairs in order, like `presets:` of `selectFilter()` and `callbackFilter()` in the PHP package 1.18.0. The renderer offers each preset as a quick choice that sets the filter to exactly those values. On text and date filters it does nothing; date range filters keep `presets` with `DateRangePreset`.
+- The props send `presets` next to the options of a filter that has them: a list of `label` and `values`, with the values as strings like the option keys and a value given twice once. A filter without presets sends no `presets`. A second preset with the same label replaces the first in its place, as a repeated key in a PHP array does.
+- A preset needs a label and at least one value, every value must be one of the option keys, and the filter must be multiple. Otherwise `render` returns `Error::Definition`, where PHP throws an `InvalidArgumentException`.
+
 ### Date filters
 
 ```rust
@@ -648,7 +662,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.17.0
+### Behaviour matching `laravel-table-builder` 1.18.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -753,13 +767,13 @@ The scenarios whose name starts with `contacts_` render `/contacts`, a table bui
 
 The scenarios whose name starts with `normalized_` render `/normalized-products`, the products table with a global search that collapses spaces and a name search that turns dashes into spaces: a quoted phrase with two spaces, a value that normalizes to nothing, the value `0` and a value that normalizes to `0`. The PHP fixture builds the same `NormalizedProductsTable`.
 
-The scenarios whose name starts with `multiple_` render `/multiple-products`, the products table whose category, supplier and status filters take several values, with a multiple callback filter on the SKU: two values, unknown and differently cased values, no known value, a relation column, an integer column, combined filters and the callback with and without a known value. The PHP fixture builds the same `MultipleProductsTable`. `tests/filters.rs` covers what the fixture cannot show: the values a multiple callback gets, that it is not called without a known value, a comma separated default and the definition error of an option with a comma.
+The scenarios whose name starts with `multiple_` render `/multiple-products`, the products table whose category, supplier and status filters take several values, with a multiple callback filter on the SKU and presets on the category, status and SKU filters: two values, unknown and differently cased values, no known value, a relation column, an integer column, combined filters and the callback with and without a known value. The PHP fixture builds the same `MultipleProductsTable`. `tests/filters.rs` covers what the fixture cannot show: the values a multiple callback gets, that it is not called without a known value, a comma separated default and the definition error of an option with a comma. The unit tests in `src/filter.rs` cover the definition errors of presets and a preset replaced by its label.
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.17.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.18.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -767,7 +781,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.17.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.18.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

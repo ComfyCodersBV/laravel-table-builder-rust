@@ -297,15 +297,16 @@ final class MultipleProductsTable extends ProductsTable
         parent::configure($table);
 
         $table
-            ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'], multiple: true)
+            ->selectFilter('category', ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'], multiple: true, presets: ['Indoor' => ['office', 'kitchen', 'office'], 'Outdoor' => ['garden']])
             ->selectFilter('supplier.name', ['Northwind' => 'Northwind', 'Contoso' => 'Contoso', 'Globex' => 'Globex'], 'Supplier', multiple: true)
-            ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status', multiple: true)
+            ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status', multiple: true, presets: ['Everything' => [1, 0]])
             ->callbackFilter(
                 'skus',
                 ['CH-100' => 'Chair', 'DK-200' => 'Desk', 'LP-300' => 'Lamp'],
                 fn (Builder $query, string $value, array $skus) => $query->whereIn('sku', $skus),
                 'SKUs',
                 multiple: true,
+                presets: ['Furniture' => ['CH-100', 'DK-200']],
             );
     }
 }

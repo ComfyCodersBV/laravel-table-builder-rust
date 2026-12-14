@@ -464,7 +464,11 @@ impl TableDefinition for MultipleProductsTable {
                         ("garden", "Garden"),
                     ],
                 )
-                .multiple(true),
+                .multiple(true)
+                .select_presets([
+                    ("Indoor", vec!["office", "kitchen", "office"]),
+                    ("Outdoor", vec!["garden"]),
+                ]),
             )
             .filter(
                 Filter::select(
@@ -481,7 +485,8 @@ impl TableDefinition for MultipleProductsTable {
             .filter(
                 Filter::select("active", [(1, "Active"), (0, "Inactive")])
                     .label("Status")
-                    .multiple(true),
+                    .multiple(true)
+                    .select_presets([("Everything", [1, 0])]),
             )
             .filter(
                 Filter::multiple_callback(
@@ -489,7 +494,8 @@ impl TableDefinition for MultipleProductsTable {
                     [("CH-100", "Chair"), ("DK-200", "Desk"), ("LP-300", "Lamp")],
                     |query, _, skus| query.filter(col("sku").is_in(skus.to_vec())),
                 )
-                .label("SKUs"),
+                .label("SKUs")
+                .select_presets([("Furniture", ["CH-100", "DK-200"])]),
             ))
     }
 
