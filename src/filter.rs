@@ -473,7 +473,11 @@ impl Filter {
             return Ok(());
         }
 
-        if self.option_keys().count() < 2 {
+        let mut distinct_keys: Vec<&str> = self.option_keys().collect();
+        distinct_keys.sort_unstable();
+        distinct_keys.dedup();
+
+        if distinct_keys.len() < 2 {
             return Err(Error::Definition(format!(
                 "the toggle filter [{}] needs at least two options",
                 self.key,
@@ -1188,6 +1192,11 @@ mod tests {
     fn it_refuses_an_invalid_toggle_filter() {
         let invalid = [
             Filter::toggle("scope", [("all", "All")], |query, _| query),
+            Filter::toggle(
+                "scope",
+                [("all", "All"), ("all", "Everything")],
+                |query, _| query,
+            ),
             Filter::toggle("scope", Vec::<(&str, &str)>::new(), |query, _| query),
             scope_toggle().default_value("archived"),
         ];
