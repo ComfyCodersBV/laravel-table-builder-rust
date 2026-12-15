@@ -228,7 +228,7 @@ let table = table.filter(
 - The default value is the first option unless `default_value` names another one. A value in the query that is not one of the options, an empty value or a list falls back to the default value.
 - A toggle filter needs at least two options and a default value that is one of them. Otherwise `render` returns `Error::Definition`, where PHP throws an `InvalidArgumentException` at definition.
 - `multiple`, `select_presets` and `pinned` do nothing on a toggle filter: PHP's `toggleFilter()` does not take them, and a toggle always sits in the toolbar.
-- The props send it like a select filter, without the "no filter" option, plus `toggle: true` after `pinned`. Other filters send no `toggle`.
+- The props send it like a select filter, without the "no filter" option, plus `toggle: true` after `pinned` and `defaultValue`, the default option key as a string, after `toggle`, like the PHP package 1.20.1. Other filters send no `toggle` or `defaultValue`.
 
 ### Date filters
 
@@ -690,7 +690,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.20.0
+### Behaviour matching `laravel-table-builder` 1.20.1
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -804,7 +804,7 @@ The scenarios whose name starts with `toggle_` render `/toggle-products`, the pr
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.20.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.20.1 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -812,7 +812,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.20.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.20.1 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

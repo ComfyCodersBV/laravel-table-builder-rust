@@ -630,6 +630,10 @@ impl Filter {
 
         if self.toggle {
             object.insert("toggle".to_owned(), Value::Bool(true));
+            object.insert(
+                "defaultValue".to_owned(),
+                self.default().map_or(Value::Null, Value::String),
+            );
         }
 
         props
@@ -1148,6 +1152,7 @@ mod tests {
                 "type": "select",
                 "multiple": false,
                 "toggle": true,
+                "defaultValue": "all",
             }))
             .unwrap()
         );
@@ -1155,6 +1160,21 @@ mod tests {
             Filter::callback("status", [("open", "Open")], |query, _| query)
                 .props(None)
                 .get("toggle")
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn it_sends_the_default_value_of_a_toggle_filter_as_a_string() {
+        let years = Filter::toggle("year", [(2025, "2025"), (2026, "2026")], |query, _| query)
+            .default_value("2026");
+
+        assert_eq!(years.props(Some("2025"))["defaultValue"], json!("2026"));
+        assert!(
+            Filter::select("status", [("open", "Open")])
+                .default_value("open")
+                .props(None)
+                .get("defaultValue")
                 .is_none()
         );
     }

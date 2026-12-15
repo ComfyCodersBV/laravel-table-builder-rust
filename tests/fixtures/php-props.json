@@ -137627,7 +137627,8 @@
                 "value": "in_stock",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "in_stock"
             },
             {
                 "key": "activity",
@@ -137649,7 +137650,8 @@
                 "value": "1",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "1"
             }
         ],
         "searchInputs": {
@@ -138909,7 +138911,8 @@
                 "value": "sold_out",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "in_stock"
             },
             {
                 "key": "activity",
@@ -138931,7 +138934,8 @@
                 "value": "0",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "1"
             }
         ],
         "searchInputs": {
@@ -139768,7 +139772,8 @@
                 "value": "all",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "in_stock"
             },
             {
                 "key": "activity",
@@ -139790,7 +139795,8 @@
                 "value": "1",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "1"
             }
         ],
         "searchInputs": {
@@ -141204,7 +141210,8 @@
                 "value": "in_stock",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "in_stock"
             },
             {
                 "key": "activity",
@@ -141226,7 +141233,8 @@
                 "value": "1",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "1"
             }
         ],
         "searchInputs": {
@@ -142597,7 +142605,8 @@
                 "value": "in_stock",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "in_stock"
             },
             {
                 "key": "activity",
@@ -142619,7 +142628,8 @@
                 "value": "1",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "1"
             }
         ],
         "searchInputs": {
@@ -143990,7 +144000,8 @@
                 "value": "in_stock",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "in_stock"
             },
             {
                 "key": "activity",
@@ -144012,7 +144023,8 @@
                 "value": "1",
                 "type": "select",
                 "multiple": false,
-                "toggle": true
+                "toggle": true,
+                "defaultValue": "1"
             }
         ],
         "searchInputs": {

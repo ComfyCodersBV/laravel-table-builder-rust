@@ -2,6 +2,10 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.6.1 - 2026-12-15
+* A toggle filter sends `defaultValue` after `toggle`, the default option key as a string, like the PHP package 1.20.1. Other filters send no `defaultValue`.
+* The parity fixture is generated from the PHP package 1.20.1.
+
 ## 0.6.0 - 2026-12-15
 * `select_presets(presets)` on a multiple `Filter::select` or `Filter::callback` sends `presets`, a list of `label` and `values`, like `presets` of `selectFilter()` and `callbackFilter()` in the PHP package 1.18.0. The values are sent as strings like the option keys, without duplicates. Presets on a filter without `multiple(true)`, without a label, without values or with a value that is not an option key make `render` return `Error::Definition`.
 * The translations have `filters.presets` (`Quick filters`), `filters.only` (`Only`), `filters.only_option` (`Only :label`) and `filters.clear_all` (`Clear all`), like the PHP package 1.18.0.
