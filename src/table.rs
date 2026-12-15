@@ -40,7 +40,7 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.14";
+pub const SCHEMA_VERSION: &str = "1.17";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -541,9 +541,7 @@ where
     }
 
     pub async fn render(&self, request: &TableRequest) -> Result<Value> {
-        self.filters
-            .iter()
-            .try_for_each(Filter::validate_multiple_options)?;
+        self.filters.iter().try_for_each(Filter::validate_options)?;
 
         let display_timezones = self
             .filters
@@ -1030,7 +1028,7 @@ where
 
         self.filters
             .iter()
-            .try_for_each(Filter::validate_multiple_options)
+            .try_for_each(Filter::validate_options)
             .map_err(into_laravel_error)?;
 
         let display_timezones = self
@@ -1276,9 +1274,7 @@ where
             None => submission.query.clone(),
         };
 
-        self.filters
-            .iter()
-            .try_for_each(Filter::validate_multiple_options)?;
+        self.filters.iter().try_for_each(Filter::validate_options)?;
 
         let display_timezones = self
             .filters

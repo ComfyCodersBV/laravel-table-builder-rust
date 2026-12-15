@@ -2,6 +2,14 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.6.0 - 2026-12-15
+* `select_presets(presets)` on a multiple `Filter::select` or `Filter::callback` sends `presets`, a list of `label` and `values`, like `presets` of `selectFilter()` and `callbackFilter()` in the PHP package 1.18.0. The values are sent as strings like the option keys, without duplicates. Presets on a filter without `multiple(true)`, without a label, without values or with a value that is not an option key make `render` return `Error::Definition`.
+* The translations have `filters.presets` (`Quick filters`), `filters.only` (`Only`), `filters.only_option` (`Only :label`) and `filters.clear_all` (`Clear all`), like the PHP package 1.18.0.
+* `pinned(true)` on a filter sends `pinned: true` after `presets`, like `pinned` of the filter builders in the PHP package 1.19.0. A filter that is not pinned sends no `pinned`.
+* `Filter::toggle(key, options, callback)` adds a single choice filter the renderer shows as a segmented control in the toolbar, like `toggleFilter()` in the PHP package 1.20.0. It has no "no filter" option, its default value is the first option unless `default_value` names another one, the callback is also called with the default value, and a value that is not one of its options falls back to the default value.
+* A toggle filter with fewer than two options or a default value that is not one of them makes `render` return `Error::Definition`. `multiple`, `select_presets` and `pinned` do nothing on a toggle filter. The props send `toggle: true` after `pinned`, and no `toggle` on other filters.
+* The props send `schemaVersion` `1.17`, as the PHP package 1.20.0 does. The parity fixture is generated from the PHP package 1.20.0, with the `toggle_` scenarios on a products table with a pinned multiple filter with presets, a pinned text filter and two toggle filters.
+
 ## 0.5.0 - 2026-12-08
 * `multiple(true)` on `Filter::select` and `Filter::callback` lets a filter take several values, like `multiple` of `selectFilter()` and `callbackFilter()` in the PHP package 1.17.0. Every filter sends `multiple`, `false` by default. The value stays one comma separated string in the query, such as `products_filter[status]=open,in_progress`, and a default value can be comma separated too.
 * A multiple select filter applies an `in (...)` condition on the values that are among its option keys, bound with the type of those keys, also on a relation column such as `supplier.name`. Values are trimmed and matched case sensitively, unknown values are dropped, and without any known value the filter applies nothing.

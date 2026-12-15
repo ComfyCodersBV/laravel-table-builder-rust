@@ -139,6 +139,9 @@ pub struct Filter {
     no_filter_option: bool,
     no_filter_option_label: String,
     multiple: bool,
+    select_presets: Vec<(String, Vec<String>)>,
+    pinned: bool,
+    toggle: bool,
 }
 
 impl Filter {
@@ -153,6 +156,9 @@ impl Filter {
             no_filter_option,
             no_filter_option_label: "-".to_owned(),
             multiple: false,
+            select_presets: Vec::new(),
+            pinned: false,
+            toggle: false,
         }
     }
 
@@ -207,6 +213,23 @@ impl Filter {
         Self::with_callback(key, options, callback).multiple(true)
     }
 
+    pub fn toggle<K, L>(
+        key: impl Into<String>,
+        options: impl IntoIterator<Item = (K, L)>,
+        callback: impl Fn(Builder, &str) -> Builder + Send + Sync + 'static,
+    ) -> Self
+    where
+        K: Into<OptionValue>,
+        L: Into<String>,
+    {
+        let mut filter = Self::callback(key, options, callback);
+
+        filter.no_filter_option = false;
+        filter.toggle = true;
+
+        filter
+    }
+
     fn with_callback<K, L>(
         key: impl Into<String>,
         options: impl IntoIterator<Item = (K, L)>,
@@ -246,8 +269,43 @@ impl Filter {
     }
 
     pub fn multiple(mut self, multiple: bool) -> Self {
-        if matches!(self.kind, Kind::Select(..)) {
+        if matches!(self.kind, Kind::Select(..)) && !self.toggle {
             self.multiple = multiple;
+        }
+
+        self
+    }
+
+    pub fn select_presets<L, I, V>(mut self, presets: impl IntoIterator<Item = (L, I)>) -> Self
+    where
+        L: Into<String>,
+        I: IntoIterator<Item = V>,
+        V: Into<OptionValue>,
+    {
+        if !matches!(self.kind, Kind::Select(..)) || self.toggle {
+            return self;
+        }
+
+        for (label, values) in presets {
+            let label = label.into();
+            let values: Vec<String> = values.into_iter().map(|value| value.into().text).collect();
+
+            match self
+                .select_presets
+                .iter_mut()
+                .find(|(existing, _)| *existing == label)
+            {
+                Some(existing) => existing.1 = values,
+                None => self.select_presets.push((label, values)),
+            }
+        }
+
+        self
+    }
+
+    pub fn pinned(mut self, pinned: bool) -> Self {
+        if !self.toggle {
+            self.pinned = pinned;
         }
 
         self
@@ -318,6 +376,13 @@ impl Filter {
     }
 
     fn default(&self) -> Option<String> {
+        if self.toggle {
+            return self
+                .default_value
+                .clone()
+                .or_else(|| self.option_keys().next().map(str::to_owned));
+        }
+
         let Kind::Date(options) = &self.kind else {
             return self.default_value.clone();
         };
@@ -377,22 +442,94 @@ impl Filter {
         })
     }
 
-    pub(crate) fn validate_multiple_options(&self) -> Result<()> {
-        let Kind::Select(options, ..) = &self.kind else {
-            return Ok(());
+    fn option_keys(&self) -> impl Iterator<Item = &str> {
+        let options: &[(String, String)] = match &self.kind {
+            Kind::Select(options, ..) => options,
+            _ => &[],
         };
+
+        options.iter().map(|(value, _)| value.as_str())
+    }
+
+    pub(crate) fn validate_options(&self) -> Result<()> {
+        self.validate_toggle()?;
+        self.validate_select_presets()?;
 
         if !self.multiple {
             return Ok(());
         }
 
-        match options.iter().find(|(value, _)| value.contains(',')) {
-            Some((value, _)) => Err(Error::Definition(format!(
+        match self.option_keys().find(|value| value.contains(',')) {
+            Some(value) => Err(Error::Definition(format!(
                 "the option [{value}] of the multiple [{}] filter contains a comma, which separates its values",
                 self.key,
             ))),
             None => Ok(()),
         }
+    }
+
+    fn validate_toggle(&self) -> Result<()> {
+        if !self.toggle {
+            return Ok(());
+        }
+
+        if self.option_keys().count() < 2 {
+            return Err(Error::Definition(format!(
+                "the toggle filter [{}] needs at least two options",
+                self.key,
+            )));
+        }
+
+        match &self.default_value {
+            Some(default) if !self.option_keys().any(|value| value == default) => {
+                Err(Error::Definition(format!(
+                    "the default value [{default}] is not one of the options of the [{}] toggle filter",
+                    self.key,
+                )))
+            }
+            _ => Ok(()),
+        }
+    }
+
+    fn validate_select_presets(&self) -> Result<()> {
+        if self.select_presets.is_empty() {
+            return Ok(());
+        }
+
+        if !self.multiple {
+            return Err(Error::Definition(format!(
+                "the [{}] filter takes presets only with multiple(true)",
+                self.key,
+            )));
+        }
+
+        for (label, values) in &self.select_presets {
+            if label.is_empty() {
+                return Err(Error::Definition(format!(
+                    "a preset of the [{}] filter needs a label",
+                    self.key,
+                )));
+            }
+
+            if values.is_empty() {
+                return Err(Error::Definition(format!(
+                    "the preset [{label}] of the [{}] filter needs a list of option values",
+                    self.key,
+                )));
+            }
+
+            if let Some(value) = values
+                .iter()
+                .find(|value| value.is_empty() || !self.option_keys().any(|known| known == *value))
+            {
+                return Err(Error::Definition(format!(
+                    "the value [{value}] of the preset [{label}] is not an option of the [{}] filter",
+                    self.key,
+                )));
+            }
+        }
+
+        Ok(())
     }
 
     pub(crate) fn selected_values(&self, value: &str) -> Vec<String> {
@@ -424,6 +561,10 @@ impl Filter {
     }
 
     pub(crate) fn value(&self, requested: Option<&Map<String, Value>>) -> Option<String> {
+        if self.toggle {
+            return self.toggle_value(requested);
+        }
+
         match requested.and_then(|filters| filters.get(&self.key)) {
             Some(Value::String(value)) if value.is_empty() => None,
             Some(Value::String(value)) => Some(value.clone()),
@@ -431,6 +572,18 @@ impl Filter {
             Some(Value::Null) => None,
             Some(other) => Some(other.to_string()),
         }
+    }
+
+    fn toggle_value(&self, requested: Option<&Map<String, Value>>) -> Option<String> {
+        let requested = match requested.and_then(|filters| filters.get(&self.key)) {
+            Some(Value::String(value)) => Some(value.clone()),
+            Some(Value::Number(number)) => Some(number.to_string()),
+            _ => None,
+        };
+
+        requested
+            .filter(|value| self.option_keys().any(|known| known == value))
+            .or_else(|| self.default())
     }
 
     fn options(&self) -> Vec<(String, String)> {
@@ -457,20 +610,50 @@ impl Filter {
     pub(crate) fn props(&self, value: Option<&str>) -> Value {
         let mut props = self.base_props(value);
 
-        if let Kind::Date(options) = &self.kind
-            && !options.presets.is_empty()
-            && let Value::Object(props) = &mut props
-        {
-            let presets: Vec<Value> = options
+        let Value::Object(object) = &mut props else {
+            return props;
+        };
+
+        let presets = self.preset_props();
+
+        if !presets.is_empty() {
+            object.insert("presets".to_owned(), Value::Array(presets));
+        }
+
+        if self.pinned {
+            object.insert("pinned".to_owned(), Value::Bool(true));
+        }
+
+        if self.toggle {
+            object.insert("toggle".to_owned(), Value::Bool(true));
+        }
+
+        props
+    }
+
+    fn preset_props(&self) -> Vec<Value> {
+        if let Kind::Date(options) = &self.kind {
+            return options
                 .presets
                 .iter()
                 .map(|preset| json!({ "key": preset.key, "label": preset.display_label() }))
                 .collect();
-
-            props.insert("presets".to_owned(), Value::Array(presets));
         }
 
-        props
+        self.select_presets
+            .iter()
+            .map(|(label, values)| {
+                let mut unique: Vec<&String> = Vec::new();
+
+                for value in values {
+                    if !unique.contains(&value) {
+                        unique.push(value);
+                    }
+                }
+
+                json!({ "label": label, "values": unique })
+            })
+            .collect()
     }
 
     fn base_props(&self, value: Option<&str>) -> Value {
@@ -852,16 +1035,12 @@ mod tests {
 
         for filter in invalid {
             assert!(matches!(
-                filter.validate_multiple_options(),
+                filter.validate_options(),
                 Err(Error::Definition(message)) if message.contains("[open,closed]")
             ));
         }
 
-        assert!(
-            Filter::select("status", options)
-                .validate_multiple_options()
-                .is_ok()
-        );
+        assert!(Filter::select("status", options).validate_options().is_ok());
     }
 
     #[test]
@@ -927,5 +1106,161 @@ mod tests {
 
         assert_eq!(php_object(map), json!(["No", "Yes"]));
         assert_eq!(php_object(Map::new()), Value::Array(Vec::new()));
+    }
+
+    fn scope_toggle() -> Filter {
+        Filter::toggle(
+            "scope",
+            [
+                ("all", "All bookings"),
+                ("without_subscription", "Without subscription"),
+            ],
+            |query, _| query,
+        )
+        .label("Scope")
+    }
+
+    fn requested(value: Value) -> Map<String, Value> {
+        let mut filters = Map::new();
+        filters.insert("scope".to_owned(), value);
+        filters
+    }
+
+    #[test]
+    fn it_sends_a_toggle_filter_as_a_select_without_a_no_filter_option() {
+        let filter = scope_toggle();
+
+        assert_eq!(
+            serde_json::to_string(&filter.props(filter.value(None).as_deref())).unwrap(),
+            serde_json::to_string(&json!({
+                "key": "scope",
+                "label": "Scope",
+                "options": { "all": "All bookings", "without_subscription": "Without subscription" },
+                "optionList": [
+                    { "value": "all", "label": "All bookings" },
+                    { "value": "without_subscription", "label": "Without subscription" },
+                ],
+                "value": "all",
+                "type": "select",
+                "multiple": false,
+                "toggle": true,
+            }))
+            .unwrap()
+        );
+        assert!(
+            Filter::callback("status", [("open", "Open")], |query, _| query)
+                .props(None)
+                .get("toggle")
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn it_falls_back_to_the_default_value_of_a_toggle_filter() {
+        let filter = scope_toggle().default_value("without_subscription");
+
+        assert_eq!(filter.value(None), Some("without_subscription".to_owned()));
+        assert_eq!(
+            filter.value(Some(&requested(json!("all")))),
+            Some("all".to_owned())
+        );
+
+        for unknown in [json!("archived"), json!(""), json!(null), json!(["all"])] {
+            assert_eq!(
+                filter.value(Some(&requested(unknown))),
+                Some("without_subscription".to_owned())
+            );
+        }
+
+        let years = Filter::toggle("scope", [(2025, "2025"), (2026, "2026")], |query, _| query);
+
+        assert_eq!(
+            years.value(Some(&requested(json!(2026)))),
+            Some("2026".to_owned())
+        );
+        assert_eq!(
+            years.value(Some(&requested(json!("02026")))),
+            Some("2025".to_owned())
+        );
+    }
+
+    #[test]
+    fn it_refuses_an_invalid_toggle_filter() {
+        let invalid = [
+            Filter::toggle("scope", [("all", "All")], |query, _| query),
+            Filter::toggle("scope", Vec::<(&str, &str)>::new(), |query, _| query),
+            scope_toggle().default_value("archived"),
+        ];
+
+        for filter in invalid {
+            assert!(matches!(
+                filter.validate_options(),
+                Err(Error::Definition(_))
+            ));
+        }
+
+        assert!(scope_toggle().validate_options().is_ok());
+    }
+
+    #[test]
+    fn it_takes_no_multiple_presets_or_pin_on_a_toggle_filter() {
+        let props = scope_toggle()
+            .multiple(true)
+            .select_presets([("All", ["all"])])
+            .pinned(true)
+            .props(None);
+
+        assert_eq!(props["multiple"], json!(false));
+        assert!(props.get("presets").is_none());
+        assert!(props.get("pinned").is_none());
+    }
+
+    #[test]
+    fn it_sends_the_presets_of_a_multiple_filter_as_option_values() {
+        let filter = Filter::select("status", [(1, "Open"), (2, "Waiting"), (7, "Review")])
+            .multiple(true)
+            .select_presets([("Action needed", vec![7, 1, 7]), ("All open", vec![1, 2])])
+            .pinned(true);
+
+        assert!(filter.validate_options().is_ok());
+        assert_eq!(
+            serde_json::to_string(&filter.props(None)["presets"]).unwrap(),
+            serde_json::to_string(&json!([
+                { "label": "Action needed", "values": ["7", "1"] },
+                { "label": "All open", "values": ["1", "2"] },
+            ]))
+            .unwrap()
+        );
+        assert_eq!(filter.props(None)["pinned"], json!(true));
+        assert!(
+            Filter::select("status", [("open", "Open")])
+                .props(None)
+                .get("pinned")
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn it_refuses_an_invalid_preset_on_a_select_filter() {
+        let options = [("open", "Open"), ("closed", "Closed")];
+        let invalid = [
+            Filter::select("status", options).select_presets([("Open", vec!["open"])]),
+            Filter::select("status", options)
+                .multiple(true)
+                .select_presets([("Open", vec!["open", "archived"])]),
+            Filter::select("status", options)
+                .multiple(true)
+                .select_presets([("Open", Vec::<&str>::new())]),
+            Filter::select("status", options)
+                .multiple(true)
+                .select_presets([("", vec!["open"])]),
+        ];
+
+        for filter in invalid {
+            assert!(matches!(
+                filter.validate_options(),
+                Err(Error::Definition(_))
+            ));
+        }
     }
 }

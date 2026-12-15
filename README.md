@@ -65,7 +65,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 ### What it covers
 
 - Columns with label, sortable, searchable, hideable, alignment, classes, boolean and a format closure
-- Select, text and callback filters, select and callback filters with several values
+- Select, text and callback filters, select and callback filters with several values and presets, pinned filters and toggle filters
 - Date and date range filters with presets, a display timezone and an end column for overlapping periods
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv` and a closure that normalizes the typed value
 - Default sort, per-page options, length-aware pagination and prefixed query keys
@@ -187,6 +187,48 @@ let table = table
 - A multiple select filter applies an `in (...)` condition on the known values, bound with the type of the option keys, also on a relation column such as `supplier.name`. Without any known value left it applies nothing.
 - `Filter::multiple_callback(key, options, callback)` gets the query, the raw value and the known values as `&[String]`, like the third argument of a multiple `callbackFilter()` in PHP. It is not called when no value matches a known option. A `Filter::callback` with `multiple(true)` gets the raw value only and is skipped the same way. Without `multiple`, a callback filter is called with every value, known or not, as before.
 - An option key with a comma can never be chosen, so a multiple filter with one makes `render` return `Error::Definition`, where PHP throws an `InvalidArgumentException`. A single value filter may have such a key.
+
+### Presets of a multiple filter
+
+```rust
+let table = table.filter(
+    Filter::select("status", [(1, "Open"), (2, "Waiting"), (7, "Review")])
+        .multiple(true)
+        .select_presets([("Action needed", vec![7, 1]), ("All open", vec![1, 2])]),
+);
+```
+
+- `select_presets(presets)` on a multiple `Filter::select` or `Filter::callback` sends `presets`, a list of `label` and `values`, like `presets` of `selectFilter()` and `callbackFilter()` in the PHP package 1.18.0. The renderer offers each preset as a quick choice that sets the filter to exactly those values.
+- The values are sent as strings, like the option keys, in their order and without duplicates. A label given twice keeps its first place and its last values, as a PHP array does.
+- A preset needs a label and at least one value, and every value must be one of the option keys. Presets on a filter without `multiple(true)` or with any of those mistakes make `render` return `Error::Definition`, where PHP throws an `InvalidArgumentException`.
+- On text, date and toggle filters `select_presets` does nothing. A date range filter keeps its own `presets`.
+- The translations have `filters.presets` (`Quick filters`), `filters.only` (`Only`), `filters.only_option` (`Only :label`) and `filters.clear_all` (`Clear all`), like the PHP package 1.18.0.
+
+### Pinned filters
+
+- `pinned(true)` on any filter except a toggle filter sends `pinned: true` after `presets`, like `pinned` of the filter builders in the PHP package 1.19.0. The renderer shows the filter in the toolbar next to the search instead of in the filter dropdown. A filter that is not pinned sends no `pinned`.
+
+### Toggle filters
+
+```rust
+let table = table.filter(
+    Filter::toggle(
+        "scope",
+        [("all", "All bookings"), ("without_subscription", "Without subscription")],
+        |query, value| match value {
+            "without_subscription" => query.filter(col("subscription_id").is_null()),
+            _ => query,
+        },
+    )
+    .default_value("without_subscription"),
+);
+```
+
+- `Filter::toggle(key, options, callback)` is a single choice filter the renderer shows as a segmented control in the toolbar, like `toggleFilter()` in the PHP package 1.20.0. It works like `Filter::callback` without a "no filter" option: it always has a value, and the callback is called with the chosen value, also with the default value.
+- The default value is the first option unless `default_value` names another one. A value in the query that is not one of the options, an empty value or a list falls back to the default value.
+- A toggle filter needs at least two options and a default value that is one of them. Otherwise `render` returns `Error::Definition`, where PHP throws an `InvalidArgumentException` at definition.
+- `multiple`, `select_presets` and `pinned` do nothing on a toggle filter: PHP's `toggleFilter()` does not take them, and a toggle always sits in the toolbar.
+- The props send it like a select filter, without the "no filter" option, plus `toggle: true` after `pinned`. Other filters send no `toggle`.
 
 ### Date filters
 
@@ -648,7 +690,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.17.0
+### Behaviour matching `laravel-table-builder` 1.20.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -672,11 +714,12 @@ It does what PHP does with a collection, no more:
 - **Row classes are typed:** `row_class` returns a text or a `RowClass`. PHP's `['font-bold' => $condition]` becomes `RowClass::list([...]).when("font-bold", condition)`.
 - **Cell and head classes are split:** `cell_class` and `head_class` replace `class($cell, $head)`.
 - **The poll interval is checked in `render`:** an interval of `0` returns `Error::Definition` from `render`, where PHP's `poll(0)` throws.
+- **Filter definitions are checked in `render`:** a toggle filter with fewer than two options or an unknown default value, and an invalid select preset, return `Error::Definition` from `render`, where PHP throws at definition.
 - **Rows are typed:** a table is `Table<T: FromRow + Serialize>`.
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
-- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
+- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback and toggle filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
 - **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`. The label of `withGlobalSearch(label:)` becomes `global_search_label`.
 - **Row action options are builders and enums:** `Method::Delete` and `Variant::Destructive` instead of strings. A row action takes `url` or `url_for`. PHP's `route:` option becomes `url_for` with `laravel::url::route`, which returns an error you turn into `None` or handle yourself.
 - **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
@@ -755,11 +798,13 @@ The scenarios whose name starts with `normalized_` render `/normalized-products`
 
 The scenarios whose name starts with `multiple_` render `/multiple-products`, the products table whose category, supplier and status filters take several values, with a multiple callback filter on the SKU: two values, unknown and differently cased values, no known value, a relation column, an integer column, combined filters and the callback with and without a known value. The PHP fixture builds the same `MultipleProductsTable`. `tests/filters.rs` covers what the fixture cannot show: the values a multiple callback gets, that it is not called without a known value, a comma separated default and the definition error of an option with a comma.
 
+The scenarios whose name starts with `toggle_` render `/toggle-products`, the products table with a pinned multiple category filter with presets, a pinned SKU text filter, a stock toggle with a default value and an activity toggle on integer options: the defaults, chosen values, unknown, empty and list values that fall back to the default, and a preset value next to a toggle. The PHP fixture builds the same `ToggleProductsTable`. The unit tests in `src/filter.rs` cover what the fixture cannot show: the definition errors of toggles and presets, and that a toggle ignores `multiple`, `select_presets` and `pinned`.
+
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.17.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.20.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -767,7 +812,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.17.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.20.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 
