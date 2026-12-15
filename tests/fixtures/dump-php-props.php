@@ -310,6 +310,40 @@ final class MultipleProductsTable extends ProductsTable
     }
 }
 
+final class ToggleProductsTable extends ProductsTable
+{
+    public function configure(TableBuilder $table): void
+    {
+        parent::configure($table);
+
+        $table
+            ->selectFilter(
+                'category',
+                ['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden'],
+                multiple: true,
+                presets: ['Indoor' => ['office', 'kitchen', 'office'], 'Outdoor' => ['garden']],
+                pinned: true,
+            )
+            ->textFilter('sku', 'SKU', pinned: true)
+            ->toggleFilter(
+                'stock_level',
+                ['all' => 'All products', 'in_stock' => 'In stock', 'sold_out' => 'Sold out'],
+                fn (Builder $query, string $value) => match ($value) {
+                    'in_stock' => $query->where('stock', '>', 0),
+                    'sold_out' => $query->where('stock', 0),
+                    default => $query,
+                },
+                'Stock',
+                defaultValue: 'in_stock',
+            )
+            ->toggleFilter(
+                'activity',
+                [1 => 'Active', 0 => 'Inactive'],
+                fn (Builder $query, string $value) => $query->where('active', (int) $value),
+            );
+    }
+}
+
 final class ContactsTable extends AbstractTable
 {
     public function for()
@@ -364,6 +398,7 @@ foreach ($scenarios as $name => $query) {
         str_starts_with($name, 'contacts_') => ['/contacts', ContactsTable::class],
         str_starts_with($name, 'normalized_') => ['/normalized-products', NormalizedProductsTable::class],
         str_starts_with($name, 'multiple_') => ['/multiple-products', MultipleProductsTable::class],
+        str_starts_with($name, 'toggle_') => ['/toggle-products', ToggleProductsTable::class],
         default => ['/products', ProductsTable::class],
     };
     $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');

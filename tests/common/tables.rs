@@ -501,6 +501,72 @@ impl TableDefinition for MultipleProductsTable {
     }
 }
 
+pub struct ToggleProductsTable;
+
+impl TableDefinition for ToggleProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ToggleProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(ProductsTable
+            .table(request)
+            .await?
+            .filter(
+                Filter::select(
+                    "category",
+                    [
+                        ("office", "Office"),
+                        ("kitchen", "Kitchen"),
+                        ("garden", "Garden"),
+                    ],
+                )
+                .multiple(true)
+                .select_presets([
+                    ("Indoor", vec!["office", "kitchen", "office"]),
+                    ("Outdoor", vec!["garden"]),
+                ])
+                .pinned(true),
+            )
+            .filter(Filter::text("sku").label("SKU").pinned(true))
+            .filter(
+                Filter::toggle(
+                    "stock_level",
+                    [
+                        ("all", "All products"),
+                        ("in_stock", "In stock"),
+                        ("sold_out", "Sold out"),
+                    ],
+                    |query, value| match value {
+                        "in_stock" => query.filter(col("stock").gt(0)),
+                        "sold_out" => query.filter(col("stock").eq(0)),
+                        _ => query,
+                    },
+                )
+                .label("Stock")
+                .default_value("in_stock"),
+            )
+            .filter(Filter::toggle(
+                "activity",
+                [(1, "Active"), (0, "Inactive")],
+                |query, value| {
+                    query.filter(col("active").eq(value.parse::<i64>().unwrap_or_default()))
+                },
+            )))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn toggle_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(ToggleProductsTable.render(&request).await?))
+}
+
 pub async fn multiple_products(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(MultipleProductsTable.render(&request).await?))
 }

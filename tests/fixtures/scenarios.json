@@ -111,5 +111,11 @@
   "multiple_select_filter_on_an_integer_column": "products_filter[active]=0",
   "multiple_select_filters_combined": "products_filter[category]=office,kitchen&products_filter[active]=1&products_filter[supplier.name]=Northwind",
   "multiple_callback_filter": "products_filter[skus]=CH-100,ZZ-1,LP-300",
-  "multiple_callback_filter_without_a_known_value": "products_filter[skus]=ZZ-1"
+  "multiple_callback_filter_without_a_known_value": "products_filter[skus]=ZZ-1",
+  "toggle_default": "",
+  "toggle_chosen_values": "products_filter[stock_level]=sold_out&products_filter[activity]=0",
+  "toggle_all_with_a_preset_value": "products_filter[stock_level]=all&products_filter[category]=office,kitchen",
+  "toggle_unknown_values": "products_filter[stock_level]=unknown&products_filter[activity]=2",
+  "toggle_empty_values": "products_filter[stock_level]=&products_filter[activity]=",
+  "toggle_array_value": "products_filter[stock_level][]=all"
 }
