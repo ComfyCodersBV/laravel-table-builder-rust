@@ -1062,15 +1062,20 @@ where
     }
 
     async fn typed_key(&self, base: &Builder, id: &Value) -> laravel::Result<Option<Value>> {
+        Ok(self
+            .sample_row_key(base)
+            .await?
+            .and_then(|key| typed_row_key(&key, id)))
+    }
+
+    async fn sample_row_key(&self, base: &Builder) -> laravel::Result<Option<Value>> {
         let sample = base.clone().unordered().limit(1).get::<T>().await?;
 
         let Some(row) = sample.first() else {
             return Ok(None);
         };
 
-        let key = self.row_key_of(row).map_err(into_laravel_error)?;
-
-        Ok(typed_row_key(&key, id))
+        self.row_key_of(row).map(Some).map_err(into_laravel_error)
     }
 
     async fn find_row(&self, base: &Builder, key: &Value) -> laravel::Result<Option<T>> {
@@ -1495,13 +1500,9 @@ where
         base: &Builder,
         ids: &[Value],
     ) -> laravel::Result<Option<Vec<Value>>> {
-        let sample = base.clone().unordered().limit(1).get::<T>().await?;
-
-        let Some(row) = sample.first() else {
+        let Some(key) = self.sample_row_key(base).await? else {
             return Ok(None);
         };
-
-        let key = self.row_key_of(row).map_err(into_laravel_error)?;
 
         let typed: Option<Vec<Value>> = ids.iter().map(|id| typed_row_key(&key, id)).collect();
 

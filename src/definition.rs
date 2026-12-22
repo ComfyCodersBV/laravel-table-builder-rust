@@ -85,6 +85,32 @@ async fn authorized_editable_columns<D: TableDefinition>(
     authorized
 }
 
+async fn authorized_for_columns<D: TableDefinition>(
+    definition: &D,
+    table: &Table<D::Row>,
+    request: &Request,
+    requested: &[&str],
+) -> laravel::Result<Vec<String>> {
+    let authorized = authorized_editable_columns(definition, table, request).await;
+    let editable = table.editable_column_keys();
+
+    for column in requested {
+        if authorized.iter().any(|key| key == column) {
+            continue;
+        }
+
+        if editable.iter().any(|key| key == column)
+            || !definition.authorize_edit(request, column).await
+        {
+            return Err(laravel::abort_with(403, "This action is unauthorized."));
+        }
+
+        return Err(laravel::abort(404));
+    }
+
+    Ok(authorized)
+}
+
 pub(crate) trait RegisteredTable: Send + Sync {
     fn perform<'a>(
         &'a self,
@@ -167,12 +193,9 @@ impl<D: TableDefinition> RegisteredTable for Registered<D> {
         Box::pin(async move {
             let definition = D::from_signed_parameters(parameters, request).await?;
 
-            if !definition.authorize_edit(request, &submission.column).await {
-                return Err(laravel::abort_with(403, "This action is unauthorized."));
-            }
-
             let table = definition.table(request).await?;
-            let editable_columns = authorized_editable_columns(&definition, &table, request).await;
+            let editable_columns =
+                authorized_for_columns(&definition, &table, request, &[&submission.column]).await?;
 
             table
                 .signed_as(D::NAME, definition.signed_parameters())

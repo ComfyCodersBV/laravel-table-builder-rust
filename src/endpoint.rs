@@ -7,6 +7,7 @@ use serde_json::{Map, Value, json};
 
 use crate::TableRequest;
 use crate::definition::TableRegistry;
+use crate::editable::is_blank;
 
 const ALL_ROWS: &str = "*";
 const MAXIMUM_IDS: usize = 1000;
@@ -250,14 +251,14 @@ fn validated_cell(input: &Map<String, Value>) -> laravel::Result<CellSubmission>
     }
 }
 
-pub(crate) fn cell_key_input(
+fn cell_key_input(
     input: &Map<String, Value>,
     attribute: &str,
     errors: &mut InvalidInput,
 ) -> Option<Value> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
-    if is_missing(value) {
+    if is_blank(value) {
         errors.add(attribute, format!("The {attribute} field is required."));
         return None;
     }
@@ -272,14 +273,14 @@ pub(crate) fn cell_key_input(
     }
 }
 
-pub(crate) fn column_input(
+fn column_input(
     input: &Map<String, Value>,
     attribute: &str,
     errors: &mut InvalidInput,
 ) -> Option<String> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
-    if is_missing(value) {
+    if is_blank(value) {
         errors.add(attribute, format!("The {attribute} field is required."));
         return None;
     }
@@ -296,36 +297,15 @@ pub(crate) fn column_input(
     }
 }
 
-fn is_missing(value: &Value) -> bool {
-    match value {
-        Value::Null => true,
-        Value::String(text) => text.trim().is_empty(),
-        Value::Array(items) => items.is_empty(),
-        Value::Object(fields) => fields.is_empty(),
-        Value::Bool(_) | Value::Number(_) => false,
-    }
-}
-
 fn row_key_input(
     input: &Map<String, Value>,
     attribute: &str,
     errors: &mut InvalidInput,
 ) -> Option<String> {
-    let value = input.get(attribute).unwrap_or(&Value::Null);
-
-    if is_missing(value) {
-        errors.add(attribute, format!("The {attribute} field is required."));
-        return None;
-    }
-
-    match value {
-        Value::String(text) => Some(text.clone()),
-        Value::Number(number) if number.is_i64() => Some(number.to_string()),
-        _ => {
-            errors.add(attribute, format!("The {attribute} field must be a key."));
-            None
-        }
-    }
+    cell_key_input(input, attribute, errors).map(|key| match key {
+        Value::String(text) => text,
+        other => other.to_string(),
+    })
 }
 
 pub(crate) fn decode_text(encoded: &str) -> Option<String> {
