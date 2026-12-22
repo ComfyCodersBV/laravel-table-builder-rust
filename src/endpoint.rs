@@ -258,14 +258,14 @@ fn cell_key_input(
 ) -> Option<Value> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
-    if is_blank(value) {
+    if is_missing(value) {
         errors.add(attribute, format!("The {attribute} field is required."));
         return None;
     }
 
     match value {
         Value::String(_) => Some(value.clone()),
-        Value::Number(number) if number.is_i64() || number.is_u64() => Some(value.clone()),
+        Value::Number(number) if number.is_i64() => Some(value.clone()),
         _ => {
             errors.add(attribute, format!("The {attribute} field must be a key."));
             None
@@ -280,7 +280,7 @@ fn column_input(
 ) -> Option<String> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
-    if is_blank(value) {
+    if is_missing(value) {
         errors.add(attribute, format!("The {attribute} field is required."));
         return None;
     }
@@ -295,6 +295,10 @@ fn column_input(
             None
         }
     }
+}
+
+fn is_missing(value: &Value) -> bool {
+    is_blank(value) || value.as_object().is_some_and(Map::is_empty)
 }
 
 fn row_key_input(

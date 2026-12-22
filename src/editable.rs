@@ -374,7 +374,6 @@ pub(crate) fn is_blank(value: &Value) -> bool {
         Value::Null => true,
         Value::String(text) => text.trim().is_empty(),
         Value::Array(items) => items.is_empty(),
-        Value::Object(fields) => fields.is_empty(),
         _ => false,
     }
 }
@@ -514,6 +513,10 @@ mod tests {
         assert_eq!(
             refused(number(), json!("ten")),
             ["The Price field must be a number."]
+        );
+        assert_eq!(
+            refused(Editable::text(), json!({})),
+            ["The Price field must be a string."]
         );
         assert_eq!(
             refused(Editable::number(), json!("99999999999999999999")),
