@@ -697,10 +697,8 @@ impl TableDefinition for ProductsTable {
             .column(Column::new("active").editable(Editable::toggle())))
     }
 
-    async fn authorize_edit(&self, request: &Request, column: &str) -> bool {
-        let user = request.user::<User>().await.ok().flatten();
-
-        user.as_ref().is_some_and(ProductPolicy::update)
+    async fn authorize_edit(&self, request: &Request, _column: &str) -> bool {
+        request.user::<User>().await.ok().flatten().is_some()
     }
 
     // from_signed_parameters as above
