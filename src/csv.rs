@@ -116,7 +116,7 @@ fn is_decimal_text(text: &str) -> bool {
     digits(whole) && digits(fraction)
 }
 
-fn is_php_numeric(text: &str) -> bool {
+pub(crate) fn is_php_numeric(text: &str) -> bool {
     let whitespace = [' ', '\t', '\n', '\r', '\u{b}', '\u{c}'];
     let trimmed = text
         .trim_start_matches(whitespace)

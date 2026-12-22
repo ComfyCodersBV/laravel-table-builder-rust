@@ -5,6 +5,7 @@ use std::sync::Arc;
 use serde::Serialize;
 use serde_json::{Value, json};
 
+use crate::csv::{is_php_numeric, php_float};
 use crate::filter::{OptionValue, ValueType};
 use crate::total::php_number;
 use crate::{Error, Result};
@@ -240,7 +241,11 @@ impl<T> Editable<T> {
         if self.is_boolean() {
             if is_blank(value) {
                 messages.push(format!("The {label} field is required."));
-            } else if boolean_value(value).is_none() {
+
+                return messages;
+            }
+
+            if boolean_value(value).is_none() {
                 messages.push(format!("The {label} field must be true or false."));
             }
 
@@ -342,7 +347,9 @@ impl<T> Editable<T> {
                 let number = numeric_value(value).unwrap_or_default();
 
                 if self.decimals == 0 {
-                    return Value::from(number.trunc() as i64);
+                    return value_text(value)
+                        .parse::<i64>()
+                        .map_or(Value::Null, Value::from);
                 }
 
                 let factor = 10_f64.powi(i32::try_from(self.decimals).unwrap_or(i32::MAX));
@@ -362,11 +369,12 @@ impl<T> Editable<T> {
     }
 }
 
-fn is_blank(value: &Value) -> bool {
+pub(crate) fn is_blank(value: &Value) -> bool {
     match value {
         Value::Null => true,
         Value::String(text) => text.trim().is_empty(),
         Value::Array(items) => items.is_empty(),
+        Value::Object(fields) => fields.is_empty(),
         _ => false,
     }
 }
@@ -409,19 +417,12 @@ fn numeric_value(value: &Value) -> Option<f64> {
     }
 }
 
-pub(crate) fn php_numeric(text: &str) -> Option<f64> {
-    let trimmed = text.trim_matches([' ', '\t', '\n', '\r', '\u{0b}', '\u{0c}']);
-
-    let has_digit = trimmed.chars().any(|character| character.is_ascii_digit());
-    let only_numeric_characters = trimmed.chars().all(|character| {
-        character.is_ascii_digit() || matches!(character, '+' | '-' | '.' | 'e' | 'E')
-    });
-
-    if !has_digit || !only_numeric_characters {
+fn php_numeric(text: &str) -> Option<f64> {
+    if !is_php_numeric(text) {
         return None;
     }
 
-    trimmed
+    text.trim_matches([' ', '\t', '\n', '\r', '\u{0b}', '\u{0c}'])
         .parse::<f64>()
         .ok()
         .filter(|number| number.is_finite())
@@ -433,6 +434,7 @@ fn is_integer_text(text: &str) -> bool {
     !digits.is_empty()
         && digits.chars().all(|character| character.is_ascii_digit())
         && (digits == "0" || !digits.starts_with('0'))
+        && text.parse::<i64>().is_ok()
 }
 
 fn decimal_places(text: &str) -> Option<u32> {
@@ -446,14 +448,6 @@ fn decimal_places(text: &str) -> Option<u32> {
     }
 
     u32::try_from(fraction.len()).ok()
-}
-
-pub(crate) fn php_float(number: f64) -> String {
-    if number.fract() == 0.0 && number.abs() < 1e15 {
-        return format!("{number:.0}");
-    }
-
-    number.to_string()
 }
 
 #[cfg(test)]
@@ -520,6 +514,21 @@ mod tests {
         assert_eq!(
             refused(number(), json!("ten")),
             ["The Price field must be a number."]
+        );
+        assert_eq!(
+            refused(Editable::number(), json!("99999999999999999999")),
+            ["The Price field must be an integer."]
+        );
+        assert_eq!(
+            refused(Editable::number().decimals(1).min(0.3), json!(0.1)),
+            ["The Price field must be at least 0.3."]
+        );
+        assert_eq!(
+            refused(Editable::number().max(1e15), json!(2e15)),
+            [
+                "The Price field must be an integer.",
+                "The Price field must not be greater than 1.0E+15."
+            ]
         );
         assert_eq!(
             refused(Editable::number().decimals(2), json!(1.234)),
