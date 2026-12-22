@@ -75,6 +75,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Selection presets that select the rows of the page matching a condition, such as "Select all unread"
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Reordering rows by dragging, on a signed endpoint that stores the new positions
+- Inline editing of cells with text, select, number, checkbox and toggle editors, on a signed endpoint with per column authorization
 - Tables built from a model query, with relation columns such as `supplier.name` that display, sort, search, filter and export
 - Tables built from rows in memory, as PHP builds a table from a `Collection`, with search, totals, the empty state and the column toggle
 - Column visibility from the query string, and a column toggle you can turn off
@@ -602,6 +603,63 @@ impl TableDefinition for ProductsTable {
 - **Validation:** `id` and `to` are required and must be text or an integer. Anything else gets `422` with the errors, or a redirect back with the errors for a browser form. The keys are compared as text with the stored keys, as PHP compares them, so they never reach the database.
 - **Responses:** a request that expects JSON gets `{"reordered": true}`. Other requests, Inertia visits included, are redirected back. A move of a row onto itself answers the same without reading the rows, as in PHP.
 
+### Inline editing
+
+`Column::editable` lets the user change a cell in place, like `editable` of `column()` in the PHP package 1.21.0. The renderer posts the row key, the column and the new value to a signed url, so the table needs a `TableDefinition` registered with the `TableBuilderServiceProvider`. Editing is refused until the definition overrides `authorize_edit`, which returns `false` by default:
+
+```rust
+use tranquil_tools_table_builder::{Column, Editable, Table, TableDefinition};
+
+impl TableDefinition for ProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "ProductsTable";
+
+    async fn table(&self, _request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(Table::for_query(db::table("products"))
+            .name("products")
+            .column(Column::new("name").editable(Editable::text().required()))
+            .column(Column::new("category").editable(Editable::select([
+                ("office", "Office"),
+                ("kitchen", "Kitchen"),
+            ])))
+            .column(
+                Column::new("stock").editable(
+                    Editable::number()
+                        .min(0.0)
+                        .max(1000.0)
+                        .can(|product: &Product| product.active == 1),
+                ),
+            )
+            .column(Column::new("active").editable(Editable::toggle())))
+    }
+
+    async fn authorize_edit(&self, request: &Request, column: &str) -> bool {
+        let user = request.user::<User>().await.ok().flatten();
+
+        user.as_ref().is_some_and(ProductPolicy::update)
+    }
+
+    // from_signed_parameters as above
+}
+```
+
+- **Editors:** `Editable::text()`, `Editable::select(options)`, `Editable::number()` with `decimals`, `min`, `max` and `step`, `Editable::checkbox()` and `Editable::toggle()`. Every editor takes `placeholder`, `required()`, `rule(closure)` for an extra check that returns `Err(message)`, `can(closure)` to allow it per row and `save_using(closure)` to store the value itself.
+- **Props:** a column sends `editable` after `boolean`: `type`, `options` (a list of `value` and `label`, values as strings), `decimals`, `min`, `max`, `step` and `placeholder`, or `null`. Every row the user may edit sends `__editable` after `__key`, a map of column key to the raw value of the cell, for the columns `authorize_edit` allows and whose `can` passes for that row. A row without its row key gets no `__editable`, and a row that already has a `__editable` field makes `render` return `Error::Definition`. The table sends `inlineEdit` after `reorder`, `{"url": "…"}`, or `null` when no column can be edited.
+- **Only query tables:** a table built from rows, or rendered with `Table::render` instead of its definition, sends no `__editable` and `inlineEdit: null`, and the endpoint answers `500` for a table of rows, as PHP throws a `LogicException`.
+- **Relation columns:** an editable column with a dotted key, such as `supplier.name`, needs `save_using`, otherwise `render` returns `Error::Definition`, where PHP's `column()` throws an `InvalidArgumentException`. Editors that cannot work, a select without options, a minimum above the maximum or a step of `0` or less, return `Error::Definition` too.
+- **Saving:** without `save_using` the endpoint updates the column through the table's query and the row key. With it, the closure gets the row and the new value and stores it, for instance through a model with its events. The endpoint then reads the row again and answers `{"updated": true, "value": …, "display": …, "editable": …}`: the stored value, the cell as the table renders it and whether the row may still be edited. A row that left the table's query after the save is answered from the value that was saved. Requests that do not expect JSON are redirected back.
+- **Validation:** the value is checked against its editor before anything is saved, with `422` on `value` when it does not fit, in the words Laravel uses: a select value must be one of the option keys, a number must be numeric, a whole number without `decimals`, with at most `decimals` decimals otherwise, and within `min` and `max`, a checkbox or toggle must be `true`, `false`, `0` or `1`, and a text must be text. An empty value is `null`, or `false` for a checkbox or toggle, unless the editor is `required()`. The stored value is the option key with the type of the keys, a whole number, a number rounded to `decimals`, or a boolean.
+- The translations have `inline_edit.edit` (`Edit :column`), `inline_edit.error`, `inline_edit.forbidden` and `inline_edit.not_found` for the renderer.
+
+#### Inline edit security
+
+- **Signed urls:** the url is signed like the reorder url, for the table name and its signed parameters, with the same `signature_ttl`. A changed, unsigned or expired url gets `403`.
+- **Authorization:** the endpoint asks `authorize_edit(request, column)` before anything else and answers `403` when it refuses, also for a url copied from another user's page. A column that is not editable then gets `404`. A row whose `can` refuses gets `403`.
+- **Which rows:** the row is read from the definition's query without the filters of the page, as in PHP. A key outside that query, or a key that does not have the type of the row key, gets `404`. The update is limited to that query and the row key.
+- **Validation:** `id` is required and must be text or an integer, `column` is required and must be text, and `value` must be present, also as `null`. Anything else gets `422`.
+- **CSRF:** the route is in the `web` group, so a cross-site post without a token gets `419`.
+
 ### Model tables and relation columns
 
 `Table::for_model` builds a table from a model query, as PHP's `TableBuilder::for(Product::class)` does. A column, search input or filter with a dotted key, such as `supplier.name`, reads a column of a related model. Name each relation you use with `Table::relation`, which takes the name of the relation field and the relation method:
@@ -741,6 +799,11 @@ It does what PHP does with a collection, no more:
 - **Updates keep the table's query:** PHP writes the positions with a fresh query on the table. Rust writes them through the table's query and the row key, so a query with joins, a limit or a union cannot be reordered and the endpoint answers `500`.
 - **The transaction is on the default connection:** a table on another connection is still reordered, but its reads and writes do not share the transaction.
 - **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
+- **Edit authorization is on the definition:** `TableDefinition::authorize_edit(request, column)` replaces PHP's `authorizeEdit(Request $request, string $column)`. It is async and returns `false` by default, as in PHP. Rust also asks it while the table renders, so a refused column sends no `__editable` cells.
+- **Editors are builders:** `Editable::number().decimals(2).min(0.0).max(10.0).step(0.5)` replaces `Editable::number($decimals, $min, $max, $step)`. PHP's `rules()` takes Laravel validation rules, Rust takes `required()` and `rule(closure)`, which returns the message of a value it refuses. The editor messages are the English Laravel messages with the column label.
+- **No model saves:** PHP fills the Eloquent model and saves it, so casts and model events run. Rust updates the column through the table's query and the row key, also on a model table. Use `save_using` to save through a model.
+- **Row keys of the wrong type answer `404`:** the update endpoint reads one row of the table's query to learn whether the row key is a number or text, as the bulk action endpoint does. An id such as `"abc"` for a number key gets `404` without a query, where PHP asks the database.
+- **A row that left the query after its save:** PHP sets the new value on the row it read and renders that. Rust renders the serialized row with the new value, so format closures get the row as it was read before the save.
 - **At most 1000 ids:** a request with more ids gets `422`, as a form with more fields would hit PHP's `max_input_vars`. Use `["*"]` with filters for larger selections.
 - **Posted row keys are checked against the key type:** the endpoint reads one row of the table's query to learn whether the row key is a number or text. For a number key, an id must be an integer, as a JSON number or as text such as `"12"` from a form. Anything else, such as `"abc"`, gets `422` on every database, where PHP lets the database compare it. For a text key, a number is matched as text. An id that is a list, an object or a boolean gets `422`, where PHP flattens it into the query.
 - **Signed urls are encoded differently:** PHP sorts `expires` in with the other parameters and encodes a space as `%20`. Laravel Rust appends `expires` and encodes a space as `+`. Both validate on either side with the same `APP_KEY`.
@@ -789,6 +852,8 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 `tests/bulk_actions.rs` covers the endpoint: posted ids, every row with the filters, search or posted state, choices and callbacks, text row keys, paging through more than 1000 rows, and the security checks: tampered, unsigned, expired and moved signatures, swapped parameters and tables, unauthorized users, ids outside the table's query and cross-site requests without a CSRF token. `tests/row_actions.rs` covers the row action behaviour the fixture cannot show. `tests/export.rs` covers the export endpoint: the rows of the filters, search and sort, escaping, signed parameters, tampered, unsigned, swapped and expired urls, unauthorized users and tables without an export. `tests/reorder.rs` covers the reorder endpoint: moves up and down, ties, text row keys, redirects, rows outside the table's query, unknown and invalid keys, and the security checks: tampered, unsigned, swapped, expired and moved signatures, cross-site requests without a CSRF token, unauthorized users and tables without reordering.
 
 `tests/relations.rs` covers the relation columns of a model table: sorting, searching and filtering on the supplier, one query to load the suppliers of a page, a bulk action that gets products with their supplier, and the error for a dotted column without its relation.
+
+`tests/inline_editing.rs` covers the inline edit endpoint and props: the raw values per row, columns `authorize_edit` refuses, a definition that does not override it, a table of rows, a relation column without `save_using`, text, select, number and toggle values with their validation, `save_using`, `403` for a refused column or row, `404` for rows outside the query and columns that cannot be edited, unsigned and malformed requests and a redirect for a browser form.
 
 The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling, row links and selection presets, and dropped classes and links.
 
@@ -850,6 +915,7 @@ Then open `http://127.0.0.1:8000/products`, or `http://127.0.0.1:8000/products/o
 - **A model query cannot be read as rows of another type:** a `Builder<M>` only returns `M` and has no public way to become a plain query. `Table::for_model` turns it into a plain query with `select_column("<table>.*")`, which drops the relations its `with` would load. The table then loads its named relations with `ModelList::load`.
 - **Relations do not expose their keys:** the foreign key and owner key of a relation are private, so a table cannot join the related table as PHP's power joins do. Sorting runs a subquery on the related table that `exists_where` ties to the row.
 - **`props!` keys are literal identifiers,** so a `const` such as `TRANSLATIONS_PROP` cannot be used as a prop name.
+- **No generic model save:** a package cannot fill and save the application's model type from a column name, so the inline edit endpoint updates the table's query. `save_using` gets the row to save it through a model.
 
 ## Releasing
 

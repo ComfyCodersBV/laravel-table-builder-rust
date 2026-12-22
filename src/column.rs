@@ -4,6 +4,7 @@ use laravel::str::Str;
 use serde::Serialize;
 use serde_json::{Value, json};
 
+use crate::editable::Editable;
 use crate::html::plain_text;
 use crate::search::Normalizer;
 
@@ -63,6 +64,7 @@ pub struct Column<T> {
     pub(crate) export_as: Option<Formatter<T>>,
     pub(crate) export: bool,
     url: Option<Link<T>>,
+    pub(crate) editable: Option<Editable<T>>,
 }
 
 impl<T> Clone for Column<T> {
@@ -86,6 +88,7 @@ impl<T> Clone for Column<T> {
             export_as: self.export_as.clone(),
             export: self.export,
             url: self.url.clone(),
+            editable: self.editable.clone(),
         }
     }
 }
@@ -113,6 +116,7 @@ impl<T> Column<T> {
             export_as: None,
             export: true,
             url: None,
+            editable: None,
         }
     }
 
@@ -218,6 +222,11 @@ impl<T> Column<T> {
         self
     }
 
+    pub fn editable(mut self, editable: Editable<T>) -> Self {
+        self.editable = Some(editable);
+        self
+    }
+
     pub(crate) fn has_url(&self) -> bool {
         self.url.is_some()
     }
@@ -260,6 +269,7 @@ impl<T> Column<T> {
             "alignment": self.alignment,
             "clickable": self.clickable,
             "boolean": self.boolean,
+            "editable": self.editable.as_ref().map_or(Value::Null, Editable::props),
         })
     }
 }

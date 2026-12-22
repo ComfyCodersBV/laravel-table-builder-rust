@@ -14,7 +14,9 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::density::Density;
-use crate::endpoint::{BulkSubmission, ReorderSubmission, bulk_action, export, reorder};
+use crate::endpoint::{
+    BulkSubmission, CellSubmission, ReorderSubmission, bulk_action, export, reorder, update_cell,
+};
 use crate::search::SearchPlacement;
 use crate::table::{DEFAULT_PER_PAGE, DEFAULT_PER_PAGE_OPTIONS};
 use crate::{Error, Result, Table, TableRequest};
@@ -23,6 +25,8 @@ const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
 
 type PerformFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<()>> + Send + 'a>>;
 type ExportFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<Response>> + Send + 'a>>;
+type CellFuture<'a> =
+    Pin<Box<dyn Future<Output = laravel::Result<Map<String, Value>>> + Send + 'a>>;
 
 pub trait TableDefinition: Sized + Send + Sync + 'static {
     type Row: FromRow + Serialize + Send + Sync + 'static;
@@ -43,16 +47,42 @@ pub trait TableDefinition: Sized + Send + Sync + 'static {
         Map::new()
     }
 
+    fn authorize_edit(
+        &self,
+        _request: &Request,
+        _column: &str,
+    ) -> impl Future<Output = bool> + Send {
+        std::future::ready(false)
+    }
+
     fn render(&self, request: &Request) -> impl Future<Output = Result<Value>> + Send {
         async move {
             let table = self.table(request).await?;
+            let editable_columns = authorized_editable_columns(self, &table, request).await;
 
             table
                 .signed_as(Self::NAME, self.signed_parameters())
+                .authorize_edits(editable_columns)
                 .render(&TableRequest::from_request(request))
                 .await
         }
     }
+}
+
+async fn authorized_editable_columns<D: TableDefinition>(
+    definition: &D,
+    table: &Table<D::Row>,
+    request: &Request,
+) -> Vec<String> {
+    let mut authorized = Vec::new();
+
+    for column in table.editable_column_keys() {
+        if definition.authorize_edit(request, &column).await {
+            authorized.push(column);
+        }
+    }
+
+    authorized
 }
 
 pub(crate) trait RegisteredTable: Send + Sync {
@@ -75,6 +105,13 @@ pub(crate) trait RegisteredTable: Send + Sync {
         request: &'a Request,
         parameters: Map<String, Value>,
     ) -> ExportFuture<'a>;
+
+    fn update_cell<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        submission: CellSubmission,
+    ) -> CellFuture<'a>;
 }
 
 struct Registered<D>(PhantomData<fn() -> D>);
@@ -118,6 +155,30 @@ impl<D: TableDefinition> RegisteredTable for Registered<D> {
             let table = definition.table(request).await?;
 
             table.export_response(&TableRequest::from_request(request))
+        })
+    }
+
+    fn update_cell<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        submission: CellSubmission,
+    ) -> CellFuture<'a> {
+        Box::pin(async move {
+            let definition = D::from_signed_parameters(parameters, request).await?;
+
+            if !definition.authorize_edit(request, &submission.column).await {
+                return Err(laravel::abort_with(403, "This action is unauthorized."));
+            }
+
+            let table = definition.table(request).await?;
+            let editable_columns = authorized_editable_columns(&definition, &table, request).await;
+
+            table
+                .signed_as(D::NAME, definition.signed_parameters())
+                .authorize_edits(editable_columns)
+                .update_cell(submission)
+                .await
         })
     }
 }
@@ -269,6 +330,9 @@ impl ServiceProvider for TableBuilderServiceProvider {
                     .middleware(ValidateSignature);
                 route
                     .post("/table/reorder", reorder)
+                    .middleware(ValidateSignature);
+                route
+                    .post("/table/update-cell", update_cell)
                     .middleware(ValidateSignature);
                 route.get("/table/export", export);
             });

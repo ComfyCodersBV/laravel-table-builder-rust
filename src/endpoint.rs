@@ -32,6 +32,12 @@ pub(crate) struct ReorderSubmission {
     pub(crate) to: String,
 }
 
+pub(crate) struct CellSubmission {
+    pub(crate) id: Value,
+    pub(crate) column: String,
+    pub(crate) value: Value,
+}
+
 pub async fn bulk_action(mut request: Request) -> laravel::Result<Response> {
     request
         .validate_signature(&[])
@@ -89,6 +95,35 @@ pub async fn reorder(mut request: Request) -> laravel::Result<Response> {
 
     if request.expects_json() {
         return Ok(Json(json!({ "reordered": true })).into_response());
+    }
+
+    Ok(Redirect::back().into_response())
+}
+
+pub async fn update_cell(mut request: Request) -> laravel::Result<Response> {
+    request
+        .validate_signature(&[])
+        .map_err(|invalid| laravel::Error::new(403, invalid))?;
+
+    request.load_input().await?;
+
+    let input: Map<String, Value> = request.parse()?;
+    let submission = validated_cell(&input)?;
+
+    let query = TableRequest::from_request(&request);
+    let (name, parameters) = signed_table(&query)?;
+
+    let registry = laravel::resolve::<TableRegistry>().await?;
+    let table = registry.table(&name).ok_or_else(|| laravel::abort(404))?;
+
+    let result = table.update_cell(&request, parameters, submission).await?;
+
+    if request.expects_json() {
+        let mut body = Map::new();
+        body.insert("updated".to_owned(), Value::Bool(true));
+        body.extend(result);
+
+        return Ok(Json(Value::Object(body)).into_response());
     }
 
     Ok(Redirect::back().into_response())
@@ -195,6 +230,82 @@ fn validated_reorder(input: &Map<String, Value>) -> laravel::Result<ReorderSubmi
     }
 }
 
+fn validated_cell(input: &Map<String, Value>) -> laravel::Result<CellSubmission> {
+    let mut errors = InvalidInput::new();
+
+    let id = cell_key_input(input, "id", &mut errors);
+    let column = column_input(input, "column", &mut errors);
+
+    if !input.contains_key("value") {
+        errors.add("value", "The value field must be present.");
+    }
+
+    match (id, column) {
+        (Some(id), Some(column)) if errors.is_empty() => Ok(CellSubmission {
+            id,
+            column,
+            value: input.get("value").cloned().unwrap_or(Value::Null),
+        }),
+        _ => Err(errors.into()),
+    }
+}
+
+pub(crate) fn cell_key_input(
+    input: &Map<String, Value>,
+    attribute: &str,
+    errors: &mut InvalidInput,
+) -> Option<Value> {
+    let value = input.get(attribute).unwrap_or(&Value::Null);
+
+    if is_missing(value) {
+        errors.add(attribute, format!("The {attribute} field is required."));
+        return None;
+    }
+
+    match value {
+        Value::String(_) => Some(value.clone()),
+        Value::Number(number) if number.is_i64() || number.is_u64() => Some(value.clone()),
+        _ => {
+            errors.add(attribute, format!("The {attribute} field must be a key."));
+            None
+        }
+    }
+}
+
+pub(crate) fn column_input(
+    input: &Map<String, Value>,
+    attribute: &str,
+    errors: &mut InvalidInput,
+) -> Option<String> {
+    let value = input.get(attribute).unwrap_or(&Value::Null);
+
+    if is_missing(value) {
+        errors.add(attribute, format!("The {attribute} field is required."));
+        return None;
+    }
+
+    match value {
+        Value::String(column) => Some(column.clone()),
+        _ => {
+            errors.add(
+                attribute,
+                format!("The {attribute} field must be a string."),
+            );
+            None
+        }
+    }
+}
+
+fn is_missing(value: &Value) -> bool {
+    match value {
+        Value::Null => true,
+        Value::String(text) => text.trim().is_empty(),
+        Value::Array(items) => items.is_empty(),
+        Value::Object(fields) => fields.is_empty(),
+        Value::Bool(_) | Value::Number(_) => false,
+    }
+}
+
 fn row_key_input(
     input: &Map<String, Value>,
     attribute: &str,
@@ -202,15 +313,7 @@ fn row_key_input(
 ) -> Option<String> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
-    let missing = match value {
-        Value::Null => true,
-        Value::String(text) => text.trim().is_empty(),
-        Value::Array(items) => items.is_empty(),
-        Value::Object(fields) => fields.is_empty(),
-        Value::Bool(_) | Value::Number(_) => false,
-    };
-
-    if missing {
+    if is_missing(value) {
         errors.add(attribute, format!("The {attribute} field is required."));
         return None;
     }

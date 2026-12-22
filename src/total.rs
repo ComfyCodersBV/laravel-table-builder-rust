@@ -489,7 +489,7 @@ fn text_of(value: &Value) -> String {
     }
 }
 
-fn php_number(value: f64) -> Value {
+pub(crate) fn php_number(value: f64) -> Value {
     if value.fract() == 0.0 && value.abs() < LARGEST_EXACT_INTEGER {
         return Value::from(value as i64);
     }
