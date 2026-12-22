@@ -62,6 +62,7 @@ pub fn app_with(
                     .table::<tables::NormalizedProductsTable>()
                     .table::<tables::MultipleProductsTable>()
                     .table::<tables::ToggleProductsTable>()
+                    .table::<tables::PowerProductsTable>()
                     .table::<tables::ContactRowsTable>()
                     .table::<tables::EditProductsTable>()
                     .table::<tables::UnguardedEditTable>()
@@ -95,6 +96,7 @@ pub fn app_with(
                 route.get("/normalized-products", tables::normalized_products);
                 route.get("/multiple-products", tables::multiple_products);
                 route.get("/toggle-products", tables::toggle_products);
+                route.get("/power-products", tables::power_products);
                 route.get("/contacts", tables::contacts_page);
                 route.get("/contact-rows", tables::contact_rows);
                 route.get(

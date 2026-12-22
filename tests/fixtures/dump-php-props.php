@@ -365,6 +365,44 @@ final class EditableProductsTable extends ProductsTable
     }
 }
 
+final class PowerProductsTable extends ProductsTable
+{
+    public function configure(TableBuilder $table): void
+    {
+        parent::configure($table);
+
+        $table
+            ->withGlobalSearch(columns: ['name', 'sku', 'supplier.name'], syntax: true)
+            ->selectFilter('supplier.name', ['Northwind' => 'Northwind', 'Contoso' => 'Contoso', 'Globex' => 'Globex'], 'Supplier', searchKey: 'supplier')
+            ->selectFilter('active', [1 => 'Active', 0 => 'Inactive'], 'Status', searchKey: 'status')
+            ->selectFilter('stock', [0 => 'Out of stock', 1 => 'Last one'], noFilterOption: false, searchKey: false)
+            ->numberFilter('price')
+            ->numberFilter('units', column: 'stock', searchKey: 'stock')
+            ->toggleFilter(
+                'stock_level',
+                ['all' => 'All products', 'in_stock' => 'In stock', 'sold_out' => 'Sold out'],
+                fn (Builder $query, string $value) => match ($value) {
+                    'in_stock' => $query->where('stock', '>', 0),
+                    'sold_out' => $query->where('stock', 0),
+                    default => $query,
+                },
+                'Stock level',
+            )
+            ->callbackFilter(
+                'cheap',
+                ['yes' => 'Yes'],
+                fn (Builder $query) => $query->where('price', '<', 20),
+            )
+            ->callbackFilter(
+                'product',
+                [],
+                fn (Builder $query, string $value) => $query->where('name', $value),
+                validateUsing: fn (string $value) => preg_match('/^#\d+$/', $value) === 1 ? true : 'Use # and a number.',
+                applyUsing: fn (Builder $query, string $value, bool $negated) => $query->where('products.id', $negated ? '!=' : '=', (int) substr($value, 1)),
+            );
+    }
+}
+
 final class ContactsTable extends AbstractTable
 {
     public function for()
@@ -421,6 +459,7 @@ foreach ($scenarios as $name => $query) {
         str_starts_with($name, 'multiple_') => ['/multiple-products', MultipleProductsTable::class],
         str_starts_with($name, 'toggle_') => ['/toggle-products', ToggleProductsTable::class],
         str_starts_with($name, 'editable_') => ['/editable-products', EditableProductsTable::class],
+        str_starts_with($name, 'power_') => ['/power-products', PowerProductsTable::class],
         default => ['/products', ProductsTable::class],
     };
     $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');

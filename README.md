@@ -814,7 +814,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.22.0
+### Behaviour matching `laravel-table-builder` 1.23.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -942,13 +942,15 @@ The scenarios whose name starts with `multiple_` render `/multiple-products`, th
 
 The scenarios whose name starts with `toggle_` render `/toggle-products`, the products table with a pinned multiple category filter with presets, a pinned SKU text filter, a stock toggle with a default value and an activity toggle on integer options: the defaults, chosen values, unknown, empty and list values that fall back to the default, and a preset value next to a toggle. The PHP fixture builds the same `ToggleProductsTable`. The unit tests in `src/filter.rs` cover what the fixture cannot show: the definition errors of toggles and presets, and that a toggle ignores `multiple`, `select_presets` and `pinned`.
 
+The scenarios whose name starts with `power_` render `/power-products`, the products table with the search syntax on, renamed supplier and status keys, a hidden stock select, number filters on the price and the stock, a stock level toggle, a callback filter on options and a callback filter with `validate_using` and `apply_using`: select, list, quoted, number and date tokens, `today` in the filter's timezone, negated relation, number and date tokens, toggle and callback tokens with and without a minus, the hooks, every kind of notice, tokens the syntax ignores, a token next to a dropdown filter and a hidden search key. The PHP fixture builds the same table as `PowerProductsTable`.
+
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
 `tests/power_search.rs` covers the search syntax on a model table, a plain query and a table of rows: select tokens on option keys and labels, lists, the same key twice, negation that keeps `NULL` rows and rows without a related model, text, number and date tokens, `today` in the filter's timezone, toggle and callback tokens with and without a minus, tokens next to the dropdown filters, a normalizer that only gets the free text, notices with and without a suggestion, renamed and hidden search keys, the definition error of an invalid search key, the `validate_using` and `apply_using` hooks with their notices and the `searchSyntax` props. The unit tests in `src/search_syntax.rs` and `src/number.rs` cover the tokenizer, the number and date conditions, the suggestions and the placeholders of the messages.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.22.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.23.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -956,7 +958,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.22.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.23.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 
