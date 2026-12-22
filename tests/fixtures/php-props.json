@@ -1,6 +1,6 @@
 {
     "default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -678,6 +678,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -1361,7 +1362,7 @@
         "stickyFirstColumn": false
     },
     "sorted_filtered_page_two": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -1948,6 +1949,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -2200,7 +2202,7 @@
         "stickyFirstColumn": false
     },
     "search_text_filter_columns": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -2802,6 +2804,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -3151,7 +3154,7 @@
         "stickyFirstColumn": false
     },
     "quoted_search_invalid_per_page": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -3733,6 +3736,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -3985,7 +3989,7 @@
         "stickyFirstColumn": false
     },
     "escaped_name_search": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -4567,6 +4571,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -4817,7 +4822,7 @@
         "stickyFirstColumn": false
     },
     "sorted_page_two": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -5500,6 +5505,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -6168,7 +6174,7 @@
         "stickyFirstColumn": false
     },
     "sort_on_a_column_that_is_not_sortable": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -6846,6 +6852,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -7529,7 +7536,7 @@
         "stickyFirstColumn": false
     },
     "sort_on_an_unknown_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -8207,6 +8214,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -8890,7 +8898,7 @@
         "stickyFirstColumn": false
     },
     "percent_search_matches_literally": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -9472,6 +9480,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -9708,7 +9717,7 @@
         "stickyFirstColumn": false
     },
     "underscore_text_filter_matches_literally": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -10290,6 +10299,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -10526,7 +10536,7 @@
         "stickyFirstColumn": false
     },
     "backslash_search_matches_literally": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -11107,6 +11117,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -11359,7 +11370,7 @@
         "stickyFirstColumn": false
     },
     "select_filter_on_an_integer_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -11967,6 +11978,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -12304,7 +12316,7 @@
         "stickyFirstColumn": false
     },
     "select_filter_on_zero_stock": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -12892,6 +12904,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -13155,7 +13168,7 @@
         "stickyFirstColumn": false
     },
     "select_filter_with_a_non_numeric_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [],
         "columns": [
@@ -13716,6 +13729,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -13853,7 +13867,7 @@
         "stickyFirstColumn": false
     },
     "date_filter_on_a_single_day": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -14455,6 +14469,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -14804,7 +14819,7 @@
         "stickyFirstColumn": false
     },
     "date_filter_with_an_invalid_date": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -15676,6 +15691,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -17395,7 +17411,7 @@
         "stickyFirstColumn": false
     },
     "date_range_with_both_ends": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -18122,6 +18138,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -19073,7 +19090,7 @@
         "stickyFirstColumn": false
     },
     "date_range_open_at_the_end": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -19738,6 +19755,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -20379,7 +20397,7 @@
         "stickyFirstColumn": false
     },
     "date_range_open_at_the_start": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -21085,6 +21103,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -22006,7 +22025,7 @@
         "stickyFirstColumn": false
     },
     "date_range_with_only_a_start_date": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -22694,6 +22713,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -23435,7 +23455,7 @@
         "stickyFirstColumn": false
     },
     "date_range_cleared_with_two_dots": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -24327,6 +24347,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -26157,7 +26178,7 @@
         "stickyFirstColumn": false
     },
     "date_range_with_an_empty_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -27049,6 +27070,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -28879,7 +28901,7 @@
         "stickyFirstColumn": false
     },
     "date_filter_with_an_empty_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -29751,6 +29773,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -31470,7 +31493,7 @@
         "stickyFirstColumn": false
     },
     "date_range_with_invalid_dates": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -32362,6 +32385,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -34192,7 +34216,7 @@
         "stickyFirstColumn": false
     },
     "date_range_array_value_keeps_the_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -35064,6 +35088,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -36783,7 +36808,7 @@
         "stickyFirstColumn": false
     },
     "date_range_in_a_timezone": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -37385,6 +37410,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -37718,7 +37744,7 @@
         "stickyFirstColumn": false
     },
     "date_range_in_a_timezone_across_daylight_saving_time": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -38300,6 +38326,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -38552,7 +38579,7 @@
         "stickyFirstColumn": false
     },
     "date_in_a_timezone": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -39174,6 +39201,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -39620,7 +39648,7 @@
         "stickyFirstColumn": false
     },
     "datetime_column_compared_as_dates_without_a_timezone": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -40222,6 +40250,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -40571,7 +40600,7 @@
         "stickyFirstColumn": false
     },
     "overlap_with_an_end_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -41153,6 +41182,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -41403,7 +41433,7 @@
         "stickyFirstColumn": false
     },
     "overlap_open_at_the_end": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -42130,6 +42160,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -43081,7 +43112,7 @@
         "stickyFirstColumn": false
     },
     "overlap_open_at_the_start": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -43768,6 +43799,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -44562,7 +44594,7 @@
         "stickyFirstColumn": false
     },
     "unknown_preset_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -45434,6 +45466,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -47153,7 +47186,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_today": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -47775,6 +47808,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -48237,7 +48271,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_upcoming": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -48964,6 +48998,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -49915,7 +49950,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_past": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -50642,6 +50677,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -51662,7 +51698,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_this_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -52304,6 +52340,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -52863,7 +52900,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_last_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -53505,6 +53542,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -54062,7 +54100,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_next_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -54727,6 +54765,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -55386,7 +55425,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_this_month": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -56177,6 +56216,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -57491,7 +57531,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_last_month": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -58099,6 +58139,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -58473,7 +58514,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_next_month": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -59098,6 +59139,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -59545,7 +59587,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_this_year": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -60398,6 +60440,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -62020,7 +62063,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_fortnight": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -62705,6 +62748,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -63477,7 +63521,7 @@
         "stickyFirstColumn": false
     },
     "period_preset_last_ten_days": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -64159,6 +64203,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -64942,7 +64987,7 @@
         "stickyFirstColumn": false
     },
     "scheduled_preset_today": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -65564,6 +65609,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -66026,7 +66072,7 @@
         "stickyFirstColumn": false
     },
     "scheduled_preset_upcoming": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -66714,6 +66760,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -67455,7 +67502,7 @@
         "stickyFirstColumn": false
     },
     "scheduled_preset_past": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -68182,6 +68229,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -69202,7 +69250,7 @@
         "stickyFirstColumn": false
     },
     "scheduled_preset_this_month": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -69947,6 +69995,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -71026,7 +71075,7 @@
         "stickyFirstColumn": false
     },
     "timezone_preset_today": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -71648,6 +71697,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -72094,7 +72144,7 @@
         "stickyFirstColumn": false
     },
     "timezone_preset_this_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -72736,6 +72786,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -73295,7 +73346,7 @@
         "stickyFirstColumn": false
     },
     "timezone_preset_next_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -73880,6 +73931,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -74119,7 +74171,7 @@
         "stickyFirstColumn": false
     },
     "timezone_preset_not_offered_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -74991,6 +75043,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -76710,7 +76763,7 @@
         "stickyFirstColumn": false
     },
     "date_filter_with_trailing_text": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -77582,6 +77635,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -79301,7 +79355,7 @@
         "stickyFirstColumn": false
     },
     "date_column_preset_compares_dates": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -80028,6 +80082,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -80979,7 +81034,7 @@
         "stickyFirstColumn": false
     },
     "sunday_week_this_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -81621,6 +81676,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -82180,7 +82236,7 @@
         "stickyFirstColumn": false
     },
     "sunday_week_last_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -82802,6 +82858,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -83248,7 +83305,7 @@
         "stickyFirstColumn": false
     },
     "sunday_week_next_week": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -83873,6 +83930,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -84322,7 +84380,7 @@
         "stickyFirstColumn": false
     },
     "date_only_upcoming_counts_today": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -85010,6 +85068,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -85751,7 +85810,7 @@
         "stickyFirstColumn": false
     },
     "date_only_past_leaves_today_out": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -86497,6 +86556,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -87614,7 +87674,7 @@
         "stickyFirstColumn": false
     },
     "date_only_range_in_a_timezone": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -88199,6 +88259,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -88438,7 +88499,7 @@
         "stickyFirstColumn": false
     },
     "date_only_end_column_upcoming_keeps_a_row_ending_today": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -89264,6 +89325,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -90746,7 +90808,7 @@
         "stickyFirstColumn": false
     },
     "date_only_end_column_past": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -91492,6 +91554,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -92609,7 +92672,7 @@
         "stickyFirstColumn": false
     },
     "date_only_single_date_in_a_timezone": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -93194,6 +93257,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -93433,7 +93497,7 @@
         "stickyFirstColumn": false
     },
     "date_only_custom_preset_cut_to_the_start_of_its_days": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -94015,6 +94079,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -94251,7 +94316,7 @@
         "stickyFirstColumn": false
     },
     "totals_with_a_filter": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -94882,6 +94947,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -95354,7 +95420,7 @@
         "stickyFirstColumn": false
     },
     "totals_with_a_search": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -95976,6 +96042,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -96454,7 +96521,7 @@
         "stickyFirstColumn": false
     },
     "totals_on_page_two": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -97134,6 +97201,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -97778,7 +97846,7 @@
         "stickyFirstColumn": false
     },
     "totals_with_a_filter_and_a_search_on_page_two": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -98452,6 +98520,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -99108,7 +99177,7 @@
         "stickyFirstColumn": false
     },
     "totals_of_an_empty_result": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [],
         "columns": [
@@ -99669,6 +99738,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -99806,7 +99876,7 @@
         "stickyFirstColumn": false
     },
     "totals_with_every_row_on_one_page": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -100678,6 +100748,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -102397,7 +102468,7 @@
         "stickyFirstColumn": false
     },
     "row_actions_on_kitchen_rows": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -103028,6 +103099,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -103500,7 +103572,7 @@
         "stickyFirstColumn": false
     },
     "relation_column_sorted_ascending": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -104131,6 +104203,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -104603,7 +104676,7 @@
         "stickyFirstColumn": false
     },
     "relation_column_sorted_descending": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -105234,6 +105307,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -105706,7 +105780,7 @@
         "stickyFirstColumn": false
     },
     "global_search_on_a_relation_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -106328,6 +106402,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -106788,7 +106863,7 @@
         "stickyFirstColumn": false
     },
     "select_filter_on_a_relation_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -107416,6 +107491,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -107889,7 +107965,7 @@
         "stickyFirstColumn": false
     },
     "select_filter_on_a_relation_column_with_a_search": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -108471,6 +108547,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -108723,7 +108800,7 @@
         "stickyFirstColumn": false
     },
     "layout_grid": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -109401,6 +109478,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -110084,7 +110162,7 @@
         "stickyFirstColumn": false
     },
     "layout_unknown": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -110762,6 +110840,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -111445,7 +111524,7 @@
         "stickyFirstColumn": false
     },
     "options_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -112136,6 +112215,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -112830,7 +112910,7 @@
         "poll": 30
     },
     "options_layout_table": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -113521,6 +113601,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -114215,7 +114296,7 @@
         "poll": 30
     },
     "options_layout_unknown": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -114906,6 +114987,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -115600,7 +115682,7 @@
         "poll": 30
     },
     "options_page_two": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -116290,6 +116372,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -116943,7 +117026,7 @@
         "poll": 30
     },
     "options_sorted_by_stock": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -117639,6 +117722,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -118336,7 +118420,7 @@
         "poll": 30
     },
     "options_no_results": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [],
         "columns": [
@@ -118897,6 +118981,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -119035,7 +119120,7 @@
         "poll": 30
     },
     "contacts_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -119237,6 +119322,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -119368,7 +119454,7 @@
         "stickyFirstColumn": false
     },
     "contacts_global_search_ignores_case": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -119530,6 +119616,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -119609,7 +119696,7 @@
         "stickyFirstColumn": false
     },
     "contacts_global_search_is_not_split_into_terms": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [],
         "columns": [
@@ -119750,6 +119837,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -119802,7 +119890,7 @@
         "stickyFirstColumn": false
     },
     "contacts_search_matches_the_raw_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -119954,6 +120042,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -120020,7 +120109,7 @@
         "stickyFirstColumn": false
     },
     "contacts_column_search_and_global_search": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -120192,6 +120281,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -120284,7 +120374,7 @@
         "stickyFirstColumn": false
     },
     "contacts_zero_search_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -120486,6 +120576,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -120617,7 +120708,7 @@
         "stickyFirstColumn": false
     },
     "contacts_sort_and_filter_are_not_applied": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -120819,6 +120910,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -120950,7 +121042,7 @@
         "stickyFirstColumn": false
     },
     "contacts_hidden_columns": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -121152,6 +121244,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -121283,7 +121376,7 @@
         "stickyFirstColumn": false
     },
     "contacts_page_and_per_page_are_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -121485,6 +121578,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -121616,7 +121710,7 @@
         "stickyFirstColumn": false
     },
     "zero_global_search_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -122294,6 +122388,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -122977,7 +123072,7 @@
         "stickyFirstColumn": false
     },
     "normalized_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -123663,6 +123758,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -124346,7 +124442,7 @@
         "stickyFirstColumn": false
     },
     "normalized_global_search_collapses_spaces": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -124936,6 +125032,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -125188,7 +125285,7 @@
         "stickyFirstColumn": false
     },
     "normalized_global_search_of_only_spaces_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -125874,6 +125971,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -126557,7 +126655,7 @@
         "stickyFirstColumn": false
     },
     "normalized_column_search_replaces_dashes": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -127187,6 +127285,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -127665,7 +127764,7 @@
         "stickyFirstColumn": false
     },
     "normalized_column_search_of_only_dashes_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -128351,6 +128450,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -129034,7 +129134,7 @@
         "stickyFirstColumn": false
     },
     "normalized_zero_column_search_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -129720,6 +129820,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -130403,7 +130504,7 @@
         "stickyFirstColumn": false
     },
     "normalized_zero_after_normalizing_is_applied": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -130993,6 +131094,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -131229,7 +131331,7 @@
         "stickyFirstColumn": false
     },
     "contacts_column_search_is_normalized": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -131381,6 +131483,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -131447,7 +131550,7 @@
         "stickyFirstColumn": false
     },
     "contacts_global_search_collapses_spaces": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -131599,6 +131702,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -131665,7 +131769,7 @@
         "stickyFirstColumn": false
     },
     "contacts_search_empty_after_normalizing_is_ignored": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -131867,6 +131971,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -131998,7 +132103,7 @@
         "stickyFirstColumn": false
     },
     "contacts_zero_with_a_space_is_applied": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "contacts",
         "data": [
             {
@@ -132200,6 +132305,7 @@
             50,
             100
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [],
         "bulkActionsAlwaysVisible": false,
@@ -132331,7 +132437,7 @@
         "stickyFirstColumn": false
     },
     "multiple_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -133040,6 +133146,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -133723,7 +133830,7 @@
         "stickyFirstColumn": false
     },
     "multiple_select_filter_with_two_values": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -134557,6 +134664,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -135943,7 +136051,7 @@
         "stickyFirstColumn": false
     },
     "multiple_select_filter_ignores_unknown_values": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -136605,6 +136713,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -137077,7 +137186,7 @@
         "stickyFirstColumn": false
     },
     "multiple_select_filter_without_a_known_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -137786,6 +137895,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -138469,7 +138579,7 @@
         "stickyFirstColumn": false
     },
     "multiple_select_filter_on_a_relation_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -139188,6 +139298,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -139982,7 +140093,7 @@
         "stickyFirstColumn": false
     },
     "multiple_select_filter_on_an_integer_column": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -140621,6 +140732,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -140958,7 +141070,7 @@
         "stickyFirstColumn": false
     },
     "multiple_select_filters_combined": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -141571,6 +141683,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -141823,7 +141936,7 @@
         "stickyFirstColumn": false
     },
     "multiple_callback_filter": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -142456,6 +142569,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -142821,7 +142935,7 @@
         "stickyFirstColumn": false
     },
     "multiple_callback_filter_without_a_known_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -143530,6 +143644,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -144213,7 +144328,7 @@
         "stickyFirstColumn": false
     },
     "toggle_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -144953,6 +145068,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -145625,7 +145741,7 @@
         "stickyFirstColumn": false
     },
     "toggle_chosen_values": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [],
         "columns": [
@@ -146254,6 +146370,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -146391,7 +146508,7 @@
         "stickyFirstColumn": false
     },
     "toggle_all_with_a_preset_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -147132,6 +147249,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -147847,7 +147965,7 @@
         "stickyFirstColumn": false
     },
     "toggle_unknown_values": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -148587,6 +148705,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -149259,7 +149378,7 @@
         "stickyFirstColumn": false
     },
     "toggle_empty_values": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -149999,6 +150118,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -150671,7 +150791,7 @@
         "stickyFirstColumn": false
     },
     "toggle_array_value": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -151411,6 +151531,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -152083,7 +152204,7 @@
         "stickyFirstColumn": false
     },
     "editable_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -152849,6 +152970,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -153520,7 +153642,7 @@
         "stickyFirstColumn": false
     },
     "editable_kitchen_sorted_by_stock": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -154226,6 +154348,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -154692,7 +154815,7 @@
         "stickyFirstColumn": false
     },
     "power_default": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -155630,6 +155753,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -156313,7 +156437,7 @@
         "stickyFirstColumn": false
     },
     "power_select_tokens": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -157240,6 +157364,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -157864,7 +157989,7 @@
         "stickyFirstColumn": false
     },
     "power_negated_relation": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -158802,6 +158927,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -159485,7 +159611,7 @@
         "stickyFirstColumn": false
     },
     "power_lists_quotes_and_free_text": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -160327,6 +160453,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -160579,7 +160706,7 @@
         "stickyFirstColumn": false
     },
     "power_number_tokens": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -161509,6 +161636,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -162150,7 +162278,7 @@
         "stickyFirstColumn": false
     },
     "power_negated_number": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -163081,6 +163209,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -163740,7 +163869,7 @@
         "stickyFirstColumn": false
     },
     "power_date_today_in_the_filter_timezone": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -164622,6 +164751,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -165068,7 +165198,7 @@
         "stickyFirstColumn": false
     },
     "power_negated_date": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -166006,6 +166136,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -166689,7 +166820,7 @@
         "stickyFirstColumn": false
     },
     "power_date_operators": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -167620,6 +167751,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -168279,7 +168411,7 @@
         "stickyFirstColumn": false
     },
     "power_toggle_and_callback": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -169127,6 +169259,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -169390,7 +169523,7 @@
         "stickyFirstColumn": false
     },
     "power_negated_toggle_all": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -170328,6 +170461,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -171011,7 +171145,7 @@
         "stickyFirstColumn": false
     },
     "power_callback_hooks": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -171873,6 +172007,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -172238,7 +172373,7 @@
         "stickyFirstColumn": false
     },
     "power_notices": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -173201,6 +173336,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -173884,7 +174020,7 @@
         "stickyFirstColumn": false
     },
     "power_ignored_tokens": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [],
         "columns": [
@@ -174705,6 +174841,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -174842,7 +174979,7 @@
         "stickyFirstColumn": false
     },
     "power_next_to_the_dropdown": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -175723,6 +175860,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {
@@ -176201,7 +176339,7 @@
         "stickyFirstColumn": false
     },
     "power_hidden_search_key": {
-        "schemaVersion": "1.20",
+        "schemaVersion": "1.21",
         "name": "products",
         "data": [
             {
@@ -177144,6 +177282,7 @@
             10,
             25
         ],
+        "hidesPaginationOnSinglePage": false,
         "defaultSort": "name",
         "bulkActions": [
             {

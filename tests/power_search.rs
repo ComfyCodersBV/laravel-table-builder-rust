@@ -426,7 +426,7 @@ async fn the_props_send_the_searchable_keys_and_the_notices(_app: Application) {
         })
         .collect();
 
-    assert_eq!(props["schemaVersion"], "1.20");
+    assert_eq!(props["schemaVersion"], "1.21");
     assert_eq!(
         keys,
         [

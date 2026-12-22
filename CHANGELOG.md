@@ -2,6 +2,10 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.10.0 - 2026-12-22
+* `TableBuilderServiceProvider::hide_pagination_on_single_page(true)` hides the pagination of every table when all results fit on one page, like `TableBuilder::hidePaginationWhenResourceContainsOnePage()` in the PHP package 1.24.0. The props send it as `hidesPaginationOnSinglePage` after `perPageOptions`, `false` by default.
+* The props send `schemaVersion` `1.21`. The parity fixture is generated from the PHP package 1.24.0.
+
 ## 0.9.0 - 2026-12-22
 * `Filter::number(key)` filters a numeric column on `min..max`, with either end optional, or on a single number, like `numberFilter()` in the PHP package 1.23.0. Decimals take a dot, and a bound that is not a number is ignored. `column` filters another column than the key. The props send it with `type: 'number'` and without options.
 * A number filter or token binds every bound as a float, so PostgreSQL reads a decimal bound right after a whole one on the same query.

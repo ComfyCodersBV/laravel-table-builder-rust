@@ -248,6 +248,7 @@ pub struct TableRegistry {
     default_search_placement: SearchPlacement,
     default_per_page_options: Vec<u64>,
     default_per_page: u64,
+    hides_pagination_on_single_page: bool,
     inline_edit_batch_limit: usize,
 }
 
@@ -276,6 +277,10 @@ impl TableRegistry {
         self.default_per_page
     }
 
+    pub fn hides_pagination_on_single_page(&self) -> bool {
+        self.hides_pagination_on_single_page
+    }
+
     pub fn inline_edit_batch_limit(&self) -> usize {
         self.inline_edit_batch_limit
     }
@@ -294,6 +299,7 @@ pub struct TableBuilderServiceProvider {
     default_search_placement: SearchPlacement,
     default_per_page_options: Vec<u64>,
     default_per_page: u64,
+    hides_pagination_on_single_page: bool,
     inline_edit_batch_limit: usize,
 }
 
@@ -313,6 +319,7 @@ impl TableBuilderServiceProvider {
             default_search_placement: SearchPlacement::Inline,
             default_per_page_options: DEFAULT_PER_PAGE_OPTIONS.to_vec(),
             default_per_page: DEFAULT_PER_PAGE,
+            hides_pagination_on_single_page: false,
             inline_edit_batch_limit: DEFAULT_INLINE_EDIT_BATCH_LIMIT,
         }
     }
@@ -353,6 +360,11 @@ impl TableBuilderServiceProvider {
         self
     }
 
+    pub fn hide_pagination_on_single_page(mut self, hide: bool) -> Self {
+        self.hides_pagination_on_single_page = hide;
+        self
+    }
+
     pub fn inline_edit_batch_limit(mut self, limit: usize) -> Self {
         self.inline_edit_batch_limit = limit.max(1);
         self
@@ -390,6 +402,7 @@ impl ServiceProvider for TableBuilderServiceProvider {
             default_search_placement: self.default_search_placement,
             default_per_page_options: self.default_per_page_options.clone(),
             default_per_page: self.default_per_page,
+            hides_pagination_on_single_page: self.hides_pagination_on_single_page,
             inline_edit_batch_limit: self.inline_edit_batch_limit,
         });
 

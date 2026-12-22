@@ -665,6 +665,24 @@ async fn a_global_search_label_adds_no_search_to_a_table_without_one(_app: Appli
     assert_eq!(props["searchInputs"], json!([]));
 }
 
+fn app_hiding_single_page_pagination() -> Application {
+    common::app_with(|provider| provider.hide_pagination_on_single_page(true))
+}
+
+#[laravel::test(app = common::app)]
+async fn a_single_page_keeps_its_pagination_by_default(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["hidesPaginationOnSinglePage"], false);
+}
+
+#[laravel::test(app = app_hiding_single_page_pagination)]
+async fn the_provider_hides_the_pagination_on_a_single_page(_app: Application) {
+    let props = products().render(&request("")).await.unwrap();
+
+    assert_eq!(props["hidesPaginationOnSinglePage"], true);
+}
+
 fn app_with_default_per_page() -> Application {
     common::app_with(|provider| provider.default_per_page(7).per_page_options([5, 10, 25]))
 }
