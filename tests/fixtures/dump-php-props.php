@@ -7,6 +7,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
+use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +22,15 @@ use TranquilTools\TableBuilder\Components\DateRangePreset;
 use TranquilTools\TableBuilder\Components\Editable;
 use TranquilTools\TableBuilder\TableBuilder;
 use TranquilTools\TableBuilder\TableBuilderServiceProvider;
+
+function throughGlobalMiddleware(Request $request): Request
+{
+    $passThrough = fn (Request $request): Request => $request;
+
+    $request = (new TrimStrings)->handle($request, $passThrough);
+
+    return (new ConvertEmptyStringsToNull)->handle($request, $passThrough);
+}
 
 require getcwd() . '/vendor/autoload.php';
 
@@ -462,7 +473,7 @@ foreach ($scenarios as $name => $query) {
         str_starts_with($name, 'power_') => ['/power-products', PowerProductsTable::class],
         default => ['/products', ProductsTable::class],
     };
-    $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');
+    $request = throughGlobalMiddleware(Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET'));
     $app->instance('request', $request);
 
     $output[$name] = json_decode(json_encode($table::build()), true);
@@ -471,7 +482,7 @@ foreach ($scenarios as $name => $query) {
 Carbon::setLocale('en');
 CarbonImmutable::setLocale('en');
 
-$exportRequest = Request::create("http://localhost/table/export?{$exportQuery}", 'GET');
+$exportRequest = throughGlobalMiddleware(Request::create("http://localhost/table/export?{$exportQuery}", 'GET'));
 $app->instance('request', $exportRequest);
 
 ob_start();

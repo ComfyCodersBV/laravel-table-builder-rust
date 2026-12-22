@@ -962,6 +962,8 @@ php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 
 Without an argument it overwrites `tests/fixtures/php-props.json` and `tests/fixtures/php-export.csv`. Pass a path to write the props somewhere else: the export is written next to it as `php-export.csv`, or to a second path you pass.
 
+The script sends every request through Laravel's default `TrimStrings` and `ConvertEmptyStringsToNull` middleware, as the request pipeline of a Laravel app does, so the fixture shows the values a real PHP table reads.
+
 ## Demo
 
 `demo/` is a Laravel Rust + Inertia + Vue app. It shows the products table from `demo/src/products.rs`, the same definition the parity test uses, built from the `Product` model with a sortable, searchable Supplier column, its bulk actions and its Export button. It switches between a list and a grid, uses compact rows, dims inactive products, marks sold out ones red and links each category to the products of that category. `/products/order` shows the table from `demo/src/product_order.rs`, sorted by position, where you drag the products into a new order.

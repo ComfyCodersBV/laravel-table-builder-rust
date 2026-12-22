@@ -20,6 +20,8 @@
   "date_range_open_at_the_start": "products_filter[released]=..2026-10-04&products_perPage=25",
   "date_range_with_only_a_start_date": "products_filter[released]=2026-10-18&products_perPage=25",
   "date_range_cleared_with_two_dots": "products_filter[released]=..&products_perPage=25",
+  "date_range_with_an_empty_value": "products_filter[released]=&products_perPage=25",
+  "date_filter_with_an_empty_value": "products_filter[released_on]=&products_perPage=25",
   "date_range_with_invalid_dates": "products_filter[released]=2026-13-45..nonsense&products_perPage=25",
   "date_range_array_value_keeps_the_default": "products_filter[released][from]=2026-10-01&products_perPage=25",
   "date_range_in_a_timezone": "products_filter[starts]=2026-10-11..2026-10-11&products_perPage=25",
