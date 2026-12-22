@@ -14,6 +14,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * The props send `schemaVersion` `1.20`. The parity fixture is generated from the PHP package 1.23.0 and checks the search syntax on a products table with renamed and hidden search keys, number filters, a toggle and callback filters with hooks.
 * The parity fixture now sends every request through Laravel's default `TrimStrings` and `ConvertEmptyStringsToNull` middleware, as a Laravel app does, and checks a date range and a date filter with an empty value.
 * `TableRequest` trims every query value and turns an empty one into `null`, as Laravel's default `TrimStrings` and `ConvertEmptyStringsToNull` middleware do. A search of only spaces is ignored, `0 ` searches `0`, and the pagination and bulk action urls leave the emptied values out, as in PHP.
+* The README says that the endpoints read their body through Laravel Rust's own `TrimStrings` and `ConvertEmptyStringsToNull`, and that its `TrimStrings` keeps the invisible characters PHP's `Str::trim` removes.
 
 ## 0.8.0 - 2026-12-22
 * `spreadsheet()` and `Layout::Spreadsheet` render the table as a spreadsheet, like the PHP package 1.22.0. `layout_toggle_between(layouts)` offers other layouts than the list and the grid and makes `render` return `Error::Definition` with fewer than two. The configured layout is always offered, and a requested layout the toggle does not offer falls back to it.
