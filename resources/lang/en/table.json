@@ -31,7 +31,9 @@
         "presets": "Quick filters",
         "only": "Only",
         "only_option": "Only :label",
-        "clear_all": "Clear all"
+        "clear_all": "Clear all",
+        "min": "Min",
+        "max": "Max"
     },
     "date_presets": {
         "today": "Today",

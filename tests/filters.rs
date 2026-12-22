@@ -196,3 +196,76 @@ async fn a_multiple_filter_with_a_comma_in_an_option_is_a_definition_error(_app:
 
     assert_eq!(props["data"].as_array().unwrap().len(), 16);
 }
+
+#[laravel::test(app = common::app)]
+async fn a_number_filter_keeps_the_rows_within_its_range(_app: Application) {
+    assert_eq!(
+        names(Filter::number("price"), "products_filter[price]=100..300").await,
+        ["Office chair", "Filing cabinet", "Picnic table"]
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_number_filter_takes_a_range_with_one_end(_app: Application) {
+    assert_eq!(
+        names(Filter::number("price"), "products_filter[price]=1000..").await,
+        ["Lawn mower"]
+    );
+    assert_eq!(
+        names(Filter::number("price"), "products_filter[price]=..7.25").await,
+        ["50% off sticker", "Coat hook A\\B"]
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_number_filter_matches_an_exact_number_and_a_decimal_range_on_its_column(
+    _app: Application,
+) {
+    let amount = || Filter::number("amount").column("price");
+
+    assert_eq!(
+        names(amount(), "products_filter[amount]=45").await,
+        ["Cast iron pan"]
+    );
+    assert_eq!(
+        names(amount(), "products_filter[amount]=4.5..5.5").await,
+        ["50% off sticker"]
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_number_filter_ignores_a_bound_that_is_not_a_number(_app: Application) {
+    assert_eq!(
+        names(Filter::number("price"), "products_filter[price]=abc..7.25").await,
+        ["50% off sticker", "Coat hook A\\B"]
+    );
+    assert_eq!(
+        names(Filter::number("price"), "products_filter[price]=abc")
+            .await
+            .len(),
+        16
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_number_filter_sends_its_type_without_options(_app: Application) {
+    let props = products(Filter::number("price").label("Price").pinned(true))
+        .render(&request("products_filter[price]=10.."))
+        .await
+        .unwrap();
+
+    assert_eq!(
+        serde_json::to_string(&props["filters"][0]).unwrap(),
+        serde_json::to_string(&serde_json::json!({
+            "key": "price",
+            "label": "Price",
+            "options": [],
+            "optionList": [],
+            "value": "10..",
+            "type": "number",
+            "multiple": false,
+            "pinned": true,
+        }))
+        .unwrap()
+    );
+}

@@ -10,6 +10,7 @@ use serde_json::{Map, Value, json};
 use crate::date::{
     DateRangePreset, day_after, is_start_of_day, start_of_day, stored_moment, valid_date,
 };
+use crate::number::NumberCondition;
 use crate::scope::ColumnScope;
 use crate::search::PHP_TRIMMED_CHARACTERS;
 use crate::{Error, Result};
@@ -126,6 +127,7 @@ impl Default for DateOptions {
 enum Kind {
     Select(Vec<(String, String)>, ValueType, Option<Callback>),
     Text,
+    Number(Option<String>),
     Date(DateOptions),
 }
 
@@ -174,6 +176,10 @@ impl Filter {
 
     pub fn text(key: impl Into<String>) -> Self {
         Self::new(key, Kind::Text, false)
+    }
+
+    pub fn number(key: impl Into<String>) -> Self {
+        Self::new(key, Kind::Number(None), false)
     }
 
     pub fn date(key: impl Into<String>) -> Self {
@@ -311,7 +317,13 @@ impl Filter {
         self
     }
 
-    pub fn column(self, column: impl Into<String>) -> Self {
+    pub fn column(mut self, column: impl Into<String>) -> Self {
+        if let Kind::Number(number_column) = &mut self.kind {
+            *number_column = Some(column.into());
+
+            return self;
+        }
+
         self.with_date_options(|options| options.column = Some(column.into()))
     }
 
@@ -686,6 +698,7 @@ impl Filter {
             "type": match &self.kind {
                 Kind::Select(..) => "select",
                 Kind::Text => "text",
+                Kind::Number(_) => "number",
                 Kind::Date(options) if options.is_range => "date_range",
                 Kind::Date(_) => "date",
             },
@@ -736,6 +749,11 @@ impl Filter {
             ),
             Kind::Select(_, _, Some(callback)) => callback(query, value, &[]),
             Kind::Text => query.filter(scope.condition(&self.key, |column| column.contains(value))),
+            Kind::Number(column) => {
+                let column = scope.qualified(column.as_deref().unwrap_or(&self.key));
+
+                query.filter(NumberCondition::range(value).condition(&column))
+            }
             Kind::Date(options) => self.apply_date(options, query, value, display_timezone, scope),
         }
     }

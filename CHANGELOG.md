@@ -2,6 +2,10 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.9.0 - 2026-12-22
+* `Filter::number(key)` filters a numeric column on `min..max`, with either end optional, or on a single number, like `numberFilter()` in the PHP package 1.23.0. Decimals take a dot, and a bound that is not a number is ignored. `column` filters another column than the key. The props send it with `type: 'number'` and without options.
+* The translations have `filters.min` (`Min`) and `filters.max` (`Max`) for the number range input of the renderer.
+
 ## 0.8.0 - 2026-12-22
 * `spreadsheet()` and `Layout::Spreadsheet` render the table as a spreadsheet, like the PHP package 1.22.0. `layout_toggle_between(layouts)` offers other layouts than the list and the grid and makes `render` return `Error::Definition` with fewer than two. The configured layout is always offered, and a requested layout the toggle does not offer falls back to it.
 * The props send `layouts` after `layoutToggle`, the offered layouts or `[]` without the toggle, and `stickyFirstColumn` after `gridBelow`, set with `sticky_first_column(true)`.

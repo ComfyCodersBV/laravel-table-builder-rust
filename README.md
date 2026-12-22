@@ -65,7 +65,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 ### What it covers
 
 - Columns with label, sortable, searchable, hideable, alignment, classes, boolean and a format closure
-- Select, text and callback filters, select and callback filters with several values and presets, pinned filters and toggle filters
+- Select, text, number and callback filters, select and callback filters with several values and presets, pinned filters and toggle filters
 - Date and date range filters with presets, a display timezone and an end column for overlapping periods
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv` and a closure that normalizes the typed value
 - Default sort, per-page options, length-aware pagination and prefixed query keys
@@ -232,6 +232,16 @@ let table = table.filter(
 - `multiple`, `select_presets` and `pinned` do nothing on a toggle filter: PHP's `toggleFilter()` does not take them, and a toggle always sits in the toolbar.
 - The props send it like a select filter, without the "no filter" option, plus `toggle: true` after `pinned` and `defaultValue`, the default option key as a string, after `toggle`, like the PHP package 1.20.1. Other filters send no `toggle` or `defaultValue`.
 
+### Number filters
+
+```rust
+let table = table.filter(Filter::number("logins").label("Logins").column("login_count"));
+```
+
+- `Filter::number(key)` filters a numeric column on a range, like `numberFilter()` in the PHP package 1.23.0. Its value is `min..max` with either end optional, such as `products_filter[price]=10..50`, `10..` or `..50`, or a single number for an exact match.
+- A bound is a number as PHP's `is_numeric` reads it, with a dot for decimals. A bound that is not a number is ignored, so `abc..50` keeps the rows up to `50` and `abc` adds no condition. A whole number binds as an integer, any other number as a float.
+- `column` filters another column than the key. The props send the filter with `type: 'number'`, without options. The renderer shows two inputs labelled with the translations `filters.min` and `filters.max`.
+
 ### Date filters
 
 ```rust
@@ -276,7 +286,7 @@ let table = table
 
 - `Filter::date` reads `2026-10-05`. `Filter::date_range` reads `2026-10-01..2026-10-31`, and either end may be left out: `2026-10-01..` or `..2026-10-31`. `..` clears a default.
 - A value that is not a real `Y-m-d` date, such as `2026-02-30` or `nonsense`, adds no condition.
-- `end_column`, `presets`, `week_start`, `default_from`, `default_to` and `default_preset` only change `Filter::date_range`. On other filters they, like `column` and `timezone` on a select or text filter, do nothing.
+- `end_column`, `presets`, `week_start`, `default_from`, `default_to` and `default_preset` only change `Filter::date_range`. On other filters they, like `column` on a select or text filter and `timezone` on any filter that is not a date filter, do nothing.
 - `column` filters another column than the key. `end_column` matches records whose period overlaps the range: they start before the range ends and end after it starts, or have no end.
 - `timezone` reads the dates in that timezone and compares the matching moments in UTC. Without a timezone, end column or preset, the filter compares dates.
 - `date_only(true)` marks `date` columns, on `Filter::date` and `Filter::date_range`. The filter then compares days in the display timezone, never moments in UTC, for both `column` and `end_column`. Both ends of the range, of a preset too, are cut to the start of their day: `upcoming` counts today's rows and `past` leaves them out on every database, and a period ending today still overlaps `upcoming`.
@@ -870,7 +880,7 @@ The scenarios whose name starts with `contacts_` render `/contacts`, a table bui
 
 The scenarios whose name starts with `normalized_` render `/normalized-products`, the products table with a global search that collapses spaces and a name search that turns dashes into spaces: a quoted phrase with two spaces, a value that normalizes to nothing, the value `0` and a value that normalizes to `0`. The PHP fixture builds the same `NormalizedProductsTable`.
 
-The scenarios whose name starts with `multiple_` render `/multiple-products`, the products table whose category, supplier and status filters take several values, with a multiple callback filter on the SKU: two values, unknown and differently cased values, no known value, a relation column, an integer column, combined filters and the callback with and without a known value. The PHP fixture builds the same `MultipleProductsTable`. `tests/filters.rs` covers what the fixture cannot show: the values a multiple callback gets, that it is not called without a known value, a comma separated default and the definition error of an option with a comma.
+The scenarios whose name starts with `multiple_` render `/multiple-products`, the products table whose category, supplier and status filters take several values, with a multiple callback filter on the SKU: two values, unknown and differently cased values, no known value, a relation column, an integer column, combined filters and the callback with and without a known value. The PHP fixture builds the same `MultipleProductsTable`. `tests/filters.rs` covers what the fixture cannot show: the values a multiple callback gets, that it is not called without a known value, a comma separated default, the definition error of an option with a comma, and number filters: ranges with one or two ends, an exact number on another column, a decimal range and bounds that are not numbers.
 
 The scenarios whose name starts with `toggle_` render `/toggle-products`, the products table with a pinned multiple category filter with presets, a pinned SKU text filter, a stock toggle with a default value and an activity toggle on integer options: the defaults, chosen values, unknown, empty and list values that fall back to the default, and a preset value next to a toggle. The PHP fixture builds the same `ToggleProductsTable`. The unit tests in `src/filter.rs` cover what the fixture cannot show: the definition errors of toggles and presets, and that a toggle ignores `multiple`, `select_presets` and `pinned`.
 
