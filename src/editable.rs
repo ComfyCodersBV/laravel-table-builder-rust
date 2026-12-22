@@ -218,6 +218,7 @@ impl<T> Editable<T> {
             "max": self.max.map(php_number),
             "step": self.step.map(php_number),
             "placeholder": self.placeholder,
+            "nullable": !self.is_boolean() && !self.required,
         })
     }
 
@@ -331,12 +332,12 @@ impl<T> Editable<T> {
     }
 
     fn normalize(&self, value: &Value) -> Value {
+        if is_blank(value) && self.is_boolean() {
+            return Value::Bool(false);
+        }
+
         if is_blank(value) {
-            return if self.is_boolean() {
-                Value::Bool(false)
-            } else {
-                Value::Null
-            };
+            return Value::Null;
         }
 
         match self.editor_type {

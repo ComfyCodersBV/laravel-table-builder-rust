@@ -130,6 +130,32 @@ pub async fn update_cell(mut request: Request) -> laravel::Result<Response> {
     Ok(Redirect::back().into_response())
 }
 
+pub async fn update_cells(mut request: Request) -> laravel::Result<Response> {
+    request
+        .validate_signature(&[])
+        .map_err(|invalid| laravel::Error::new(403, invalid))?;
+
+    request.load_input().await?;
+
+    let registry = laravel::resolve::<TableRegistry>().await?;
+
+    let input: Map<String, Value> = request.parse()?;
+    let changes = validated_changes(&input, registry.inline_edit_batch_limit())?;
+
+    let query = TableRequest::from_request(&request);
+    let (name, parameters) = signed_table(&query)?;
+
+    let table = registry.table(&name).ok_or_else(|| laravel::abort(404))?;
+
+    let cells = table.update_cells(&request, parameters, changes).await?;
+
+    if request.expects_json() {
+        return Ok(Json(json!({ "updated": true, "cells": cells })).into_response());
+    }
+
+    Ok(Redirect::back().into_response())
+}
+
 pub async fn export(request: Request) -> laravel::Result<Response> {
     validate_export_signature(&request).map_err(|invalid| laravel::Error::new(403, invalid))?;
 
@@ -234,8 +260,8 @@ fn validated_reorder(input: &Map<String, Value>) -> laravel::Result<ReorderSubmi
 fn validated_cell(input: &Map<String, Value>) -> laravel::Result<CellSubmission> {
     let mut errors = InvalidInput::new();
 
-    let id = cell_key_input(input, "id", &mut errors);
-    let column = column_input(input, "column", &mut errors);
+    let id = cell_key_input(input, "id", "id", &mut errors);
+    let column = column_input(input, "column", "column", &mut errors);
 
     if !input.contains_key("value") {
         errors.add("value", "The value field must be present.");
@@ -251,15 +277,94 @@ fn validated_cell(input: &Map<String, Value>) -> laravel::Result<CellSubmission>
     }
 }
 
+fn validated_changes(
+    input: &Map<String, Value>,
+    limit: usize,
+) -> laravel::Result<Vec<CellSubmission>> {
+    let mut errors = InvalidInput::new();
+
+    let changes = match input.get("changes").unwrap_or(&Value::Null) {
+        value if is_missing(value) => {
+            errors.add("changes", "The changes field is required.");
+            Vec::new()
+        }
+        Value::Array(changes) => changes.clone(),
+        Value::Object(_) => {
+            errors.add("changes", "The changes field must be a list.");
+            Vec::new()
+        }
+        _ => {
+            errors.add("changes", "The changes field must be an array.");
+            Vec::new()
+        }
+    };
+
+    if changes.len() > limit {
+        errors.add(
+            "changes",
+            format!("The changes field must not have more than {limit} items."),
+        );
+    }
+
+    let mut submissions = Vec::new();
+
+    for (index, change) in changes.iter().enumerate() {
+        let attribute = format!("changes.{index}");
+
+        let Value::Object(change) = change else {
+            errors.add(attribute.clone(), non_object_message(&attribute, change));
+            continue;
+        };
+
+        let id = cell_key_input(change, "id", &format!("{attribute}.id"), &mut errors);
+        let column = column_input(
+            change,
+            "column",
+            &format!("{attribute}.column"),
+            &mut errors,
+        );
+
+        if !change.contains_key("value") {
+            errors.add(
+                format!("{attribute}.value"),
+                format!("The {attribute}.value field must be present."),
+            );
+        }
+
+        if let (Some(id), Some(column)) = (id, column) {
+            submissions.push(CellSubmission {
+                id,
+                column,
+                value: change.get("value").cloned().unwrap_or(Value::Null),
+            });
+        }
+    }
+
+    if errors.is_empty() {
+        return Ok(submissions);
+    }
+
+    Err(errors.into())
+}
+
+fn non_object_message(attribute: &str, value: &Value) -> String {
+    if is_missing(value) {
+        return format!("The {attribute} field is required.");
+    }
+
+    format!("The {attribute} field must be an array.")
+}
+
 fn cell_key_input(
     input: &Map<String, Value>,
     attribute: &str,
+    field: &str,
     errors: &mut InvalidInput,
 ) -> Option<Value> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
     if is_missing(value) {
-        errors.add(attribute, format!("The {attribute} field is required."));
+        errors.add(field, format!("The {field} field is required."));
         return None;
     }
 
@@ -267,7 +372,7 @@ fn cell_key_input(
         Value::String(_) => Some(value.clone()),
         Value::Number(number) if number.is_i64() => Some(value.clone()),
         _ => {
-            errors.add(attribute, format!("The {attribute} field must be a key."));
+            errors.add(field, format!("The {field} field must be a key."));
             None
         }
     }
@@ -276,22 +381,20 @@ fn cell_key_input(
 fn column_input(
     input: &Map<String, Value>,
     attribute: &str,
+    field: &str,
     errors: &mut InvalidInput,
 ) -> Option<String> {
     let value = input.get(attribute).unwrap_or(&Value::Null);
 
     if is_missing(value) {
-        errors.add(attribute, format!("The {attribute} field is required."));
+        errors.add(field, format!("The {field} field is required."));
         return None;
     }
 
     match value {
         Value::String(column) => Some(column.clone()),
         _ => {
-            errors.add(
-                attribute,
-                format!("The {attribute} field must be a string."),
-            );
+            errors.add(field, format!("The {field} field must be a string."));
             None
         }
     }
@@ -306,7 +409,7 @@ fn row_key_input(
     attribute: &str,
     errors: &mut InvalidInput,
 ) -> Option<String> {
-    cell_key_input(input, attribute, errors).map(|key| match key {
+    cell_key_input(input, attribute, attribute, errors).map(|key| match key {
         Value::String(text) => text,
         other => other.to_string(),
     })

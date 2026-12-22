@@ -75,6 +75,7 @@ pub fn app_with(
                 route.get("/table/bulk-action", signature);
                 route.get("/table/reorder", signature);
                 route.get("/table/update-cell", signature);
+                route.get("/table/update-cells", signature);
                 route.get("/edit-products", tables::edit_products);
                 route.get("/unguarded-edit", tables::unguarded_edit);
                 route.get("/editable-contacts", tables::editable_contacts);

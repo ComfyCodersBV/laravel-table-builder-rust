@@ -798,6 +798,10 @@ impl TableDefinition for EditProductsTable {
                 .column(
                     Column::new("price").editable(Editable::number().decimals(2).save_using(
                         |product: Product, value| async move {
+                            if value == json!(13) {
+                                return Err(laravel::abort_with(500, "Unlucky number."));
+                            }
+
                             record(json!(["save", product.id, value]));
                             Ok(())
                         },

@@ -75,11 +75,11 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Selection presets that select the rows of the page matching a condition, such as "Select all unread"
 - CSV export of every row matching the filters, search and sort, on a signed endpoint
 - Reordering rows by dragging, on a signed endpoint that stores the new positions
-- Inline editing of cells with text, select, number, checkbox and toggle editors, on a signed endpoint with per column authorization
+- Inline editing of cells with text, select, number, checkbox and toggle editors, one cell or a batch at a time, on signed endpoints with per column authorization
 - Tables built from a model query, with relation columns such as `supplier.name` that display, sort, search, filter and export
 - Tables built from rows in memory, as PHP builds a table from a `Collection`, with search, totals, the empty state and the column toggle
 - Column visibility from the query string, and a column toggle you can turn off
-- Layout: a list or a grid of tiles, a layout toggle kept in the query string and a breakpoint below which the grid shows
+- Layout: a list, a grid of tiles or a spreadsheet, a layout toggle kept in the query string, a breakpoint below which the grid shows and a sticky first column
 - Density, search placement, polling, the empty state, row classes, cell and head classes
 - Links per column cell and per row, with a row link method
 - English translations
@@ -121,7 +121,8 @@ Table::for_query(db::table("products"))
     .without_column_toggle()
 ```
 
-- **Layout:** `layout(Layout::Grid)`, or `grid()`, renders tiles instead of rows. `layout_toggle(true)` lets the user switch between the list and the grid. The choice lives in the `layout` query key, prefixed like the other keys, such as `products_layout`. An unknown value falls back to the configured layout, and without the toggle the query key is ignored. The props send `layout`, `defaultLayout`, `layoutToggle` and `gridBelow`.
+- **Layout:** `layout(Layout::Grid)`, or `grid()`, renders tiles instead of rows, and `layout(Layout::Spreadsheet)`, or `spreadsheet()`, renders a grid of cells to edit with the keyboard, like the PHP package 1.22.0. `layout_toggle(true)` lets the user switch between the list and the grid. `layout_toggle_between([Layout::Table, Layout::Spreadsheet])` offers other layouts, without duplicates, and makes `render` return `Error::Definition` with fewer than two. The configured layout is always offered, first when the list leaves it out. The choice lives in the `layout` query key, prefixed like the other keys, such as `products_layout`. A value the toggle does not offer falls back to the configured layout, and without the toggle the query key is ignored. The props send `layout`, `defaultLayout`, `layoutToggle`, `layouts` (the offered layouts, or `[]` without the toggle), `gridBelow` and `stickyFirstColumn`.
+- **Sticky first column:** `sticky_first_column(true)` keeps the first column in view while the table scrolls sideways.
 - **Grid below a breakpoint:** `grid_below(Breakpoint::Md)` shows tiles below that breakpoint and the table from it, without a toggle. `grid_below(None)` turns it off again.
 - **Density and search placement:** `density(Density::Compact)` asks for smaller padding and `search_placement(SearchPlacement::Above)` puts the global search on its own row. The props send `normal` and `inline` unless the table or the provider sets another value. `TableBuilderServiceProvider::default_density` and `default_search_placement` set it for every table rendered in the application. A table's own setting wins.
 - **Per page options:** `TableBuilderServiceProvider::per_page_options([5, 10, 25, 50])` sets the options of every table that sets none with `per_page_options`, like `per_page_options` in the `table-builder` config of the PHP package. Without it the options are `10, 25, 50, 100`. A table's own `per_page_options` replaces them. The page size of `paginate(n)` is added to the options and they are sorted, as PHP does.
@@ -650,6 +651,9 @@ impl TableDefinition for ProductsTable {
 - **Relation columns:** an editable column with a dotted key, such as `supplier.name`, needs `save_using`, otherwise `render` returns `Error::Definition`, where PHP's `column()` throws an `InvalidArgumentException`. Editors that cannot work, a select without options, a minimum above the maximum or a step of `0` or less, return `Error::Definition` too.
 - **Saving:** without `save_using` the endpoint updates the column through the table's query and the row key. With it, the closure gets the row and the new value and stores it, for instance through a model with its events. The endpoint then reads the row again and answers `{"updated": true, "value": …, "display": …, "editable": …}`: the stored value, the cell as the table renders it and whether the row may still be edited. A row that left the table's query after the save is answered from the value that was saved. Requests that do not expect JSON are redirected back.
 - **Validation:** the value is checked against its editor before anything is saved, with `422` on `value` when it does not fit, in the words Laravel uses: a select value must be one of the option keys, a number must be numeric, a whole number that fits in 64 bits without `decimals`, with at most `decimals` decimals otherwise, and within `min` and `max`, a checkbox or toggle must be `true`, `false`, `0` or `1`, and a text must be text. An empty value is `null`, or `false` for a checkbox or toggle, unless the editor is `required()`. The stored value is the option key with the type of the keys, a whole number, a number rounded to `decimals`, or a boolean.
+- **Batches:** the spreadsheet layout saves several cells at once through `POST /table/update-cells`, with `changes`, a list of `id`, `column` and `value`. The endpoint asks `authorize_edit` once per column and answers `403` or `404` for the whole batch, as for one cell. It then reads every row of the batch with one query, checks every value and saves nothing when one is refused: the answer is `422` with the errors on `changes.{index}.value`, where a row `can` refuses gets `inline_edit.forbidden` and a row outside the query gets `inline_edit.not_found`. The cells are saved in one transaction, so a `save_using` that fails rolls back the cells saved before it. A JSON request gets `{"updated": true, "cells": [...]}`, every cell with its `id`, `column`, `value`, `display` and `editable`.
+- **Batch limit:** a batch holds at most 500 changes. `TableBuilderServiceProvider::inline_edit_batch_limit` changes that, where PHP reads `table-builder.inline_edit.batch_limit`. A larger batch gets `422` on `changes`. `inlineEdit` sends the signed `batchUrl` and the `batchLimit` next to `url`.
+- **Nullable editors:** an editor sends `nullable` after `placeholder`: `false` for a checkbox, a toggle and a `required()` editor, `true` otherwise.
 - The translations have `inline_edit.edit` (`Edit :column`), `inline_edit.error`, `inline_edit.forbidden` and `inline_edit.not_found` for the renderer.
 
 #### Inline edit security
@@ -748,7 +752,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.21.0
+### Behaviour matching `laravel-table-builder` 1.22.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -799,6 +803,7 @@ It does what PHP does with a collection, no more:
 - **Updates keep the table's query:** PHP writes the positions with a fresh query on the table. Rust writes them through the table's query and the row key, so a query with joins, a limit or a union cannot be reordered and the endpoint answers `500`.
 - **The transaction is on the default connection:** a table on another connection is still reordered, but its reads and writes do not share the transaction.
 - **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
+- **A layout toggle with its own layouts:** `layout_toggle_between(layouts)` replaces PHP's `layoutToggle([...])`, because a Rust method takes one type. A layout outside the known ones cannot be written in Rust, so only fewer than two layouts is a definition error.
 - **Edit authorization is on the definition:** `TableDefinition::authorize_edit(request, column)` replaces PHP's `authorizeEdit(Request $request, string $column)`. It is async and returns `false` by default, as in PHP. Rust also asks it while the table renders, so a refused column sends no `__editable` cells.
 - **Editors are builders:** `Editable::number().decimals(2).min(0.0).max(10.0).step(0.5)` replaces `Editable::number($decimals, $min, $max, $step)`. PHP's `rules()` takes Laravel validation rules, Rust takes `required()` and `rule(closure)`, which returns the message of a value it refuses. The editor messages are the English Laravel messages with the column label.
 - **No model saves:** PHP fills the Eloquent model and saves it, so casts and model events run. Rust updates the column through the table's query and the row key, also on a model table. Use `save_using` to save through a model.
@@ -855,6 +860,8 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 
 `tests/inline_editing.rs` covers the inline edit endpoint and props: the raw values per row, columns `authorize_edit` refuses, a definition that does not override it, a table of rows, a relation column without `save_using`, text, select, number and toggle values with their validation, `save_using`, `403` for a refused column or row, `404` for rows outside the query and columns that cannot be edited, unsigned and malformed requests and a redirect for a browser form.
 
+`tests/spreadsheet.rs` covers the batch endpoint: saving several cells, `422` per index for an invalid value, a refused row and a row outside the query, the rollback when a later save fails, `403` and `404` for the whole batch, the batch limit, empty, malformed and unsigned batches, a table of rows and the same number of queries for one cell or three.
+
 The scenarios whose name starts with `editable_` render `/editable-products`, the products table with a text, select, number and toggle editor, a number editor that `can` allows on active rows only, and `authorize_edit` refusing the SKU column. The PHP fixture builds the same `EditableProductsTable`.
 
 The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling, row links and selection presets, and dropped classes and links.
@@ -871,7 +878,7 @@ The scenarios whose name starts with `toggle_` render `/toggle-products`, the pr
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.21.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.22.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -879,7 +886,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.21.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.22.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

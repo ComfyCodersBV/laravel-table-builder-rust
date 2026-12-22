@@ -69,6 +69,7 @@ async fn every_row_sends_the_raw_value_of_the_cells_it_may_edit(app: Application
             "max": null,
             "step": null,
             "placeholder": null,
+            "nullable": true,
         })
     );
     assert_eq!(props["columns"][1]["editable"], Value::Null);
