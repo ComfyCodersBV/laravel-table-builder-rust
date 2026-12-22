@@ -32,7 +32,7 @@ pub use definition::{TableBuilderServiceProvider, TableDefinition, TableRegistry
 pub use density::Density;
 pub use editable::Editable;
 pub use empty_state::EmptyState;
-pub use endpoint::{bulk_action, export, reorder, update_cell};
+pub use endpoint::{bulk_action, export, reorder, update_cell, update_cells};
 pub use error::Error;
 pub use export::Export;
 pub use filter::{Filter, OptionValue};

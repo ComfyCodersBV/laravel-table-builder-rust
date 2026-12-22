@@ -16,17 +16,20 @@ use serde_json::{Map, Value};
 use crate::density::Density;
 use crate::endpoint::{
     BulkSubmission, CellSubmission, ReorderSubmission, bulk_action, export, reorder, update_cell,
+    update_cells,
 };
 use crate::search::SearchPlacement;
 use crate::table::{DEFAULT_PER_PAGE, DEFAULT_PER_PAGE_OPTIONS};
 use crate::{Error, Result, Table, TableRequest};
 
 const DEFAULT_SIGNATURE_TTL: Duration = Duration::from_secs(720 * 60);
+const DEFAULT_INLINE_EDIT_BATCH_LIMIT: usize = 500;
 
 type PerformFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<()>> + Send + 'a>>;
 type ExportFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<Response>> + Send + 'a>>;
 type CellFuture<'a> =
     Pin<Box<dyn Future<Output = laravel::Result<Map<String, Value>>> + Send + 'a>>;
+type CellsFuture<'a> = Pin<Box<dyn Future<Output = laravel::Result<Vec<Value>>> + Send + 'a>>;
 
 pub trait TableDefinition: Sized + Send + Sync + 'static {
     type Row: FromRow + Serialize + Send + Sync + 'static;
@@ -138,6 +141,13 @@ pub(crate) trait RegisteredTable: Send + Sync {
         parameters: Map<String, Value>,
         submission: CellSubmission,
     ) -> CellFuture<'a>;
+
+    fn update_cells<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        changes: Vec<CellSubmission>,
+    ) -> CellsFuture<'a>;
 }
 
 struct Registered<D>(PhantomData<fn() -> D>);
@@ -204,6 +214,30 @@ impl<D: TableDefinition> RegisteredTable for Registered<D> {
                 .await
         })
     }
+
+    fn update_cells<'a>(
+        &'a self,
+        request: &'a Request,
+        parameters: Map<String, Value>,
+        changes: Vec<CellSubmission>,
+    ) -> CellsFuture<'a> {
+        Box::pin(async move {
+            let definition = D::from_signed_parameters(parameters, request).await?;
+            let table = definition.table(request).await?;
+            let requested: Vec<&str> = changes
+                .iter()
+                .map(|change| change.column.as_str())
+                .collect();
+            let editable_columns =
+                authorized_for_columns(&definition, &table, request, &requested).await?;
+
+            table
+                .signed_as(D::NAME, definition.signed_parameters())
+                .authorize_edits(editable_columns)
+                .update_cells(changes)
+                .await
+        })
+    }
 }
 
 #[derive(Clone)]
@@ -214,6 +248,7 @@ pub struct TableRegistry {
     default_search_placement: SearchPlacement,
     default_per_page_options: Vec<u64>,
     default_per_page: u64,
+    inline_edit_batch_limit: usize,
 }
 
 impl TableRegistry {
@@ -241,6 +276,10 @@ impl TableRegistry {
         self.default_per_page
     }
 
+    pub fn inline_edit_batch_limit(&self) -> usize {
+        self.inline_edit_batch_limit
+    }
+
     pub(crate) fn table(&self, name: &str) -> Option<&Arc<dyn RegisteredTable>> {
         self.tables.get(name)
     }
@@ -255,6 +294,7 @@ pub struct TableBuilderServiceProvider {
     default_search_placement: SearchPlacement,
     default_per_page_options: Vec<u64>,
     default_per_page: u64,
+    inline_edit_batch_limit: usize,
 }
 
 impl Default for TableBuilderServiceProvider {
@@ -273,6 +313,7 @@ impl TableBuilderServiceProvider {
             default_search_placement: SearchPlacement::Inline,
             default_per_page_options: DEFAULT_PER_PAGE_OPTIONS.to_vec(),
             default_per_page: DEFAULT_PER_PAGE,
+            inline_edit_batch_limit: DEFAULT_INLINE_EDIT_BATCH_LIMIT,
         }
     }
 
@@ -312,6 +353,11 @@ impl TableBuilderServiceProvider {
         self
     }
 
+    pub fn inline_edit_batch_limit(mut self, limit: usize) -> Self {
+        self.inline_edit_batch_limit = limit.max(1);
+        self
+    }
+
     pub fn without_routes(mut self) -> Self {
         self.routes = false;
         self
@@ -344,6 +390,7 @@ impl ServiceProvider for TableBuilderServiceProvider {
             default_search_placement: self.default_search_placement,
             default_per_page_options: self.default_per_page_options.clone(),
             default_per_page: self.default_per_page,
+            inline_edit_batch_limit: self.inline_edit_batch_limit,
         });
 
         if self.routes {
@@ -356,6 +403,9 @@ impl ServiceProvider for TableBuilderServiceProvider {
                     .middleware(ValidateSignature);
                 route
                     .post("/table/update-cell", update_cell)
+                    .middleware(ValidateSignature);
+                route
+                    .post("/table/update-cells", update_cells)
                     .middleware(ValidateSignature);
                 route.get("/table/export", export);
             });
