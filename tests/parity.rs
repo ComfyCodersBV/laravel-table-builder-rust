@@ -16,6 +16,7 @@ const NORMALIZED_SCENARIO_PREFIX: &str = "normalized_";
 const MULTIPLE_SCENARIO_PREFIX: &str = "multiple_";
 const TOGGLE_SCENARIO_PREFIX: &str = "toggle_";
 const EDITABLE_SCENARIO_PREFIX: &str = "editable_";
+const POWER_SCENARIO_PREFIX: &str = "power_";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -80,6 +81,10 @@ fn scenario_path(scenario: &str) -> &'static str {
 
     if scenario.starts_with(TOGGLE_SCENARIO_PREFIX) {
         return "/toggle-products";
+    }
+
+    if scenario.starts_with(POWER_SCENARIO_PREFIX) {
+        return "/power-products";
     }
 
     "/products"

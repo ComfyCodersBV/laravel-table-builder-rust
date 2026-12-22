@@ -32,6 +32,7 @@ pub struct SearchInput {
     default_value: Option<String>,
     parse_terms: bool,
     normalize: Option<Normalizer>,
+    pub(crate) syntax: bool,
 }
 
 impl fmt::Debug for SearchInput {
@@ -44,6 +45,7 @@ impl fmt::Debug for SearchInput {
             .field("default_value", &self.default_value)
             .field("parse_terms", &self.parse_terms)
             .field("normalize", &self.normalize.is_some())
+            .field("syntax", &self.syntax)
             .finish()
     }
 }
@@ -62,6 +64,7 @@ impl SearchInput {
             default_value: None,
             parse_terms: true,
             normalize: None,
+            syntax: false,
         }
     }
 
@@ -90,6 +93,11 @@ impl SearchInput {
         self
     }
 
+    pub(crate) fn with_syntax(mut self, syntax: bool) -> Self {
+        self.syntax = syntax;
+        self
+    }
+
     pub(crate) fn term(&self, value: &str) -> Option<String> {
         if value.is_empty() || value == PHP_FALSY_SEARCH_VALUE {
             return None;
@@ -100,6 +108,23 @@ impl SearchInput {
         };
 
         let term = normalize(value);
+
+        if term.trim_matches(PHP_TRIMMED_CHARACTERS).is_empty() {
+            return None;
+        }
+
+        Some(term)
+    }
+
+    pub(crate) fn free_text_term(&self, value: &str, free_text: &str) -> Option<String> {
+        if value.is_empty() || value == PHP_FALSY_SEARCH_VALUE {
+            return None;
+        }
+
+        let term = match &self.normalize {
+            Some(normalize) => normalize(free_text),
+            None => free_text.to_owned(),
+        };
 
         if term.trim_matches(PHP_TRIMMED_CHARACTERS).is_empty() {
             return None;

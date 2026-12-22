@@ -34,15 +34,16 @@ use crate::row_action::{Method, RowAction};
 use crate::row_class::RowClass;
 use crate::row_link::RowLink;
 use crate::scope::ColumnScope;
-use crate::search::{SearchInput, SearchPlacement};
+use crate::search::{PHP_TRIMMED_CHARACTERS, SearchInput, SearchPlacement};
+use crate::search_syntax::{self, ParsedSearch, TokenScope};
 use crate::total::{self, Total};
-use crate::translations::translations;
+use crate::translations::{translation, translations};
 use crate::{Error, Result, TableRequest};
 
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.19";
+pub const SCHEMA_VERSION: &str = "1.20";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -92,6 +93,7 @@ pub struct Table<T> {
     density: Option<Density>,
     search_placement: Option<SearchPlacement>,
     global_search_label: Option<String>,
+    global_search_syntax: bool,
     poll_interval: Option<u64>,
     empty_state: EmptyState,
     row_class: Option<RowClassCallback<T>>,
@@ -209,6 +211,7 @@ where
             density: None,
             search_placement: None,
             global_search_label: None,
+            global_search_syntax: false,
             poll_interval: None,
             empty_state: EmptyState::new(),
             row_class: None,
@@ -298,6 +301,19 @@ where
         self
     }
 
+    pub fn global_search_syntax(mut self, enabled: bool) -> Self {
+        for search in self
+            .search_inputs
+            .iter_mut()
+            .filter(|search| search.key == GLOBAL_SEARCH_KEY)
+        {
+            search.syntax = enabled;
+        }
+
+        self.global_search_syntax = enabled;
+        self
+    }
+
     fn usable_global_search_label(label: &str) -> String {
         if label.is_empty() || label == "0" {
             return Self::default_global_search_label();
@@ -324,7 +340,55 @@ where
             .clone()
             .unwrap_or_else(Self::default_global_search_label);
 
-        SearchInput::new(GLOBAL_SEARCH_KEY, columns).label(label)
+        SearchInput::new(GLOBAL_SEARCH_KEY, columns)
+            .label(label)
+            .with_syntax(self.global_search_syntax)
+    }
+
+    fn parsed_search(
+        &self,
+        search_values: &[Option<String>],
+        display_timezones: &[Option<TimeZone>],
+    ) -> Option<ParsedSearch> {
+        let value = self
+            .search_inputs
+            .iter()
+            .zip(search_values)
+            .find(|(search, _)| search.key == GLOBAL_SEARCH_KEY && search.syntax)
+            .and_then(|(_, value)| value.as_deref())
+            .filter(|value| !value.trim_matches(PHP_TRIMMED_CHARACTERS).is_empty())?;
+
+        Some(search_syntax::resolve(
+            value,
+            &self.filters,
+            display_timezones,
+        ))
+    }
+
+    fn search_syntax_props(&self, search: Option<&ParsedSearch>) -> Value {
+        if !self
+            .search_inputs
+            .iter()
+            .any(|input| input.key == GLOBAL_SEARCH_KEY && input.syntax)
+        {
+            return Value::Null;
+        }
+
+        search_syntax::props(&self.filters, search)
+    }
+
+    fn search_term(
+        search: &SearchInput,
+        value: Option<&str>,
+        parsed: Option<&ParsedSearch>,
+    ) -> Option<String> {
+        let value = value?;
+
+        if !search.syntax {
+            return search.term(value);
+        }
+
+        search.free_text_term(value, &parsed?.free_text)
     }
 
     pub fn total(mut self, total: Total<T>) -> Self {
@@ -642,6 +706,7 @@ where
             .map_or(DEFAULT_PER_PAGE, |registry| registry.default_per_page());
 
         let (filter_values, search_values) = self.requested_values(request);
+        let parsed_search = self.parsed_search(&search_values, &display_timezones);
 
         let sort = self.applied_sort(request.text(&self.query_key("sort")));
 
@@ -653,6 +718,7 @@ where
                     &filter_values,
                     &display_timezones,
                     &search_values,
+                    parsed_search.as_ref(),
                 );
                 let (rows, pagination, options) = self
                     .load_page(
@@ -669,7 +735,7 @@ where
                 self.validate_unpaginated()?;
 
                 (
-                    self.searched_rows(source, &search_values)?,
+                    self.searched_rows(source, &search_values, parsed_search.as_ref())?,
                     Value::Null,
                     configured_per_page_options.clone(),
                     None,
@@ -731,6 +797,7 @@ where
             "filters": self.filters.iter().zip(&filter_values).map(|(filter, value)| filter.props(value.as_deref())).collect::<Vec<_>>(),
             "searchInputs": php_object(self.search_inputs.iter().zip(&search_values).map(|(search, value)| (search.key.clone(), search.props(value.as_deref()))).collect::<Map<_, _>>()),
             "searchPlacement": search_placement,
+            "searchSyntax": self.search_syntax_props(parsed_search.as_ref()),
             "perPageOptions": per_page_options,
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
@@ -813,15 +880,18 @@ where
         ))
     }
 
-    fn searched_rows(&self, source: &Rows<T>, search_values: &[Option<String>]) -> Result<Vec<T>> {
+    fn searched_rows(
+        &self,
+        source: &Rows<T>,
+        search_values: &[Option<String>],
+        parsed_search: Option<&ParsedSearch>,
+    ) -> Result<Vec<T>> {
         let searches: Vec<(&SearchInput, String)> = self
             .search_inputs
             .iter()
             .zip(search_values)
             .filter_map(|(search, value)| {
-                value
-                    .as_deref()
-                    .and_then(|value| search.term(value))
+                Self::search_term(search, value.as_deref(), parsed_search)
                     .map(|term| (search, term.to_ascii_lowercase()))
             })
             .collect();
@@ -949,7 +1019,7 @@ where
         let label = export
             .label
             .clone()
-            .unwrap_or_else(|| translation("export", "button"));
+            .unwrap_or_else(|| translation("export", "button").to_owned());
 
         let url = match (&export.url, &self.signed) {
             (Some(url), _) => Some(url.clone()),
@@ -1546,6 +1616,7 @@ where
             .map_err(into_laravel_error)?;
 
         let (filter_values, search_values) = self.requested_values(request);
+        let parsed_search = self.parsed_search(&search_values, &display_timezones);
 
         let writer = CsvWriter::new(export.delimiter, export.decimal_separator.as_deref());
         let columns = self.export_columns(export);
@@ -1564,7 +1635,7 @@ where
             Source::Query(base) => base,
             Source::Rows(source) => {
                 let lines: Vec<laravel::Result<String>> = self
-                    .searched_rows(source, &search_values)
+                    .searched_rows(source, &search_values, parsed_search.as_ref())
                     .map_err(into_laravel_error)?
                     .iter()
                     .map(|row| export_line(&writer, &columns, row).map_err(into_laravel_error))
@@ -1586,6 +1657,7 @@ where
             &filter_values,
             &display_timezones,
             &search_values,
+            parsed_search.as_ref(),
         );
 
         let query = match self.scope.qualified_model_key() {
@@ -1786,8 +1858,16 @@ where
             .collect::<Result<Vec<_>>>()?;
 
         let (filter_values, search_values) = self.requested_values(&request);
+        let parsed_search = self.parsed_search(&search_values, &display_timezones);
 
-        Ok(self.filtered_query(base, "", &filter_values, &display_timezones, &search_values))
+        Ok(self.filtered_query(
+            base,
+            "",
+            &filter_values,
+            &display_timezones,
+            &search_values,
+            parsed_search.as_ref(),
+        ))
     }
 
     async fn each_row<F>(&self, query: Builder, each: F) -> laravel::Result<()>
@@ -1874,6 +1954,7 @@ where
         filter_values: &[Option<String>],
         display_timezones: &[Option<TimeZone>],
         search_values: &[Option<String>],
+        parsed_search: Option<&ParsedSearch>,
     ) -> Builder {
         let mut query = base.clone();
 
@@ -1888,8 +1969,19 @@ where
             }
         }
 
+        for token in parsed_search.map_or(&[][..], |search| &search.tokens) {
+            let scope = TokenScope {
+                columns: &self.scope,
+                display_timezone: display_timezones.get(token.filter).and_then(Option::as_ref),
+                base,
+                row_key: self.scope.qualified(&self.row_key),
+            };
+
+            query = self.filters[token.filter].apply_token(query, token, &scope);
+        }
+
         for (search, value) in self.search_inputs.iter().zip(search_values) {
-            if let Some(term) = value.as_deref().and_then(|value| search.term(value)) {
+            if let Some(term) = Self::search_term(search, value.as_deref(), parsed_search) {
                 query = search.apply(query, &term, &self.scope);
             }
         }
@@ -2249,13 +2341,6 @@ fn export_line<T: Serialize>(writer: &CsvWriter, columns: &[Column<T>], row: &T)
         .collect();
 
     Ok(writer.line(&cells))
-}
-
-fn translation(group: &str, key: &str) -> String {
-    translations()[group][key]
-        .as_str()
-        .unwrap_or_default()
-        .to_owned()
 }
 
 async fn registered_signature_ttl(signed: &SignedTable, feature: &str) -> Result<Option<Duration>> {

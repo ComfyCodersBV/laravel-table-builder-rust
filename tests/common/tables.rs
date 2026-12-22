@@ -567,6 +567,101 @@ pub async fn toggle_products(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(ToggleProductsTable.render(&request).await?))
 }
 
+pub struct PowerProductsTable;
+
+impl TableDefinition for PowerProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "PowerProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(ProductsTable
+            .table(request)
+            .await?
+            .with_global_search(["name", "sku", "supplier.name"])
+            .global_search_syntax(true)
+            .filter(
+                Filter::select(
+                    "supplier.name",
+                    [
+                        ("Northwind", "Northwind"),
+                        ("Contoso", "Contoso"),
+                        ("Globex", "Globex"),
+                    ],
+                )
+                .label("Supplier")
+                .search_key("supplier"),
+            )
+            .filter(
+                Filter::select("active", [(1, "Active"), (0, "Inactive")])
+                    .label("Status")
+                    .search_key("status"),
+            )
+            .filter(
+                Filter::select("stock", [(0, "Out of stock"), (1, "Last one")])
+                    .without_no_filter_option()
+                    .without_search_key(),
+            )
+            .filter(Filter::number("price"))
+            .filter(Filter::number("units").column("stock").search_key("stock"))
+            .filter(
+                Filter::toggle(
+                    "stock_level",
+                    [
+                        ("all", "All products"),
+                        ("in_stock", "In stock"),
+                        ("sold_out", "Sold out"),
+                    ],
+                    |query, value| match value {
+                        "in_stock" => query.filter(col("stock").gt(0)),
+                        "sold_out" => query.filter(col("stock").eq(0)),
+                        _ => query,
+                    },
+                )
+                .label("Stock level"),
+            )
+            .filter(Filter::callback("cheap", [("yes", "Yes")], |query, _| {
+                query.filter(col("price").lt(20))
+            }))
+            .filter(
+                Filter::callback("product", Vec::<(&str, &str)>::new(), |query, value| {
+                    query.filter(col("name").eq(value))
+                })
+                .validate_using(|value| {
+                    let is_product_number = value.strip_prefix('#').is_some_and(|digits| {
+                        !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())
+                    });
+
+                    if is_product_number {
+                        return Ok(());
+                    }
+
+                    Err(Some("Use # and a number.".to_owned()))
+                })
+                .apply_using(|query, value, negated| {
+                    let id: i64 = value.trim_start_matches('#').parse().unwrap_or_default();
+
+                    if negated {
+                        return query.filter(col("products.id").ne(id));
+                    }
+
+                    query.filter(col("products.id").eq(id))
+                }),
+            ))
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn power_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(PowerProductsTable.render(&request).await?))
+}
+
 pub async fn multiple_products(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(MultipleProductsTable.render(&request).await?))
 }
