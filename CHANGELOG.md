@@ -4,6 +4,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 
 ## 0.9.0 - 2026-12-22
 * `Filter::number(key)` filters a numeric column on `min..max`, with either end optional, or on a single number, like `numberFilter()` in the PHP package 1.23.0. Decimals take a dot, and a bound that is not a number is ignored. `column` filters another column than the key. The props send it with `type: 'number'` and without options.
+* A number filter or token binds every bound as a float, so PostgreSQL reads a decimal bound right after a whole one on the same query.
 * The translations have `filters.min` (`Min`) and `filters.max` (`Max`) for the number range input of the renderer.
 * Power search. `global_search_syntax(true)` reads `key:value` tokens in the global search and applies them as filters next to the filter dropdowns, like `withGlobalSearch(syntax: true)` in the PHP package 1.23.0. `key:a,b` lists values, `-key:value` negates and double quotes keep spaces and commas in a value. Tokens combine with AND, the values of a list with OR. The text left over goes to the global search, through its normalizer. Without the syntax nothing changes.
 * Every filter takes `search_key(key)` to rename it in the syntax and `without_search_key()` to leave it out. A search key that the syntax cannot read makes `render` return `Error::Definition`.

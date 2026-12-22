@@ -840,6 +840,7 @@ It does what PHP does with a collection, no more:
 - **Rows are typed:** a table is `Table<T: FromRow + Serialize>`.
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
+- **Number bounds are floats:** a number filter or token binds every bound as a float, also a whole number. Laravel Rust reuses a PostgreSQL statement with the parameter types of its first run, so a float bound after an integer bound of the same query would be read as an integer. A whole number above 2^53 loses precision.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback and toggle filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, `apply_using` is `Fn(db::Builder, &str, bool) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
 - **Validators return a `Result`:** `validate_using` returns `Ok(())`, `Err(Some(message))` or `Err(None)`, where PHP's `validateUsing` returns `true`, a string or `false`. An empty message counts as `Err(None)`, as PHP treats an empty string.

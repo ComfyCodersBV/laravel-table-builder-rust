@@ -31,7 +31,7 @@ impl Number {
 
     fn expr(self) -> Expr {
         match self {
-            Self::Integer(integer) => integer.into_expr(),
+            Self::Integer(integer) => (integer as f64).into_expr(),
             Self::Float(float) => float.into_expr(),
         }
     }
