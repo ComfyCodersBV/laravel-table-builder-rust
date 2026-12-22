@@ -2,7 +2,7 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
-## 0.10.0 - 2026-12-22
+## 0.10.1 - 2026-12-22
 * `TableBuilderServiceProvider::hide_pagination_on_single_page(true)` hides the pagination of every table when all results fit on one page, like `TableBuilder::hidePaginationWhenResourceContainsOnePage()` in the PHP package 1.24.0. The props send it as `hidesPaginationOnSinglePage` after `perPageOptions`, `false` by default.
 * The props send `schemaVersion` `1.21`. The parity fixture is generated from the PHP package 1.24.0.
 
