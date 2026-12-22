@@ -9,7 +9,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * New signed endpoint `POST /table/update-cells` saves a batch of cells, like the PHP package 1.22.0. It answers `403` or `404` for the whole batch when a column is refused or not editable, and `422` on `changes.{index}.value` for every refused value, row or key, saving nothing. It reads the rows of the batch with one query and saves the cells in one transaction. A JSON request gets `updated` and the `cells` with their `id`, `column`, `value`, `display` and `editable`.
 * A batch holds at most 500 changes, changed with `TableBuilderServiceProvider::inline_edit_batch_limit`. `inlineEdit` sends the signed `batchUrl` and the `batchLimit` after `url`.
 * An editor sends `nullable` after `placeholder`, `false` for a checkbox, a toggle and a `required()` editor.
-* The props send `schemaVersion` `1.19`, as the PHP package 1.22.0 does.
+* The props send `schemaVersion` `1.19`. The parity fixture is generated from the PHP package 1.22.0 and checks the signed `batchUrl`.
 
 ## 0.7.0 - 2026-12-22
 * `Column::editable(editor)` lets the renderer change a cell in place, like `editable` of `column()` in the PHP package 1.21.0. `Editable::text()`, `Editable::select(options)`, `Editable::number()` with `decimals`, `min`, `max` and `step`, `Editable::checkbox()` and `Editable::toggle()`. An editor takes `placeholder`, `required()`, `rule(closure)` for an extra check, `can(closure)` to allow it per row and `save_using(closure)` to store the value itself.

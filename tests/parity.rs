@@ -205,6 +205,14 @@ async fn normalize_inline_edit_url(
     report: &mut Vec<String>,
 ) {
     normalize_signed_url(app, side, location, (props, "inlineEdit", "url"), report).await;
+    normalize_signed_url(
+        app,
+        side,
+        location,
+        (props, "inlineEdit", "batchUrl"),
+        report,
+    )
+    .await;
 }
 
 async fn normalize_signed_urls(
