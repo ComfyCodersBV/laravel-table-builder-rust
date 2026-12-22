@@ -73,7 +73,12 @@ async fn every_row_sends_the_raw_value_of_the_cells_it_may_edit(app: Application
     );
     assert_eq!(props["columns"][1]["editable"], Value::Null);
 
-    let office_chair = &props["data"][0];
+    let office_chair = props["data"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["id"] == APPLE)
+        .unwrap();
 
     assert_eq!(office_chair["name"], "OFFICE CHAIR");
     assert_eq!(
