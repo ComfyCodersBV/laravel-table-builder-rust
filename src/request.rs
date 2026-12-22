@@ -4,6 +4,64 @@ use serde_json::{Map, Value};
 
 const MAXIMUM_NESTING: usize = 32;
 const MAXIMUM_INPUT_VARIABLES: usize = 1000;
+const LARAVEL_INVISIBLE_CHARACTERS: &[char] = &[
+    '\u{0009}',
+    '\u{0020}',
+    '\u{00A0}',
+    '\u{00AD}',
+    '\u{034F}',
+    '\u{061C}',
+    '\u{115F}',
+    '\u{1160}',
+    '\u{17B4}',
+    '\u{17B5}',
+    '\u{180E}',
+    '\u{2000}',
+    '\u{2001}',
+    '\u{2002}',
+    '\u{2003}',
+    '\u{2004}',
+    '\u{2005}',
+    '\u{2006}',
+    '\u{2007}',
+    '\u{2008}',
+    '\u{2009}',
+    '\u{200A}',
+    '\u{200B}',
+    '\u{200C}',
+    '\u{200D}',
+    '\u{200E}',
+    '\u{200F}',
+    '\u{202F}',
+    '\u{205F}',
+    '\u{2060}',
+    '\u{2061}',
+    '\u{2062}',
+    '\u{2063}',
+    '\u{2064}',
+    '\u{2065}',
+    '\u{206A}',
+    '\u{206B}',
+    '\u{206C}',
+    '\u{206D}',
+    '\u{206E}',
+    '\u{206F}',
+    '\u{3000}',
+    '\u{2800}',
+    '\u{3164}',
+    '\u{FEFF}',
+    '\u{FFA0}',
+    '\u{1D159}',
+    '\u{1D173}',
+    '\u{1D174}',
+    '\u{1D175}',
+    '\u{1D176}',
+    '\u{1D177}',
+    '\u{1D178}',
+    '\u{1D179}',
+    '\u{1D17A}',
+    '\u{E0020}',
+];
 
 #[derive(Debug, Clone, Default)]
 pub struct TableRequest {
@@ -206,7 +264,7 @@ fn insert(target: &mut Map<String, Value>, path: &[String], value: String) {
     };
 
     if rest.is_empty() {
-        target.insert(key, Value::String(value));
+        target.insert(key, through_global_middleware(&value));
 
         return;
     }
@@ -223,6 +281,20 @@ fn insert(target: &mut Map<String, Value>, path: &[String], value: String) {
     if let Value::Object(child) = child {
         insert(child, rest, value);
     }
+}
+
+fn through_global_middleware(value: &str) -> Value {
+    let trimmed = value.trim_matches(|character: char| {
+        character.is_whitespace()
+            || character == '\0'
+            || LARAVEL_INVISIBLE_CHARACTERS.contains(&character)
+    });
+
+    if trimmed.is_empty() {
+        return Value::Null;
+    }
+
+    Value::String(trimmed.to_owned())
 }
 
 fn next_index(map: &Map<String, Value>) -> u64 {
@@ -266,7 +338,7 @@ fn flatten(key: &str, value: &Value, pairs: &mut Vec<(String, String)>) {
             }
         }
         Value::String(text) => pairs.push((key.to_owned(), text.clone())),
-        Value::Null => pairs.push((key.to_owned(), String::new())),
+        Value::Null => {}
         other => pairs.push((key.to_owned(), other.to_string())),
     }
 }
@@ -368,5 +440,20 @@ mod tests {
 
         assert_eq!(request.texts("cols"), ["x", "y"]);
         assert!(request.value("cols").unwrap().is_object());
+    }
+
+    #[test]
+    fn it_trims_values_and_drops_empty_ones_like_the_laravel_middleware() {
+        let request = TableRequest::from_url(
+            "http://localhost/products?search=%20%20desk%E2%80%8B%20&f[name]=%20%20&f[team]=&page=2",
+        );
+
+        assert_eq!(request.text("search"), Some("desk"));
+        assert!(request.object("f").unwrap()["name"].is_null());
+        assert!(request.object("f").unwrap()["team"].is_null());
+        assert_eq!(
+            request.query_pairs_without("page"),
+            [("search".to_owned(), "desk".to_owned())]
+        );
     }
 }
