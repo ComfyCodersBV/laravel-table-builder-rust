@@ -13,9 +13,19 @@ use crate::date::{
 use crate::number::NumberCondition;
 use crate::scope::ColumnScope;
 use crate::search::PHP_TRIMMED_CHARACTERS;
+use crate::search_syntax::{
+    DateCondition, Refusal, ResolvedToken, TokenScope, TokenValue, closest, is_valid_key, today,
+};
 use crate::{Error, Result};
 
 type Callback = Arc<dyn Fn(Builder, &str, &[String]) -> Builder + Send + Sync>;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum SearchKey {
+    Key,
+    Named(String),
+    Hidden,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ValueType {
@@ -144,6 +154,7 @@ pub struct Filter {
     select_presets: Vec<(String, Vec<String>)>,
     pinned: bool,
     toggle: bool,
+    search_key: SearchKey,
 }
 
 impl Filter {
@@ -161,6 +172,7 @@ impl Filter {
             select_presets: Vec::new(),
             pinned: false,
             toggle: false,
+            search_key: SearchKey::Key,
         }
     }
 
@@ -317,6 +329,16 @@ impl Filter {
         self
     }
 
+    pub fn search_key(mut self, key: impl Into<String>) -> Self {
+        self.search_key = SearchKey::Named(key.into());
+        self
+    }
+
+    pub fn without_search_key(mut self) -> Self {
+        self.search_key = SearchKey::Hidden;
+        self
+    }
+
     pub fn column(mut self, column: impl Into<String>) -> Self {
         if let Kind::Number(number_column) = &mut self.kind {
             *number_column = Some(column.into());
@@ -464,6 +486,7 @@ impl Filter {
     }
 
     pub(crate) fn validate_options(&self) -> Result<()> {
+        self.validate_search_key()?;
         self.validate_toggle()?;
         self.validate_select_presets()?;
 
@@ -477,6 +500,211 @@ impl Filter {
                 self.key,
             ))),
             None => Ok(()),
+        }
+    }
+
+    fn validate_search_key(&self) -> Result<()> {
+        let SearchKey::Named(key) = &self.search_key else {
+            return Ok(());
+        };
+
+        if is_valid_key(key) {
+            return Ok(());
+        }
+
+        Err(Error::Definition(format!(
+            "the search key [{key}] of the [{}] filter may only hold letters, digits, underscores and dots, and must start with a letter or an underscore",
+            self.key,
+        )))
+    }
+
+    pub(crate) fn syntax_key(&self) -> Option<&str> {
+        match &self.search_key {
+            SearchKey::Key => Some(&self.key),
+            SearchKey::Named(key) => Some(key),
+            SearchKey::Hidden => None,
+        }
+    }
+
+    pub(crate) fn label_text(&self) -> &str {
+        &self.label
+    }
+
+    pub(crate) fn syntax_props(&self) -> Value {
+        let (syntax_type, options): (&str, &[(String, String)]) = match &self.kind {
+            Kind::Date(_) => ("date", &[]),
+            Kind::Select(options, ..) if self.toggle => ("toggle", options),
+            Kind::Select(options, ..) if options.is_empty() => ("text", options),
+            Kind::Select(options, ..) => ("select", options),
+            Kind::Text => ("text", &[]),
+            Kind::Number(_) => ("number", &[]),
+        };
+
+        json!({
+            "key": self.syntax_key(),
+            "label": self.label,
+            "type": syntax_type,
+            "options": options
+                .iter()
+                .map(|(value, label)| json!({ "value": value, "label": label }))
+                .collect::<Vec<_>>(),
+        })
+    }
+
+    pub(crate) fn resolve_token_value(
+        &self,
+        value: &str,
+        time_zone: Option<&TimeZone>,
+    ) -> std::result::Result<TokenValue, Refusal> {
+        let (options, callback) = match &self.kind {
+            Kind::Number(_) => {
+                return NumberCondition::parse(value)
+                    .map(TokenValue::Number)
+                    .ok_or(Refusal::InvalidNumber);
+            }
+            Kind::Date(_) => {
+                return DateCondition::parse(value, today(time_zone))
+                    .map(TokenValue::Date)
+                    .ok_or(Refusal::InvalidDate);
+            }
+            Kind::Text => return Ok(TokenValue::Text(value.to_owned())),
+            Kind::Select(options, _, callback) => (options, callback),
+        };
+
+        let needle = value.to_lowercase();
+
+        if let Some((key, _)) = options
+            .iter()
+            .find(|(key, label)| key.to_lowercase() == needle || label.to_lowercase() == needle)
+        {
+            return Ok(TokenValue::Text(key.clone()));
+        }
+
+        if options.is_empty() && callback.is_some() {
+            return Ok(TokenValue::Text(value.to_owned()));
+        }
+
+        let candidates: Vec<&str> = options
+            .iter()
+            .flat_map(|(key, label)| [key.as_str(), label.as_str()])
+            .collect();
+
+        Err(Refusal::UnknownValue(closest(value, &candidates)))
+    }
+
+    pub(crate) fn apply_token(
+        &self,
+        query: Builder,
+        token: &ResolvedToken,
+        scope: &TokenScope,
+    ) -> Builder {
+        if let Kind::Select(_, _, Some(callback)) = &self.kind {
+            return self.apply_callback_token(query, callback, token, scope);
+        }
+
+        let matches_any = db::any(
+            token
+                .values
+                .iter()
+                .map(|value| self.token_condition(value, scope)),
+        );
+
+        if !token.negated {
+            return query.filter(matches_any);
+        }
+
+        match self.token_column(scope.columns) {
+            Some(column) => query.filter(db::any([!matches_any, col(column).is_null()])),
+            None => query.filter(!matches_any),
+        }
+    }
+
+    fn apply_callback_token(
+        &self,
+        query: Builder,
+        callback: &Callback,
+        token: &ResolvedToken,
+        scope: &TokenScope,
+    ) -> Builder {
+        let values = token.text_values();
+
+        if self.multiple {
+            let joined = values.join(",");
+
+            if !token.negated {
+                return callback(query, &joined, &values);
+            }
+
+            return query.filter(
+                scope
+                    .matching_rows(|rows| callback(rows, &joined, &values))
+                    .map(|matching| !matching),
+            );
+        }
+
+        if let (false, [value]) = (token.negated, values.as_slice()) {
+            return callback(query, value, &[]);
+        }
+
+        let matching: Vec<Condition> = values
+            .iter()
+            .filter_map(|value| scope.matching_rows(|rows| callback(rows, value, &[])))
+            .collect();
+
+        if matching.is_empty() {
+            return query;
+        }
+
+        let matches_any = db::any(matching);
+
+        if token.negated {
+            return query.filter(!matches_any);
+        }
+
+        query.filter(matches_any)
+    }
+
+    fn token_condition(&self, value: &TokenValue, scope: &TokenScope) -> Condition {
+        match (&self.kind, value) {
+            (Kind::Number(column), TokenValue::Number(condition)) => condition
+                .condition(
+                    &scope
+                        .columns
+                        .qualified(column.as_deref().unwrap_or(&self.key)),
+                )
+                .unwrap_or_else(|| db::any(Vec::<Condition>::new())),
+            (Kind::Date(options), TokenValue::Date(condition)) => {
+                let range = DateOptions {
+                    is_range: true,
+                    presets: Vec::new(),
+                    ..options.clone()
+                };
+
+                db::all(self.date_conditions(
+                    &range,
+                    &condition.filter_value(),
+                    scope.display_timezone,
+                    scope.columns,
+                ))
+            }
+            (Kind::Text, TokenValue::Text(text)) => scope
+                .columns
+                .condition(&self.key, |column| column.contains(text)),
+            (Kind::Select(_, value_type, _), TokenValue::Text(text)) => scope
+                .columns
+                .condition(&self.key, |column| Self::equals(column, *value_type, text)),
+            _ => db::any(Vec::<Condition>::new()),
+        }
+    }
+
+    fn token_column(&self, columns: &ColumnScope) -> Option<String> {
+        match &self.kind {
+            Kind::Number(column) => Some(columns.qualified(column.as_deref().unwrap_or(&self.key))),
+            Kind::Date(options) => {
+                Some(columns.qualified(options.column.as_deref().unwrap_or(&self.key)))
+            }
+            _ if columns.is_related(&self.key) => None,
+            _ => Some(columns.qualified(&self.key)),
         }
     }
 
@@ -782,11 +1010,23 @@ impl Filter {
     fn apply_date(
         &self,
         options: &DateOptions,
-        mut query: Builder,
+        query: Builder,
         value: &str,
         display_timezone: Option<&TimeZone>,
         scope: &ColumnScope,
     ) -> Builder {
+        self.date_conditions(options, value, display_timezone, scope)
+            .into_iter()
+            .fold(query, Builder::filter)
+    }
+
+    fn date_conditions(
+        &self,
+        options: &DateOptions,
+        value: &str,
+        display_timezone: Option<&TimeZone>,
+        scope: &ColumnScope,
+    ) -> Vec<Condition> {
         let column = &scope.qualified(options.column.as_deref().unwrap_or(&self.key));
         let end_column = options
             .end_column
@@ -800,15 +1040,13 @@ impl Filter {
             && end_column.is_none()
             && preset.is_none()
         {
-            if let Some(from) = from {
-                query = query.filter(col(column).date().ge(from));
-            }
-
-            if let Some(to) = to {
-                query = query.filter(col(column).date().le(to));
-            }
-
-            return query;
+            return [
+                from.map(|from| col(column).date().ge(from)),
+                to.map(|to| col(column).date().le(to)),
+            ]
+            .into_iter()
+            .flatten()
+            .collect();
         }
 
         let compares_dates = display_timezone.is_none();
@@ -826,62 +1064,50 @@ impl Filter {
         };
 
         if options.date_only {
-            return apply_date_only_bounds(query, column, end_column.as_deref(), from, until);
+            return date_only_bounds(column, end_column.as_deref(), from, until);
         }
 
+        let mut conditions = Vec::new();
+
         if let Some(until) = until {
-            let condition = if compares_dates && is_start_of_day(&until) {
+            conditions.push(if compares_dates && is_start_of_day(&until) {
                 col(column).date().lt(until.date())
             } else {
                 col(column).lt(stored_moment(&until))
-            };
-
-            query = query.filter(condition);
+            });
         }
 
         let Some(from) = from else {
-            return query;
+            return conditions;
         };
 
-        if let Some(end_column) = &end_column {
-            return query.filter(db::any([
+        conditions.push(match &end_column {
+            Some(end_column) => db::any([
                 col(end_column).gt(stored_moment(&from)),
                 col(end_column).is_null(),
-            ]));
-        }
+            ]),
+            None if compares_dates && is_start_of_day(&from) => col(column).date().ge(from.date()),
+            None => col(column).ge(stored_moment(&from)),
+        });
 
-        let condition = if compares_dates && is_start_of_day(&from) {
-            col(column).date().ge(from.date())
-        } else {
-            col(column).ge(stored_moment(&from))
-        };
-
-        query.filter(condition)
+        conditions
     }
 }
 
-fn apply_date_only_bounds(
-    mut query: Builder,
+fn date_only_bounds(
     column: &str,
     end_column: Option<&str>,
     from: Option<ZonedDateTime>,
     until: Option<ZonedDateTime>,
-) -> Builder {
-    if let Some(until) = until {
-        query = query.filter(col(column).lt(until.date()));
-    }
+) -> Vec<Condition> {
+    let until = until.map(|until| col(column).lt(until.date()));
 
-    let Some(from) = from else {
-        return query;
-    };
+    let from = from.map(|from| match end_column {
+        Some(end_column) => db::any([col(end_column).ge(from.date()), col(end_column).is_null()]),
+        None => col(column).ge(from.date()),
+    });
 
-    match end_column {
-        Some(end_column) => query.filter(db::any([
-            col(end_column).ge(from.date()),
-            col(end_column).is_null(),
-        ])),
-        None => query.filter(col(column).ge(from.date())),
-    }
+    [until, from].into_iter().flatten().collect()
 }
 
 fn date_range(

@@ -80,6 +80,22 @@
         "too_many": "You can change at most :limit cells at once.",
         "failed": "No cells were saved. Check the marked cells."
     },
+    "search_syntax": {
+        "help": "Search syntax",
+        "open_help": "Show the search syntax",
+        "intro": "Type a filter and a value to narrow the results, such as:",
+        "exclude": "Exclude with a minus",
+        "quote": "Quote values with spaces",
+        "either": "Separate values with a comma to match either one",
+        "value": "value",
+        "suggestions": "Suggestions",
+        "unknown_key": "Unknown filter \":key\".",
+        "unknown_value": "Unknown value \":value\" for :label.",
+        "invalid_number": "\":value\" is not a number for :label.",
+        "invalid_date": "\":value\" is not a date for :label.",
+        "invalid_value": "\":value\" is not a valid value for :label.",
+        "did_you_mean": "Did you mean \":suggestion\"?"
+    },
     "pagination": {
         "next": "Next",
         "page_of": "Page :current of :last",

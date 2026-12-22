@@ -22,6 +22,7 @@ mod row_class;
 mod row_link;
 mod scope;
 mod search;
+mod search_syntax;
 mod table;
 mod total;
 mod translations;

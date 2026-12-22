@@ -68,6 +68,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Select, text, number and callback filters, select and callback filters with several values and presets, pinned filters and toggle filters
 - Date and date range filters with presets, a display timezone and an end column for overlapping periods
 - Global search and per-column search inputs, with terms split like PHP `str_getcsv` and a closure that normalizes the typed value
+- Power search: `key:value` tokens in the global search for every filter, with lists, negation, number and date conditions and notices for tokens that do not apply
 - Default sort, per-page options, length-aware pagination and prefixed query keys
 - Totals: sum, count, average, min, max and callbacks, over every page of the filtered query or over the current page
 - Row actions with per row visibility, disabled states, confirmations, icons, downloads, new tabs and Inertia visit options
@@ -163,6 +164,30 @@ let table = Table::for_query(db::table("contacts"))
 - **Column search:** `searchable()` adds a search input for the column. `normalize_search(normalize)` sets its normalizer, like `normalizeSearch:` in PHP. Without `searchable()` it does nothing. A phone column that keeps only digits finds `0612345678` for `06-12`.
 - **Search inputs:** `SearchInput::new(key, columns)` with `normalize(normalize)` sets the normalizer of any search input, like `searchInput(normalize:)` in PHP.
 - **What a normalizer gets:** the whole typed value, before it is split into terms, on query tables and on tables of rows. A search whose normalized value is empty, or holds only the characters PHP's `trim` removes, is skipped. A value of `0` is skipped before it is normalized, so a value that normalizes to `0`, such as `0-`, is still applied. The props send the value as typed.
+
+### Power search
+
+```rust
+let table = table
+    .with_global_search(["name", "email"])
+    .global_search_syntax(true)
+    .filter(Filter::select("status", [("active", "Active"), ("blocked", "Blocked")]))
+    .filter(Filter::select("country_code", [("nl", "Netherlands"), ("be", "Belgium")]).search_key("country"))
+    .filter(Filter::number("logins").column("login_count"))
+    .filter(Filter::date("joined_at").search_key("joined"))
+    .filter(Filter::text("internal_note").without_search_key());
+```
+
+- `global_search_syntax(true)` reads `key:value` tokens in the global search, such as `status:blocked country:nl,be -status:active logins:>2000 joined:>=2026-01-01 john`, like `withGlobalSearch(syntax: true)` in the PHP package 1.23.0. It works whether it comes before or after `with_global_search`. Without it nothing changes.
+- `key:a,b` matches either value, `-key:value` excludes, `key:"two words"` quotes a value with spaces or commas. A quoted term such as `"status:open"`, a time such as `10:30` and a lone `-word` stay text.
+- Tokens combine with AND, also the same key twice. The text left over goes to the global search over its columns, through the normalizer when there is one. Tokens apply next to the filter dropdowns: both apply.
+- A key is the search key of a filter, by default its key. `search_key("country")` renames it and `without_search_key()` leaves the filter out of the syntax. A key holds letters, digits, underscores and dots and starts with a letter or an underscore, otherwise `render` returns `Error::Definition`, where PHP throws an `InvalidArgumentException`. Keys match ignoring case. When two filters have the same key, the later one wins. Other columns can never be searched this way.
+- A select, toggle or callback filter matches an option key or label, ignoring case. A text filter matches like the filter itself. A number filter reads `42`, `=42`, `>`, `>=`, `<`, `<=` and `a..b`. A date or date range filter reads an ISO date, `today` and `yesterday` in the timezone of the filter, or UTC without one, with the same operators and ranges.
+- An excluded select, text, number or date token also keeps the rows where the column is `NULL`, so `-status:active` keeps rows without a status. A relation key, such as `supplier.name` on a model table, keeps the rows without a matching related model. A toggle or callback filter is excluded around its callback, see [API differences](#api-differences-from-php).
+- A token with an unknown key or value, or a number or date that does not parse, is ignored and the rest still applies. A token without a value, such as `status:`, is ignored without a notice. A callback filter without options accepts any value.
+- A table of rows only searches the free text, as filters are not applied there either.
+- The props send `searchSyntax` after `searchPlacement`: `null` without the syntax, otherwise `keys`, with `key`, `label`, `type` (`select`, `toggle`, `text`, `number` or `date`; a select or callback filter without options counts as `text`) and `options` per searchable filter, and `notices`, with the `token` and a `message` per ignored token. The message suggests the closest key or option when one is close enough, such as `Unknown filter "catgory". Did you mean "category"?`.
+- The translations have the `search_syntax` group for the renderer and the notices.
 
 ### Select filters with several values
 
@@ -793,6 +818,11 @@ It does what PHP does with a collection, no more:
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
 - **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback and toggle filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
 - **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`. The label of `withGlobalSearch(label:)` becomes `global_search_label`.
+- **The search syntax is a table setting:** `global_search_syntax(true)` replaces `withGlobalSearch(syntax: true)`, like `global_search_label`. It stays on when `with_global_search` is called again, where PHP turns it off with a new `withGlobalSearch()` without `syntax`.
+- **Search keys are builders:** `search_key("country")` and `without_search_key()` replace `searchKey: 'country'` and `searchKey: false`. An invalid search key returns `Error::Definition` from `render`, where PHP throws while the table is defined.
+- **No `parsedSearch()`:** the props carry the notices. The resolved tokens and the free text are not exposed, and the parser is not public, where PHP offers `SearchSyntax`, `NumberCondition` and `DateCondition`.
+- **Callback tokens with several values or a minus use a subquery:** Laravel Rust cannot group the conditions a callback adds to a query, so `-scope:archived` and `scope:a,b` on a toggle or callback filter match `row key in (...)`, or `not in`, the table's query narrowed by the callback per value. PHP nests the callback in `where` or `whereNot`. A single value without a minus calls the callback on the query itself, as PHP does. A callback that adds no condition, such as the `all` option of a toggle, is skipped, as Laravel skips an empty nested `where`. The subquery needs the row key and a query that can be a subquery: on MySQL it cannot have a `limit`.
+- **Date tokens read `today` in UTC** without a `timezone` on the filter, where PHP uses `app.timezone`.
 - **Row action options are builders and enums:** `Method::Delete` and `Variant::Destructive` instead of strings. A row action takes `url` or `url_for`. PHP's `route:` option becomes `url_for` with `laravel::url::route`, which returns an error you turn into `None` or handle yourself.
 - **Disabled closures are split:** `disabled_when` returns a `bool` and `disabled_because_of` an optional reason, where PHP lets one closure return either.
 - **Row action defaults are per table:** PHP's static `TableBuilder::defaultRowActionsIconOnly()` and `defaultRowActionIcons()` become `row_actions_icon_only` and `default_row_action_icons` on each table. Build your tables from one function to share them.
@@ -886,6 +916,8 @@ The scenarios whose name starts with `toggle_` render `/toggle-products`, the pr
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
+`tests/power_search.rs` covers the search syntax on a model table, a plain query and a table of rows: select tokens on option keys and labels, lists, the same key twice, negation that keeps `NULL` rows and rows without a related model, text, number and date tokens, `today` in the filter's timezone, toggle and callback tokens with and without a minus, tokens next to the dropdown filters, a normalizer that only gets the free text, notices with and without a suggestion, renamed and hidden search keys, the definition error of an invalid search key and the `searchSyntax` props. The unit tests in `src/search_syntax.rs` and `src/number.rs` cover the tokenizer, the number and date conditions, the suggestions and the placeholders of the messages.
+
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
 The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.22.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
@@ -931,6 +963,7 @@ Then open `http://127.0.0.1:8000/products`, or `http://127.0.0.1:8000/products/o
 - **No class names to rebuild a table from:** PHP puts the table class in the bulk action url and resolves it from the container. Rust has no reflection, so the provider keeps a registry of `TableDefinition` types by `NAME`.
 - **`chunk_by_id` only pages by integer keys:** the bulk action endpoint pages through the rows itself, ordered by the row key, so text keys such as a SKU or UUID work as in PHP.
 - **Policies need the user type:** a package cannot call `request.can(...)` for the application's `User`, so bulk actions take the outcome of your policy check as a `bool`.
+- **No grouped or negated query callbacks:** a `Builder` cannot be turned into a condition and has no `where_not(closure)`, so a negated callback token or one with several values runs as a subquery on the row key. To skip a callback that adds nothing, the table compares the debug output of the query before and after it.
 - **A model query cannot be read as rows of another type:** a `Builder<M>` only returns `M` and has no public way to become a plain query. `Table::for_model` turns it into a plain query with `select_column("<table>.*")`, which drops the relations its `with` would load. The table then loads its named relations with `ModelList::load`.
 - **Relations do not expose their keys:** the foreign key and owner key of a relation are private, so a table cannot join the related table as PHP's power joins do. Sorting runs a subquery on the related table that `exists_where` ties to the row.
 - **`props!` keys are literal identifiers,** so a `const` such as `TRANSLATIONS_PROP` cannot be used as a prop name.
