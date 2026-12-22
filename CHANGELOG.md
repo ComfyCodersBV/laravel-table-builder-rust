@@ -9,7 +9,7 @@ All notable changes to `tranquil-tools-table-builder` will be documented in this
 * New signed endpoint `POST /table/update-cell` with `id`, `column` and `value`. It answers `403` when `authorize_edit` or `can` refuses, `404` for a column that is not editable or a row outside the definition's query, and `422` on `value` for a value its editor refuses. Without `save_using` it updates the column through the table's query. A JSON request gets `updated`, the new `value`, the rendered `display` and whether the row stays `editable`, other requests are redirected back.
 * A table of rows sends no `__editable` and the endpoint answers `500` for it. An editable relation column without `save_using`, a select editor without options, a minimum above the maximum and a step of `0` or less make `render` return `Error::Definition`.
 * The translations have `inline_edit.edit`, `inline_edit.error`, `inline_edit.forbidden` and `inline_edit.not_found`, like the PHP package 1.21.0.
-* The props send `schemaVersion` `1.18`, as the PHP package 1.21.0 does.
+* The props send `schemaVersion` `1.18`. The parity fixture is generated from the PHP package 1.21.0, with the `editable_` scenarios on a products table with editable columns.
 
 ## 0.6.1 - 2026-12-15
 * A toggle filter sends `defaultValue` after `toggle`, the default option key as a string, like the PHP package 1.20.1. Other filters send no `defaultValue`.

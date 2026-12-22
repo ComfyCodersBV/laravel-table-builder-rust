@@ -117,5 +117,7 @@
   "toggle_all_with_a_preset_value": "products_filter[stock_level]=all&products_filter[category]=office,kitchen",
   "toggle_unknown_values": "products_filter[stock_level]=unknown&products_filter[activity]=2",
   "toggle_empty_values": "products_filter[stock_level]=&products_filter[activity]=",
-  "toggle_array_value": "products_filter[stock_level][]=all"
+  "toggle_array_value": "products_filter[stock_level][]=all",
+  "editable_default": "",
+  "editable_kitchen_sorted_by_stock": "products_filter[category]=kitchen&products_sort=stock"
 }

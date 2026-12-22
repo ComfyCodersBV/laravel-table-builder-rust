@@ -748,7 +748,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.20.1
+### Behaviour matching `laravel-table-builder` 1.21.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -855,6 +855,8 @@ For `reorder.url` it checks both signatures the same way, on a `GET /table/reord
 
 `tests/inline_editing.rs` covers the inline edit endpoint and props: the raw values per row, columns `authorize_edit` refuses, a definition that does not override it, a table of rows, a relation column without `save_using`, text, select, number and toggle values with their validation, `save_using`, `403` for a refused column or row, `404` for rows outside the query and columns that cannot be edited, unsigned and malformed requests and a redirect for a browser form.
 
+The scenarios whose name starts with `editable_` render `/editable-products`, the products table with a text, select, number and toggle editor, a number editor that `can` allows on active rows only, and `authorize_edit` refusing the SKU column. The PHP fixture builds the same `EditableProductsTable`.
+
 The scenarios whose name starts with `options_` render `/products-with-options`, the products table with every layout option: a grid with a layout toggle and `grid_below`, compact density, the search above, polling, the empty state, row classes, a column link, a `post` row link, cell and head classes and no column toggle. The PHP fixture builds the same `OptionsProductsTable`. `tests/table_options.rs` covers what the fixture cannot show: the defaults, the layout query key and its fallback, the defaults of the provider, the definition errors of polling, row links and selection presets, and dropped classes and links.
 
 The scenarios whose name starts with `contacts_` render `/contacts`, a table built from the rows in `tests/fixtures/contacts.seed.json`: search ignoring case, a value with a space, raw values, a column search, the value `0`, a global search that collapses spaces and a phone search that keeps only digits, a normalized value that is empty or `0`, a sort and filter that are not applied, hidden columns and a page that is ignored. The PHP fixture builds the same `ContactsTable` from a collection. `tests/rows.rs` covers what the fixture cannot show: the export, bulk actions and reordering of rows, and the definition errors of pagination and query totals.
@@ -869,7 +871,7 @@ The scenarios whose name starts with `toggle_` render `/toggle-products`, the pr
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.20.1 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.21.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -877,7 +879,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.20.1 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.21.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

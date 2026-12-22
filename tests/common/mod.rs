@@ -65,7 +65,8 @@ pub fn app_with(
                     .table::<tables::ContactRowsTable>()
                     .table::<tables::EditProductsTable>()
                     .table::<tables::UnguardedEditTable>()
-                    .table::<tables::EditableContactsTable>(),
+                    .table::<tables::EditableContactsTable>()
+                    .table::<tables::EditableProductsTable>(),
             ));
         })
         .with_routing(|routing, _| {
@@ -73,9 +74,11 @@ pub fn app_with(
                 route.get("/products", products);
                 route.get("/table/bulk-action", signature);
                 route.get("/table/reorder", signature);
+                route.get("/table/update-cell", signature);
                 route.get("/edit-products", tables::edit_products);
                 route.get("/unguarded-edit", tables::unguarded_edit);
                 route.get("/editable-contacts", tables::editable_contacts);
+                route.get("/editable-products", tables::editable_products);
                 route.get("/category-products/{category}", tables::category_products);
                 route.get("/guarded-products", tables::guarded_products);
                 route.get("/export-products", tables::export_products);

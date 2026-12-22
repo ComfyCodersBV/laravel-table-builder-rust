@@ -7,7 +7,7 @@ use laravel::http::{Json, Request, Response};
 use laravel::str::Str;
 use serde_json::{Map, Value, json};
 use tranquil_tools_table_builder::{
-    Breakpoint, BulkAction, BulkSelection, Column, Density, Editable, EmptyState,
+    Alignment, Breakpoint, BulkAction, BulkSelection, Column, Density, Editable, EmptyState,
     Export, Filter, Method, Reorder, RowAction, RowClass, RowLink, SearchPlacement, Table,
     TableDefinition, TableRequest, Total, bulk_action, reorder,
 };
@@ -872,4 +872,73 @@ pub async fn unguarded_edit(request: Request) -> laravel::Result<Json<Value>> {
 
 pub async fn editable_contacts(request: Request) -> laravel::Result<Json<Value>> {
     Ok(Json(EditableContactsTable.render(&request).await?))
+}
+
+pub struct EditableProductsTable;
+
+impl TableDefinition for EditableProductsTable {
+    type Row = Product;
+
+    const NAME: &'static str = "EditableProductsTable";
+
+    async fn table(&self, request: &Request) -> laravel::Result<Table<Product>> {
+        Ok(ProductsTable
+            .table(request)
+            .await?
+            .column(
+                Column::new("name")
+                    .label("Name")
+                    .sortable()
+                    .editable(Editable::text().placeholder("Product name")),
+            )
+            .column(
+                Column::new("sku")
+                    .label("SKU")
+                    .can_be_hidden(false)
+                    .editable(Editable::text()),
+            )
+            .column(
+                Column::new("category")
+                    .label("Category")
+                    .editable(Editable::select([
+                        ("office", "Office"),
+                        ("kitchen", "Kitchen"),
+                        ("garden", "Garden"),
+                    ])),
+            )
+            .column(
+                Column::new("stock")
+                    .label("Stock")
+                    .sortable()
+                    .align(Alignment::Right)
+                    .editable(
+                        Editable::number()
+                            .min(0.0)
+                            .max(1000.0)
+                            .step(1.0)
+                            .can(|product: &Product| product.active == 1),
+                    ),
+            )
+            .column(
+                Column::new("active")
+                    .label("Active")
+                    .boolean()
+                    .editable(Editable::toggle()),
+            ))
+    }
+
+    async fn authorize_edit(&self, _request: &Request, column: &str) -> bool {
+        column != "sku"
+    }
+
+    async fn from_signed_parameters(
+        _parameters: Map<String, Value>,
+        _request: &Request,
+    ) -> laravel::Result<Self> {
+        Ok(Self)
+    }
+}
+
+pub async fn editable_products(request: Request) -> laravel::Result<Json<Value>> {
+    Ok(Json(EditableProductsTable.render(&request).await?))
 }
