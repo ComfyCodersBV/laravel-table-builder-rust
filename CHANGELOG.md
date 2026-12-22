@@ -2,6 +2,9 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.10.2 - 2026-12-22
+* New translation `spreadsheet.open_row` (`Open row :number`), the label of the row number link in the spreadsheet of `tranquil-tools/laravel-vue-table-builder` 1.40, like the PHP package 1.24.1. The parity fixture is generated from the PHP package 1.24.1.
+
 ## 0.10.1 - 2026-12-22
 * `TableBuilderServiceProvider::hide_pagination_on_single_page(true)` hides the pagination of every table when all results fit on one page, like `TableBuilder::hidePaginationWhenResourceContainsOnePage()` in the PHP package 1.24.0. The props send it as `hidesPaginationOnSinglePage` after `perPageOptions`, `false` by default.
 * The props send `schemaVersion` `1.21`. The parity fixture is generated from the PHP package 1.24.0.
