@@ -725,3 +725,57 @@ async fn paginate_zero_pages_by_the_default_page_size(_app: Application) {
     assert_eq!(props["pagination"]["per_page"], 7);
     assert_eq!(props["perPageOptions"], json!([5, 7, 10, 25]));
 }
+
+#[laravel::test(app = common::app)]
+async fn the_spreadsheet_layout_is_sent_and_offered_by_the_toggle(_app: Application) {
+    let props = products()
+        .spreadsheet()
+        .layout_toggle(false)
+        .sticky_first_column(true)
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(props["layout"], "spreadsheet");
+    assert_eq!(props["layouts"], json!([]));
+    assert_eq!(props["stickyFirstColumn"], true);
+
+    let toggled = products()
+        .layout_toggle_between([Layout::Table, Layout::Spreadsheet, Layout::Table])
+        .render(&request("products_layout=spreadsheet"))
+        .await
+        .unwrap();
+
+    assert_eq!(toggled["layout"], "spreadsheet");
+    assert_eq!(toggled["layouts"], json!(["table", "spreadsheet"]));
+
+    let grid_refused = products()
+        .layout_toggle_between([Layout::Table, Layout::Spreadsheet])
+        .render(&request("products_layout=grid"))
+        .await
+        .unwrap();
+
+    assert_eq!(grid_refused["layout"], "table");
+
+    let default_first = products()
+        .grid()
+        .layout_toggle_between([Layout::Table, Layout::Spreadsheet])
+        .render(&request(""))
+        .await
+        .unwrap();
+
+    assert_eq!(
+        default_first["layouts"],
+        json!(["grid", "table", "spreadsheet"])
+    );
+}
+
+#[laravel::test(app = common::app)]
+async fn a_layout_toggle_with_fewer_than_two_layouts_is_a_definition_error(_app: Application) {
+    let result = products()
+        .layout_toggle_between([Layout::Spreadsheet, Layout::Spreadsheet])
+        .render(&request(""))
+        .await;
+
+    assert!(matches!(result, Err(Error::Definition(_))));
+}

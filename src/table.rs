@@ -42,12 +42,13 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.18";
+pub const SCHEMA_VERSION: &str = "1.19";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
 const CSV_CONTENT_TYPE: &str = "text/csv; charset=UTF-8";
 const GLOBAL_SEARCH_KEY: &str = "global";
+const DEFAULT_TOGGLE_LAYOUTS: [Layout; 2] = [Layout::Table, Layout::Grid];
 pub(crate) const DEFAULT_PER_PAGE: u64 = 25;
 pub(crate) const DEFAULT_PER_PAGE_OPTIONS: [u64; 4] = [10, 25, 50, 100];
 const BULK_ACTION_CHUNK_SIZE: u64 = 1000;
@@ -85,7 +86,9 @@ pub struct Table<T> {
     relations: Vec<Arc<dyn TableRelation<T>>>,
     layout: Layout,
     layout_toggle: bool,
+    toggle_layouts: Vec<Layout>,
     grid_below: Option<Breakpoint>,
+    sticky_first_column: bool,
     density: Option<Density>,
     search_placement: Option<SearchPlacement>,
     global_search_label: Option<String>,
@@ -200,7 +203,9 @@ where
             relations: Vec::new(),
             layout: Layout::Table,
             layout_toggle: false,
+            toggle_layouts: DEFAULT_TOGGLE_LAYOUTS.to_vec(),
             grid_below: None,
+            sticky_first_column: false,
             density: None,
             search_placement: None,
             global_search_label: None,
@@ -423,14 +428,58 @@ where
         self.layout(Layout::Grid)
     }
 
+    pub fn spreadsheet(self) -> Self {
+        self.layout(Layout::Spreadsheet)
+    }
+
     pub fn layout_toggle(mut self, enabled: bool) -> Self {
         self.layout_toggle = enabled;
+        self.toggle_layouts = DEFAULT_TOGGLE_LAYOUTS.to_vec();
+        self
+    }
+
+    pub fn layout_toggle_between(mut self, layouts: impl IntoIterator<Item = Layout>) -> Self {
+        let mut unique: Vec<Layout> = Vec::new();
+
+        for layout in layouts {
+            if !unique.contains(&layout) {
+                unique.push(layout);
+            }
+        }
+
+        self.layout_toggle = true;
+        self.toggle_layouts = unique;
         self
     }
 
     pub fn grid_below(mut self, breakpoint: impl Into<Option<Breakpoint>>) -> Self {
         self.grid_below = breakpoint.into();
         self
+    }
+
+    pub fn sticky_first_column(mut self, enabled: bool) -> Self {
+        self.sticky_first_column = enabled;
+        self
+    }
+
+    fn offered_layouts(&self) -> Vec<Layout> {
+        if self.toggle_layouts.contains(&self.layout) {
+            return self.toggle_layouts.clone();
+        }
+
+        std::iter::once(self.layout)
+            .chain(self.toggle_layouts.iter().copied())
+            .collect()
+    }
+
+    fn validate_layouts(&self) -> Result<()> {
+        if self.toggle_layouts.len() < 2 {
+            return Err(Error::Definition(
+                "the layout toggle needs at least two layouts".to_owned(),
+            ));
+        }
+
+        Ok(())
     }
 
     pub fn density(mut self, density: Density) -> Self {
@@ -559,6 +608,7 @@ where
         self.validate_poll_interval()?;
         self.row_link.as_ref().map_or(Ok(()), RowLink::validate)?;
         self.validate_editables()?;
+        self.validate_layouts()?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
@@ -714,7 +764,9 @@ where
             "layout": self.current_layout(request),
             "defaultLayout": self.layout,
             "layoutToggle": self.layout_toggle,
+            "layouts": if self.layout_toggle { self.offered_layouts() } else { Vec::new() },
             "gridBelow": self.grid_below,
+            "stickyFirstColumn": self.sticky_first_column,
         });
 
         if let (Some(seconds), Value::Object(object)) = (self.poll_interval, &mut props) {
@@ -812,6 +864,7 @@ where
         request
             .text(&self.query_key("layout"))
             .and_then(Layout::from_query)
+            .filter(|layout| self.offered_layouts().contains(layout))
             .unwrap_or(self.layout)
     }
 

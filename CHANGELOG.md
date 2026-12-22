@@ -2,6 +2,12 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.8.0 - 2026-12-22
+* `spreadsheet()` and `Layout::Spreadsheet` render the table as a spreadsheet, like the PHP package 1.22.0. `layout_toggle_between(layouts)` offers other layouts than the list and the grid and makes `render` return `Error::Definition` with fewer than two. The configured layout is always offered, and a requested layout the toggle does not offer falls back to it.
+* The props send `layouts` after `layoutToggle`, the offered layouts or `[]` without the toggle, and `stickyFirstColumn` after `gridBelow`, set with `sticky_first_column(true)`.
+* The translations have `layout.spreadsheet` and the `spreadsheet` group for the renderer.
+* The props send `schemaVersion` `1.19`, as the PHP package 1.22.0 does.
+
 ## 0.7.0 - 2026-12-22
 * `Column::editable(editor)` lets the renderer change a cell in place, like `editable` of `column()` in the PHP package 1.21.0. `Editable::text()`, `Editable::select(options)`, `Editable::number()` with `decimals`, `min`, `max` and `step`, `Editable::checkbox()` and `Editable::toggle()`. An editor takes `placeholder`, `required()`, `rule(closure)` for an extra check, `can(closure)` to allow it per row and `save_using(closure)` to store the value itself.
 * A column sends `editable` after `boolean`: `type`, `options` as a list of `value` and `label`, `decimals`, `min`, `max`, `step` and `placeholder`, or `null`. Every row the user may edit sends `__editable`, the raw value per editable column that `authorize_edit` allows and whose `can` passes. The props send `inlineEdit` after `reorder`, with the signed `url` of the new endpoint, or `null` when no column can be edited.

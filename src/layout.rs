@@ -6,6 +6,7 @@ pub enum Layout {
     #[default]
     Table,
     Grid,
+    Spreadsheet,
 }
 
 impl Layout {
@@ -13,6 +14,7 @@ impl Layout {
         match value {
             "table" => Some(Self::Table),
             "grid" => Some(Self::Grid),
+            "spreadsheet" => Some(Self::Spreadsheet),
             _ => None,
         }
     }

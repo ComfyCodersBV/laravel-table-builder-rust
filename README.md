@@ -79,7 +79,7 @@ The Vue renderer also needs its translations. Share `translations()` from your I
 - Tables built from a model query, with relation columns such as `supplier.name` that display, sort, search, filter and export
 - Tables built from rows in memory, as PHP builds a table from a `Collection`, with search, totals, the empty state and the column toggle
 - Column visibility from the query string, and a column toggle you can turn off
-- Layout: a list or a grid of tiles, a layout toggle kept in the query string and a breakpoint below which the grid shows
+- Layout: a list, a grid of tiles or a spreadsheet, a layout toggle kept in the query string, a breakpoint below which the grid shows and a sticky first column
 - Density, search placement, polling, the empty state, row classes, cell and head classes
 - Links per column cell and per row, with a row link method
 - English translations
@@ -121,7 +121,8 @@ Table::for_query(db::table("products"))
     .without_column_toggle()
 ```
 
-- **Layout:** `layout(Layout::Grid)`, or `grid()`, renders tiles instead of rows. `layout_toggle(true)` lets the user switch between the list and the grid. The choice lives in the `layout` query key, prefixed like the other keys, such as `products_layout`. An unknown value falls back to the configured layout, and without the toggle the query key is ignored. The props send `layout`, `defaultLayout`, `layoutToggle` and `gridBelow`.
+- **Layout:** `layout(Layout::Grid)`, or `grid()`, renders tiles instead of rows, and `layout(Layout::Spreadsheet)`, or `spreadsheet()`, renders a grid of cells to edit with the keyboard, like the PHP package 1.22.0. `layout_toggle(true)` lets the user switch between the list and the grid. `layout_toggle_between([Layout::Table, Layout::Spreadsheet])` offers other layouts, without duplicates, and makes `render` return `Error::Definition` with fewer than two. The configured layout is always offered, first when the list leaves it out. The choice lives in the `layout` query key, prefixed like the other keys, such as `products_layout`. A value the toggle does not offer falls back to the configured layout, and without the toggle the query key is ignored. The props send `layout`, `defaultLayout`, `layoutToggle`, `layouts` (the offered layouts, or `[]` without the toggle), `gridBelow` and `stickyFirstColumn`.
+- **Sticky first column:** `sticky_first_column(true)` keeps the first column in view while the table scrolls sideways.
 - **Grid below a breakpoint:** `grid_below(Breakpoint::Md)` shows tiles below that breakpoint and the table from it, without a toggle. `grid_below(None)` turns it off again.
 - **Density and search placement:** `density(Density::Compact)` asks for smaller padding and `search_placement(SearchPlacement::Above)` puts the global search on its own row. The props send `normal` and `inline` unless the table or the provider sets another value. `TableBuilderServiceProvider::default_density` and `default_search_placement` set it for every table rendered in the application. A table's own setting wins.
 - **Per page options:** `TableBuilderServiceProvider::per_page_options([5, 10, 25, 50])` sets the options of every table that sets none with `per_page_options`, like `per_page_options` in the `table-builder` config of the PHP package. Without it the options are `10, 25, 50, 100`. A table's own `per_page_options` replaces them. The page size of `paginate(n)` is added to the options and they are sorted, as PHP does.
@@ -799,6 +800,7 @@ It does what PHP does with a collection, no more:
 - **Updates keep the table's query:** PHP writes the positions with a fresh query on the table. Rust writes them through the table's query and the row key, so a query with joins, a limit or a union cannot be reordered and the endpoint answers `500`.
 - **The transaction is on the default connection:** a table on another connection is still reordered, but its reads and writes do not share the transaction.
 - **Bulk action configuration is on the provider:** `signature_ttl`, `signatures_never_expire` and `without_routes` replace `table-builder.routes.signature_ttl` and `table-builder.routes.middleware`.
+- **A layout toggle with its own layouts:** `layout_toggle_between(layouts)` replaces PHP's `layoutToggle([...])`, because a Rust method takes one type. A layout outside the known ones cannot be written in Rust, so only fewer than two layouts is a definition error.
 - **Edit authorization is on the definition:** `TableDefinition::authorize_edit(request, column)` replaces PHP's `authorizeEdit(Request $request, string $column)`. It is async and returns `false` by default, as in PHP. Rust also asks it while the table renders, so a refused column sends no `__editable` cells.
 - **Editors are builders:** `Editable::number().decimals(2).min(0.0).max(10.0).step(0.5)` replaces `Editable::number($decimals, $min, $max, $step)`. PHP's `rules()` takes Laravel validation rules, Rust takes `required()` and `rule(closure)`, which returns the message of a value it refuses. The editor messages are the English Laravel messages with the column label.
 - **No model saves:** PHP fills the Eloquent model and saves it, so casts and model events run. Rust updates the column through the table's query and the row key, also on a model table. Use `save_using` to save through a model.
