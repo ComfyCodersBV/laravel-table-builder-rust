@@ -17,6 +17,7 @@ use Kirschbaum\PowerJoins\PowerJoinsServiceProvider;
 use Orchestra\Testbench\Foundation\Application;
 use TranquilTools\TableBuilder\AbstractTable;
 use TranquilTools\TableBuilder\Components\DateRangePreset;
+use TranquilTools\TableBuilder\Components\Editable;
 use TranquilTools\TableBuilder\TableBuilder;
 use TranquilTools\TableBuilder\TableBuilderServiceProvider;
 
@@ -344,6 +345,26 @@ final class ToggleProductsTable extends ProductsTable
     }
 }
 
+final class EditableProductsTable extends ProductsTable
+{
+    public function authorizeEdit(Request $request, string $column): bool
+    {
+        return $column !== 'sku';
+    }
+
+    public function configure(TableBuilder $table): void
+    {
+        parent::configure($table);
+
+        $table
+            ->column('name', 'Name', sortable: true, editable: Editable::text()->placeholder('Product name'))
+            ->column('sku', 'SKU', canBeHidden: false, editable: Editable::text())
+            ->column('category', 'Category', editable: Editable::select(['office' => 'Office', 'kitchen' => 'Kitchen', 'garden' => 'Garden']))
+            ->column('stock', 'Stock', sortable: true, alignment: 'right', editable: Editable::number(min: 0, max: 1000, step: 1)->can(fn (Product $row) => $row->active === 1))
+            ->column('active', 'Active', boolean: true, editable: Editable::toggle());
+    }
+}
+
 final class ContactsTable extends AbstractTable
 {
     public function for()
@@ -399,6 +420,7 @@ foreach ($scenarios as $name => $query) {
         str_starts_with($name, 'normalized_') => ['/normalized-products', NormalizedProductsTable::class],
         str_starts_with($name, 'multiple_') => ['/multiple-products', MultipleProductsTable::class],
         str_starts_with($name, 'toggle_') => ['/toggle-products', ToggleProductsTable::class],
+        str_starts_with($name, 'editable_') => ['/editable-products', EditableProductsTable::class],
         default => ['/products', ProductsTable::class],
     };
     $request = Request::create("http://localhost{$path}" . ($query === '' ? '' : '?' . $query), 'GET');

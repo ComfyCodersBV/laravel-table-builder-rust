@@ -15,6 +15,7 @@ const CONTACTS_SCENARIO_PREFIX: &str = "contacts_";
 const NORMALIZED_SCENARIO_PREFIX: &str = "normalized_";
 const MULTIPLE_SCENARIO_PREFIX: &str = "multiple_";
 const TOGGLE_SCENARIO_PREFIX: &str = "toggle_";
+const EDITABLE_SCENARIO_PREFIX: &str = "editable_";
 
 fn scenarios() -> Map<String, Value> {
     let scenarios = serde_json::from_str::<Value>(SCENARIOS)
@@ -71,6 +72,10 @@ fn scenario_path(scenario: &str) -> &'static str {
 
     if scenario.starts_with(MULTIPLE_SCENARIO_PREFIX) {
         return "/multiple-products";
+    }
+
+    if scenario.starts_with(EDITABLE_SCENARIO_PREFIX) {
+        return "/editable-products";
     }
 
     if scenario.starts_with(TOGGLE_SCENARIO_PREFIX) {
@@ -155,19 +160,19 @@ async fn normalize_export_url(
     props["export"]["url"] = without_signature(&url);
 }
 
-async fn normalize_reorder_url(
+async fn normalize_signed_url(
     app: &Application,
     side: &str,
     location: &str,
-    props: &mut Value,
+    (props, feature, field): (&mut Value, &str, &str),
     report: &mut Vec<String>,
 ) {
-    if props["reorder"].is_null() {
+    if props[feature].is_null() {
         return;
     }
 
-    let Some(url) = props["reorder"]["url"].as_str().map(str::to_owned) else {
-        report.push(format!("{location}.reorder.url: {side} sent no url"));
+    let Some(url) = props[feature][field].as_str().map(str::to_owned) else {
+        report.push(format!("{location}.{feature}.{field}: {side} sent no url"));
         return;
     };
 
@@ -175,11 +180,31 @@ async fn normalize_reorder_url(
 
     if state != "valid" {
         report.push(format!(
-            "{location}.reorder.url: {side} signature is {state}: {url}"
+            "{location}.{feature}.{field}: {side} signature is {state}: {url}"
         ));
     }
 
-    props["reorder"]["url"] = without_signature(&url);
+    props[feature][field] = without_signature(&url);
+}
+
+async fn normalize_reorder_url(
+    app: &Application,
+    side: &str,
+    location: &str,
+    props: &mut Value,
+    report: &mut Vec<String>,
+) {
+    normalize_signed_url(app, side, location, (props, "reorder", "url"), report).await;
+}
+
+async fn normalize_inline_edit_url(
+    app: &Application,
+    side: &str,
+    location: &str,
+    props: &mut Value,
+    report: &mut Vec<String>,
+) {
+    normalize_signed_url(app, side, location, (props, "inlineEdit", "url"), report).await;
 }
 
 async fn normalize_signed_urls(
@@ -191,6 +216,7 @@ async fn normalize_signed_urls(
 ) {
     normalize_export_url(app, side, location, props, report).await;
     normalize_reorder_url(app, side, location, props, report).await;
+    normalize_inline_edit_url(app, side, location, props, report).await;
 
     let Some(actions) = props["bulkActions"].as_array_mut() else {
         return;

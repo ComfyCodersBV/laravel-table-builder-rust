@@ -2,6 +2,16 @@
 
 All notable changes to `tranquil-tools-table-builder` will be documented in this file.
 
+## 0.7.0 - 2026-12-22
+* `Column::editable(editor)` lets the renderer change a cell in place, like `editable` of `column()` in the PHP package 1.21.0. `Editable::text()`, `Editable::select(options)`, `Editable::number()` with `decimals`, `min`, `max` and `step`, `Editable::checkbox()` and `Editable::toggle()`. An editor takes `placeholder`, `required()`, `rule(closure)` for an extra check, `can(closure)` to allow it per row and `save_using(closure)` to store the value itself.
+* A column sends `editable` after `boolean`: `type`, `options` as a list of `value` and `label`, `decimals`, `min`, `max`, `step` and `placeholder`, or `null`. Every row the user may edit sends `__editable`, the raw value per editable column that `authorize_edit` allows and whose `can` passes. The props send `inlineEdit` after `reorder`, with the signed `url` of the new endpoint, or `null` when no column can be edited.
+* `TableDefinition::authorize_edit(request, column)` decides per column and refuses by default, like `authorizeEdit()` of the PHP package.
+* New signed endpoint `POST /table/update-cell` with `id`, `column` and `value`. It answers `403` when `authorize_edit` or `can` refuses, `404` for a column that is not editable or a row outside the definition's query, and `422` on `value` for a value its editor refuses. Without `save_using` it updates the column through the table's query. A JSON request gets `updated`, the new `value`, the rendered `display` and whether the row stays `editable`, other requests are redirected back.
+* A checkbox or toggle stores `1` or `0` when the row holds the column as a number, as Laravel binds a boolean as an integer. An integer column on PostgreSQL refused the boolean.
+* A table of rows sends no `__editable` and the endpoint answers `500` for it. An editable relation column without `save_using`, a select editor without options, a minimum above the maximum and a step of `0` or less make `render` return `Error::Definition`.
+* The translations have `inline_edit.edit`, `inline_edit.error`, `inline_edit.forbidden` and `inline_edit.not_found`, like the PHP package 1.21.0.
+* The props send `schemaVersion` `1.18`. The parity fixture is generated from the PHP package 1.21.0, with the `editable_` scenarios on a products table with editable columns.
+
 ## 0.6.1 - 2026-12-15
 * A toggle filter sends `defaultValue` after `toggle`, the default option key as a string, like the PHP package 1.20.1. Other filters send no `defaultValue`.
 * The parity fixture is generated from the PHP package 1.20.1.

@@ -18,9 +18,11 @@ use crate::csv::{BYTE_ORDER_MARK, CsvWriter};
 use crate::definition::TableRegistry;
 use crate::density::Density;
 use crate::dotted;
+use crate::editable::Editable;
 use crate::empty_state::EmptyState;
 use crate::endpoint::{
-    self, BulkSubmission, ReorderSubmission, decode_text, encode_parameters, encode_text,
+    self, BulkSubmission, CellSubmission, ReorderSubmission, decode_text, encode_parameters,
+    encode_text,
 };
 use crate::export::Export;
 use crate::filter::{Filter, php_object};
@@ -40,7 +42,7 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.17";
+pub const SCHEMA_VERSION: &str = "1.18";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -77,6 +79,7 @@ pub struct Table<T> {
     selection_presets: Vec<(String, Option<String>, SelectionPresetCallback<T>)>,
     export: Option<Export>,
     reorder: Option<Reorder>,
+    editable_columns: Vec<String>,
     signed: Option<SignedTable>,
     scope: ColumnScope,
     relations: Vec<Arc<dyn TableRelation<T>>>,
@@ -191,6 +194,7 @@ where
             selection_presets: Vec::new(),
             export: None,
             reorder: None,
+            editable_columns: Vec::new(),
             signed: None,
             scope: ColumnScope::default(),
             relations: Vec::new(),
@@ -554,10 +558,12 @@ where
         self.validate_relations()?;
         self.validate_poll_interval()?;
         self.row_link.as_ref().map_or(Ok(()), RowLink::validate)?;
+        self.validate_editables()?;
 
         let bulk_actions = self.bulk_action_props(request).await?;
         let export = self.export_props().await?;
         let reorder = self.reorder_props().await?;
+        let inline_edit = self.inline_edit_props().await?;
         let registry = laravel::resolve::<TableRegistry>().await.ok();
         let density = self
             .density
@@ -693,6 +699,7 @@ where
             "emptyState": self.empty_state,
             "rowKey": self.row_key,
             "reorder": reorder,
+            "inlineEdit": inline_edit,
             "queryKeys": {
                 "sort": self.query_key("sort"),
                 "filter": self.query_key("filter"),
@@ -937,6 +944,265 @@ where
             "key": self.row_key,
             "url": url,
         }))
+    }
+
+    pub(crate) fn editable_column_keys(&self) -> Vec<String> {
+        self.columns
+            .iter()
+            .filter(|column| column.editable.is_some())
+            .map(|column| column.key.clone())
+            .collect()
+    }
+
+    pub(crate) fn authorize_edits(mut self, columns: Vec<String>) -> Self {
+        self.editable_columns = columns;
+        self
+    }
+
+    fn validate_editables(&self) -> Result<()> {
+        self.columns.iter().try_for_each(|column| {
+            column
+                .editable
+                .as_ref()
+                .map_or(Ok(()), |editable| editable.validate(&column.key))
+        })
+    }
+
+    fn authorized_editable_columns(&self) -> Vec<(&Column<T>, &Editable<T>)> {
+        if !matches!(self.source, Source::Query(_)) || self.signed.is_none() {
+            return Vec::new();
+        }
+
+        self.columns
+            .iter()
+            .filter(|column| self.editable_columns.contains(&column.key))
+            .filter_map(|column| column.editable.as_ref().map(|editable| (column, editable)))
+            .collect()
+    }
+
+    async fn inline_edit_props(&self) -> Result<Value> {
+        let (Some(signed), false) = (&self.signed, self.authorized_editable_columns().is_empty())
+        else {
+            return Ok(Value::Null);
+        };
+
+        let signature_ttl = registered_signature_ttl(signed, "editable tables").await?;
+
+        Ok(json!({
+            "url": signed_table_url(endpoint::update_cell, signed, signature_ttl, "inline edit")?,
+        }))
+    }
+
+    fn editable_cells(&self, item: &Value, row: &T) -> Result<Option<Value>> {
+        let columns = self.authorized_editable_columns();
+
+        if columns.is_empty() {
+            return Ok(None);
+        }
+
+        if item.get("__editable").is_some() {
+            return Err(Error::Definition(
+                "a row already has a [__editable] value, which an editable column would overwrite: rename that column or alias it in the query".to_owned(),
+            ));
+        }
+
+        let cells: Map<String, Value> = columns
+            .into_iter()
+            .filter(|(_, editable)| editable.allows(row))
+            .map(|(column, _)| {
+                (
+                    column.key.clone(),
+                    dotted::get(item, &column.key)
+                        .cloned()
+                        .unwrap_or(Value::Null),
+                )
+            })
+            .collect();
+
+        Ok((!cells.is_empty()).then_some(Value::Object(cells)))
+    }
+
+    pub(crate) async fn update_cell(
+        &self,
+        submission: CellSubmission,
+    ) -> laravel::Result<Map<String, Value>> {
+        let column = self
+            .columns
+            .iter()
+            .find(|column| column.key == submission.column && column.editable.is_some())
+            .ok_or_else(|| laravel::abort(404))?;
+
+        let Source::Query(base) = &self.source else {
+            return Err(into_laravel_error(Error::Definition(
+                "cells can only be edited on a table that is built from a query".to_owned(),
+            )));
+        };
+
+        self.validate_editables().map_err(into_laravel_error)?;
+        self.validate_relations().map_err(into_laravel_error)?;
+
+        let key = self
+            .typed_key(base, &submission.id)
+            .await?
+            .ok_or_else(|| laravel::abort(404))?;
+
+        let row = self.find_row(base, &key).await?;
+
+        let (row, value) = self
+            .prepare_cell(column, row, &submission.value)
+            .map_err(|refusal| refusal.into_error("value"))?;
+
+        let stored = self
+            .store_cell(base, column, &key, row, value.clone())
+            .await?;
+
+        self.cell_result(column, base, &key, stored, value)
+            .await
+            .map_err(into_laravel_error)
+    }
+
+    async fn typed_key(&self, base: &Builder, id: &Value) -> laravel::Result<Option<Value>> {
+        Ok(self
+            .sample_row_key(base)
+            .await?
+            .and_then(|key| typed_row_key(&key, id)))
+    }
+
+    async fn sample_row_key(&self, base: &Builder) -> laravel::Result<Option<Value>> {
+        let sample = base.clone().unordered().limit(1).get::<T>().await?;
+
+        let Some(row) = sample.first() else {
+            return Ok(None);
+        };
+
+        self.row_key_of(row).map(Some).map_err(into_laravel_error)
+    }
+
+    async fn find_row(&self, base: &Builder, key: &Value) -> laravel::Result<Option<T>> {
+        let mut rows = base
+            .clone()
+            .unordered()
+            .filter(row_keys_condition(
+                &self.scope.qualified(&self.row_key),
+                std::slice::from_ref(key),
+            ))
+            .limit(1)
+            .get::<T>()
+            .await?;
+
+        self.load_relations(&mut rows).await?;
+
+        Ok(rows.pop())
+    }
+
+    fn prepare_cell(
+        &self,
+        column: &Column<T>,
+        row: Option<T>,
+        value: &Value,
+    ) -> std::result::Result<(T, Value), CellRefusal> {
+        let Some(row) = row else {
+            return Err(CellRefusal::NotFound);
+        };
+
+        let Some(editable) = &column.editable else {
+            return Err(CellRefusal::NotFound);
+        };
+
+        if !editable.allows(&row) {
+            return Err(CellRefusal::Forbidden);
+        }
+
+        editable
+            .validated(value, &column.label)
+            .map(|normalized| (row, normalized))
+            .map_err(CellRefusal::Invalid)
+    }
+
+    async fn store_cell(
+        &self,
+        base: &Builder,
+        column: &Column<T>,
+        key: &Value,
+        row: T,
+        value: Value,
+    ) -> laravel::Result<Option<T>> {
+        if let Some(editable) = column
+            .editable
+            .as_ref()
+            .filter(|editable| editable.has_save_callback())
+        {
+            let copy = self.find_row(base, key).await?;
+            editable.save(row, value).await?;
+
+            return Ok(copy);
+        }
+
+        let current = serde_json::to_value(&row).unwrap_or(Value::Null);
+        let stored_value = stored_like(value, dotted::get(&current, &column.key));
+
+        base.clone()
+            .unordered()
+            .filter(row_keys_condition(&self.row_key, std::slice::from_ref(key)))
+            .update(cell_values(&column.key, stored_value))
+            .await?;
+
+        Ok(Some(row))
+    }
+
+    async fn cell_result(
+        &self,
+        column: &Column<T>,
+        base: &Builder,
+        key: &Value,
+        stored: Option<T>,
+        value: Value,
+    ) -> Result<Map<String, Value>> {
+        let (row, stale) = match self.find_row(base, key).await? {
+            Some(fresh) => (fresh, false),
+            None => match stored {
+                Some(stored) => (stored, true),
+                None => {
+                    return Err(Error::Definition(format!(
+                        "the row [{key}] could not be read back after its [{}] cell was saved",
+                        column.key
+                    )));
+                }
+            },
+        };
+
+        let mut item = serde_json::to_value(&row)?;
+
+        if stale {
+            dotted::set(&mut item, &column.key, value);
+        }
+
+        let transformed = self.transform_item(item.clone(), &row)?;
+
+        let mut result = Map::new();
+        result.insert(
+            "value".to_owned(),
+            dotted::get(&item, &column.key)
+                .cloned()
+                .unwrap_or(Value::Null),
+        );
+        result.insert(
+            "display".to_owned(),
+            dotted::get(&transformed, &column.key)
+                .cloned()
+                .unwrap_or(Value::Null),
+        );
+        result.insert(
+            "editable".to_owned(),
+            Value::Bool(
+                transformed
+                    .get("__editable")
+                    .and_then(|cells| cells.get(&column.key))
+                    .is_some(),
+            ),
+        );
+
+        Ok(result)
     }
 
     pub(crate) async fn move_row(&self, submission: ReorderSubmission) -> laravel::Result<()> {
@@ -1237,13 +1503,9 @@ where
         base: &Builder,
         ids: &[Value],
     ) -> laravel::Result<Option<Vec<Value>>> {
-        let sample = base.clone().unordered().limit(1).get::<T>().await?;
-
-        let Some(row) = sample.first() else {
+        let Some(key) = self.sample_row_key(base).await? else {
             return Ok(None);
         };
-
-        let key = self.row_key_of(row).map_err(into_laravel_error)?;
 
         let typed: Option<Vec<Value>> = ids.iter().map(|id| typed_row_key(&key, id)).collect();
 
@@ -1568,8 +1830,10 @@ where
     }
 
     fn transform_row(&self, row: &T) -> Result<Value> {
-        let mut item = serde_json::to_value(row)?;
+        self.transform_item(serde_json::to_value(row)?, row)
+    }
 
+    fn transform_item(&self, mut item: Value, row: &T) -> Result<Value> {
         if !item.is_object() {
             return Err(serde_json::Error::io(std::io::Error::other(
                 "a table row must serialize to an object",
@@ -1578,6 +1842,10 @@ where
         }
 
         let row_key = dotted::get(&item, &self.row_key).cloned();
+        let editable_cells = match row_key {
+            Some(_) => self.editable_cells(&item, row)?,
+            None => None,
+        };
 
         for column in &self.columns {
             let raw = dotted::get(&item, &column.key).cloned();
@@ -1603,6 +1871,10 @@ where
 
         if let (Some(key), Value::Object(object)) = (row_key, &mut item) {
             object.insert("__key".to_owned(), key);
+
+            if let Some(cells) = editable_cells {
+                object.insert("__editable".to_owned(), cells);
+            }
         }
 
         self.apply_row_class(&mut item, row)?;
@@ -1657,6 +1929,50 @@ where
         }
 
         Ok(())
+    }
+}
+
+enum CellRefusal {
+    NotFound,
+    Forbidden,
+    Invalid(Vec<String>),
+}
+
+impl CellRefusal {
+    fn into_error(self, field: &str) -> laravel::Error {
+        match self {
+            Self::NotFound => laravel::abort(404),
+            Self::Forbidden => laravel::abort_with(403, "This action is unauthorized."),
+            Self::Invalid(messages) => {
+                let mut errors = InvalidInput::new();
+
+                for message in messages {
+                    errors.add(field, message);
+                }
+
+                errors.into()
+            }
+        }
+    }
+}
+
+fn stored_like(value: Value, current: Option<&Value>) -> Value {
+    match (value, current) {
+        (Value::Bool(flag), Some(Value::Number(_))) => Value::from(i64::from(flag)),
+        (value, _) => value,
+    }
+}
+
+fn cell_values(column: &str, value: Value) -> Values {
+    match value {
+        Value::Null => Values::new().set(column, Option::<String>::None),
+        Value::Bool(flag) => Values::new().set(column, flag),
+        Value::Number(number) => match number.as_i64() {
+            Some(integer) => Values::new().set(column, integer),
+            None => Values::new().set(column, number.as_f64().unwrap_or_default()),
+        },
+        Value::String(text) => Values::new().set(column, text),
+        other => Values::new().set(column, other.to_string()),
     }
 }
 

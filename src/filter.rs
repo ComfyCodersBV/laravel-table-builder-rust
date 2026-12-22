@@ -17,7 +17,7 @@ use crate::{Error, Result};
 type Callback = Arc<dyn Fn(Builder, &str, &[String]) -> Builder + Send + Sync>;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ValueType {
+pub(crate) enum ValueType {
     Text,
     Integer,
     Boolean,
@@ -25,8 +25,8 @@ enum ValueType {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OptionValue {
-    text: String,
-    value_type: ValueType,
+    pub(crate) text: String,
+    pub(crate) value_type: ValueType,
 }
 
 impl From<&str> for OptionValue {
