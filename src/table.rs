@@ -1138,10 +1138,13 @@ where
             return Ok(copy);
         }
 
+        let current = serde_json::to_value(&row).unwrap_or(Value::Null);
+        let stored_value = stored_like(value, dotted::get(&current, &column.key));
+
         base.clone()
             .unordered()
             .filter(row_keys_condition(&self.row_key, std::slice::from_ref(key)))
-            .update(cell_values(&column.key, value))
+            .update(cell_values(&column.key, stored_value))
             .await?;
 
         Ok(Some(row))
@@ -1950,6 +1953,13 @@ impl CellRefusal {
                 errors.into()
             }
         }
+    }
+}
+
+fn stored_like(value: Value, current: Option<&Value>) -> Value {
+    match (value, current) {
+        (Value::Bool(flag), Some(Value::Number(_))) => Value::from(i64::from(flag)),
+        (value, _) => value,
     }
 }
 
