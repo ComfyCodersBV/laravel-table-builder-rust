@@ -37,7 +37,7 @@ use crate::scope::ColumnScope;
 use crate::search::{PHP_TRIMMED_CHARACTERS, SearchInput, SearchPlacement};
 use crate::search_syntax::{self, ParsedSearch, TokenScope};
 use crate::total::{self, Total};
-use crate::translations::translations;
+use crate::translations::{translation, translations};
 use crate::{Error, Result, TableRequest};
 
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
@@ -1019,7 +1019,7 @@ where
         let label = export
             .label
             .clone()
-            .unwrap_or_else(|| translation("export", "button"));
+            .unwrap_or_else(|| translation("export", "button").to_owned());
 
         let url = match (&export.url, &self.signed) {
             (Some(url), _) => Some(url.clone()),
@@ -2341,13 +2341,6 @@ fn export_line<T: Serialize>(writer: &CsvWriter, columns: &[Column<T>], row: &T)
         .collect();
 
     Ok(writer.line(&cells))
-}
-
-fn translation(group: &str, key: &str) -> String {
-    translations()[group][key]
-        .as_str()
-        .unwrap_or_default()
-        .to_owned()
 }
 
 async fn registered_signature_ttl(signed: &SignedTable, feature: &str) -> Result<Option<Duration>> {

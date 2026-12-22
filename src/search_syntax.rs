@@ -1,5 +1,3 @@
-use std::sync::LazyLock;
-
 use laravel::db::{Builder, Condition, col};
 use laravel::time::ToSpan;
 use laravel::time::civil::Date;
@@ -11,9 +9,7 @@ use crate::filter::Filter;
 use crate::number::NumberCondition;
 use crate::scope::ColumnScope;
 use crate::search::PHP_TRIMMED_CHARACTERS;
-use crate::translations::translations;
-
-static TRANSLATIONS: LazyLock<Value> = LazyLock::new(translations);
+use crate::translations::translation;
 
 const DATE_OPERATORS: [&str; 4] = [">=", "<=", ">", "<"];
 const PCRE_WHITESPACE: [char; 6] = [' ', '\t', '\n', '\u{b}', '\u{c}', '\r'];
@@ -78,12 +74,20 @@ impl TokenScope<'_> {
             .select([self.row_key.as_str()]);
         let narrowed = narrow(rows.clone());
 
-        if format!("{narrowed:?}") == format!("{rows:?}") {
+        if !adds_conditions(&narrowed, &rows) {
             return None;
         }
 
         Some(col(&self.row_key).is_in(narrowed))
     }
+}
+
+fn adds_conditions(narrowed: &Builder, rows: &Builder) -> bool {
+    let (Ok(narrowed), Ok(rows)) = (narrowed.to_sql(), rows.to_sql()) else {
+        return true;
+    };
+
+    narrowed.text() != rows.text() || narrowed.bindings().len() != rows.bindings().len()
 }
 
 impl ResolvedToken {
@@ -404,24 +408,18 @@ fn notice(token: &str, message: String) -> Value {
 }
 
 fn message(key: &str, replacements: &[(&str, &str)], suggestion: Option<String>) -> String {
-    let text = replace_placeholders(translation(key), replacements);
+    let text = replace_placeholders(translation("search_syntax", key), replacements);
 
     let Some(suggestion) = suggestion else {
         return text;
     };
 
     let did_you_mean = replace_placeholders(
-        translation("did_you_mean"),
+        translation("search_syntax", "did_you_mean"),
         &[("suggestion", suggestion.as_str())],
     );
 
     format!("{text} {did_you_mean}")
-}
-
-fn translation(key: &str) -> &'static str {
-    TRANSLATIONS["search_syntax"][key]
-        .as_str()
-        .unwrap_or_default()
 }
 
 fn replace_placeholders(text: &str, replacements: &[(&str, &str)]) -> String {
