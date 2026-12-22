@@ -128,6 +128,7 @@ Table::for_query(db::table("products"))
 - **Density and search placement:** `density(Density::Compact)` asks for smaller padding and `search_placement(SearchPlacement::Above)` puts the global search on its own row. The props send `normal` and `inline` unless the table or the provider sets another value. `TableBuilderServiceProvider::default_density` and `default_search_placement` set it for every table rendered in the application. A table's own setting wins.
 - **Per page options:** `TableBuilderServiceProvider::per_page_options([5, 10, 25, 50])` sets the options of every table that sets none with `per_page_options`, like `per_page_options` in the `table-builder` config of the PHP package. Without it the options are `10, 25, 50, 100`. A table's own `per_page_options` replaces them. The page size of `paginate(n)` is added to the options and they are sorted, as PHP does.
 - **Default page size:** `TableBuilderServiceProvider::default_per_page(25)` sets the page size of `paginate_with_default()`, like `default_per_page` in the `table-builder` config of the PHP package. It is `25` without it. A page size that the options do not hold is added to them, and `paginate(n)` ignores it.
+- **Pagination on a single page:** the renderer shows the pagination, with the number of results, also when all results fit on one page. `TableBuilderServiceProvider::hide_pagination_on_single_page(true)` hides it there for every table, like `TableBuilder::hidePaginationWhenResourceContainsOnePage()` in the PHP package 1.24.0. The props send it as `hidesPaginationOnSinglePage`.
 - **Polling:** `poll(30)` sends `poll: 30`, so the renderer reloads the table every 30 seconds. Without it the props have no `poll` key. An interval of `0` makes `render` return `Error::Definition`.
 - **Empty state:** `EmptyState` sets the title and description shown without rows, and the ones shown when filters or a search find nothing. A text that is not set is sent as `null`. A second `empty_state` replaces the first.
 - **Row classes:** `row_class` gets each row and returns its classes, sent as `__class` on the row. A text such as `"muted"` is sent as is. `RowClass::list` and `when` send a list of class names, without empty names and false conditions. A row without classes gets no `__class`. A row that already has a `__class` field makes `render` return `Error::Definition`.
@@ -812,7 +813,7 @@ It does what PHP does with a collection, no more:
 - A bulk action runs none of its callbacks and answers as if it was performed, as PHP's `performBulkAction` returns for a table that is not built from a query.
 - Reordering answers `500`, as PHP's `moveRow` throws for a table that is not built from a query.
 
-### Behaviour matching `laravel-table-builder` 1.23.0
+### Behaviour matching `laravel-table-builder` 1.24.0
 
 - A sort request only sorts on columns marked `sortable()`. A request for any other column falls back to the default sort, and the props mark that default column as `sorted`.
 - Search inputs and text filters match `%`, `_` and `\` literally.
@@ -831,7 +832,7 @@ It does what PHP does with a collection, no more:
 - **Sorting on a relation needs no package:** PHP needs `kirschbaum-development/eloquent-power-joins` and left joins the related table. Rust sorts on a subquery of the related column, so a row is never repeated. For a many relation it sorts on the smallest related value ascending and the largest descending, where PHP repeats the row for every related model. Rows of one related model are sorted on the model's key, where PHP leaves their order to the database.
 - **Dotted keys always read nested values:** a column, row key or page-only total with a dotted key reads the value nested in the row, as PHP's `data_get` does. A serialized row field whose name has a dot cannot be read.
 - **Free-form strings become enums:** alignment, breakpoints, layouts, densities and search placements are enums, so typos fail at compile time where PHP throws an `InvalidArgumentException`.
-- **App defaults are on the provider:** PHP's static `TableBuilder::defaultDensity()` and `defaultSearchPlacement()` become `default_density` and `default_search_placement` on the `TableBuilderServiceProvider`, and `table-builder.per_page_options` and `table-builder.default_per_page` become `per_page_options` and `default_per_page` on it. A table rendered without the provider uses `normal` and `inline`.
+- **App defaults are on the provider:** PHP's static `TableBuilder::defaultDensity()` and `defaultSearchPlacement()` become `default_density` and `default_search_placement` on the `TableBuilderServiceProvider`, and `table-builder.per_page_options` and `table-builder.default_per_page` become `per_page_options` and `default_per_page` on it. `hidePaginationWhenResourceContainsOnePage()` becomes `hide_pagination_on_single_page`. A table rendered without the provider uses `normal` and `inline`.
 - **Row links are a builder:** `RowLink::new(url)` with `modal`, `href`, `new_tab` and `method` replaces `rowLink($callback, modal:, href:, newTab:, method:)`, and `.modal()` replaces `rowModal`. The url closure returns a `String` or an `Option<String>`, so a row link is a url or `null`, where PHP sends whatever the callback returns.
 - **Row classes are typed:** `row_class` returns a text or a `RowClass`. PHP's `['font-bold' => $condition]` becomes `RowClass::list([...]).when("font-bold", condition)`.
 - **Cell and head classes are split:** `cell_class` and `head_class` replace `class($cell, $head)`.
@@ -950,7 +951,7 @@ The scenarios whose name starts with `power_` render `/power-products`, the prod
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 
-The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.23.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
+The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder` 1.24.0 first. It then runs `cargo fmt`, `cargo clippy` and the tests on SQLite, MySQL and PostgreSQL. Each test job compares with both the committed and the generated fixture.
 
 ### Regenerating the PHP fixture
 
@@ -958,7 +959,7 @@ The CI pipeline generates the fixture from `tranquil-tools/laravel-table-builder
 
 ```shell
 mkdir /tmp/php-fixture && cd /tmp/php-fixture
-composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.23.0 kirschbaum-development/eloquent-power-joins:4.3.6
+composer require orchestra/testbench tranquil-tools/laravel-table-builder:1.24.0 kirschbaum-development/eloquent-power-joins:4.3.6
 php /path/to/laravel-table-builder-rust/tests/fixtures/dump-php-props.php
 ```
 

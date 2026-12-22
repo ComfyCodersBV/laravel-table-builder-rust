@@ -43,7 +43,7 @@ use crate::{Error, Result, TableRequest};
 type RowClassCallback<T> = Arc<dyn Fn(&T) -> RowClass + Send + Sync>;
 type SelectionPresetCallback<T> = Arc<dyn Fn(&T) -> bool + Send + Sync>;
 
-pub const SCHEMA_VERSION: &str = "1.20";
+pub const SCHEMA_VERSION: &str = "1.21";
 
 const DEFAULT_NAME: &str = "default";
 const DEFAULT_EXPORT_NAME: &str = "export";
@@ -705,6 +705,10 @@ where
             .as_ref()
             .map_or(DEFAULT_PER_PAGE, |registry| registry.default_per_page());
 
+        let hides_pagination_on_single_page = registry
+            .as_ref()
+            .is_some_and(|registry| registry.hides_pagination_on_single_page());
+
         let (filter_values, search_values) = self.requested_values(request);
         let parsed_search = self.parsed_search(&search_values, &display_timezones);
 
@@ -799,6 +803,7 @@ where
             "searchPlacement": search_placement,
             "searchSyntax": self.search_syntax_props(parsed_search.as_ref()),
             "perPageOptions": per_page_options,
+            "hidesPaginationOnSinglePage": hides_pagination_on_single_page,
             "defaultSort": self.default_sort,
             "bulkActions": bulk_actions,
             "bulkActionsAlwaysVisible": self.bulk_actions_always_visible,
