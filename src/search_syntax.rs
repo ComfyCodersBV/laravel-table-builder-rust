@@ -87,7 +87,7 @@ fn adds_conditions(narrowed: &Builder, rows: &Builder) -> bool {
         return true;
     };
 
-    narrowed.text() != rows.text() || narrowed.bindings().len() != rows.bindings().len()
+    narrowed.text() != rows.text()
 }
 
 impl ResolvedToken {

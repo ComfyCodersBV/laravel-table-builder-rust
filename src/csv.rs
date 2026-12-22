@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::translations::translations;
+use crate::translations::translation;
 
 pub(crate) const BYTE_ORDER_MARK: &str = "\u{feff}";
 
@@ -24,14 +24,11 @@ impl CsvWriter {
 
         let delimiter = delimiter.unwrap_or(if decimal_separator == "," { ';' } else { ',' });
 
-        let words = &translations()["export"];
-        let word = |key: &str| words[key].as_str().unwrap_or_default().to_owned();
-
         Self {
             delimiter,
             decimal_separator,
-            yes: word("yes"),
-            no: word("no"),
+            yes: translation("export", "yes").to_owned(),
+            no: translation("export", "no").to_owned(),
         }
     }
 
