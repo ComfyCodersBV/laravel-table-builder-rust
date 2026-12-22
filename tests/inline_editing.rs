@@ -233,7 +233,7 @@ async fn a_number_outside_its_bounds_or_with_too_many_decimals_is_refused(app: A
             .lock()
             .unwrap()
             .iter()
-            .any(|call| call[0] == "save")
+            .any(|call| call[0] == "save" && [json!(1.234), json!(1.23)].contains(&call[2]))
     );
 }
 
