@@ -19,6 +19,8 @@ use crate::search_syntax::{
 use crate::{Error, Result};
 
 type Callback = Arc<dyn Fn(Builder, &str, &[String]) -> Builder + Send + Sync>;
+type Validator = Arc<dyn Fn(&str) -> std::result::Result<(), Option<String>> + Send + Sync>;
+type TokenCallback = Arc<dyn Fn(Builder, &str, bool) -> Builder + Send + Sync>;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum SearchKey {
@@ -155,6 +157,8 @@ pub struct Filter {
     pinned: bool,
     toggle: bool,
     search_key: SearchKey,
+    validate_using: Option<Validator>,
+    apply_using: Option<TokenCallback>,
 }
 
 impl Filter {
@@ -173,6 +177,8 @@ impl Filter {
             pinned: false,
             toggle: false,
             search_key: SearchKey::Key,
+            validate_using: None,
+            apply_using: None,
         }
     }
 
@@ -337,6 +343,32 @@ impl Filter {
     pub fn without_search_key(mut self) -> Self {
         self.search_key = SearchKey::Hidden;
         self
+    }
+
+    pub fn validate_using(
+        mut self,
+        validate: impl Fn(&str) -> std::result::Result<(), Option<String>> + Send + Sync + 'static,
+    ) -> Self {
+        if self.takes_token_hooks() {
+            self.validate_using = Some(Arc::new(validate));
+        }
+
+        self
+    }
+
+    pub fn apply_using(
+        mut self,
+        apply: impl Fn(Builder, &str, bool) -> Builder + Send + Sync + 'static,
+    ) -> Self {
+        if self.takes_token_hooks() {
+            self.apply_using = Some(Arc::new(apply));
+        }
+
+        self
+    }
+
+    fn takes_token_hooks(&self) -> bool {
+        matches!(self.kind, Kind::Select(_, _, Some(_))) && !self.toggle
     }
 
     pub fn column(mut self, column: impl Into<String>) -> Self {
@@ -580,6 +612,14 @@ impl Filter {
             return Ok(TokenValue::Text(key.clone()));
         }
 
+        if let Some(validate) = &self.validate_using {
+            return match validate(value) {
+                Ok(()) => Ok(TokenValue::Text(value.to_owned())),
+                Err(Some(message)) if !message.is_empty() => Err(Refusal::Message(message)),
+                Err(_) => Err(Refusal::InvalidValue),
+            };
+        }
+
         if options.is_empty() && callback.is_some() {
             return Ok(TokenValue::Text(value.to_owned()));
         }
@@ -619,6 +659,35 @@ impl Filter {
         }
     }
 
+    fn apply_using_token(
+        query: Builder,
+        apply_using: &TokenCallback,
+        values: &[String],
+        negated: bool,
+        scope: &TokenScope,
+    ) -> Builder {
+        if negated {
+            return values
+                .iter()
+                .fold(query, |query, value| apply_using(query, value, true));
+        }
+
+        if let [value] = values {
+            return apply_using(query, value, false);
+        }
+
+        let matching: Vec<Condition> = values
+            .iter()
+            .filter_map(|value| scope.matching_rows(|rows| apply_using(rows, value, false)))
+            .collect();
+
+        if matching.is_empty() {
+            return query;
+        }
+
+        query.filter(db::any(matching))
+    }
+
     fn apply_callback_token(
         &self,
         query: Builder,
@@ -627,6 +696,10 @@ impl Filter {
         scope: &TokenScope,
     ) -> Builder {
         let values = token.text_values();
+
+        if let Some(apply_using) = &self.apply_using {
+            return Self::apply_using_token(query, apply_using, &values, token.negated, scope);
+        }
 
         if self.multiple {
             let joined = values.join(",");

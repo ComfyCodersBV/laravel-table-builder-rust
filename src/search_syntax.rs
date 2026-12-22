@@ -55,6 +55,8 @@ pub(crate) enum Refusal {
     UnknownValue(Option<String>),
     InvalidNumber,
     InvalidDate,
+    InvalidValue,
+    Message(String),
 }
 
 pub(crate) struct TokenScope<'scope> {
@@ -389,6 +391,8 @@ fn refusal_message(refusal: Refusal, label: &str, value: &str) -> String {
         Refusal::UnknownValue(suggestion) => message("unknown_value", &replacements, suggestion),
         Refusal::InvalidNumber => message("invalid_number", &replacements, None),
         Refusal::InvalidDate => message("invalid_date", &replacements, None),
+        Refusal::InvalidValue => message("invalid_value", &replacements, None),
+        Refusal::Message(text) => text,
     }
 }
 

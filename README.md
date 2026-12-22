@@ -189,6 +189,33 @@ let table = table
 - The props send `searchSyntax` after `searchPlacement`: `null` without the syntax, otherwise `keys`, with `key`, `label`, `type` (`select`, `toggle`, `text`, `number` or `date`; a select or callback filter without options counts as `text`) and `options` per searchable filter, and `notices`, with the `token` and a `message` per ignored token. The message suggests the closest key or option when one is close enough, such as `Unknown filter "catgory". Did you mean "category"?`.
 - The translations have the `search_syntax` group for the renderer and the notices.
 
+A callback filter takes two hooks for the syntax, like `validateUsing` and `applyUsing` of `callbackFilter()` in the PHP package 1.23.0:
+
+```rust
+let table = table.filter(
+    Filter::callback("company", Vec::<(&str, &str)>::new(), |query, value| {
+        query.filter(col("company").contains(value))
+    })
+    .validate_using(|value| match value.strip_prefix('#') {
+        Some(digits) if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) => Ok(()),
+        _ => Err(Some("Use # and a number.".to_owned())),
+    })
+    .apply_using(|query, value, negated| {
+        let id: i64 = value.trim_start_matches('#').parse().unwrap_or_default();
+
+        if negated {
+            return query.filter(col("id").ne(id));
+        }
+
+        query.filter(col("id").eq(id))
+    }),
+);
+```
+
+- `validate_using` gets a value that is not one of the options and returns `Ok(())` to accept it, `Err(Some(message))` for its own notice, or `Err(None)` for the notice `"value" is not a valid value for Label.`.
+- `apply_using` gets the query, the value and whether the token is negated, and replaces the callback for tokens. The values of a list match either one, and excluded values all apply. A list without a minus runs as a subquery, as for the callback.
+- Both hooks only change `Filter::callback` and `Filter::multiple_callback`. On other filters, a toggle filter included, they do nothing, as PHP's other filter builders do not take them.
+
 ### Select filters with several values
 
 ```rust
@@ -816,7 +843,8 @@ It does what PHP does with a collection, no more:
   - Format closures get `&T` instead of `mixed`.
   - The JSON value types come from the struct. A `bool` field sends `true` where PHP on SQLite or MySQL sends `1`.
 - **No model casts:** PHP treats a column with a `date` or `immutable_date` cast as date only. Rust tables have no casts, so a date filter on a `date` column needs `.date_only(true)`. Without it, a preset, timezone or end column compares moments, as PHP does on a query without a model.
-- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback and toggle filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
+- **Closures must be thread-safe:** they need `Send + Sync + 'static`. Callback and toggle filters are `Fn(db::Builder, &str) -> db::Builder`, multiple callback filters `Fn(db::Builder, &str, &[String]) -> db::Builder`, `apply_using` is `Fn(db::Builder, &str, bool) -> db::Builder`, and search normalizers are `Fn(&str) -> String`.
+- **Validators return a `Result`:** `validate_using` returns `Ok(())`, `Err(Some(message))` or `Err(None)`, where PHP's `validateUsing` returns `true`, a string or `false`. An empty message counts as `Err(None)`, as PHP treats an empty string.
 - **The normalized global search is its own method:** `with_normalized_global_search(columns, normalize)` replaces `withGlobalSearch(columns:, normalize:)`, and `Column::normalize_search` replaces `column(normalizeSearch:)`. The label of `withGlobalSearch(label:)` becomes `global_search_label`.
 - **The search syntax is a table setting:** `global_search_syntax(true)` replaces `withGlobalSearch(syntax: true)`, like `global_search_label`. It stays on when `with_global_search` is called again, where PHP turns it off with a new `withGlobalSearch()` without `syntax`.
 - **Search keys are builders:** `search_key("country")` and `without_search_key()` replace `searchKey: 'country'` and `searchKey: false`. An invalid search key returns `Error::Definition` from `render`, where PHP throws while the table is defined.
@@ -916,7 +944,7 @@ The scenarios whose name starts with `toggle_` render `/toggle-products`, the pr
 
 `tests/totals.rs` covers the totals behaviour the fixture cannot show: no totals, a replaced total, the query a callback gets and a page-only query callback.
 
-`tests/power_search.rs` covers the search syntax on a model table, a plain query and a table of rows: select tokens on option keys and labels, lists, the same key twice, negation that keeps `NULL` rows and rows without a related model, text, number and date tokens, `today` in the filter's timezone, toggle and callback tokens with and without a minus, tokens next to the dropdown filters, a normalizer that only gets the free text, notices with and without a suggestion, renamed and hidden search keys, the definition error of an invalid search key and the `searchSyntax` props. The unit tests in `src/search_syntax.rs` and `src/number.rs` cover the tokenizer, the number and date conditions, the suggestions and the placeholders of the messages.
+`tests/power_search.rs` covers the search syntax on a model table, a plain query and a table of rows: select tokens on option keys and labels, lists, the same key twice, negation that keeps `NULL` rows and rows without a related model, text, number and date tokens, `today` in the filter's timezone, toggle and callback tokens with and without a minus, tokens next to the dropdown filters, a normalizer that only gets the free text, notices with and without a suggestion, renamed and hidden search keys, the definition error of an invalid search key, the `validate_using` and `apply_using` hooks with their notices and the `searchSyntax` props. The unit tests in `src/search_syntax.rs` and `src/number.rs` cover the tokenizer, the number and date conditions, the suggestions and the placeholders of the messages.
 
 Set `PHP_PROPS_FILE` and `PHP_EXPORT_FILE` to compare with a second PHP fixture and export as well, such as the ones the pipeline just generated.
 

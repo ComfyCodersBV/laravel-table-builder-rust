@@ -469,3 +469,85 @@ async fn the_props_send_the_searchable_keys_and_the_notices(_app: Application) {
         Some("searchSyntax")
     );
 }
+
+fn hooked_products() -> Table<Product> {
+    power_products()
+        .filter(
+            Filter::callback("product", Vec::<(&str, &str)>::new(), |query, value| {
+                query.filter(col("name").eq(value))
+            })
+            .validate_using(|value| {
+                let is_number = value.strip_prefix('#').is_some_and(|digits| {
+                    !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())
+                });
+
+                if is_number {
+                    return Ok(());
+                }
+
+                Err(Some("Use a # and a number.".to_owned()))
+            })
+            .apply_using(|query, value, negated| {
+                let id: i64 = value.trim_start_matches('#').parse().unwrap_or_default();
+
+                if negated {
+                    return query.filter(col("products.id").ne(id));
+                }
+
+                query.filter(col("products.id").eq(id))
+            }),
+        )
+        .filter(
+            Filter::callback("code", Vec::<(&str, &str)>::new(), |query, value| {
+                query.filter(col("sku").eq(value))
+            })
+            .validate_using(|value| {
+                if value.contains('-') {
+                    return Ok(());
+                }
+
+                Err(None)
+            }),
+        )
+}
+
+#[laravel::test(app = common::app)]
+async fn a_callback_token_is_validated_and_applied_with_the_hooks_of_the_filter(_app: Application) {
+    assert_eq!(ids(hooked_products(), "product:#1").await, [1]);
+    assert_eq!(ids(hooked_products(), "product:#1,#2").await, [1, 2]);
+    assert_eq!(
+        ids(hooked_products(), "-product:#1,#2").await,
+        every_id_except(&[1, 2])
+    );
+    assert_eq!(ids(hooked_products(), "code:CB-400").await, [4]);
+}
+
+#[laravel::test(app = common::app)]
+async fn a_callback_token_its_validator_refuses_is_ignored_with_a_notice(_app: Application) {
+    for (search, message) in [
+        ("product:chair", "Use a # and a number."),
+        ("code:CB400", "\"CB400\" is not a valid value for Code."),
+    ] {
+        let props = hooked_products().render(&request(search)).await.unwrap();
+
+        assert_eq!(ids_of(&props), EVERY_ID, "{search}");
+        assert_eq!(
+            props["searchSyntax"]["notices"],
+            json!([{ "token": search, "message": message }])
+        );
+    }
+}
+
+#[laravel::test(app = common::app)]
+async fn a_callback_filter_without_options_is_searched_as_text(_app: Application) {
+    let props = hooked_products().render(&request("")).await.unwrap();
+    let keys = props["searchSyntax"]["keys"].as_array().unwrap();
+
+    assert_eq!(
+        keys[keys.len() - 2..],
+        [
+            json!({ "key": "product", "label": "Product", "type": "text", "options": [] }),
+            json!({ "key": "code", "label": "Code", "type": "text", "options": [] }),
+        ]
+    );
+}
